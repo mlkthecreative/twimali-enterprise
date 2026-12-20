@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twimali Enterprise</title>
+<style>
+:root{--ink:#111;--paper:#fff;--soft:#f3f3f3;--line:#d6d6d6;--mute:#5c5c5c;--accent:#111}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.bar .who{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h1{font-size:18px;margin:0;font-weight:600}
+h2{font-size:18px;margin:0 0 12px;font-weight:600}
+h3{font-size:14px;margin:24px 0 8px;color:var(--mute);font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--paper);border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+button.quiet{border-color:var(--line)}
+button.link{border:0;background:none;text-decoration:underline;padding:0 6px;min-height:44px}
+input,select{min-height:44px;width:100%;padding:0 12px;border:1px solid #8c8c8c;border-radius:6px;background:var(--paper)}
+:focus-visible{outline:3px solid #777;outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.auth{max-width:420px;margin:32px auto;padding:0 16px}
+.msg{margin:12px 0;padding:10px 12px;border:1px solid var(--line);background:var(--soft);border-radius:6px;font-size:15px}
+.msg.err{border-color:var(--ink)}
+.msg:empty{display:none}
+.layout{display:block;padding-top:16px;padding-bottom:48px}
+.layout.has-sel .list{display:none}
+.layout:not(.has-sel) .detail{display:none}
+.co{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);background:var(--paper);border-radius:6px}
+.co[aria-current="true"]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.co b{font-weight:600}
+.co span{display:block;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:10px;color:var(--mute);background:var(--soft)}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:16px}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.people li:first-child{border-top:0}
+.people .ctl{display:flex;gap:8px;align-items:center}
+.people select{width:auto;min-width:150px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 4px}
+.note{color:var(--mute);font-size:14px}
+.back{margin:0 0 8px -6px}
+@media (min-width:820px){
+  .layout{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:32px;padding-top:28px}
+  .layout.has-sel .list,.layout:not(.has-sel) .detail{display:block}
+  .back{display:none}
+  .wrap{padding:0 28px}
+}
+@media (min-width:1200px){h1{font-size:20px}.layout{gap:48px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:16px">Twimali Enterprise needs JavaScript switched on.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://ypwvslwpweivmleggvpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_82jTCFIhgM_nEsY1SC4Khg_ZTnBS2Ul';
+const ROLES = [['owner','Owner'],['manager','Manager'],['staff','Staff'],['accountant','Accountant (read-only)']];
+const CURRENCIES = ['KES','USD','GBP','EUR','UGX','TZS'];
+const roleName = r => (ROLES.find(x => x[0] === r) || [r, r])[1];
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const app = document.getElementById('app');
+const wide = () => window.matchMedia('(min-width:820px)').matches;
+const S = { session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null };
+
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+function say(text, kind){ S.msg = text ? { text, kind: kind || 'ok' } : null; }
+function friendly(err){
+  const m = (err && err.message) || String(err);
+  if ((err && (err.code === 'PGRST205' || err.code === '42P01')) || /schema cache|does not exist/i.test(m))
+    return 'The database is not set up yet. Run setup.sql in Supabase (SQL Editor), then reload this page.';
+  return m;
+}
+function msgBox(){ const m = S.msg; return h('div', { class: 'msg' + (m && m.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, m ? m.text : ''); }
+
+/* ---------- data ---------- */
+async function load(){
+  S.loading = true; render();
+  const mine = await sb.from('company_members').select('role, companies(id,name,currency,colour)').eq('user_id', S.userId);
+  const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
+  S.loading = false;
+  if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
+  S.companies = (mine.data || []).filter(r => r.companies).map(r => ({ ...r.companies, myRole: r.role }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  S.members = {};
+  for (const m of all.data || []) (S.members[m.company_id] = S.members[m.company_id] || []).push(m);
+  if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
+  render();
+}
+
+async function run(fn, okText){
+  try { const { data, error } = await fn(); if (error) throw error; if (okText) say(okText); return { data }; }
+  catch (e) { say(friendly(e), 'err'); render(); return null; }
+}
+
+/* ---------- views ---------- */
+function authView(){
+  const up = S.mode === 'up';
+  const name = h('input', { id: 'nm', type: 'text', autocomplete: 'name', placeholder: 'Marcus' });
+  const email = h('input', { id: 'em', type: 'email', autocomplete: 'email', required: true, placeholder: 'marcus@example.com' });
+  const pw = h('input', { id: 'pw', type: 'password', autocomplete: up ? 'new-password' : 'current-password', required: true, minlength: '8' });
+  email.value = S.email;
+  const form = h('form', { onsubmit: async ev => {
+      ev.preventDefault(); S.email = email.value.trim();
+      if (up) {
+        const r = await run(() => sb.auth.signUp({ email: S.email, password: pw.value, options: { data: { name: name.value.trim() } } }));
+        if (r && !r.data.session) { S.mode = 'in'; say('Account created. Check your email to confirm it, then sign in.'); render(); }
+      } else {
+        const r = await run(() => sb.auth.signInWithPassword({ email: S.email, password: pw.value }));
+        if (r) say(null);
+      }
+    } },
+    up ? [h('label', { for: 'nm' }, 'Your name'), name] : null,
+    h('label', { for: 'em' }, 'Email'), email,
+    h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
+    msgBox(),
+    h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, up ? 'Create account' : 'Sign in'));
+  return h('main', { class: 'auth' },
+    h('h1', { style: 'margin-bottom:4px' }, 'Twimali Enterprise'),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Books for your companies.'),
+    form,
+    h('p', { style: 'text-align:center' }, h('button', { class: 'link', type: 'button', onclick: () => { S.mode = up ? 'in' : 'up'; say(null); render(); } },
+      up ? 'I already have an account' : 'Create an account')));
+}
+
+function companyForm(){
+  const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: 'Company One' });
+  const cur = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
+  return h('form', { class: 'card', onsubmit: async ev => {
+      ev.preventDefault();
+      const r = await run(() => sb.rpc('create_company', { p_name: name.value, p_currency: cur.value }), 'Company added.');
+      if (r) { S.sel = r.data.id; await load(); }
+    } },
+    h('h3', { style: 'margin-top:0' }, 'Add a company'),
+    h('label', { for: 'cn' }, 'Company name'), name,
+    h('label', { for: 'cc' }, 'Currency'), cur,
+    h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
+}
+
+function listPane(){
+  const items = S.companies.map(c => h('button', { class: 'co', type: 'button', 'aria-current': String(c.id === S.sel),
+      onclick: () => { S.sel = c.id; say(null); render(); window.scrollTo(0, 0); } },
+    h('b', {}, c.name),
+    h('span', {}, c.currency + ' · ' + ((S.members[c.id] || []).length) + ((S.members[c.id] || []).length === 1 ? ' person' : ' people') + ' · ' + roleName(c.myRole))));
+  return h('section', { class: 'list', 'aria-label': 'Companies' },
+    h('h2', {}, 'Your companies'),
+    S.loading ? h('p', { class: 'note' }, 'Loading…') :
+      items.length ? items : h('p', { class: 'note' }, 'No companies yet. Add your first one below.'),
+    companyForm());
+}
+
+function detailPane(){
+  const c = S.companies.find(x => x.id === S.sel);
+  if (!c) return h('section', { class: 'detail' }, h('p', { class: 'note' }, 'Choose a company.'));
+  const people = S.members[c.id] || [];
+  const owner = c.myRole === 'owner';
+  const rows = people.map(p => {
+    const me = p.user_id === S.userId;
+    const label = p.display_name + (me ? ' (you)' : '');
+    if (!owner) return h('li', {}, h('span', {}, label), h('span', { class: 'tag' }, roleName(p.role)));
+    const sel = h('select', { 'aria-label': 'Role for ' + p.display_name, onchange: async ev => {
+        const r = await run(() => sb.rpc('set_member_role', { p_company: c.id, p_user: p.user_id, p_role: ev.target.value }), 'Role updated.');
+        await load(); if (!r) return;
+      } }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === p.role }, r[1])));
+    return h('li', {}, h('span', {}, label), h('span', { class: 'ctl' }, sel,
+      h('button', { type: 'button', class: 'quiet', onclick: async () => {
+        if (!confirm('Remove ' + p.display_name + ' from ' + c.name + '?')) return;
+        await run(() => sb.rpc('remove_member', { p_company: c.id, p_user: p.user_id }), 'Person removed.'); await load();
+      } }, 'Remove')));
+  });
+  let addForm = null;
+  if (owner) {
+    const em = h('input', { id: 'ae', type: 'email', required: true, placeholder: 'rhoda@example.com' });
+    const nm = h('input', { id: 'an', type: 'text', maxlength: '60', placeholder: 'Rhoda' });
+    const rl = h('select', { id: 'ar' }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === 'manager' }, r[1])));
+    addForm = h('form', { class: 'card', onsubmit: async ev => {
+        ev.preventDefault();
+        const r = await run(() => sb.rpc('add_member', { p_company: c.id, p_email: em.value, p_role: rl.value, p_name: nm.value }), 'Person added.');
+        await load(); void r;
+      } },
+      h('h3', { style: 'margin-top:0' }, 'Add a person'),
+      h('p', { class: 'note', style: 'margin-top:0' }, 'They need to create an account first, using the same email.'),
+      h('label', { for: 'ae' }, 'Their email'), em,
+      h('label', { for: 'an' }, 'Name shown (optional)'), nm,
+      h('label', { for: 'ar' }, 'Role'), rl,
+      h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add person')));
+  }
+  return h('section', { class: 'detail', 'aria-label': c.name },
+    h('button', { class: 'link back', type: 'button', onclick: () => { S.sel = null; say(null); render(); } }, '‹ All companies'),
+    h('h2', {}, c.name),
+    h('p', { class: 'meta' }, 'Currency ' + c.currency + ' · Your role: ' + roleName(c.myRole)),
+    msgBox(),
+    h('h3', {}, 'People'),
+    h('ul', { class: 'people' }, rows),
+    owner ? addForm : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to this company.' : 'Only owners can add or change people.'),
+    h('p', { class: 'note', style: 'margin-top:28px' }, 'Money in, money out and pots arrive in the next steps.'));
+}
+
+function homeView(){
+  if (wide() && !S.sel && S.companies.length) S.sel = S.companies[0].id;
+  const who = (S.session.user.user_metadata && S.session.user.user_metadata.name) || S.session.user.email;
+  return h('div', {},
+    h('header', { class: 'bar' }, h('div', { class: 'wrap' },
+      h('div', {}, h('h1', {}, 'Twimali Enterprise'), h('div', { class: 'who' }, who)),
+      h('button', { class: 'quiet', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out'))),
+    h('main', { class: 'wrap layout' + (S.sel ? ' has-sel' : '') }, listPane(), detailPane()));
+}
+
+function render(){
+  app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : S.session ? homeView() : authView());
+}
+window.addEventListener('resize', () => { if (S.session && S.ready) render(); });
+
+sb.auth.onAuthStateChange((event, session) => {
+  S.session = session; S.ready = true;
+  if (session) {
+    if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
+    else if (event !== 'TOKEN_REFRESHED') render();
+  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; render(); }
+});
+render();
+</script>
+</body>
+</html>
