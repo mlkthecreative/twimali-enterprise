@@ -51,6 +51,48 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
   .wrap{padding:0 28px}
 }
 @media (min-width:1200px){h1{font-size:20px}.layout{gap:48px}}
+
+.tabs{display:flex;gap:8px;margin:16px 0 8px}
+.tab{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 18px}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.monthnav button{min-width:44px;padding:0 12px}
+.monthnav b{font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.metric{background:var(--soft);border-radius:8px;padding:10px 12px}
+.metric small{display:block;color:var(--mute);font-size:13px}
+.metric b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.left{font-size:14px;color:var(--mute);margin:8px 0 0}
+.btnrow{display:flex;gap:8px;margin:12px 0}
+.btnrow button{flex:1 1 0;padding:0 6px;min-width:0}
+.money{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "list"}
+.m-head{grid-area:head}.m-form{grid-area:form}.m-list{grid-area:list}
+.formcard{margin-top:4px;margin-bottom:16px}
+.ents{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ent{padding:10px 0;border-bottom:1px solid var(--line)}
+.ent-main{display:flex;justify-content:space-between;gap:12px}
+.ent-title{overflow-wrap:anywhere}
+.ent-sub{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.amt{font-weight:600;white-space:nowrap}
+.ent.void .ent-title,.ent.void .amt{text-decoration:line-through;color:var(--mute)}
+.acts{display:flex;gap:2px;flex-wrap:wrap;margin-top:2px}
+.acts button.link{font-size:14px}
+.voidrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.voidrow input{flex:1 1 180px;width:auto}
+textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border:1px solid #8c8c8c;border-radius:6px;min-height:96px;background:var(--paper)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:18px;padding:0 2px 0 12px;min-height:40px}
+.chip button{min-height:40px;min-width:40px;border:0;background:none;padding:0;font-size:18px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:12px 0}
+.chk input{width:22px;min-height:22px;margin-top:2px}
+img.rcpt{display:block;max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
+details.card summary{cursor:pointer;min-height:32px;font-weight:600}
+@media (min-width:1200px){
+  .money{grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"head form" "list form";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
+  .formcard{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -62,12 +104,20 @@ const SUPABASE_URL = 'https://ypwvslwpweivmleggvpu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_82jTCFIhgM_nEsY1SC4Khg_ZTnBS2Ul';
 const ROLES = [['owner','Owner'],['manager','Manager'],['staff','Staff'],['accountant','Accountant (read-only)']];
 const CURRENCIES = ['KES','USD','GBP','EUR','UGX','TZS'];
+const IN_TYPES = ['Sale','Invoice paid','Transfer in','Other'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const roleName = r => (ROLES.find(x => x[0] === r) || [r, r])[1];
+const canSee = c => ['owner','manager','accountant'].includes(c.myRole);
+const canWrite = c => ['owner','manager'].includes(c.myRole);
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 const wide = () => window.matchMedia('(min-width:820px)').matches;
-const S = { session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null };
+const pad2 = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const S = { session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
+  tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, open:null, saving:false, catsOpen:false };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -82,32 +132,136 @@ function h(tag, props, ...kids){
   return e;
 }
 function say(text, kind){ S.msg = text ? { text, kind: kind || 'ok' } : null; }
+function flash(text, kind){
+  say(text, kind);
+  const el = document.getElementById('mainmsg');
+  if (el) { el.textContent = text || ''; el.className = 'msg' + (kind === 'err' ? ' err' : ''); } else render();
+}
 function friendly(err){
   const m = (err && err.message) || String(err);
-  if ((err && (err.code === 'PGRST205' || err.code === '42P01')) || /schema cache|does not exist/i.test(m))
-    return 'The database is not set up yet. Run setup.sql in Supabase (SQL Editor), then reload this page.';
+  if ((err && (err.code === 'PGRST205' || err.code === '42P01' || err.code === '42703' || err.code === 'PGRST202')) || /schema cache|does not exist|could not find the function/i.test(m))
+    return 'The database needs its latest setup. Run setup-round2.sql in Supabase (SQL Editor), then reload this page.';
   return m;
 }
-function msgBox(){ const m = S.msg; return h('div', { class: 'msg' + (m && m.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, m ? m.text : ''); }
+function msgBox(){ const m = S.msg; return h('div', { id: 'mainmsg', class: 'msg' + (m && m.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, m ? m.text : ''); }
+
+/* ---------- small helpers ---------- */
+function fmtNum(n){ const v = Number(n); return v.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); }
+const fmt = (n, cur) => cur + ' ' + fmtNum(n);
+function shiftMonth(m, k){ let [y, mo] = m.split('-').map(Number); mo += k; while (mo > 12) { mo -= 12; y++; } while (mo < 1) { mo += 12; y--; } return y + '-' + pad2(mo); }
+function monthLabel(m){ const [y, mo] = m.split('-').map(Number); return MONTHS_LONG[mo - 1] + ' ' + y; }
+function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[mo - 1]; }
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+const cur = () => S.companies.find(x => x.id === S.sel) || null;
+const curTab = c => (S.tab === 'people' || !canSee(c)) ? 'people' : 'money';
+
+/* parser:start */
+function readMessage(raw){
+  const t = String(raw || '').replace(/\s+/g, ' ').trim();
+  const out = { dir: null, amount: null, date: null, note: '', reference: null, fee: 0, category: null, missing: [] };
+  if (!t) return out;
+  const AMT = '(?:KSH|KES)\\.?\\s*([\\d,]*\\d(?:\\.\\d{1,2})?)';
+  const num = s => parseFloat(String(s).replace(/,/g, ''));
+  const shout = s => (s === s.toUpperCase() && /[A-Z]/.test(s) && s.length > 3) ? s.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase()) : s;
+  const person = s => shout(s.replace(/\s+\+?\d[\d* ]{5,}$/, '').replace(/[.\s]+$/, '').trim());
+
+  let m = t.match(/^([A-Z][A-Z0-9]{9})\s+Confirmed/) || t.match(/M-?PESA\s+Ref\s+([A-Z0-9]{8,12})/i) || t.match(/LOOP\s+Ref\s+([A-Z0-9]{6,20})/i);
+  if (m) out.reference = m[1].toUpperCase();
+
+  m = t.match(new RegExp(AMT, 'i'));
+  if (m) { out.amount = num(m[1]); if (!(out.amount > 0)) out.amount = null; }
+
+  m = t.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if (m) {
+    let d = +m[1], mo = +m[2], y = +m[3];
+    if (y < 100) y += 2000;
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && y >= 2000) out.date = y + '-' + pad2(mo) + '-' + pad2(d);
+  }
+
+  const head = t.split(/new m-?pesa balance|m-?pesa balance/i)[0];
+  if (/\b(received|credited|deposited)\b/i.test(head)) out.dir = 'in';
+  else if (/\b(sent|paid|withdraw(?:n|al)?|bought|purchased?|debited|transfer of|transaction of|approved on your card)\b/i.test(head)) out.dir = 'out';
+
+  const DATE = '\\s+on\\s+\\d{1,2}\\/\\d{1,2}\\/\\d{2,4}';
+  if ((m = t.match(new RegExp('\\b(sent|paid|transferred)\\s+to\\s+(.+?)(?:\\s+for account\\s+(.+?))?' + DATE, 'i')))) {
+    out.note = (m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()) + ' to ' + person(m[2]) + (m[3] ? ' for account ' + m[3].replace(/[.\s]+$/, '') : '');
+  } else if ((m = t.match(/card ending\s+\S+\s+at\s+(.+?)(?:\.\s+Forex|\s+on\s+\d{1,2}\/)/i))) {
+    out.note = 'Card payment at ' + person(m[1]);
+  } else if ((m = t.match(/transfer of\s+(?:KSH|KES)\.?\s*[\d,.]+\s+to\s+(\+?\d[\d*]{6,})/i))) {
+    out.note = 'M-Pesa transfer to ' + m[1];
+  } else if ((m = t.match(new RegExp('received\\s+(?:' + AMT + '\\s+)?from\\s+(.+?)' + DATE, 'i')))) {
+    out.note = 'Received from ' + person(m[2]);
+  } else if ((m = t.match(new RegExp('credited.*?\\sfrom\\s+(\\+?[\\w* .-]+?)' + DATE, 'i')))) {
+    out.note = 'Received from ' + person(m[1]);
+  }
+
+  if (out.dir === 'out' && (m = t.match(/(?:transaction cost|fee charged(?: is)?|forex adjustment)[,:]?\s*(?:KSH|KES)\.?\s*([\d,]*\d(?:\.\d{1,2})?)/i))) {
+    const f = num(m[1]); if (f > 0) out.fee = f;
+  }
+  if (out.amount == null) out.missing.push('the amount');
+  if (!out.date) out.missing.push('the date');
+  if (!out.dir) out.missing.push('whether it was money in or out');
+  return out;
+}
+/* parser:end */
+
+/* ---------- photos: shrink before upload ---------- */
+async function squash(file){
+  const MAX = 1600;
+  let img, w, hh;
+  try { img = await createImageBitmap(file, { imageOrientation: 'from-image' }); w = img.width; hh = img.height; }
+  catch (e) {
+    img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('That photo could not be read. Try another one.')); i.src = URL.createObjectURL(file); });
+    w = img.naturalWidth; hh = img.naturalHeight;
+  }
+  const k = Math.min(1, MAX / Math.max(w, hh));
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(hh * k));
+  const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.72));
+  if (!blob) throw new Error('That photo could not be prepared. Try another one.');
+  return blob;
+}
 
 /* ---------- data ---------- */
 async function load(){
   S.loading = true; render();
-  const mine = await sb.from('company_members').select('role, companies(id,name,currency,colour)').eq('user_id', S.userId);
+  const mine = await sb.from('company_members').select('role, companies(id,name,currency,colour,categories)').eq('user_id', S.userId);
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
-  S.companies = (mine.data || []).filter(r => r.companies).map(r => ({ ...r.companies, myRole: r.role }))
+  S.companies = (mine.data || []).filter(r => r.companies).map(r => ({ ...r.companies, categories: r.companies.categories || ['Other'], myRole: r.role }))
     .sort((a, b) => a.name.localeCompare(b.name));
   S.members = {};
   for (const m of all.data || []) (S.members[m.company_id] = S.members[m.company_id] || []).push(m);
   if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
+  S.ek = null;
   render();
 }
 
 async function run(fn, okText){
   try { const { data, error } = await fn(); if (error) throw error; if (okText) say(okText); return { data }; }
   catch (e) { say(friendly(e), 'err'); render(); return null; }
+}
+
+function wantKey(){ const c = cur(); return (c && curTab(c) === 'money') ? c.id + '|' + S.month : null; }
+async function fetchEntries(force){
+  const k = wantKey(); if (!k) return;
+  if (!force && S.ek === k) return;
+  S.ek = k; S.eloading = true; paintLists();
+  const c = cur(), start = S.month + '-01', next = shiftMonth(S.month, 1) + '-01';
+  const r = await sb.from('entries').select('*').eq('company_id', c.id).gte('entry_date', start).lt('entry_date', next)
+    .order('entry_date', { ascending: false }).order('created_at', { ascending: false });
+  if (S.ek !== k) return;
+  S.eloading = false;
+  if (r.error) { S.rows = []; flash(friendly(r.error), 'err'); paintLists(); return; }
+  S.rows = r.data || [];
+  paintLists();
+}
+async function findRef(cid, ref){
+  const r = await sb.from('entries').select('entry_date,amount').eq('company_id', cid).eq('reference', ref).is('voided_at', null).limit(1);
+  if (r.error) throw r.error;
+  return (r.data && r.data[0]) || null;
 }
 
 /* ---------- views ---------- */
@@ -142,21 +296,22 @@ function authView(){
 
 function companyForm(){
   const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: 'Company One' });
-  const cur = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
+  const curr = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
   return h('form', { class: 'card', onsubmit: async ev => {
       ev.preventDefault();
-      const r = await run(() => sb.rpc('create_company', { p_name: name.value, p_currency: cur.value }), 'Company added.');
-      if (r) { S.sel = r.data.id; await load(); }
+      const r = await run(() => sb.rpc('create_company', { p_name: name.value, p_currency: curr.value }), 'Company added.');
+      if (r) { S.sel = r.data.id; S.form = null; S.open = null; await load(); }
     } },
     h('h3', { style: 'margin-top:0' }, 'Add a company'),
     h('label', { for: 'cn' }, 'Company name'), name,
-    h('label', { for: 'cc' }, 'Currency'), cur,
+    h('label', { for: 'cc' }, 'Currency'), curr,
     h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
 }
 
+function pickCompany(id){ S.sel = id; S.tab = null; S.form = null; S.open = null; S.voiding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
+
 function listPane(){
-  const items = S.companies.map(c => h('button', { class: 'co', type: 'button', 'aria-current': String(c.id === S.sel),
-      onclick: () => { S.sel = c.id; say(null); render(); window.scrollTo(0, 0); } },
+  const items = S.companies.map(c => h('button', { class: 'co', type: 'button', 'aria-current': String(c.id === S.sel), onclick: () => pickCompany(c.id) },
     h('b', {}, c.name),
     h('span', {}, c.currency + ' · ' + ((S.members[c.id] || []).length) + ((S.members[c.id] || []).length === 1 ? ' person' : ' people') + ' · ' + roleName(c.myRole))));
   return h('section', { class: 'list', 'aria-label': 'Companies' },
@@ -166,9 +321,8 @@ function listPane(){
     companyForm());
 }
 
-function detailPane(){
-  const c = S.companies.find(x => x.id === S.sel);
-  if (!c) return h('section', { class: 'detail' }, h('p', { class: 'note' }, 'Choose a company.'));
+/* ----- people tab (round 1) ----- */
+function peoplePanel(c){
   const people = S.members[c.id] || [];
   const owner = c.myRole === 'owner';
   const rows = people.map(p => {
@@ -176,8 +330,8 @@ function detailPane(){
     const label = p.display_name + (me ? ' (you)' : '');
     if (!owner) return h('li', {}, h('span', {}, label), h('span', { class: 'tag' }, roleName(p.role)));
     const sel = h('select', { 'aria-label': 'Role for ' + p.display_name, onchange: async ev => {
-        const r = await run(() => sb.rpc('set_member_role', { p_company: c.id, p_user: p.user_id, p_role: ev.target.value }), 'Role updated.');
-        await load(); if (!r) return;
+        await run(() => sb.rpc('set_member_role', { p_company: c.id, p_user: p.user_id, p_role: ev.target.value }), 'Role updated.');
+        await load();
       } }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === p.role }, r[1])));
     return h('li', {}, h('span', {}, label), h('span', { class: 'ctl' }, sel,
       h('button', { type: 'button', class: 'quiet', onclick: async () => {
@@ -192,8 +346,8 @@ function detailPane(){
     const rl = h('select', { id: 'ar' }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === 'manager' }, r[1])));
     addForm = h('form', { class: 'card', onsubmit: async ev => {
         ev.preventDefault();
-        const r = await run(() => sb.rpc('add_member', { p_company: c.id, p_email: em.value, p_role: rl.value, p_name: nm.value }), 'Person added.');
-        await load(); void r;
+        await run(() => sb.rpc('add_member', { p_company: c.id, p_email: em.value, p_role: rl.value, p_name: nm.value }), 'Person added.');
+        await load();
       } },
       h('h3', { style: 'margin-top:0' }, 'Add a person'),
       h('p', { class: 'note', style: 'margin-top:0' }, 'They need to create an account first, using the same email.'),
@@ -202,15 +356,246 @@ function detailPane(){
       h('label', { for: 'ar' }, 'Role'), rl,
       h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add person')));
   }
+  return h('div', { role: 'tabpanel' },
+    h('h3', {}, 'People'),
+    h('ul', { class: 'people' }, rows),
+    owner ? addForm : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to this company.' : c.myRole === 'staff' ? 'You can see who is in this company. Staff claims arrive in a later step.' : 'Only owners can add or change people.'));
+}
+
+/* ----- money tab ----- */
+function totals(){
+  let i = 0, o = 0;
+  for (const e of S.rows) { if (e.voided_at) continue; const cents = Math.round(Number(e.amount) * 100); if (e.direction === 'in') i += cents; else o += cents; }
+  return { i: i / 100, o: o / 100 };
+}
+
+function moneyHead(c){
+  const t = totals(), left = Math.round((t.i - t.o) * 100) / 100;
+  const write = canWrite(c);
+  const openBtn = (mode, label, primary) => h('button', { type: 'button', class: primary ? 'primary' : '', 'aria-pressed': String(!!(S.form && S.form.mode === mode)),
+    onclick: () => { S.form = (S.form && S.form.mode === mode) ? null : { mode, text: '', result: null }; paintForm(); } }, label);
+  return h('div', { id: 'm-head', class: 'm-head' },
+    h('div', { class: 'monthnav' },
+      h('button', { type: 'button', class: 'quiet', 'aria-label': 'Previous month', onclick: () => gotoMonth(shiftMonth(S.month, -1)) }, '‹'),
+      h('b', { 'aria-live': 'polite' }, monthLabel(S.month)),
+      h('button', { type: 'button', class: 'quiet', 'aria-label': 'Next month', onclick: () => gotoMonth(shiftMonth(S.month, 1)) }, '›')),
+    h('div', { class: 'metrics' },
+      h('div', { class: 'metric' }, h('small', {}, 'Money in'), h('b', {}, fmt(t.i, c.currency))),
+      h('div', { class: 'metric' }, h('small', {}, 'Money out'), h('b', {}, fmt(t.o, c.currency)))),
+    h('p', { class: 'left' }, (left < 0 ? 'Short by ' : 'Left over: ') + fmt(Math.abs(left), c.currency) + ' this month'),
+    write ? h('div', { class: 'btnrow' }, openBtn('in', '+ Money in', true), openBtn('out', '+ Money out'), openBtn('paste', 'Paste message')) :
+      h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
+}
+
+function gotoMonth(m){ S.month = m; S.open = null; S.voiding = null; S.ek = null; fetchEntries(); }
+
+function entryRow(c, e){
+  const v = !!e.voided_at;
+  const op = S.open && S.open.id === e.id ? S.open : null;
+  const acts = [];
+  if (e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'receipt')), onclick: () => toggleOpen(e, 'receipt') }, 'Receipt'));
+  if (e.source_text) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'msg')), onclick: () => toggleOpen(e, 'msg') }, 'Message'));
+  if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; paintLists(); } }, 'Void'));
+  let voidForm = null;
+  if (S.voiding === e.id) {
+    const why = h('input', { type: 'text', maxlength: '200', placeholder: 'Why is this being voided?', 'aria-label': 'Reason for voiding' });
+    voidForm = h('form', { class: 'voidrow', onsubmit: async ev => {
+        ev.preventDefault();
+        const r = await sb.rpc('void_entry', { p_entry: e.id, p_reason: why.value });
+        if (r.error) { flash(friendly(r.error), 'err'); return; }
+        S.voiding = null; flash('Entry voided. It stays in the list.'); await fetchEntries(true);
+      } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
+      h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
+  }
+  return h('li', { class: 'ent' + (v ? ' void' : '') },
+    h('div', { class: 'ent-main' },
+      h('div', {},
+        h('div', { class: 'ent-title' }, e.note || e.category),
+        h('div', { class: 'ent-sub' }, dayLabel(e.entry_date) + ' · ' + e.category + (e.reference ? ' · ' + e.reference : ''))),
+      h('div', { class: 'amt' }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount))),
+    v ? h('div', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null,
+    acts.length ? h('div', { class: 'acts' }, acts) : null,
+    voidForm,
+    op && op.kind === 'receipt' ? h('img', { class: 'rcpt', src: op.url, alt: 'Receipt photo for ' + (e.note || e.category) }) : null,
+    op && op.kind === 'msg' ? h('pre', { class: 'src' }, e.source_text) : null);
+}
+
+function moneyList(c){
+  return h('div', { id: 'm-list', class: 'm-list' },
+    S.eloading ? h('p', { class: 'note' }, 'Loading…') :
+      S.rows.length ? h('ul', { class: 'ents', 'aria-label': 'Entries for ' + monthLabel(S.month) }, S.rows.map(e => entryRow(c, e))) :
+        h('p', { class: 'note' }, 'Nothing recorded in ' + monthLabel(S.month) + ' yet.'));
+}
+
+async function toggleOpen(e, kind){
+  if (S.open && S.open.id === e.id && S.open.kind === kind) { S.open = null; paintLists(); return; }
+  if (kind === 'receipt') {
+    const r = await sb.storage.from('receipts').createSignedUrl(e.receipt_path, 300);
+    if (r.error) { flash(friendly(r.error), 'err'); return; }
+    S.open = { id: e.id, kind, url: r.data.signedUrl };
+  } else S.open = { id: e.id, kind };
+  paintLists();
+}
+
+function paintLists(){
+  const c = cur(), a = document.getElementById('m-head'), b = document.getElementById('m-list');
+  if (!c || !a || !b) { if (c && curTab(c) === 'money') render(); return; }
+  a.replaceWith(moneyHead(c)); b.replaceWith(moneyList(c));
+}
+function paintForm(){
+  const c = cur(), slot = document.getElementById('m-form');
+  if (!c || !slot) return;
+  slot.replaceWith(moneyForm(c));
+  const hd = document.getElementById('m-head'); if (hd) hd.replaceWith(moneyHead(c));
+}
+
+function moneyForm(c){
+  const f = S.form;
+  if (!f) return h('div', { id: 'm-form', class: 'm-form' });
+  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : entryForm(c, f.mode, {}, false));
+}
+
+function pasteCard(c, f){
+  const ta = h('textarea', { id: 'pm', rows: '4', placeholder: 'Paste an M-Pesa or bank message here' });
+  ta.value = f.text || '';
+  const note = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const read = h('button', { type: 'button', class: 'quiet', style: 'width:100%;margin-top:10px', onclick: async () => {
+      f.text = ta.value;
+      if (!f.text.trim()) { note.textContent = 'Paste a message first.'; note.className = 'msg err'; return; }
+      const r = readMessage(f.text);
+      r.source = f.text.trim().slice(0, 2000);
+      if (r.reference) { try { r.dup = await findRef(c.id, r.reference); } catch (e) { r.dup = null; } }
+      f.result = r; paintForm();
+    } }, 'Read message');
+  return h('div', { class: 'card formcard' },
+    h('h3', { style: 'margin-top:0' }, 'Paste a message'),
+    h('label', { for: 'pm' }, 'M-Pesa or bank message'), ta, note, read,
+    f.result ? entryForm(c, f.result.dir || '', f.result, true) : null);
+}
+
+function entryForm(c, dir0, pre, paste){
+  let dir = dir0;
+  const date = h('input', { id: 'ed', type: 'date', required: true }); date.value = pre.date || todayISO();
+  const amt = h('input', { id: 'ea', type: 'text', inputmode: 'decimal', required: true, placeholder: '0', autocomplete: 'off' });
+  if (pre.amount != null) amt.value = String(pre.amount);
+  const cat = h('select', { id: 'ec', required: true });
+  const note = h('input', { id: 'en', type: 'text', maxlength: '300', placeholder: 'What was it for?' }); note.value = pre.note || '';
+  const file = h('input', { id: 'er', type: 'file', accept: 'image/*' });
+  const recWrap = h('div', {}, h('label', { for: 'er' }, 'Receipt photo (optional)'), file);
+  const feeChk = h('input', { id: 'ef', type: 'checkbox', checked: true });
+  const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const dirSel = paste ? h('select', { id: 'edir', required: true, onchange: () => { dir = dirSel.value; fill(); sync(); } },
+    h('option', { value: '' }, 'Choose…'), h('option', { value: 'out' }, 'Money out'), h('option', { value: 'in' }, 'Money in')) : null;
+  if (dirSel) dirSel.value = dir0 || '';
+  const catLabel = h('label', { for: 'ec' }, 'Category');
+  function fill(){
+    catLabel.textContent = dir === 'in' ? 'Type' : 'Category';
+    cat.replaceChildren(h('option', { value: '' }, dir === 'in' ? 'Choose a type' : 'Choose a category'),
+      ...(dir === 'in' ? IN_TYPES : c.categories).map(x => h('option', { value: x }, x)));
+  }
+  function sync(){ recWrap.hidden = dir !== 'out'; feeWrap.hidden = !(dir === 'out' && pre.fee > 0); }
+  fill(); sync();
+  const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, dir === 'in' ? 'Save money in' : 'Save');
+
+  const hints = [];
+  if (paste) {
+    if (pre.dup) hints.push(h('div', { class: 'msg err' }, 'This reference is already saved (' + dayLabel(pre.dup.entry_date) + ', ' + fmt(pre.dup.amount, c.currency) + '). Saving it again will be refused.'));
+    if (pre.missing && pre.missing.length) hints.push(h('div', { class: 'msg' }, 'I could not find ' + pre.missing.join(', ') + '. Please fill ' + (pre.missing.length > 1 ? 'them' : 'it') + ' in.'));
+    else hints.push(h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Filled in for you. Check it, then save.'));
+  }
+  return h('form', { novalidate: true, class: paste ? '' : 'card formcard', style: paste ? 'margin-top:12px;border-top:1px solid var(--line);padding-top:8px' : null, onsubmit: async ev => {
+      ev.preventDefault();
+      if (S.saving) return;
+      if (!dir) return fail('Choose money in or money out.');
+      const a = Math.round(parseFloat(String(amt.value).replace(/,/g, '')) * 100) / 100;
+      if (!(a > 0)) return fail('Enter an amount above zero.');
+      if (!cat.value) return fail('Choose a ' + (dir === 'in' ? 'type' : 'category') + '.');
+      if (!date.value) return fail('Choose a date.');
+      S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
+      try {
+        if (pre.reference) { const d = await findRef(c.id, pre.reference); if (d) throw new Error('That reference is already saved (' + dayLabel(d.entry_date) + ', ' + fmt(d.amount, c.currency) + ').'); }
+        let path = null;
+        if (dir === 'out' && file.files && file.files[0]) {
+          const blob = await squash(file.files[0]);
+          path = c.id + '/' + uid() + '.jpg';
+          const up = await sb.storage.from('receipts').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+          if (up.error) throw up.error;
+        }
+        const r = await sb.rpc('add_entry', { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
+          p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path });
+        if (r.error) throw r.error;
+        let extra = '';
+        if (dir === 'out' && pre.fee > 0 && feeChk.checked) {
+          const r2 = await sb.rpc('add_entry', { p_company: c.id, p_direction: 'out', p_amount: pre.fee, p_date: date.value, p_category: 'Fees',
+            p_note: 'Fee for ' + (note.value.trim() || 'payment'), p_reference: pre.reference ? pre.reference + '-fee' : null, p_source_text: null, p_receipt_path: null });
+          extra = r2.error ? ' The fee was not saved: ' + friendly(r2.error) : ' The fee was saved too.';
+        }
+        S.form = null; S.month = date.value.slice(0, 7); S.open = null;
+        flash('Saved.' + extra);
+        const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c));
+        S.ek = null; await fetchEntries(true);
+      } catch (e) { fail(friendly(e)); }
+      finally { S.saving = false; saveBtn.textContent = dir === 'in' ? 'Save money in' : 'Save'; }
+    } },
+    hints,
+    paste ? [h('label', { for: 'edir' }, 'Money in or out'), dirSel] : null,
+    h('div', { class: 'two' },
+      h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
+      h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amt)),
+    catLabel, cat,
+    h('label', { for: 'en' }, 'Note'), note,
+    recWrap, feeWrap, fm, saveBtn);
+}
+
+function categoriesCard(c){
+  const inp = h('input', { id: 'nc', type: 'text', maxlength: '40', placeholder: 'New category', 'aria-label': 'New category' });
+  const save = async arr => {
+    const r = await sb.from('companies').update({ categories: arr }).eq('id', c.id).select('id');
+    if (r.error) { flash(friendly(r.error), 'err'); return; }
+    c.categories = arr; S.catsOpen = true; render();
+  };
+  const chips = c.categories.map(x => h('span', { class: 'chip' }, x,
+    h('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => {
+      if (c.categories.length <= 1) { flash('Keep at least one category.', 'err'); return; }
+      save(c.categories.filter(y => y !== x));
+    } }, '×')));
+  const d = h('details', { class: 'card', open: S.catsOpen, ontoggle: ev => { S.catsOpen = ev.target.open; } },
+    h('summary', {}, 'Categories for money out'),
+    h('div', { class: 'chips' }, chips),
+    h('form', { onsubmit: ev => {
+        ev.preventDefault();
+        const v = inp.value.trim().replace(/\s+/g, ' ');
+        if (!v) return;
+        if (c.categories.some(y => y.toLowerCase() === v.toLowerCase())) { flash('That category already exists.', 'err'); return; }
+        if (c.categories.length >= 30) { flash('That is the most categories allowed (30).', 'err'); return; }
+        save([...c.categories, v]);
+      } }, h('div', { class: 'two', style: 'grid-template-columns:1fr auto' }, inp, h('button', { type: 'submit' }, 'Add'))),
+    h('p', { class: 'note', style: 'margin-bottom:0' }, 'Removing or adding a category never changes entries already saved.'));
+  return d;
+}
+
+function moneyPanel(c){
+  return h('div', { role: 'tabpanel' },
+    h('div', { class: 'money' }, moneyHead(c), moneyForm(c), moneyList(c)),
+    c.myRole === 'owner' ? categoriesCard(c) : null);
+}
+
+function detailPane(){
+  const c = cur();
+  if (!c) return h('section', { class: 'detail' }, h('p', { class: 'note' }, 'Choose a company.'));
+  const tab = curTab(c);
+  const tabBtn = (id, label) => h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(tab === id),
+    onclick: () => { if (tab === id) return; S.tab = id; S.form = null; S.open = null; S.voiding = null; say(null); render(); } }, label);
   return h('section', { class: 'detail', 'aria-label': c.name },
-    h('button', { class: 'link back', type: 'button', onclick: () => { S.sel = null; say(null); render(); } }, '‹ All companies'),
+    h('button', { class: 'link back', type: 'button', onclick: () => { S.sel = null; S.form = null; say(null); render(); } }, '‹ All companies'),
     h('h2', {}, c.name),
     h('p', { class: 'meta' }, 'Currency ' + c.currency + ' · Your role: ' + roleName(c.myRole)),
     msgBox(),
-    h('h3', {}, 'People'),
-    h('ul', { class: 'people' }, rows),
-    owner ? addForm : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to this company.' : 'Only owners can add or change people.'),
-    h('p', { class: 'note', style: 'margin-top:28px' }, 'Money in, money out and pots arrive in the next steps.'));
+    canSee(c) ? h('div', { class: 'tabs', role: 'tablist' }, tabBtn('money', 'Money'), tabBtn('people', 'People')) : null,
+    tab === 'money' ? moneyPanel(c) : peoplePanel(c),
+    h('p', { class: 'note', style: 'margin-top:28px' }, 'Pots and the reinvestment rule arrive in the next step.'));
 }
 
 function homeView(){
@@ -225,15 +610,21 @@ function homeView(){
 
 function render(){
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : S.session ? homeView() : authView());
+  if (S.session && S.ready) queueMicrotask(() => fetchEntries());
 }
-window.addEventListener('resize', () => { if (S.session && S.ready) render(); });
+let wasWide = wide();
+window.addEventListener('resize', () => {
+  const w = wide();
+  if (w === wasWide) return;
+  wasWide = w;
+  if (S.session && S.ready && w && !S.sel && S.companies.length) render();
+});
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
   if (session) {
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-    else if (event !== 'TOKEN_REFRESHED') render();
-  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; render(); }
+  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
