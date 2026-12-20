@@ -7,6 +7,7 @@
 <style>
 :root{--ink:#111;--paper:#fff;--soft:#f3f3f3;--line:#d6d6d6;--mute:#5c5c5c;--accent:#111}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .bar{border-bottom:1px solid var(--line)}
@@ -50,7 +51,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
   .back{display:none}
   .wrap{padding:0 28px}
 }
-@media (min-width:1200px){h1{font-size:20px}.layout{gap:48px}}
+@media (min-width:1200px){h1{font-size:20px}.layout{gap:48px;grid-template-columns:minmax(300px,380px) 1fr}.wrap{max-width:1800px;padding:0 40px}}
 
 .tabs{display:flex;gap:8px;margin:16px 0 8px}
 .tab{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 18px}
@@ -90,7 +91,7 @@ img.rcpt{display:block;max-width:100%;max-height:420px;border:1px solid var(--li
 pre.src{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
 details.card summary{cursor:pointer;min-height:32px;font-weight:600}
 @media (min-width:1200px){
-  .money{grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"head form" "list form";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
+  .money{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head form" "list form";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}
   .formcard{margin-top:0}
 }
 </style>
