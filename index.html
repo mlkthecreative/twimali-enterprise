@@ -87,6 +87,8 @@ textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border:1px soli
 .chip button{min-height:40px;min-width:40px;border:0;background:none;padding:0;font-size:18px}
 .chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:12px 0}
 .chk input{width:22px;min-height:22px;margin-top:2px}
+.amonths{list-style:none;margin:12px 0 0;padding:0}
+.amonths li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
 img.rcpt{display:block;max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:6px;margin-top:8px}
 pre.src{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
 details.card summary{cursor:pointer;min-height:32px;font-weight:600}
@@ -105,7 +107,7 @@ const SUPABASE_URL = 'https://ypwvslwpweivmleggvpu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_82jTCFIhgM_nEsY1SC4Khg_ZTnBS2Ul';
 const ROLES = [['owner','Owner'],['manager','Manager'],['staff','Staff'],['accountant','Accountant (read-only)']];
 const CURRENCIES = ['KES','USD','GBP','EUR','UGX','TZS'];
-const IN_TYPES = ['Sale','Invoice paid','Transfer in','Other'];
+const IN_TYPES = ['Sale','Donation','Invoice paid','Transfer in','Other'];
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const roleName = r => (ROLES.find(x => x[0] === r) || [r, r])[1];
@@ -118,7 +120,8 @@ const wide = () => window.matchMedia('(min-width:820px)').matches;
 const pad2 = n => String(n).padStart(2, '0');
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const S = { session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
-  tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, open:null, saving:false, catsOpen:false };
+  tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, open:null, saving:false, catsOpen:false,
+  priv:null, aform:null, amap:{}, amonths:[], amsg:null };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -141,7 +144,7 @@ function flash(text, kind){
 function friendly(err){
   const m = (err && err.message) || String(err);
   if ((err && (err.code === 'PGRST205' || err.code === '42P01' || err.code === '42703' || err.code === 'PGRST202')) || /schema cache|does not exist|could not find the function/i.test(m))
-    return 'The database needs its latest setup. Run setup-round2.sql in Supabase (SQL Editor), then reload this page.';
+    return 'The database needs its latest setup. Run setup-round2.sql, then setup-round3.sql, in Supabase (SQL Editor), then reload this page.';
   return m;
 }
 function msgBox(){ const m = S.msg; return h('div', { id: 'mainmsg', class: 'msg' + (m && m.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, m ? m.text : ''); }
@@ -149,6 +152,7 @@ function msgBox(){ const m = S.msg; return h('div', { id: 'mainmsg', class: 'msg
 /* ---------- small helpers ---------- */
 function fmtNum(n){ const v = Number(n); return v.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); }
 const fmt = (n, cur) => cur + ' ' + fmtNum(n);
+const numOf = x => parseFloat(String(x == null ? '' : x).replace(/,/g, ''));
 function shiftMonth(m, k){ let [y, mo] = m.split('-').map(Number); mo += k; while (mo > 12) { mo -= 12; y++; } while (mo < 1) { mo += 12; y--; } return y + '-' + pad2(mo); }
 function monthLabel(m){ const [y, mo] = m.split('-').map(Number); return MONTHS_LONG[mo - 1] + ' ' + y; }
 function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[mo - 1]; }
@@ -258,6 +262,25 @@ async function fetchEntries(force){
   if (r.error) { S.rows = []; flash(friendly(r.error), 'err'); paintLists(); return; }
   S.rows = r.data || [];
   paintLists();
+  if (c.myRole === 'owner') { await loadAsante(c); if (S.ek !== k) return; paintLists(); }
+}
+async function loadAsante(c, force){
+  if (c.myRole !== 'owner') return;
+  if (force || !S.priv || S.priv.cid !== c.id) {
+    const p = await sb.rpc('get_private', { p_company: c.id });
+    if (p.error) { S.priv = { cid: c.id, err: friendly(p.error) }; S.amap = {}; S.amonths = []; return; }
+    const raw = p.data || {}, a = raw.asante || null;
+    S.priv = { cid: c.id, raw, asante: a };
+    S.aform = a ? { on: a.on ? 'on' : 'off', ratio: String(a.ratio), mode: a.mode } : { on: 'off', ratio: '5', mode: 'cut' };
+    S.amsg = null;
+  }
+  if (S.priv.err) return;
+  const ids = S.rows.map(e => e.id);
+  const [m, r] = await Promise.all([
+    ids.length ? sb.from('entry_asante').select('entry_id,amount').in('entry_id', ids) : Promise.resolve({ data: [] }),
+    sb.rpc('asante_by_month', { p_company: c.id })]);
+  S.amap = {}; for (const x of (m.data || [])) S.amap[x.entry_id] = Number(x.amount);
+  S.amonths = r.error ? [] : (r.data || []).map(x => ({ month: String(x.month).slice(0, 7), total: Number(x.total) }));
 }
 async function findRef(cid, ref){
   const r = await sb.from('entries').select('entry_date,amount').eq('company_id', cid).eq('reference', ref).is('voided_at', null).limit(1);
@@ -412,7 +435,8 @@ function entryRow(c, e){
     h('div', { class: 'ent-main' },
       h('div', {},
         h('div', { class: 'ent-title' }, e.note || e.category),
-        h('div', { class: 'ent-sub' }, dayLabel(e.entry_date) + ' · ' + e.category + (e.reference ? ' · ' + e.reference : ''))),
+        h('div', { class: 'ent-sub' }, dayLabel(e.entry_date) + ' · ' + e.category + (e.reference ? ' · ' + e.reference : '')),
+        (!v && S.amap[e.id]) ? h('div', { class: 'ent-sub' }, 'Asante ' + fmt(S.amap[e.id], c.currency)) : null),
       h('div', { class: 'amt' }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount))),
     v ? h('div', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null,
     acts.length ? h('div', { class: 'acts' }, acts) : null,
@@ -442,6 +466,7 @@ function paintLists(){
   const c = cur(), a = document.getElementById('m-head'), b = document.getElementById('m-list');
   if (!c || !a || !b) { if (c && curTab(c) === 'money') render(); return; }
   a.replaceWith(moneyHead(c)); b.replaceWith(moneyList(c));
+  const ac = document.getElementById('a-card'); if (ac && c.myRole === 'owner') ac.replaceWith(asanteCard(c));
 }
 function paintForm(){
   const c = cur(), slot = document.getElementById('m-form');
@@ -487,6 +512,19 @@ function entryForm(c, dir0, pre, paste){
   const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const st = (c.myRole === 'owner' && S.priv && S.priv.cid === c.id && S.priv.asante && S.priv.asante.on) ? S.priv.asante : null;
+  const asIn = h('input', { id: 'eas', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-describedby': 'eas-note' });
+  const asNote = h('p', { id: 'eas-note', class: 'note', style: 'margin:4px 0 0' });
+  const asWrap = h('div', {}, h('label', { for: 'eas' }, 'Asante (' + c.currency + ')'), asIn, asNote);
+  let asTouched = false;
+  function asCalc(){
+    if (!st) return;
+    const a = numOf(amt.value);
+    if (!asTouched) asIn.value = a > 0 ? String(Math.round(a * st.ratio) / 100) : '';
+    const v = numOf(asIn.value) || 0;
+    asNote.textContent = (st.mode === 'top' && a > 0 ? 'Customer pays ' + fmt(Math.round((a + v) * 100) / 100, c.currency) + ' in all. ' : st.mode === 'cut' ? 'Taken from this amount. ' : '') + 'Kept apart. Only you see this.';
+  }
+  if (st) { asIn.addEventListener('input', () => { asTouched = true; asCalc(); }); amt.addEventListener('input', asCalc); }
   const dirSel = paste ? h('select', { id: 'edir', required: true, onchange: () => { dir = dirSel.value; fill(); sync(); } },
     h('option', { value: '' }, 'Choose…'), h('option', { value: 'out' }, 'Money out'), h('option', { value: 'in' }, 'Money in')) : null;
   if (dirSel) dirSel.value = dir0 || '';
@@ -496,7 +534,7 @@ function entryForm(c, dir0, pre, paste){
     cat.replaceChildren(h('option', { value: '' }, dir === 'in' ? 'Choose a type' : 'Choose a category'),
       ...(dir === 'in' ? IN_TYPES : c.categories).map(x => h('option', { value: x }, x)));
   }
-  function sync(){ recWrap.hidden = dir !== 'out'; feeWrap.hidden = !(dir === 'out' && pre.fee > 0); }
+  function sync(){ recWrap.hidden = dir !== 'out'; feeWrap.hidden = !(dir === 'out' && pre.fee > 0); asWrap.hidden = !(st && dir === 'in'); asCalc(); }
   fill(); sync();
   const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, dir === 'in' ? 'Save money in' : 'Save');
 
@@ -514,6 +552,13 @@ function entryForm(c, dir0, pre, paste){
       if (!(a > 0)) return fail('Enter an amount above zero.');
       if (!cat.value) return fail('Choose a ' + (dir === 'in' ? 'type' : 'category') + '.');
       if (!date.value) return fail('Choose a date.');
+      let asArg = null;
+      if (st && dir === 'in') {
+        const v = asIn.value.trim() === '' ? 0 : numOf(asIn.value);
+        if (!(v >= 0)) return fail('Enter the asante as a number, or leave it at 0.');
+        if (v > a) return fail('The asante cannot be more than the amount.');
+        asArg = Math.round(v * 100) / 100;
+      }
       S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
         if (pre.reference) { const d = await findRef(c.id, pre.reference); if (d) throw new Error('That reference is already saved (' + dayLabel(d.entry_date) + ', ' + fmt(d.amount, c.currency) + ').'); }
@@ -524,8 +569,10 @@ function entryForm(c, dir0, pre, paste){
           const up = await sb.storage.from('receipts').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
           if (up.error) throw up.error;
         }
-        const r = await sb.rpc('add_entry', { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
-          p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path });
+        const args = { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
+          p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path };
+        if (asArg !== null) args.p_asante = asArg;
+        const r = await sb.rpc('add_entry', args);
         if (r.error) throw r.error;
         let extra = '';
         if (dir === 'out' && pre.fee > 0 && feeChk.checked) {
@@ -547,7 +594,7 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amt)),
     catLabel, cat,
     h('label', { for: 'en' }, 'Note'), note,
-    recWrap, feeWrap, fm, saveBtn);
+    recWrap, asWrap, feeWrap, fm, saveBtn);
 }
 
 function categoriesCard(c){
@@ -577,9 +624,51 @@ function categoriesCard(c){
   return d;
 }
 
+function asanteCard(c){
+  const p = (S.priv && S.priv.cid === c.id) ? S.priv : null;
+  const box = (...kids) => h('div', { id: 'a-card', class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Asante for ' + c.name), ...kids);
+  if (!p) return box(h('p', { class: 'note' }, 'Loading…'));
+  if (p.err) return box(h('p', { class: 'note' }, p.err));
+  const f = S.aform || (S.aform = { on: 'off', ratio: '5', mode: 'cut' });
+  const sel = h('select', { id: 'as-on', 'aria-label': 'Asante on or off', onchange: ev => { f.on = ev.target.value; } },
+    h('option', { value: 'off' }, 'Off'), h('option', { value: 'on' }, 'On'));
+  sel.value = f.on;
+  const ratio = h('input', { id: 'as-ratio', type: 'text', inputmode: 'decimal', autocomplete: 'off', oninput: ev => { f.ratio = ev.target.value; } });
+  ratio.value = f.ratio;
+  const mode = h('select', { id: 'as-mode', 'aria-label': 'How the asante works', onchange: ev => { f.mode = ev.target.value; } },
+    h('option', { value: 'cut' }, 'My cut, from money in'), h('option', { value: 'top' }, 'Fee, customer pays on top'));
+  mode.value = f.mode;
+  const m = S.amsg ? h('div', { class: 'msg' + (S.amsg.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, S.amsg.text) : h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const say2 = (t, k) => { S.amsg = { text: t, kind: k || 'ok' }; const old = document.getElementById('a-card'); if (old) old.replaceWith(asanteCard(c)); };
+  const save = h('button', { type: 'button', class: 'primary', style: 'width:100%;margin-top:12px', onclick: async () => {
+      const r = numOf(f.ratio);
+      if (!(r >= 0 && r <= 50)) return say2('Enter a ratio from 0 to 50.', 'err');
+      const val = { on: f.on === 'on', ratio: Math.round(r * 100) / 100, mode: f.mode };
+      const cur0 = await sb.rpc('get_private', { p_company: c.id });
+      if (cur0.error) return say2(friendly(cur0.error), 'err');
+      const raw = Object.assign({}, cur0.data || {}, { asante: val });
+      const w = await sb.rpc('save_private', { p_company: c.id, p_d: raw });
+      if (w.error) return say2(friendly(w.error), 'err');
+      S.priv = { cid: c.id, raw, asante: val }; S.aform = { on: val.on ? 'on' : 'off', ratio: String(val.ratio), mode: val.mode };
+      say2('Saved. It applies to money in recorded from now on. Entries already saved keep their asante.');
+    } }, 'Save asante settings');
+  const nowM = todayISO().slice(0, 7);
+  const thisM = (S.amonths.find(x => x.month === nowM) || { total: 0 }).total;
+  const all = S.amonths.reduce((t, x) => t + Math.round(x.total * 100), 0) / 100;
+  return box(
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'as-on' }, 'Asante'), sel), h('div', {}, h('label', { for: 'as-ratio' }, 'Ratio (%)'), ratio)),
+    h('label', { for: 'as-mode' }, 'How it works'), mode, m, save,
+    h('div', { class: 'metrics', style: 'margin-top:16px' },
+      h('div', { class: 'metric' }, h('small', {}, 'This month'), h('b', {}, fmt(thisM, c.currency))),
+      h('div', { class: 'metric' }, h('small', {}, 'All time'), h('b', {}, fmt(all, c.currency)))),
+    S.amonths.length ? h('ul', { class: 'amonths', 'aria-label': 'Asante by month' }, S.amonths.slice(0, 24).map(x => h('li', {}, h('span', {}, monthLabel(x.month)), h('span', {}, fmt(x.total, c.currency))))) : h('p', { class: 'note' }, 'No asante recorded yet.'),
+    h('p', { class: 'note', style: 'margin-bottom:0' }, 'Only you can see this. Managers and accountants never see the ratio or these amounts. Voided entries are left out.'));
+}
+
 function moneyPanel(c){
   return h('div', { role: 'tabpanel' },
     h('div', { class: 'money' }, moneyHead(c), moneyForm(c), moneyList(c)),
+    c.myRole === 'owner' ? asanteCard(c) : null,
     c.myRole === 'owner' ? categoriesCard(c) : null);
 }
 
@@ -625,7 +714,7 @@ sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
   if (session) {
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.month = todayISO().slice(0,7); render(); }
+  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
