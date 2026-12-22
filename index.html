@@ -49,6 +49,33 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .bar-in{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;padding:16px 12px 12px;min-height:72px}
 .brand{min-width:0}
 .bar .who{text-align:center;font-size:13px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow span.cnt{width:auto;margin-right:14px;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--accent);color:var(--btn-ink);font-size:14px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
+.xp .xitem{margin:10px 0 0}
+.xp .xitem input{margin-top:6px}
+.xp .cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+.xlist{display:grid;gap:8px;margin:8px 0 0}
+.xrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xrow button.link{padding:0;min-height:36px;text-align:left}
+.tx-card{margin:0 0 16px}
+.tx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tx-top h3{margin:0}
+.tx-sub{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.tx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0 0 8px}
+.tx-grid div{min-width:0}
+.tx-grid small{display:block;color:var(--muted);font-size:13px}
+.tx-grid b{font-weight:600;font-size:18px}
+.tx-owed b{color:var(--accent-ink)}
+.tx-old{opacity:.8}
+.qpage{max-width:620px}
+.qpage h2{margin:6px 0 4px}
+.dcard{background:var(--ca);border:1px solid var(--rim);border-radius:14px;padding:14px 16px 12px;margin:0 0 14px;box-shadow:0 1px 0 var(--hi) inset,0 6px 14px rgba(0,0,0,.35)}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px}
+.dtop b{font-weight:600;white-space:nowrap}
+.dmeta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.dact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.dact .primary{margin-left:auto;min-height:44px;padding:0 20px}
+.dtag-good{border-color:var(--accent);color:var(--accent-ink)}
 .dots{min-width:44px;width:44px;min-height:44px;padding:0;border:0;background:none;border-radius:8px;display:grid;place-items:center;justify-self:end}
 .dots i,.dots i::before,.dots i::after{display:block;width:5px;height:5px;border-radius:50%;background:var(--ink);content:"";position:relative}
 .dots i::before{position:absolute;top:-9px}.dots i::after{position:absolute;top:9px}
@@ -193,7 +220,7 @@ details.card summary{cursor:pointer;min-height:48px;display:flex;align-items:cen
 .mdiv{border:0;height:3px;border-radius:2px;background:var(--line);margin:18px 10px}
 .look{display:flex;align-items:center;gap:10px;min-height:62px;padding:0 14px}
 .look span{font-size:14px;color:var(--muted)}
-.dots{display:flex;gap:2px}
+.swatches{display:flex;gap:2px}
 .dot{min-height:44px;width:34px;padding:0;border:0;background:none;border-radius:0;display:grid;place-items:center}
 .dot i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #77756e}
 .dot.glass i{background:rgba(255,255,255,.16)}
@@ -288,9 +315,13 @@ const IN_TYPES5 = ['Sale','Donation','Invoice paid','Transfer in','Investment','
 const inTypes = () => S.r5 ? IN_TYPES5 : IN_TYPES;
 function outTypes(c){
   const l = c.categories.slice();
-  if (!S.r5 || l.some(x => String(x).toLowerCase() === 'loan repayment')) return l;
-  const i = l.findIndex(x => String(x).toLowerCase() === 'other');
-  if (i < 0) l.push('Loan repayment'); else l.splice(i, 0, 'Loan repayment');
+  const add = x => {
+    if (l.some(y => String(y).toLowerCase() === x.toLowerCase())) return;
+    const i = l.findIndex(y => String(y).toLowerCase() === 'other');
+    if (i < 0) l.push(x); else l.splice(i, 0, x);
+  };
+  if (S.r5) add('Loan repayment');
+  if (S.r7 && taxRules(c).length) add('Tax payment');
   return l;
 }
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -347,6 +378,8 @@ function flash(text, kind){
 }
 function friendly(err){
   const m = (err && err.message) || String(err);
+  if (/(could not find the (function|table)|relation).*(save_draft|confirm_draft|delete_draft|drafts)/i.test(m) || /permission denied.*drafts/i.test(m)) return 'Quick entry needs one more setup step. Run setup-round6.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(add_entry_file|add_tax_rule|add_tax_payment|mark_exempt|entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m) || /permission denied.*(entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m)) return 'Extra information and Tax need one more setup step. Run setup-round7.sql in Supabase (SQL Editor), then reload this page.';
   if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_investment|add_loan|attach_agreement|loans|investments|loan_repayments)/i.test(m)) return 'Investments and loans need one more setup step. Run setup-round5.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
@@ -367,7 +400,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = S.r5 && (t === 'inv' || t === 'loans');
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax');
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -383,7 +416,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* parser:start */
 function readMessage(raw){
@@ -543,7 +576,7 @@ async function load(){
       } else S.needNames = true;
     }
   }
-  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; }
+  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; }
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
@@ -552,7 +585,8 @@ async function load(){
   S.members = {};
   for (const m of all.data || []) (S.members[m.company_id] = S.members[m.company_id] || []).push(m);
   if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
-  S.ek = null; S.il = null;
+  S.ek = null; S.il = null; S.trules = null; S.tax = null;
+  await fetchDrafts();
   render();
 }
 
@@ -573,6 +607,15 @@ async function fetchEntries(force){
   S.eloading = false;
   if (r.error) { S.rows = []; flash(friendly(r.error), 'err'); paintLists(); return; }
   S.rows = r.data || [];
+  if (S.r7 && canSee(c)) {
+    try {
+      const fl = await fetchAll('entry_files', q => q.select('*').eq('company_id', c.id).order('added_at', { ascending: true }));
+      const ex = await fetchAll('entry_exempt', q => q.select('entry_id').eq('company_id', c.id));
+      if (S.ek !== k) return;
+      S.xf = {}; for (const f of fl) (S.xf[f.entry_id] = S.xf[f.entry_id] || []).push(f);
+      S.xe = new Set(ex.map(x => x.entry_id));
+    } catch (e) { S.xf = {}; S.xe = new Set(); }
+  } else { S.xf = {}; S.xe = new Set(); }
   paintLists();
   if (c.is_practice) loadTour(c);
   if (c.myRole === 'owner') { await loadAsante(c); if (S.ek !== k) return; paintLists(); }
@@ -930,6 +973,9 @@ function entryRow(c, e){
   const acts = [];
   if (e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'receipt')), onclick: () => toggleOpen(e, 'receipt') }, 'Receipt'));
   if (e.source_text) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'msg')), onclick: () => toggleOpen(e, 'msg') }, 'Message'));
+  const xfs = (S.xf && S.xf[e.id]) || [];
+  if (xfs.length) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'extra')), onclick: () => toggleOpen(e, 'extra') }, 'Extra (' + xfs.length + ')'));
+  if (S.r7 && !v && canWrite(c) && xfs.length < MAX_EXTRA) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.addx && S.addx.id === e.id)), onclick: () => { S.addx = S.addx && S.addx.id === e.id ? null : { id: e.id, items: [], max: MAX_EXTRA - xfs.length }; S.voiding = null; S.adding = null; paintLists(); } }, 'Add information'));
   if (!v && canWrite(c) && !e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.adding && S.adding.id === e.id)), onclick: () => { S.adding = S.adding && S.adding.id === e.id ? null : { id: e.id, file: null }; S.voiding = null; paintLists(); } }, 'Add receipt'));
   if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; S.adding = null; paintLists(); } }, 'Void'));
   const adder = e.receipt_added_at ? ((S.members[c.id] || []).find(m => m.user_id === e.receipt_added_by) || {}).display_name : null;
@@ -948,7 +994,7 @@ function entryRow(c, e){
     h('div', { class: 'ent-main' },
       h('div', {},
         h('div', { class: 'ent-title' }, e.note || e.category),
-        h('div', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '')),
+        h('div', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
         (!v && S.amap[e.id]) ? h('div', { class: 'ent-sub' }, 'Asante ' + fmt(S.amap[e.id], c.currency)) : null),
       h('div', { class: 'amt' }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount))),
     v ? h('div', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null,
@@ -956,6 +1002,8 @@ function entryRow(c, e){
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
     S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
+    S.addx && S.addx.id === e.id && !v ? addExtraForm(c, e) : null,
+    op && op.kind === 'extra' ? extraViewer(e, xfs, op) : null,
     op && op.kind === 'receipt' ? (op.pdf
       ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
       : h('img', { class: 'rcpt', src: op.url, alt: 'Receipt for ' + (e.note || e.category) })) : null,
@@ -1009,6 +1057,33 @@ async function toggleOpen(e, kind){
   } else S.open = { id: e.id, kind };
   paintLists();
 }
+async function viewExtra(e, i, f){
+  const r = await sb.storage.from('receipts').createSignedUrl(f.path, 300);
+  if (r.error) { flash(friendly(r.error), 'err'); return; }
+  S.open = { id: e.id, kind: 'extra', idx: i, url: r.data.signedUrl, pdf: /\.pdf$/i.test(f.path) };
+  paintLists();
+}
+function extraViewer(e, xfs, op){
+  return h('div', { class: 'xlist' }, xfs.map((f, i) => h('div', {},
+    h('div', { class: 'xrow' }, h('button', { class: 'link', type: 'button', 'aria-expanded': String(op.idx === i), onclick: () => viewExtra(e, i, f) }, f.label || ('File ' + (i + 1))),
+      h('small', { class: 'cap' }, dayLabel(localDay(f.added_at)))),
+    op.idx === i ? (op.pdf ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab') : h('img', { class: 'rcpt', src: op.url, alt: (f.label || 'Extra file') + ' for ' + (e.note || e.category) })) : null)));
+}
+function addExtraForm(c, e){
+  const A = S.addx;
+  const fm = h('div', { class: 'msg err', role: 'alert', hidden: true });
+  const save = h('button', { class: 'primary', type: 'button', onclick: async () => {
+    if (S.saving) return;
+    if (!A.items.length) { fm.textContent = 'Choose a photo, a screenshot or a PDF first.'; fm.hidden = false; return; }
+    S.saving = true; save.textContent = 'Saving…'; fm.hidden = true;
+    const bad = await saveExtras(c, e.id, A);
+    S.saving = false; save.textContent = 'Save';
+    if (bad) { fm.textContent = bad.trim(); fm.hidden = false; await fetchEntries(true); return; }
+    S.addx = null; S.open = null; flash('Information added.'); await fetchEntries(true);
+  } }, 'Save');
+  return h('div', { class: 'addrow' }, extraPicker(A, 'axf'), fm,
+    h('div', { class: 'go' }, save, h('button', { class: 'quiet', type: 'button', onclick: () => { S.addx = null; paintLists(); } }, 'Cancel')));
+}
 
 function paintLists(){
   const c = cur(), a = document.getElementById('m-head'), b = document.getElementById('m-list');
@@ -1027,7 +1102,7 @@ function paintForm(){
 function moneyForm(c){
   const f = S.form;
   if (!f) return h('div', { id: 'm-form', class: 'm-form' });
-  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan }, false));
+  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule }, false));
 }
 
 function pasteCard(c, f){
@@ -1057,6 +1132,21 @@ function entryForm(c, dir0, pre, paste){
   const note = h('input', { id: 'en', type: 'text', maxlength: '300', placeholder: 'What was it for?' }); note.value = pre.note || '';
   const holder = { file: null };
   const recWrap = receiptPicker(holder, 'er');
+  const holderX = { items: [], max: MAX_EXTRA };
+  const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
+  let exempt = false, taxId = pre.taxRule || null;
+  const exWrap = h('div', {}), taxWrap = h('div', {});
+  const isSaleT = () => dir === 'in' && ['sale', 'invoice paid'].includes(String(cat.value || '').trim().toLowerCase());
+  const isTaxPay = () => dir === 'out' && String(cat.value || '').trim().toLowerCase() === 'tax payment';
+  function paintTaxBits(){
+    const rs = taxRules(c);
+    exWrap.replaceChildren(h('label', { id: 'ex-l' }, 'Tax on this sale'), h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'ex-l' },
+      ...[[false, 'Taxable'], [true, 'Exempt']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (exempt === k ? ' on' : ''), role: 'radio', 'aria-checked': String(exempt === k), onclick: () => { exempt = k; paintTaxBits(); } }, t))));
+    taxWrap.replaceChildren(h('label', { id: 'tx-l' }, 'Which tax is this paying?'), rs.length ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'tx-l' },
+      ...rs.map(r => h('button', { type: 'button', class: 'tc' + (taxId === r.id ? ' on' : ''), role: 'radio', 'aria-checked': String(taxId === r.id), onclick: () => { taxId = r.id; paintTaxBits(); } }, ruleLabel(r))))
+      : h('p', { class: 'note', style: 'margin:6px 0' }, 'No tax rules yet. Add them on the Tax page first.'));
+  }
+  if (S.r7 && !(S.trules && S.trules.cid === c.id)) loadTaxRules(c).then(rs => { if (rs.length) { const v = cat.value; fill(); cat.value = v; paintChips(); sync(); } });
   const feeChk = h('input', { id: 'ef', type: 'checkbox', checked: true });
   const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -1112,6 +1202,7 @@ function entryForm(c, dir0, pre, paste){
   function sync(){
     feeWrap.hidden = !(dir === 'out' && pre.fee > 0); asWrap.hidden = !(st && dir === 'in' && !isInv()); asCalc();
     invWrap.hidden = !isInv(); loanWrap.hidden = !isRep();
+    exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
     noteLabel.textContent = isOther() ? 'Reason (required)' : 'Note';
     note.placeholder = isOther() ? 'Why? Even one word, like private' : 'What was it for?';
@@ -1119,6 +1210,7 @@ function entryForm(c, dir0, pre, paste){
   cat.addEventListener('change', () => { paintChips(); sync(); });
   fill(); sync();
   if (pre.cat) { cat.value = pre.cat; paintChips(); sync(); }
+  if (S.r7 && pre.cat === 'Tax payment') { loadTaxRules(c).then(() => { fill(); cat.value = 'Tax payment'; paintChips(); sync(); }); }
   const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, dir === 'in' ? 'Save money in' : 'Save');
 
   const hints = [];
@@ -1142,6 +1234,7 @@ function entryForm(c, dir0, pre, paste){
         if (stake.value.trim() !== '') { sk = numOf(stake.value); if (!(sk > 0 && sk <= 100)) return fail('The stake must be above 0 and at most 100, or left empty.'); }
       }
       if (isRep() && !loanId) return fail('Choose which loan this repays.');
+      if (isTaxPay() && !taxId) return fail('Choose which tax this pays.');
       let asArg = null;
       if (st && dir === 'in' && !isInv()) {
         const v = asIn.value.trim() === '' ? 0 : numOf(asIn.value);
@@ -1165,9 +1258,15 @@ function entryForm(c, dir0, pre, paste){
         } else if (isRep()) {
           r = await sb.rpc('add_loan_repayment', { p_loan: loanId, p_amount: a, p_date: date.value, p_note: note.value.trim(), p_receipt_path: path,
             p_reference: pre.reference || null, p_source_text: pre.source || null });
+        } else if (isTaxPay()) {
+          r = await sb.rpc('add_tax_payment', { p_rule: taxId, p_amount: a, p_date: date.value, p_note: note.value.trim(), p_receipt_path: path,
+            p_reference: pre.reference || null, p_source_text: pre.source || null });
         } else r = await sb.rpc('add_entry', args);
         if (r.error) throw r.error;
         let extra = '';
+        const newId = entryIdOf(r);
+        if (S.r7 && newId && exempt && isSaleT() && !exWrap.hidden) { const mx = await sb.rpc('mark_exempt', { p_entry: newId }); if (mx.error) extra += ' It could not be marked exempt: ' + friendly(mx.error); }
+        if (S.r7 && newId && holderX.items.length) extra += await saveExtras(c, newId, holderX);
         if (dir === 'out' && pre.fee > 0 && feeChk.checked) {
           const r2 = await sb.rpc('add_entry', { p_company: c.id, p_direction: 'out', p_amount: pre.fee, p_date: date.value, p_category: 'Fees',
             p_note: 'Fee for ' + (note.value.trim() || 'payment'), p_reference: pre.reference ? pre.reference + '-fee' : null, p_source_text: null, p_receipt_path: null });
@@ -1187,7 +1286,7 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
       h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amt)),
     catLabel, tchips, cat, invWrap, loanWrap, noteLabel, note,
-    recWrap, asWrap, feeWrap, fm, saveBtn);
+    exWrap, taxWrap, recWrap, xWrap, asWrap, feeWrap, fm, saveBtn);
 }
 
 function categoriesCard(c){
@@ -1493,7 +1592,7 @@ function detailPane(){
   return h('section', { class: 'detail', 'aria-label': c.name },
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
-    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : peoplePanel(c),
+    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : peoplePanel(c),
     h('p', { class: 'note', style: 'margin-top:28px' }, 'Pots and the reinvestment rule arrive in a later step.'));
 }
 
@@ -1534,6 +1633,12 @@ function menuView(){
   const coOpen = S.grpCo, prOpen = S.grpPr || !!(c && c.is_practice);
   const go = (fn) => () => { closeMenu(); fn(); render(); window.scrollTo(0, 0); };
   const sect = [];
+  if (S.r6 && keyCos().length) {
+    const n = (S.drafts || []).length;
+    sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'quick' || (!S.view && !S.sel)), onclick: go(() => { S.view = 'quick'; S.dedit = null; say(null); }) }, h('span', {}, 'Quick entry')));
+    sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'review'), onclick: go(() => { S.view = 'review'; S.dedit = null; S.ddel = null; S.dmsg = null; say(null); fetchDrafts().then(render); }) },
+      h('span', {}, 'To review'), n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null));
+  }
   sect.push(grpBtn('g-co', 'Your companies', coOpen, () => { S.grpCo = !S.grpCo; repaintMenu('g-co'); }));
   if (coOpen) {
     sect.push(real.length ? vineList(real.map(x => ({ cls: 'mco', label: x.name, cur: x.id === S.sel && !S.view, click: () => pickCompany(x.id) })))
@@ -1547,19 +1652,20 @@ function menuView(){
       { cls: 'mpr', label: 'Practice books', cur: S.sel === prac.id && !S.view && curTab(prac) === 'money', click: () => pickCompany(prac.id) },
       ...(S.r5 ? [
         { cls: 'mpr', label: 'Investments', cur: S.sel === prac.id && !S.view && curTab(prac) === 'inv', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'inv'; S.il = null; S.form = null; say(null); }) },
-        { cls: 'mpr', label: 'Loans', cur: S.sel === prac.id && !S.view && curTab(prac) === 'loans', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'loans'; S.il = null; S.form = null; say(null); }) }] : [])]));
+        { cls: 'mpr', label: 'Loans', cur: S.sel === prac.id && !S.view && curTab(prac) === 'loans', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'loans'; S.il = null; S.form = null; say(null); }) }] : [])
+        .concat(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: S.sel === prac.id && !S.view && curTab(prac) === 'tax', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'tax'; S.tax = null; S.form = null; say(null); }) }] : [])]));
   }
   sect.push(h('hr', { class: 'mdiv' }));
-  if (c && !c.is_practice && !S.view) {
+  if (c && !c.is_practice && (!S.view || S.view === 'quick' || S.view === 'review')) {
     sect.push(h('p', { class: 'mk' }, c.name.toUpperCase()));
     const tab = curTab(c);
-    const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; if (id === 'loans') S.grpOb = true; say(null); render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+    const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; if (id === 'loans' || id === 'tax') S.grpOb = true; S.tax = null; say(null); render(); window.scrollTo(0, 0); } }, h('span', {}, label));
     if (canSee(c)) sect.push(row('money', 'Money'));
     if (S.r5 && canSee(c)) {
       sect.push(row('inv', 'Investments'));
       sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
         h('span', { class: 'sp' }, 'Obligations', h('i', { class: 'ar', 'aria-hidden': 'true' }, S.grpOb ? '▾' : '▸'))));
-      if (S.grpOb) { const lr = row('loans', 'Loans'); lr.classList.add('sub'); sect.push(lr); }
+      if (S.grpOb) { const lr = row('loans', 'Loans'); lr.classList.add('sub'); sect.push(lr); if (S.r7) { const tr = row('tax', 'Tax'); tr.classList.add('sub'); sect.push(tr); } }
     }
     sect.push(row('people', 'People'));
     sect.push(h('hr', { class: 'mdiv' }));
@@ -1573,7 +1679,7 @@ function menuView(){
     h('hr', { class: 'mdiv' }),
     h('p', { class: 'mk' }, 'LOOK'),
     h('div', { class: 'look' },
-      h('div', { class: 'dots', role: 'group', 'aria-label': 'Card style' }, BOXES.map(k =>
+      h('div', { class: 'swatches', role: 'group', 'aria-label': 'Card style' }, BOXES.map(k =>
         h('button', { type: 'button', class: 'dot ' + k, 'data-box': k, 'aria-label': 'Cards: ' + k, 'aria-pressed': String(S.box === k), onclick: () => setBox(k) }, h('i')))),
       h('span', {}, 'Glass · Graphite')),
     h('hr', { class: 'mdiv' }),
@@ -1608,7 +1714,496 @@ function mainView(){
   if (S.view === 'add') return addView();
   if (S.view === 'names') return namesView(false);
   if (S.view === 'learn') return learnView();
+  if (S.view === 'quick' && S.r6) return quickView();
+  if (!S.view && !S.sel && S.r6 && !S.loading && keyCos().length) return quickView(true);
+  if (S.view === 'review' && S.r6) return reviewView();
   return (S.sel && cur()) ? detailPane() : welcomeView();
+}
+
+/* ---------- extra information on an entry (round 7) ---------- */
+const MAX_EXTRA = 5;
+function entryIdOf(r){ const d = r && r.data; return d ? (d.entry_id || d.id || null) : null; }
+function extraPicker(holder, id){
+  holder.items = holder.items || []; if (!holder.max) holder.max = MAX_EXTRA;
+  const note = h('div', { class: 'msg err', role: 'alert', hidden: true });
+  const list = h('div', { class: 'xlist' });
+  const cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, 'aria-label': 'Take a photo as extra information' });
+  const pick = h('input', { id: id, type: 'file', accept: 'image/*,application/pdf', hidden: true, 'aria-label': 'Choose an extra file' });
+  const btns = h('div', { class: 'pick' }, h('button', { type: 'button', onclick: () => cam.click() }, 'Take photo'), h('button', { type: 'button', onclick: () => pick.click() }, 'Choose file'));
+  const cap = h('p', { class: 'hint' });
+  function paint(){
+    list.replaceChildren(...holder.items.map((it, i) => {
+      const f = it.file;
+      const pic = isPdf(f) ? h('div', { class: 'th', 'aria-hidden': 'true' }, 'PDF') : h('img', { class: 'th', alt: '', src: URL.createObjectURL(f) });
+      const lab = h('input', { type: 'text', maxlength: '60', placeholder: 'Label, optional. For example: M-Pesa confirmation', 'aria-label': 'Label for ' + (f.name || 'file') });
+      lab.value = it.label || ''; lab.addEventListener('input', () => { it.label = lab.value; });
+      return h('div', { class: 'xitem' }, h('div', { class: 'thumb' }, pic,
+        h('div', { class: 'nm' }, f.name || 'File', h('small', {}, sizeText(f.size) + ' · Ready to attach')),
+        h('button', { class: 'link', type: 'button', onclick: () => { holder.items.splice(i, 1); paint(); } }, 'Remove')), lab);
+    }));
+    const left = holder.max - holder.items.length;
+    btns.hidden = left <= 0;
+    cap.textContent = left > 0 ? 'Photos, screenshots or PDFs. You can add ' + left + ' more.' : 'That is the most an entry can hold.';
+  }
+  holder.repaint = paint;
+  async function take(input){
+    const f = input.files && input.files[0]; input.value = '';
+    if (!f) return;
+    note.hidden = false;
+    if (holder.items.length >= holder.max) { note.textContent = 'An entry can hold up to ' + MAX_EXTRA + ' extra files.'; return; }
+    if (isPdf(f)) { if (f.size > PDF_MAX) { note.textContent = 'That PDF is over 5 MB. Choose a smaller one, or take a screenshot of it.'; return; } }
+    else if (!isImg(f)) { note.textContent = 'Choose a photo, a screenshot or a PDF.'; return; }
+    else if (!(await canDecode(f))) { note.textContent = "Your browser can't read this kind of photo (HEIC). Use a JPG, PNG or WebP, or take a screenshot of it."; return; }
+    note.hidden = true; holder.items.push({ file: f, label: '' }); paint();
+  }
+  cam.addEventListener('change', () => take(cam)); pick.addEventListener('change', () => take(pick));
+  paint();
+  return h('div', { class: 'rp xp' }, h('div', { class: 'rp-title' }, 'Extra information (optional)'), cap, list, btns, cam, pick, note);
+}
+async function saveExtras(c, entryId, holder){
+  const items = (holder && holder.items) || []; let bad = 0, why = '';
+  for (const it of items) {
+    try {
+      const path = await uploadReceipt(c.id, it.file, 'extra');
+      const r = await sb.rpc('add_entry_file', { p_entry: entryId, p_path: path, p_label: (it.label || '').trim() || null });
+      if (r.error) throw r.error;
+    } catch (e) { bad++; why = friendly(e); }
+  }
+  return bad ? ' ' + bad + (bad === 1 ? ' extra file was' : ' extra files were') + ' not saved: ' + why + ' You can add it from the entry.' : '';
+}
+
+/* ---------- tax (round 7) ---------- */
+const BASIS_NAME = { sales: 'Sales', profit: 'Profit', wages: 'Wages paid', other: 'Other' };
+const FREQ_NAME = { monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly' };
+const taxRules = c => (S.trules && S.trules.cid === c.id) ? S.trules.rules : [];
+async function loadTaxRules(c, force){
+  if (!S.r7) return [];
+  if (!force && S.trules && S.trules.cid === c.id) return S.trules.rules;
+  if (!canSee(c)) { S.trules = { cid: c.id, rules: [] }; return []; }
+  const r = await sb.from('tax_rules').select('*').eq('company_id', c.id).order('starts_on', { ascending: false }).order('created_at', { ascending: false });
+  S.trules = { cid: c.id, rules: r.error ? [] : (r.data || []) };
+  return S.trules.rules;
+}
+const ruleLabel = r => r.name + ' · ' + fmtNum(Number(r.rate)) + '% · from ' + dayLabel(r.starts_on) + ' ' + r.starts_on.slice(0, 4);
+async function loadTax(c, force){
+  if (!S.r7) return;
+  if (!force && S.tax && S.tax.cid === c.id) return;
+  const my = ++S.taxSeq || (S.taxSeq = 1);
+  S.tax = { cid: c.id, loading: true }; paintTax();
+  try {
+    const rules = await loadTaxRules(c, true);
+    const ents = await fetchAll('entries', q => q.select('id,direction,amount,entry_date,category,voided_at').eq('company_id', c.id).order('id', { ascending: true }));
+    const pays = await fetchAll('tax_payments', q => q.select('entry_id,rule_id').eq('company_id', c.id));
+    const ex = await fetchAll('entry_exempt', q => q.select('entry_id').eq('company_id', c.id));
+    if (my !== S.taxSeq) return;
+    S.tax = { cid: c.id, rules, ents, pays, ex: new Set(ex.map(x => x.entry_id)) };
+  } catch (e) { if (my !== S.taxSeq) return; S.tax = { cid: c.id, err: friendly(e) }; }
+  paintTax();
+}
+const cents = n => Math.round(Number(n) * 100);
+function taxFigures(rule, end, T){
+  const lo = rule.starts_on;
+  const inRange = e => !e.voided_at && e.entry_date >= lo && (end == null || e.entry_date < end);
+  const ents = T.ents.filter(inRange);
+  const lc = e => String(e.category || '').toLowerCase();
+  let base = null, tax = null;
+  if (rule.basis === 'sales') {
+    base = ents.filter(e => e.direction === 'in' && (lc(e) === 'sale' || lc(e) === 'invoice paid') && !T.ex.has(e.id)).reduce((a, e) => a + cents(e.amount), 0) / 100;
+    tax = rule.includes_tax ? base * Number(rule.rate) / (100 + Number(rule.rate)) : base * Number(rule.rate) / 100;
+  } else if (rule.basis === 'profit') {
+    const inc = ents.filter(e => e.direction === 'in' && !['investment', 'loan received', 'transfer in'].includes(lc(e))).reduce((a, e) => a + cents(e.amount), 0);
+    const exp = ents.filter(e => e.direction === 'out' && !['loan repayment', 'tax payment'].includes(lc(e))).reduce((a, e) => a + cents(e.amount), 0);
+    base = Math.max(inc - exp, 0) / 100; tax = base * Number(rule.rate) / 100;
+  } else if (rule.basis === 'wages') {
+    base = ents.filter(e => e.direction === 'out' && lc(e) === 'wages').reduce((a, e) => a + cents(e.amount), 0) / 100;
+    tax = base * Number(rule.rate) / 100;
+  }
+  if (tax != null) tax = Math.round(tax * 100) / 100;
+  const paid = T.ents.filter(e => !e.voided_at && T.pays[e.id] === rule.id).reduce((a, e) => a + cents(e.amount), 0) / 100;
+  return { base, tax, paid, owed: tax == null ? null : Math.round((tax - paid) * 100) / 100 };
+}
+function paintTax(){ const el = document.getElementById('tax-panel'), c = cur(); if (!el || !c) return; el.replaceWith(taxPanel(c, true)); }
+function taxPanel(c, noLoad){
+  const T = S.tax && S.tax.cid === c.id ? S.tax : null;
+  if (!T && !noLoad) loadTax(c);
+  const body = [];
+  body.push(h('h2', { style: 'margin:0 0 4px' }, 'Tax'));
+  if (!T || T.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (T.err) body.push(h('div', { class: 'msg err' }, T.err));
+  else {
+    const rules = T.rules, pm = {}; for (const p of T.pays) pm[p.entry_id] = p.rule_id; const TT = { ents: T.ents, pays: pm, ex: T.ex };
+    if (!rules.length) body.push(h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'No tax rules yet. Tax depends on your country or region, so you type the rules in yourself. Once they are set, the sums are done for you.'),
+      c.myRole !== 'owner' ? h('p', { class: 'note' }, 'Ask an owner to add them.') : null));
+    else {
+      const groups = {};
+      for (const r of rules) (groups[r.name.toLowerCase()] = groups[r.name.toLowerCase()] || []).push(r);
+      const cards = [];
+      for (const k of Object.keys(groups)) {
+        const g = groups[k].slice().sort((a, b) => a.starts_on < b.starts_on ? -1 : a.starts_on > b.starts_on ? 1 : (a.created_at < b.created_at ? -1 : 1));
+        g.forEach((r, i) => {
+          const nx = g.slice(i + 1).find(x => x.starts_on > r.starts_on);
+          const replaced = g.slice(i + 1).some(x => x.starts_on === r.starts_on);
+          const end = nx ? nx.starts_on : null;
+          const f = replaced ? null : taxFigures(r, end, TT);
+          const current = !nx && !replaced;
+          cards.push({ r, f, end, replaced, current, start: r.starts_on });
+        });
+      }
+      cards.sort((a, b) => (a.current === b.current ? (a.start < b.start ? 1 : -1) : (a.current ? -1 : 1)));
+      for (const x of cards) {
+        const r = x.r, f = x.f;
+        const cell = (lab, val, cls) => h('div', { class: cls || '' }, h('small', {}, lab), h('b', {}, val));
+        body.push(h('article', { class: 'card tx-card' + (x.current ? '' : ' tx-old'), 'data-rule': r.id },
+          h('div', { class: 'tx-top' }, h('h3', {}, r.name + ' · ' + fmtNum(Number(r.rate)) + '%'), h('span', { class: 'tag' + (x.current ? '' : ' warn') }, x.replaced ? 'Replaced' : x.current ? 'In force' : 'Until ' + dayLabel(x.end) + ' ' + x.end.slice(0, 4))),
+          h('div', { class: 'tx-sub' }, [r.region, 'on ' + (r.basis === 'other' ? r.basis_reason : BASIS_NAME[r.basis].toLowerCase()), 'paid to ' + r.paid_to, FREQ_NAME[r.frequency], 'from ' + dayLabel(r.starts_on) + ' ' + r.starts_on.slice(0, 4)].concat(r.reference_no ? ['ref ' + r.reference_no] : []).join(' · ')),
+          f ? h('div', { class: 'tx-grid' },
+            f.base == null ? cell('Charged on', 'Not worked out') : cell('Charged on', fmt(f.base, c.currency)),
+            f.tax == null ? cell('Tax worked out', '–') : cell('Tax worked out', fmt(f.tax, c.currency)),
+            cell('Paid so far', fmt(f.paid, c.currency)),
+            f.owed == null ? cell('Still owed', '–') : f.owed >= 0 ? cell('Still owed', fmt(f.owed, c.currency), 'tx-owed') : cell('Overpaid by', fmt(-f.owed, c.currency))) : h('p', { class: 'note', style: 'margin:0 0 8px' }, 'A newer rule with the same start date replaced this one.'),
+          f && r.basis === 'other' ? h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Charged on “' + r.basis_reason + '”. Work the tax out yourself and record what you pay.') : null,
+          (f && canWrite(c)) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.tab = 'money'; S.form = { mode: 'out', cat: 'Tax payment', taxRule: r.id }; S.tax = null; render(); window.scrollTo(0, 0); } }, 'Record a payment') : null));
+      }
+      body.push(h('p', { class: 'note' }, 'Worked out from live entries only; voided ones and sales marked exempt are left out. Profit means money in (not investments, loans or transfers) less money out (not loan repayments or tax payments). Use these figures to plan, and check them with your accountant.'));
+    }
+    if (c.myRole === 'owner') body.push(taxRuleForm(c));
+  }
+  return h('div', { id: 'tax-panel' }, body);
+}
+function taxRuleForm(c){
+  let basis = null, freq = null, inc = false;
+  const name = h('input', { id: 'tn', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example VAT' });
+  const region = h('input', { id: 'tg', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'Country or region' });
+  const reason = h('input', { id: 'tbr', type: 'text', maxlength: '200', autocomplete: 'off', placeholder: 'What is it charged on?' });
+  const rate = h('input', { id: 'tr', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if there is none' });
+  const start = h('input', { id: 'ts', type: 'date' }); start.value = todayISO();
+  const to = h('input', { id: 'tp', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of who it is paid to' });
+  const ref = h('input', { id: 'tf', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'Optional' });
+  const incChk = h('input', { id: 'ti', type: 'checkbox' }); incChk.addEventListener('change', () => { inc = incChk.checked; });
+  const incWrap = h('label', { class: 'chk', for: 'ti' }, incChk, h('span', {}, 'The amounts I record already include this tax'));
+  const bch = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'tb-l' }), fch = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'tfq-l' });
+  const rwrap = h('div', {}, h('label', { for: 'tbr' }, 'Charged on (say what)'), reason);
+  function paint(){
+    bch.replaceChildren(...[['sales', 'Sales'], ['profit', 'Profit'], ['wages', 'Wages paid'], ['other', 'Other']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (basis === k ? ' on' : ''), role: 'radio', 'aria-checked': String(basis === k), onclick: () => { basis = k; paint(); } }, t)));
+    fch.replaceChildren(...[['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['yearly', 'Yearly']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (freq === k ? ' on' : ''), role: 'radio', 'aria-checked': String(freq === k), onclick: () => { freq = k; paint(); } }, t)));
+    rwrap.hidden = basis !== 'other'; incWrap.hidden = basis !== 'sales';
+  }
+  paint();
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, 'Save tax rule');
+  return h('form', { novalidate: true, class: 'card formcard', onsubmit: async ev => {
+      ev.preventDefault(); if (S.saving) return;
+      if (name.value.trim().length < 2) return fail('Give the tax a name.');
+      if (region.value.trim().length < 2) return fail('Say which country or region this applies to.');
+      if (!basis) return fail('Choose what the tax is charged on.');
+      if (basis === 'other' && reason.value.trim().length < 3) return fail('Say what it is charged on, at least 3 characters.');
+      if (rate.value.trim() === '') return fail('The rate is always required. Write 0 if there is none.');
+      const rt = numOf(rate.value); if (!(rt >= 0 && rt <= 100)) return fail('The rate must be a number from 0 to 100.');
+      if (!start.value) return fail('Choose the date it starts from.');
+      if (to.value.trim().length < 3) return fail('Give the official name of who it is paid to.');
+      if (!freq) return fail('Choose how often it is paid.');
+      S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
+      try {
+        const r = await sb.rpc('add_tax_rule', { p_company: c.id, p_name: name.value.trim(), p_region: region.value.trim(), p_basis: basis, p_basis_reason: basis === 'other' ? reason.value.trim() : null,
+          p_rate: rt, p_starts: start.value, p_includes: basis === 'sales' && inc, p_paid_to: to.value.trim(), p_frequency: freq, p_reference: ref.value.trim() || null });
+        if (r.error) throw r.error;
+        S.trules = null; S.tax = null; S.msg = null; flash('Tax rule saved.'); loadTax(c, true);
+      } catch (e) { fail(friendly(e)); }
+      finally { S.saving = false; save.textContent = 'Save tax rule'; }
+    } },
+    h('h3', { style: 'margin-top:0' }, 'Add a tax rule'),
+    h('p', { class: 'note', style: 'margin:0' }, 'Type in what applies to you. To change a rate later, add a new rule with the same name and a new start date. The old one stays.'),
+    h('label', { for: 'tn' }, 'Name'), name, h('label', { for: 'tg' }, 'Country or region'), region,
+    h('label', { id: 'tb-l' }, 'Charged on'), bch, rwrap,
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'tr' }, 'Rate (%)'), rate), h('div', {}, h('label', { for: 'ts' }, 'Starts on'), start)),
+    incWrap,
+    h('label', { for: 'tp' }, 'Paid to (official name)'), to,
+    h('label', { id: 'tfq-l' }, 'How often it is paid'), fch,
+    h('label', { for: 'tf' }, 'Reference number'), ref,
+    fm, save);
+}
+
+/* ----- quick entry and review (round 6) ----- */
+const keyCos = () => S.companies.filter(c => ['owner', 'manager', 'staff'].includes(c.myRole));
+const coById = id => S.companies.find(x => x.id === id) || null;
+const DEF_CATS = ['Supplies', 'Travel', 'Wages', 'Fees', 'Other'];
+async function fetchDrafts(){
+  if (!S.r6) { S.drafts = []; return; }
+  const r = await sb.from('drafts').select('*').order('created_at', { ascending: false });
+  S.drafts = r.error ? [] : (r.data || []);
+}
+function coChips(label, selected, onpick, withLater){
+  const list = keyCos();
+  const box = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': label });
+  const paint = sel => {
+    box.replaceChildren(...list.map(c => h('button', { type: 'button', class: 'tc' + (sel === c.id ? ' on' : ''), role: 'radio', 'aria-checked': String(sel === c.id), onclick: () => { onpick(c.id); paint(c.id); } }, c.is_practice ? 'Practice' : c.name)),
+      withLater ? h('button', { type: 'button', class: 'tc' + (sel === '' ? ' on' : ''), role: 'radio', 'aria-checked': String(sel === ''), onclick: () => { onpick(''); paint(''); } }, 'Decide later') : null);
+  };
+  paint(selected); return box;
+}
+
+function quickView(home){
+  const f = S.quick || (S.quick = { dir: 'in', co: null });
+  const amt = h('input', { id: 'qa', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-describedby': 'qa-c' });
+  const date = h('input', { id: 'qd', type: 'date' }); date.value = todayISO();
+  const note = h('input', { id: 'qn', type: 'text', maxlength: '300', placeholder: 'What was it? Optional' });
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const dirBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Money in or out' });
+  const paintDir = () => dirBox.replaceChildren(...[['in', 'Money in'], ['out', 'Money out']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (f.dir === k ? ' on' : ''), role: 'radio', 'aria-checked': String(f.dir === k), onclick: () => { f.dir = k; paintDir(); } }, t)));
+  paintDir();
+  const co = coChips('qco-l', f.co, v => { f.co = v; fm.textContent = ''; fm.className = 'msg'; }, true);
+  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:18px' }, 'Save to review');
+  const n = (S.drafts || []).length;
+  const real = realCos();
+  return h('section', { class: 'qpage', 'aria-label': home ? 'Welcome' : 'Quick entry' },
+    home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : h('h2', {}, 'Quick entry'),
+    home ? msgBox() : null,
+    (home && !real.length) ? h('p', { class: 'note lead', style: 'margin:0 0 6px' }, 'No companies yet. Add your first one below. You can practise with Quick entry in the meantime.') : null,
+    h('p', { class: 'note', style: 'margin:0 0 10px' }, 'Key it in now, finish the details later. Nothing here goes into the books until you confirm it.'),
+    h('form', { class: 'card formcard', novalidate: true, onsubmit: async ev => {
+        ev.preventDefault(); if (S.saving) return;
+        const a = Math.round(numOf(amt.value) * 100) / 100;
+        if (!(a > 0)) return fail('Enter an amount above zero.');
+        if (!date.value) return fail('Choose a date.');
+        if (f.co === null) return fail('Choose where it belongs, or Decide later.');
+        S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
+        try {
+          const r = await sb.rpc('save_draft', { p_id: null, p_company: f.co || null, p_direction: f.dir, p_amount: a, p_date: date.value, p_category: null,
+            p_note: note.value.trim(), p_reference: null, p_source_text: null, p_receipt_path: null, p_extra: {} });
+          if (r.error) throw r.error;
+          await fetchDrafts();
+          amt.value = ''; note.value = '';
+          const c2 = f.co ? coById(f.co) : null;
+          fm.className = 'msg'; fm.replaceChildren('Saved to review' + (c2 ? ' for ' + (c2.is_practice ? 'Practice' : c2.name) : '') + '. ',
+            h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'To review (' + (S.drafts || []).length + ')'));
+          amt.focus();
+        } catch (e) { fail(friendly(e)); }
+        finally { S.saving = false; save.textContent = 'Save to review'; }
+      } },
+      dirBox,
+      h('div', { class: 'two' }, h('div', {}, h('label', { for: 'qd' }, 'Date'), date), h('div', {}, h('label', { for: 'qa', id: 'qa-c' }, 'Amount'), amt)),
+      h('label', { for: 'qn' }, 'Note'), note,
+      h('label', { id: 'qco-l' }, 'Where does it belong?'), co,
+      fm, save),
+    (home && !S.loading && !real.length) ? h('div', { style: 'margin-top:26px' }, companyForm()) : null,
+    n ? h('p', { class: 'note', style: 'margin:14px 0 0' }, n + ' waiting in ', h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'To review'), '.') : null);
+}
+
+function draftIssues(d){
+  const out = [], x = d.extra || {}, cat = String(d.category || '').trim().toLowerCase();
+  if (!d.company_id) out.push('Choose where it belongs');
+  if (!cat) out.push(d.direction === 'in' ? 'Choose a type' : 'Choose a category');
+  if (cat === 'other' && String(d.note || '').trim().length < 3) out.push('Add a reason for Other');
+  if (d.direction === 'in' && cat === 'investment' && String(x.investor || '').trim().length < 3) out.push('Add the investor’s official name');
+  if (d.direction === 'in' && cat === 'loan received') {
+    if (String(x.lender || '').trim().length < 3) out.push('Add the lender’s official name');
+    if (x.interest == null) out.push('Add the interest, 0 if none');
+    else if (Number(x.interest) > 0 && !x.basis) out.push('Say if the interest is per year, per month or one-off');
+    if (!x.due) out.push('Add the due date');
+  }
+  if (d.direction === 'out' && cat === 'loan repayment' && !x.loan_id) out.push('Choose which loan this repays');
+  if (d.direction === 'out' && cat === 'tax payment' && !x.tax_rule) out.push('Choose which tax this pays');
+  return out;
+}
+
+function reviewView(){
+  const list = S.drafts || [];
+  const body = !list.length
+    ? h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'Nothing is waiting. Use Quick entry to key something in, and it will appear here.'),
+        h('button', { class: 'quiet', type: 'button', style: 'margin-top:12px', onclick: () => { S.view = 'quick'; render(); } }, 'Quick entry'))
+    : list.map(d => S.dedit === d.id ? draftEditor(d) : draftCard(d));
+  return h('section', { class: 'qpage', 'aria-label': 'To review' },
+    h('h2', {}, 'To review', list.length ? h('span', { class: 'note', style: 'font-size:15px;font-weight:400;margin-left:10px' }, list.length + (list.length === 1 ? ' waiting' : ' waiting')) : null),
+    h('p', { class: 'note', style: 'margin:0 0 14px' }, 'Nothing here is in the books until you confirm it. Check each one, add what is missing, then confirm.'),
+    S.dmsg ? h('p', { class: 'msg', role: 'status', 'aria-live': 'polite', style: 'margin:0 0 14px' }, S.dmsg) : null,
+    h('div', { id: 'dlist' }, body));
+}
+
+function draftCard(d){
+  const co = coById(d.company_id), cu = co ? co.currency : ((keyCos()[0] || {}).currency || 'KES');
+  const mine = d.created_by === S.userId, iss = draftIssues(d), can = !!(co && canWrite(co));
+  const who = !mine && co ? ((S.members[co.id] || []).find(p => p.user_id === d.created_by) || {}).display_name : null;
+  const tags = iss.map(t => h('span', { class: 'tag warn' }, t));
+  if (!iss.length) tags.push(h('span', { class: 'tag dtag-good' }, 'Ready to confirm'));
+  if (!d.receipt_path) tags.push(h('span', { class: 'tag' }, 'No receipt yet'));
+  const nx = ((d.extra || {}).files || []).length; if (nx) tags.push(h('span', { class: 'tag' }, nx + ' extra'));
+  if ((d.extra || {}).exempt) tags.push(h('span', { class: 'tag' }, 'Exempt'));
+  const msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite', style: 'margin-top:8px' });
+  const say2 = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
+  const title = (d.note || '').trim() || (d.category ? d.category : 'No note yet');
+  const confirm = h('button', { class: 'primary', type: 'button', onclick: async ev => {
+      if (S.saving) return;
+      if (iss.length) return say2('Still to do: ' + iss.join('; ') + '.', true);
+      S.saving = true; const b = ev.currentTarget; b.textContent = 'Confirming…';
+      try {
+        const r = await sb.rpc('confirm_draft', { p_id: d.id }); if (r.error) throw r.error;
+        S.drafts = (S.drafts || []).filter(x => x.id !== d.id); S.ek = null; S.il = null; S.tour = null;
+        S.dmsg = 'Confirmed. It is now in ' + (co.is_practice ? 'Practice' : co.name) + '’s books.'; render();
+      } catch (e) { say2(friendly(e), true); b.textContent = 'Confirm'; }
+      finally { S.saving = false; }
+    } }, 'Confirm');
+  const delRow = S.ddel === d.id ? h('div', { class: 'dact' }, h('span', { class: 'note', style: 'margin:0' }, 'Delete this draft?'),
+      h('button', { class: 'link', type: 'button', onclick: async () => {
+        const r = await sb.rpc('delete_draft', { p_id: d.id }); if (r.error) return say2(friendly(r.error), true);
+        S.drafts = (S.drafts || []).filter(x => x.id !== d.id); S.ddel = null; render();
+      } }, 'Yes, delete'), h('button', { class: 'link', type: 'button', onclick: () => { S.ddel = null; render(); } }, 'Keep')) : null;
+  return h('article', { class: 'dcard', 'data-draft': d.id },
+    h('div', { class: 'dtop' }, h('span', {}, title), h('b', {}, (d.direction === 'in' ? '+ ' : '– ') + fmtNum(d.amount))),
+    h('div', { class: 'dmeta' }, (co ? (co.is_practice ? 'Practice' : co.name) : 'Not chosen yet') + ' · ' + dayLabel(d.entry_date) + (d.category && title !== d.category ? ' · ' + d.category : '') + (who ? ' · keyed by ' + who : '')),
+    h('div', { class: 'dtags' }, tags),
+    delRow || h('div', { class: 'dact' },
+      h('button', { class: 'link', type: 'button', onclick: () => { S.dedit = d.id; S.ddel = null; render(); } }, 'Edit'),
+      h('button', { class: 'link', type: 'button', onclick: () => { S.ddel = d.id; render(); } }, 'Delete'),
+      can ? (iss.length ? null : confirm) : (co ? h('span', { class: 'note', style: 'margin:0 0 0 auto;font-size:14px' }, 'Waiting for an owner or manager') : null)),
+    msg);
+}
+
+function draftEditor(d){
+  const x = d.extra || {};
+  const st = { dir: d.direction, co: d.company_id || '', cat: d.category || '', loan: x.loan_id || null, basis: x.basis || '', dropRec: false, files: (x.files || []).map(f => ({ path: f.path, label: f.label || '' })), exempt: !!x.exempt, tax: x.tax_rule || null };
+  const holderX = { items: [], max: MAX_EXTRA };
+  const amt = h('input', { id: 'dea', type: 'text', inputmode: 'decimal', autocomplete: 'off' }); amt.value = String(Number(d.amount));
+  const date = h('input', { id: 'ded', type: 'date' }); date.value = d.entry_date;
+  const note = h('input', { id: 'den', type: 'text', maxlength: '300' }); note.value = d.note || '';
+  const ref = h('input', { id: 'dref', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'M-Pesa or bank reference, optional' }); ref.value = d.reference || '';
+  const inv = h('input', { id: 'dei', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the investor' }); inv.value = x.investor || '';
+  const stake = h('input', { id: 'des', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional, for example 10' }); stake.value = x.stake != null ? String(x.stake) : '';
+  const lend = h('input', { id: 'del', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the lender' }); lend.value = x.lender || '';
+  const intr = h('input', { id: 'dep', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if none' }); intr.value = x.interest != null ? String(x.interest) : '';
+  const due = h('input', { id: 'dedu', type: 'date' }); due.value = x.due || '';
+  const asIn = h('input', { id: 'deas', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Leave empty to use your usual ratio' }); asIn.value = x.asante != null ? String(x.asante) : '';
+  const holder = { file: null };
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const dirBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Money in or out' });
+  const typeBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'dty-l' });
+  const typeLab = h('label', { id: 'dty-l' }, '');
+  const basisBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Interest basis' });
+  const loanBox = h('div', {});
+  const invWrap = h('div', {}, h('label', { for: 'dei' }, 'Investor (official name)'), inv, h('label', { for: 'des' }, 'Stake in % (optional)'), stake);
+  const lnWrap = h('div', {}, h('label', { for: 'del' }, 'Lender (official name)'), lend, h('label', { for: 'dep' }, 'Interest % (always required)'), intr, basisBox, h('label', { for: 'dedu' }, 'Due date'), due);
+  const repWrap = h('div', {}, h('label', { id: 'dlo-l' }, 'Which loan is this repaying?'), loanBox);
+  const asWrap = h('div', {}, h('label', { for: 'deas' }, 'Asante (optional)'), asIn, h('p', { class: 'note', style: 'margin:4px 0 0' }, 'Kept apart. Only you see this.'));
+  const recWrap = h('div', {});
+  const xWrap = h('div', {}), exWrap = h('div', {}), taxWrap = h('div', {});
+  const noteLab = h('label', { for: 'den' }, 'Note');
+  const co0 = () => coById(st.co);
+  const isIn = () => st.dir === 'in', cl = () => String(st.cat || '').trim().toLowerCase();
+  const coBox = coChips('dco-l', st.co, v => { const was = st.co; st.co = v; if (v !== was) { if (st.cat && !typeList().includes(st.cat)) st.cat = ''; st.loan = null; if (v && S.priv && S.priv.cid !== v) {} sync(); } }, true);
+  function typeList(){
+    const c = co0();
+    const l = isIn() ? inTypes().slice() : outTypes(c || { categories: (keyCos()[0] || {}).categories || DEF_CATS });
+    if (st.cat && !l.some(t => t.toLowerCase() === st.cat.toLowerCase())) l.push(st.cat);
+    return l;
+  }
+  function paintDir(){ dirBox.replaceChildren(...[['in', 'Money in'], ['out', 'Money out']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (st.dir === k ? ' on' : ''), role: 'radio', 'aria-checked': String(st.dir === k), onclick: () => { st.dir = k; st.cat = ''; st.loan = null; sync(); } }, t))); }
+  function paintTypes(){ typeLab.textContent = isIn() ? 'Type' : 'Category'; typeBox.replaceChildren(...typeList().map(t => h('button', { type: 'button', class: 'tc' + (st.cat === t ? ' on' : ''), role: 'radio', 'aria-checked': String(st.cat === t), onclick: () => { st.cat = t; sync(); } }, t))); }
+  function paintBasis(){ basisBox.replaceChildren(...[['year', 'Per year'], ['month', 'Per month'], ['once', 'One-off']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (st.basis === k ? ' on' : ''), role: 'radio', 'aria-checked': String(st.basis === k), onclick: () => { st.basis = k; paintBasis(); } }, t))); }
+  function paintLoans(){
+    const c = co0();
+    if (!c) { loanBox.replaceChildren(h('p', { class: 'note', style: 'margin:6px 0' }, 'Choose where it belongs first.')); return; }
+    const il = (S.il && S.il.cid === c.id && !S.il.err) ? S.il : null;
+    const open = il ? il.loans.map(L => ({ L, k: loanCalc(L, il) })).filter(y => !y.k.void_) : [];
+    loanBox.replaceChildren(!il ? h('p', { class: 'note', style: 'margin:6px 0' }, 'Loading the loans…')
+      : !open.length ? h('p', { class: 'note', style: 'margin:6px 0' }, 'No loans yet in this company. Add the loan first.')
+      : h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'dlo-l' }, open.map(y => h('button', { type: 'button', class: 'tc' + (st.loan === y.L.id ? ' on' : ''), role: 'radio', 'aria-checked': String(st.loan === y.L.id), onclick: () => { st.loan = y.L.id; paintLoans(); } }, y.L.lender_official + ' · owes ' + fmtNum(y.k.owed)))));
+  }
+  const recPicker = receiptPicker(holder, 'derp', 'Receipt or proof (optional)');
+  const xPicker = extraPicker(holderX, 'dexf');
+  const isSaleD = () => st.dir === 'in' && ['sale', 'invoice paid'].includes(cl());
+  function paintX(){
+    const c = co0();
+    if (!S.r7 || !c || !canWrite(c)) { xWrap.replaceChildren(); return; }
+    const keep = st.co === d.company_id ? st.files : [];
+    holderX.max = MAX_EXTRA - keep.length;
+    xWrap.replaceChildren(...[
+      keep.length ? h('div', { class: 'xlist', style: 'margin-top:14px' }, h('div', { class: 'rp-title' }, 'Extra information already attached'),
+        ...keep.map((f, i) => h('div', { class: 'xrow' }, h('span', {}, f.label || ('File ' + (i + 1))), h('button', { class: 'link', type: 'button', onclick: () => { st.files.splice(st.files.indexOf(f), 1); paintX(); } }, 'Remove')))) : null,
+      d.company_id && st.co !== d.company_id && st.files.length ? h('p', { class: 'note', style: 'margin:14px 0 0' }, 'The extra files belong to the other company, so they were taken off.') : null,
+      xPicker].filter(Boolean));
+    if (holderX.repaint) holderX.repaint();
+  }
+  function paintTaxD(){
+    const c = co0(), rs = c ? taxRules(c) : [];
+    exWrap.hidden = !(S.r7 && c && isSaleD() && rs.length);
+    taxWrap.hidden = !(S.r7 && st.dir === 'out' && cl() === 'tax payment');
+    exWrap.replaceChildren(h('label', { id: 'dex-l' }, 'Tax on this sale'), h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'dex-l' },
+      ...[[false, 'Taxable'], [true, 'Exempt']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (st.exempt === k ? ' on' : ''), role: 'radio', 'aria-checked': String(st.exempt === k), onclick: () => { st.exempt = k; paintTaxD(); } }, t))));
+    taxWrap.replaceChildren(h('label', { id: 'dtx-l' }, 'Which tax is this paying?'), rs.length ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'dtx-l' },
+      ...rs.map(r => h('button', { type: 'button', class: 'tc' + (st.tax === r.id ? ' on' : ''), role: 'radio', 'aria-checked': String(st.tax === r.id), onclick: () => { st.tax = r.id; paintTaxD(); } }, ruleLabel(r))))
+      : h('p', { class: 'note', style: 'margin:6px 0' }, 'No tax rules yet. Add them on the Tax page first.'));
+  }
+  function paintRec(){
+    const c = co0();
+    const have = d.receipt_path && st.co === d.company_id && !st.dropRec;
+    if (!c) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, 'Choose where it belongs first, then you can add a receipt.'));
+    else if (!canWrite(c)) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, 'An owner or manager adds the receipt when reviewing.'));
+    else if (have) recWrap.replaceChildren(h('div', { class: 'thumb', style: 'margin-top:14px' }, h('div', { class: 'nm' }, 'A receipt is attached.'), h('button', { class: 'link', type: 'button', onclick: () => { st.dropRec = true; paintRec(); } }, 'Remove')));
+    else recWrap.replaceChildren(...[d.receipt_path && st.co !== d.company_id ? h('p', { class: 'note', style: 'margin:14px 0 0' }, 'The attached receipt belongs to the other company, so it was taken off. Add it again if needed.') : null, recPicker].filter(Boolean));
+  }
+  function sync(){
+    paintDir(); paintTypes(); paintBasis();
+    const c = co0();
+    invWrap.hidden = !(isIn() && cl() === 'investment');
+    lnWrap.hidden = !(isIn() && cl() === 'loan received');
+    repWrap.hidden = !(!isIn() && cl() === 'loan repayment');
+    const asOn = !!(c && c.myRole === 'owner' && isIn() && cl() !== 'investment' && cl() !== 'loan received');
+    asWrap.hidden = !asOn;
+    basisBox.hidden = !(numOf(intr.value) > 0);
+    noteLab.textContent = cl() === 'other' ? 'Reason (required)' : 'Note';
+    if (!repWrap.hidden) { if (c && (!S.il || S.il.cid !== c.id)) loadIL(c).then(paintLoans); paintLoans(); }
+    paintRec(); paintX(); paintTaxD();
+    if (c && S.r7 && !(S.trules && S.trules.cid === c.id)) loadTaxRules(c).then(() => { paintTypes(); paintTaxD(); });
+  }
+  intr.addEventListener('input', () => { basisBox.hidden = !(numOf(intr.value) > 0); });
+  const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'flex:1' }, 'Save changes');
+  paintDir(); sync();
+  return h('form', { class: 'dcard', novalidate: true, 'data-draft': d.id, onsubmit: async ev => {
+      ev.preventDefault(); if (S.saving) return;
+      const a = Math.round(numOf(amt.value) * 100) / 100;
+      if (!(a > 0)) return fail('Enter an amount above zero.');
+      if (!date.value) return fail('Choose a date.');
+      const ex = {};
+      if (isIn() && cl() === 'investment') {
+        if (inv.value.trim()) ex.investor = inv.value.trim();
+        if (stake.value.trim() !== '') { const sk = numOf(stake.value); if (!(sk > 0 && sk <= 100)) return fail('The stake must be above 0 and at most 100, or left empty.'); ex.stake = sk; }
+      }
+      if (isIn() && cl() === 'loan received') {
+        if (lend.value.trim()) ex.lender = lend.value.trim();
+        if (intr.value.trim() !== '') { const iv = numOf(intr.value); if (!(iv >= 0 && iv <= 1000)) return fail('The interest must be a number from 0 up.'); ex.interest = iv; if (iv > 0 && st.basis) ex.basis = st.basis; }
+        if (due.value) ex.due = due.value;
+      }
+      if (!isIn() && cl() === 'loan repayment' && st.loan) ex.loan_id = st.loan;
+      if (S.r7 && isSaleD() && st.exempt && !exWrap.hidden) ex.exempt = true;
+      if (S.r7 && st.dir === 'out' && cl() === 'tax payment' && st.tax) ex.tax_rule = st.tax;
+      if (!asWrap.hidden && asIn.value.trim() !== '') { const av = numOf(asIn.value); if (!(av >= 0)) return fail('Enter the asante as a number, or leave it empty.'); if (av > a) return fail('The asante cannot be more than the amount.'); ex.asante = av; }
+      S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
+      try {
+        let path = (d.receipt_path && st.co === d.company_id && !st.dropRec) ? d.receipt_path : null;
+        if (holder.file) { if (!st.co) throw new Error('Choose where it belongs first, then add the receipt.'); path = await uploadReceipt(st.co, holder.file); }
+        if (S.r7 && st.co && co0() && canWrite(co0())) {
+          const files = (st.co === d.company_id ? st.files : []).map(f => ({ path: f.path, label: f.label }));
+          for (const it of holderX.items) { const p2 = await uploadReceipt(st.co, it.file, 'extra'); files.push({ path: p2, label: (it.label || '').trim() }); }
+          if (files.length) ex.files = files.slice(0, MAX_EXTRA);
+        }
+        const r = await sb.rpc('save_draft', { p_id: d.id, p_company: st.co || null, p_direction: st.dir, p_amount: a, p_date: date.value, p_category: st.cat || null,
+          p_note: note.value.trim(), p_reference: ref.value.trim() || null, p_source_text: d.source_text || null, p_receipt_path: path, p_extra: ex });
+        if (r.error) throw r.error;
+        S.drafts = (S.drafts || []).map(y => y.id === d.id ? r.data : y); S.dedit = null; render();
+      } catch (e) { fail(friendly(e)); }
+      finally { S.saving = false; saveBtn.textContent = 'Save changes'; }
+    } },
+    h('div', { class: 'note', style: 'margin:0 0 4px;font-weight:600' }, 'Edit draft'),
+    dirBox,
+    h('label', { id: 'dco-l' }, 'Where does it belong?'), coBox,
+    typeLab, typeBox,
+    invWrap, lnWrap, repWrap,
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'ded' }, 'Date'), date), h('div', {}, h('label', { for: 'dea' }, 'Amount'), amt)),
+    noteLab, note, h('label', { for: 'dref' }, 'Reference'), ref,
+    exWrap, taxWrap, recWrap, xWrap, asWrap, fm,
+    h('div', { class: 'dact', style: 'margin-top:14px' }, saveBtn, h('button', { class: 'link', type: 'button', onclick: () => { S.dedit = null; render(); } }, 'Cancel')));
 }
 
 /* ----- three dots and export everything ----- */
@@ -1663,19 +2258,35 @@ async function buildExport(c, withFiles, withAsante, say){
     loans = await fetchAll('loans', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }));
     reps = await fetchAll('loan_repayments', q => q.select('*').eq('company_id', c.id).order('entry_id', { ascending: true }));
   }
+  let xfiles = [], xex = [], trules = [], tpays = [];
+  if (S.r7 && canSee(c)) {
+    say('Collecting extra information and tax…');
+    xfiles = await fetchAll('entry_files', q => q.select('*').eq('company_id', c.id).order('added_at', { ascending: true }));
+    xex = await fetchAll('entry_exempt', q => q.select('entry_id').eq('company_id', c.id));
+    trules = await fetchAll('tax_rules', q => q.select('*').eq('company_id', c.id).order('starts_on', { ascending: true }).order('created_at', { ascending: true }));
+    tpays = await fetchAll('tax_payments', q => q.select('entry_id,rule_id').eq('company_id', c.id));
+  }
+  const xBy = {}; for (const f of xfiles) (xBy[f.entry_id] = xBy[f.entry_id] || []).push(f);
+  const exSet = new Set(xex.map(x => x.entry_id));
+  const ruleBy = {}; for (const r of trules) ruleBy[r.id] = r;
+  const payRule = {}; for (const p of tpays) payRule[p.entry_id] = p.rule_id;
   let asRows = [];
   if (withAsante && c.myRole === 'owner') { say('Collecting the asante…'); asRows = await fetchAll('entry_asante', q => q.select('entry_id,amount').eq('company_id', c.id).order('entry_id', { ascending: true })); }
 
   const paths = []; // {path, zipPath}
   const fileFor = (path, zipPath) => { if (!withFiles || !path) return ''; paths.push({ path, zipPath }); return zipPath; };
-  const eRows = entries.map(e => ({ e, rf: fileFor(e.receipt_path, 'files/receipts/' + e.entry_date + '_' + e.id.slice(0, 8) + '.' + extOf(e.receipt_path)) }));
+  const eRows = entries.map(e => ({ e, rf: fileFor(e.receipt_path, 'files/receipts/' + e.entry_date + '_' + e.id.slice(0, 8) + '.' + extOf(e.receipt_path)),
+    xs: (xBy[e.id] || []).map((f, i) => ({ f, z: fileFor(f.path, 'files/extra/' + e.entry_date + '_' + e.id.slice(0, 8) + '_' + (i + 1) + '.' + extOf(f.path)) })) }));
   const zip = new JSZip();
   zip.file('entries.csv', toCsv([
     ['Date', r => r.e.entry_date], ['Direction', r => r.e.direction === 'in' ? 'Money in' : 'Money out'], ['Category', r => r.e.category],
     ['Amount', r => Number(r.e.amount)], ['Note', r => r.e.note], ['Reference', r => r.e.reference],
     ['Recorded by', r => who(r.e.created_by)], ['Recorded at', r => r.e.created_at],
     ['Receipt', r => r.e.receipt_path ? 'Yes' : 'No'], ['Receipt file', r => r.rf],
+    ['Extra files', r => r.xs.length || ''], ['Extra file names', r => r.xs.map(x => (x.f.label || 'File') + (x.z ? ' (' + x.z + ')' : '')).join('; ')],
+    ['Tax status', r => exSet.has(r.e.id) ? 'Exempt' : ''], ['Tax paid for', r => payRule[r.e.id] && ruleBy[payRule[r.e.id]] ? ruleBy[payRule[r.e.id]].name + ' from ' + ruleBy[payRule[r.e.id]].starts_on : ''],
     ['Message pasted', r => r.e.source_text], ['Status', r => live(r.e)],
+    ['Confirmed by', r => who(r.e.confirmed_by)], ['Confirmed at', r => r.e.confirmed_at],
     ['Voided by', r => who(r.e.voided_by)], ['Voided at', r => r.e.voided_at], ['Reason for voiding', r => r.e.void_reason],
     ['Entry ID', r => r.e.id]], eRows));
   zip.file('people.csv', toCsv([['Name', p => p.display_name], ['Role', p => plainRole(p.role)]], S.members[c.id] || []));
@@ -1699,6 +2310,12 @@ async function buildExport(c, withFiles, withAsante, say){
       ['Date', r => r.e.entry_date], ['Lender', r => lenderOf[r.rp.loan_id]], ['Amount', r => r.e.amount == null ? '' : Number(r.e.amount)],
       ['Reference', r => r.e.reference], ['Status', r => live(r.e)], ['Entry ID', r => r.rp.entry_id]], reps.map(rp => ({ rp, e: byId[rp.entry_id] || {} }))));
   }
+  if (S.r7 && canSee(c)) {
+    zip.file('tax-rules.csv', toCsv([
+      ['Name', r => r.name], ['Country or region', r => r.region], ['Charged on', r => r.basis === 'other' ? 'Other: ' + r.basis_reason : BASIS_NAME[r.basis]], ['Rate %', r => Number(r.rate)],
+      ['Starts on', r => r.starts_on], ['Amounts include tax', r => r.basis === 'sales' ? (r.includes_tax ? 'Yes' : 'No') : ''], ['Paid to', r => r.paid_to], ['How often', r => FREQ_NAME[r.frequency]],
+      ['Reference number', r => r.reference_no], ['Rule ID', r => r.id]], trules));
+  }
   if (withAsante && c.myRole === 'owner') {
     zip.file('asante-PRIVATE.csv', toCsv([
       ['Date', r => r.e.entry_date], ['Category', r => r.e.category], ['Entry amount', r => Number(r.e.amount)], ['Asante', r => Number(r.a.amount)],
@@ -1716,7 +2333,8 @@ async function buildExport(c, withFiles, withAsante, say){
     'entries.csv: every money in and money out, oldest first.',
     'people.csv: who is in this company and their role.']
     .concat(S.r5 ? ['investments.csv, loans.csv, loan-repayments.csv: the investments and loans, with what has been repaid so far (interest is not worked out in this file).'] : [])
-    .concat(withFiles ? ['files/: the receipts and agreements, named in the "Receipt file" and "Agreement file" columns.'] : ['Receipt and agreement files are not included in this export; the columns only say Yes or No.'])
+    .concat(S.r7 ? ['tax-rules.csv: the tax rules you typed in. entries.csv shows each sale\'s tax status, tax payments and extra files.'] : [])
+    .concat(withFiles ? ['files/: the receipts, extra files and agreements, named in the "Receipt file", "Extra file names" and "Agreement file" columns.'] : ['Receipt and agreement files are not included in this export; the columns only say Yes or No.'])
     .concat(withAsante && c.myRole === 'owner' ? ['asante-PRIVATE.csv: your private asante. Take this file out before sharing the export with anyone.'] : [])
     .concat(['', 'Voided entries are kept and marked Voided, with who voided them, when and why. Nothing is ever deleted.'])
     .concat(skipped.length ? ['', 'These files could not be added:'].concat(skipped) : []);
@@ -1772,7 +2390,7 @@ function homeView(){
       h('header', { class: 'bar' }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
         h('div', { class: 'brand' }, h('h1', {}, hc ? hc.name : 'Twimali Enterprise'), h('div', { class: 'who' }, hc ? who + ' · ' + roleName(hc.myRole) : who)),
-        (() => { const ec = S.sel ? cur() : null; return (ec && canSee(ec))
+        (() => { const ec = S.sel ? cur() : null; return (ec && canSee(ec) && S.view !== 'quick' && S.view !== 'review')
           ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); toggleDots(ec); } }, h('i'))
           : h('div'); })())),
       S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
