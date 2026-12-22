@@ -19,7 +19,7 @@ body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 .brand .who{margin-top:0}
 .logo{display:block;margin:0 auto;width:min(240px,70vw);height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.sub{text-align:center;letter-spacing:.32em;font-size:12px;color:var(--mute);margin:8px 0 0;text-indent:.32em}
+.sub{text-align:center;letter-spacing:.34em;font-size:13px;font-weight:600;color:#111;margin:8px 0 0;text-indent:.34em}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
 .bar .who{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 h1{font-size:18px;margin:0;font-weight:600}
@@ -108,12 +108,52 @@ textarea{font:inherit;color:inherit;width:100%;padding:12px 14px;border:1px soli
 .amonths{list-style:none;margin:12px 0 0;padding:0}
 .amonths li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}
 img.rcpt{display:block;max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:var(--rs);margin-top:8px}
+a.pdflink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:8px;border:1px solid var(--ink);border-radius:999px;color:inherit;text-decoration:none;font-weight:600}
+.rp{margin-top:14px}
+.rp-title{font-size:14px;color:var(--mute);margin:0 0 6px}
+.rp .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rp .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.rp .thumb{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:var(--rs);background:var(--soft)}
+.rp .th{flex:none;width:44px;height:56px;border-radius:6px;object-fit:cover;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600}
+.rp .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.rp .nm small{display:block;color:var(--mute)}
+.addrow{margin-top:8px;padding:2px 12px 12px;border:1px solid var(--line);border-radius:var(--rs)}
+.addrow .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 pre.src{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:var(--rs);padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
 details.card summary{cursor:pointer;min-height:32px;font-weight:600}
 @media (min-width:1200px){
   .money{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head form" "list form";grid-template-rows:auto 1fr;column-gap:24px;row-gap:0;align-items:start}
   .formcard{margin-top:0}
 }
+
+/* ---- graphite boxes: two palettes, switched from the header ---- */
+:root,:root[data-box="sage"]{--bx:#374341;--bx-soft:#485653;--bx-line:#52605d;--bx-in:#1f2624}
+:root[data-box="teal"]{--bx:#364a47;--bx-soft:#476360;--bx-line:#587571;--bx-in:#1b2a29}
+.card,.m-head,.m-list,.co,.msg,.people{--paper:var(--bx);--ink:#f2f2f0;--mute:#bcc4c2;--line:var(--bx-line);--soft:var(--bx-soft);--accent:#f2f2f0;background:var(--paper);color:var(--ink);border-color:var(--line)}
+.card,.m-head,.m-list,.people{color-scheme:dark}
+.people{padding:2px 16px;border:1px solid var(--line);border-radius:var(--r)}
+.people select{background:var(--bx-in);border-color:#7b8683;color:var(--ink)}
+.people button{--ink:#f2f2f0}
+.people button.quiet{border-color:#7b8683}
+.card .msg,.m-head .msg,.m-list .msg{background:var(--bx-soft)}
+.card button.primary,.m-head button.primary,.m-list button.primary,.co button.primary{color:#111}
+.card input,.card select,.card textarea,.m-head input,.m-head select,.m-list input,.m-list select{background:var(--bx-in);border-color:#7b8683;color:var(--ink)}
+.card input::placeholder,.card textarea::placeholder{color:#8f9b98}
+.card :focus-visible,.m-head :focus-visible,.m-list :focus-visible,.co:focus-visible{outline-color:#dfe6e4}
+.card input:-webkit-autofill,.card select:-webkit-autofill{-webkit-text-fill-color:#f2f2f0;caret-color:#fff;box-shadow:0 0 0 1000px var(--bx-in) inset}
+.co[aria-current="true"]{border-color:#111;box-shadow:0 0 0 2px #111}
+/* sign-in and reset: a line to write on, not a box */
+.auth .card input{background:transparent;border:0;border-bottom:1.5px solid #aab5b2;border-radius:0;padding:0 2px}
+.auth .card input:focus{outline:0;border-bottom-color:#fff;box-shadow:0 1px 0 #fff}
+.auth .card input:-webkit-autofill{box-shadow:0 0 0 1000px var(--bx) inset}
+.auth .card h2{margin:14px 0 6px}
+.hctl{display:flex;align-items:center;gap:4px;flex:none}
+.dots{display:flex}
+.dot{min-height:44px;width:30px;padding:0;border:0;background:none;border-radius:0;display:grid;place-items:center}
+.dot i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9aa5a2}
+.dot.sage i{background:#374341}.dot.teal i{background:#364a47}
+.dot[aria-pressed="true"] i{box-shadow:0 0 0 2px #111}
+@media (max-width:480px){.bar h1{font-size:16px}.brand{gap:10px}.bar button.quiet{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -134,14 +174,18 @@ const roleName = r => (ROLES.find(x => x[0] === r) || [r, r])[1];
 const canSee = c => ['owner','manager','accountant'].includes(c.myRole);
 const canWrite = c => ['owner','manager'].includes(c.myRole);
 
+const BOXES = ['sage','teal'];
+const RESET_URL = location.origin + location.pathname;
+const HASH = location.hash || '';
+const HASH_ERR = /error_code=|error=access_denied/.test(HASH);
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
 const wide = () => window.matchMedia('(min-width:820px)').matches;
 const pad2 = n => String(n).padStart(2, '0');
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const S = { session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
-  tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, open:null, saving:false, catsOpen:false,
-  priv:null, aform:null, amap:{}, amonths:[], amsg:null };
+  tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
+  priv:null, aform:null, amap:{}, amonths:[], amsg:null, box:'sage', recovering:false, notice:null };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -155,6 +199,19 @@ function h(tag, props, ...kids){
   for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
   return e;
 }
+function applyBox(b){
+  if (!BOXES.includes(b)) b = 'sage';
+  document.documentElement.dataset.box = b; S.box = b;
+  try { localStorage.setItem('tw_box', b); } catch (e) {}
+}
+function setBox(b){
+  applyBox(b);
+  document.querySelectorAll('.dot').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.box === b)));
+  try { sb.auth.updateUser({ data: { box: b } }).catch(() => {}); } catch (e) {}
+}
+try { applyBox(localStorage.getItem('tw_box')); } catch (e) { applyBox('sage'); }
+if (/type=recovery/.test(HASH) && !HASH_ERR) S.recovering = true;
+if (HASH_ERR) { S.mode = 'forgot'; S.msg = { text: 'That link has expired or was already used. Type your email and we will send a new one.', kind: 'err' }; }
 function say(text, kind){ S.msg = text ? { text, kind: kind || 'ok' } : null; }
 function flash(text, kind){
   say(text, kind);
@@ -163,8 +220,10 @@ function flash(text, kind){
 }
 function friendly(err){
   const m = (err && err.message) || String(err);
+  if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
+  if (/mime type/i.test(m)) return 'PDF receipts need one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), or use a photo or screenshot instead.';
   if ((err && (err.code === 'PGRST205' || err.code === '42P01' || err.code === '42703' || err.code === 'PGRST202')) || /schema cache|does not exist|could not find the function/i.test(m))
-    return 'The database needs its latest setup. Run setup-round2.sql, then setup-round3.sql, in Supabase (SQL Editor), then reload this page.';
+    return 'The database needs its latest setup. Run setup-round2.sql, setup-round3.sql, then setup-receipts.sql, in Supabase (SQL Editor), then reload this page.';
   return m;
 }
 function msgBox(){ const m = S.msg; return h('div', { id: 'mainmsg', class: 'msg' + (m && m.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, m ? m.text : ''); }
@@ -248,6 +307,57 @@ async function squash(file){
   return blob;
 }
 
+/* ---------- receipts: a photo, a screenshot or a PDF ---------- */
+const PDF_MAX = 5 * 1024 * 1024;
+function isPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); }
+function isImg(f){ return /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name || ''); }
+function sizeText(n){ return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+async function uploadReceipt(cid, file){
+  let blob, type, ext;
+  if (isPdf(file)) {
+    if (file.size > PDF_MAX) throw new Error('That PDF is over 5 MB. Choose a smaller one, or take a screenshot of it.');
+    blob = file; type = 'application/pdf'; ext = '.pdf';
+  } else if (isImg(file)) { blob = await squash(file); type = 'image/jpeg'; ext = '.jpg'; }
+  else throw new Error('Choose a photo, a screenshot or a PDF.');
+  const path = cid + '/' + uid() + ext;
+  const up = await sb.storage.from('receipts').upload(path, blob, { contentType: type, upsert: false });
+  if (up.error) throw up.error;
+  return path;
+}
+/* holder.file keeps the chosen file, so a repaint does not lose it */
+function receiptPicker(holder, id){
+  const note = h('div', { class: 'msg err', role: 'alert', hidden: true });
+  const thumb = h('div', {});
+  const cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, 'aria-label': 'Take a photo of the receipt' });
+  const pick = h('input', { id: id, type: 'file', accept: 'image/*,application/pdf', hidden: true, 'aria-label': 'Choose a receipt file' });
+  function paint(){
+    const f = holder.file;
+    if (!f) { thumb.replaceChildren(); return; }
+    const pic = isPdf(f) ? h('div', { class: 'th', 'aria-hidden': 'true' }, 'PDF') : h('img', { class: 'th', alt: '', src: URL.createObjectURL(f) });
+    thumb.replaceChildren(h('div', { class: 'thumb' }, pic,
+      h('div', { class: 'nm' }, f.name || 'Receipt', h('small', {}, sizeText(f.size) + ' · Ready to attach')),
+      h('button', { class: 'link', type: 'button', onclick: () => { holder.file = null; note.hidden = true; paint(); } }, 'Remove')));
+  }
+  function take(input){
+    const f = input.files && input.files[0]; input.value = '';
+    if (!f) return;
+    note.hidden = false;
+    if (isPdf(f)) { if (f.size > PDF_MAX) { note.textContent = 'That PDF is over 5 MB. Choose a smaller one, or take a screenshot of it.'; return; } }
+    else if (!isImg(f)) { note.textContent = 'Choose a photo, a screenshot or a PDF.'; return; }
+    note.hidden = true; holder.file = f; paint();
+  }
+  cam.addEventListener('change', () => take(cam)); pick.addEventListener('change', () => take(pick));
+  paint();
+  return h('div', { class: 'rp' },
+    h('div', { class: 'rp-title' }, 'Receipt or proof (optional)'),
+    h('div', { class: 'pick' },
+      h('button', { type: 'button', onclick: () => cam.click() }, 'Take photo'),
+      h('button', { type: 'button', onclick: () => pick.click() }, 'Choose file')),
+    h('p', { class: 'hint' }, 'A photo, a screenshot or a PDF. A screenshot of an emailed receipt is fine.'),
+    cam, pick, thumb, note);
+}
+function localDay(ts){ const d = new Date(ts); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+
 /* ---------- data ---------- */
 async function load(){
   S.loading = true; render();
@@ -309,7 +419,66 @@ async function findRef(cid, ref){
 }
 
 /* ---------- views ---------- */
+function authShell(inner, below){
+  return h('main', { class: 'auth' },
+    h('h1', { class: 'sr' }, 'Twimali Enterprise'),
+    h('img', { class: 'logo', src: IMG_WORD, alt: '', width: '240', height: '55' }),
+    h('p', { class: 'sub', 'aria-hidden': 'true' }, 'ENTERPRISE'),
+    h('div', { class: 'card' }, inner), below || null);
+}
+function forgotView(){
+  const email = h('input', { id: 'em', type: 'email', autocomplete: 'email', placeholder: 'marcus@example.com' });
+  email.value = S.email;
+  const form = h('form', { novalidate: true, onsubmit: async ev => {
+      ev.preventDefault(); S.email = email.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(S.email)) { say('Type your email address first.', 'err'); render(); return; }
+      const btn = ev.target.querySelector('button.primary'); btn.disabled = true;
+      try {
+        const r = await sb.auth.resetPasswordForEmail(S.email, { redirectTo: RESET_URL });
+        if (r && r.error) throw r.error;
+        say('If that email has an account, a link is on its way. Check your inbox and your spam folder.');
+      } catch (e) {
+        const m = (e && e.message) || '';
+        say(/rate limit|security purposes|too many/i.test(m) ? 'Too many tries just now. Please wait a few minutes, then try again.' : 'The link could not be sent just now. Please try again in a few minutes.', 'err');
+      }
+      render();
+    } },
+    h('h2', {}, 'Reset your password'),
+    h('p', { class: 'note', style: 'margin:0' }, 'Type your email. We will send a link that lets you choose a new password.'),
+    h('label', { for: 'em' }, 'Email'), email,
+    msgBox(),
+    h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, 'Send reset link'),
+    h('p', { style: 'text-align:center;margin:10px 0 0' },
+      h('button', { class: 'link', type: 'button', onclick: () => { S.mode = 'in'; say(null); render(); } }, 'Back to sign in')));
+  return authShell(form);
+}
+function recoverView(){
+  const np = h('input', { id: 'np', type: 'password', autocomplete: 'new-password', placeholder: 'At least 8 characters' });
+  const np2 = h('input', { id: 'np2', type: 'password', autocomplete: 'new-password' });
+  const form = h('form', { novalidate: true, onsubmit: async ev => {
+      ev.preventDefault();
+      if (np.value.length < 8) { say('Use at least 8 characters.', 'err'); render(); return; }
+      if (np.value !== np2.value) { say('The two passwords do not match.', 'err'); render(); return; }
+      const r = await run(() => sb.auth.updateUser({ password: np.value }));
+      if (r) {
+        S.recovering = false; S.mode = 'in';
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        S.notice = 'Password changed. You are signed in.'; render();
+        setTimeout(() => { S.notice = null; const n = document.getElementById('notice'); if (n) n.remove(); }, 7000);
+      }
+    } },
+    h('h2', {}, 'Choose a new password'),
+    h('label', { for: 'np' }, 'New password'), np,
+    h('label', { for: 'np2' }, 'New password again'), np2,
+    msgBox(),
+    h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, 'Save new password'),
+    h('p', { style: 'text-align:center;margin:10px 0 0' },
+      h('button', { class: 'link', type: 'button', onclick: () => { S.recovering = false; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} sb.auth.signOut(); } }, 'Cancel')));
+  return authShell(form);
+}
 function authView(){
+  if (S.recovering && S.session) return recoverView();
+  if (S.mode === 'forgot') return forgotView();
   const up = S.mode === 'up';
   const name = h('input', { id: 'nm', type: 'text', autocomplete: 'name', placeholder: 'Marcus' });
   const email = h('input', { id: 'em', type: 'email', autocomplete: 'email', required: true, placeholder: 'marcus@example.com' });
@@ -329,7 +498,9 @@ function authView(){
     h('label', { for: 'em' }, 'Email'), email,
     h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
     msgBox(),
-    h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, up ? 'Create account' : 'Sign in'));
+    h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, up ? 'Create account' : 'Sign in'),
+    up ? null : h('p', { style: 'text-align:center;margin:10px 0 0' },
+      h('button', { class: 'link', type: 'button', onclick: () => { S.email = email.value.trim(); S.mode = 'forgot'; say(null); render(); } }, 'Forgot password?')));
   return h('main', { class: 'auth' },
     h('h1', { class: 'sr' }, 'Twimali Enterprise'),
     h('img', { class: 'logo', src: IMG_WORD, alt: '', width: '240', height: '55' }),
@@ -353,7 +524,7 @@ function companyForm(){
     h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
 }
 
-function pickCompany(id){ S.sel = id; S.tab = null; S.form = null; S.open = null; S.voiding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
+function pickCompany(id){ S.sel = id; S.tab = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
 
 function listPane(){
   const items = S.companies.map(c => h('button', { class: 'co', type: 'button', 'aria-current': String(c.id === S.sel), onclick: () => pickCompany(c.id) },
@@ -432,7 +603,7 @@ function moneyHead(c){
       h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
 }
 
-function gotoMonth(m){ S.month = m; S.open = null; S.voiding = null; S.ek = null; fetchEntries(); }
+function gotoMonth(m){ S.month = m; S.open = null; S.voiding = null; S.adding = null; S.ek = null; fetchEntries(); }
 
 function entryRow(c, e){
   const v = !!e.voided_at;
@@ -440,7 +611,9 @@ function entryRow(c, e){
   const acts = [];
   if (e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'receipt')), onclick: () => toggleOpen(e, 'receipt') }, 'Receipt'));
   if (e.source_text) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'msg')), onclick: () => toggleOpen(e, 'msg') }, 'Message'));
-  if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; paintLists(); } }, 'Void'));
+  if (!v && canWrite(c) && !e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.adding && S.adding.id === e.id)), onclick: () => { S.adding = S.adding && S.adding.id === e.id ? null : { id: e.id, file: null }; S.voiding = null; paintLists(); } }, 'Add receipt'));
+  if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; S.adding = null; paintLists(); } }, 'Void'));
+  const adder = e.receipt_added_at ? ((S.members[c.id] || []).find(m => m.user_id === e.receipt_added_by) || {}).display_name : null;
   let voidForm = null;
   if (S.voiding === e.id) {
     const why = h('input', { type: 'text', maxlength: '200', placeholder: 'Why is this being voided?', 'aria-label': 'Reason for voiding' });
@@ -460,10 +633,33 @@ function entryRow(c, e){
         (!v && S.amap[e.id]) ? h('div', { class: 'ent-sub' }, 'Asante ' + fmt(S.amap[e.id], c.currency)) : null),
       h('div', { class: 'amt' }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount))),
     v ? h('div', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null,
+    e.receipt_added_at ? h('div', { class: 'ent-sub' }, 'Receipt added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member')) : null,
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
-    op && op.kind === 'receipt' ? h('img', { class: 'rcpt', src: op.url, alt: 'Receipt photo for ' + (e.note || e.category) }) : null,
+    S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
+    op && op.kind === 'receipt' ? (op.pdf
+      ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
+      : h('img', { class: 'rcpt', src: op.url, alt: 'Receipt for ' + (e.note || e.category) })) : null,
     op && op.kind === 'msg' ? h('pre', { class: 'src' }, e.source_text) : null);
+}
+
+function addReceiptForm(c, e){
+  const A = S.adding;
+  const fm = h('div', { class: 'msg err', role: 'alert', hidden: true });
+  const save = h('button', { class: 'primary', type: 'button', onclick: async () => {
+    if (S.saving) return;
+    if (!A.file) { fm.textContent = 'Choose a photo, a screenshot or a PDF first.'; fm.hidden = false; return; }
+    S.saving = true; save.textContent = 'Saving…'; fm.hidden = true;
+    try {
+      const path = await uploadReceipt(c.id, A.file);
+      const r = await sb.rpc('attach_receipt', { p_entry: e.id, p_path: path });
+      if (r.error) throw r.error;
+      S.adding = null; S.open = null; flash('Receipt added.'); await fetchEntries(true);
+    } catch (x) { fm.textContent = friendly(x); fm.hidden = false; }
+    finally { S.saving = false; save.textContent = 'Save receipt'; }
+  } }, 'Save receipt');
+  return h('div', { class: 'addrow' }, receiptPicker(A, 'ar'), fm,
+    h('div', { class: 'go' }, save, h('button', { class: 'quiet', type: 'button', onclick: () => { S.adding = null; paintLists(); } }, 'Cancel')));
 }
 
 function moneyList(c){
@@ -478,7 +674,7 @@ async function toggleOpen(e, kind){
   if (kind === 'receipt') {
     const r = await sb.storage.from('receipts').createSignedUrl(e.receipt_path, 300);
     if (r.error) { flash(friendly(r.error), 'err'); return; }
-    S.open = { id: e.id, kind, url: r.data.signedUrl };
+    S.open = { id: e.id, kind, url: r.data.signedUrl, pdf: /\.pdf$/i.test(e.receipt_path) };
   } else S.open = { id: e.id, kind };
   paintLists();
 }
@@ -527,8 +723,8 @@ function entryForm(c, dir0, pre, paste){
   if (pre.amount != null) amt.value = String(pre.amount);
   const cat = h('select', { id: 'ec', required: true });
   const note = h('input', { id: 'en', type: 'text', maxlength: '300', placeholder: 'What was it for?' }); note.value = pre.note || '';
-  const file = h('input', { id: 'er', type: 'file', accept: 'image/*' });
-  const recWrap = h('div', {}, h('label', { for: 'er' }, 'Receipt photo (optional)'), file);
+  const holder = { file: null };
+  const recWrap = receiptPicker(holder, 'er');
   const feeChk = h('input', { id: 'ef', type: 'checkbox', checked: true });
   const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -555,7 +751,7 @@ function entryForm(c, dir0, pre, paste){
     cat.replaceChildren(h('option', { value: '' }, dir === 'in' ? 'Choose a type' : 'Choose a category'),
       ...(dir === 'in' ? IN_TYPES : c.categories).map(x => h('option', { value: x }, x)));
   }
-  function sync(){ recWrap.hidden = dir !== 'out'; feeWrap.hidden = !(dir === 'out' && pre.fee > 0); asWrap.hidden = !(st && dir === 'in'); asCalc(); }
+  function sync(){ feeWrap.hidden = !(dir === 'out' && pre.fee > 0); asWrap.hidden = !(st && dir === 'in'); asCalc(); }
   fill(); sync();
   const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, dir === 'in' ? 'Save money in' : 'Save');
 
@@ -584,12 +780,7 @@ function entryForm(c, dir0, pre, paste){
       try {
         if (pre.reference) { const d = await findRef(c.id, pre.reference); if (d) throw new Error('That reference is already saved (' + dayLabel(d.entry_date) + ', ' + fmt(d.amount, c.currency) + ').'); }
         let path = null;
-        if (dir === 'out' && file.files && file.files[0]) {
-          const blob = await squash(file.files[0]);
-          path = c.id + '/' + uid() + '.jpg';
-          const up = await sb.storage.from('receipts').upload(path, blob, { contentType: 'image/jpeg', upsert: false });
-          if (up.error) throw up.error;
-        }
+        if (holder.file) path = await uploadReceipt(c.id, holder.file);
         const args = { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
           p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path };
         if (asArg !== null) args.p_asante = asArg;
@@ -698,7 +889,7 @@ function detailPane(){
   if (!c) return h('section', { class: 'detail' }, h('p', { class: 'note' }, 'Choose a company.'));
   const tab = curTab(c);
   const tabBtn = (id, label) => h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(tab === id),
-    onclick: () => { if (tab === id) return; S.tab = id; S.form = null; S.open = null; S.voiding = null; say(null); render(); } }, label);
+    onclick: () => { if (tab === id) return; S.tab = id; S.form = null; S.open = null; S.voiding = null; S.adding = null; say(null); render(); } }, label);
   return h('section', { class: 'detail', 'aria-label': c.name },
     h('button', { class: 'link back', type: 'button', onclick: () => { S.sel = null; S.form = null; say(null); render(); } }, '‹ All companies'),
     h('h2', {}, c.name),
@@ -717,13 +908,17 @@ function homeView(){
       h('div', { class: 'brand' },
         h('img', { src: IMG_GIRAFFE, alt: '', width: '34', height: '34' }),
         h('div', { style: 'min-width:0' }, h('h1', {}, 'Twimali Enterprise'), h('div', { class: 'who' }, who))),
-      h('button', { class: 'quiet', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out'))),
+      h('div', { class: 'hctl' },
+        h('div', { class: 'dots', role: 'group', 'aria-label': 'Box colour' }, BOXES.map(k =>
+          h('button', { type: 'button', class: 'dot ' + k, 'data-box': k, 'aria-label': 'Box colour: ' + k, 'aria-pressed': String(S.box === k), onclick: () => setBox(k) }, h('i')))),
+        h('button', { class: 'quiet', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out')))),
+    S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
     h('main', { class: 'wrap layout' + (S.sel ? ' has-sel' : '') }, listPane(), detailPane()));
 }
 
 function render(){
-  app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : S.session ? homeView() : authView());
-  if (S.session && S.ready) queueMicrotask(() => fetchEntries());
+  app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
+  if (S.session && S.ready && !S.recovering) queueMicrotask(() => fetchEntries());
 }
 let wasWide = wide();
 window.addEventListener('resize', () => {
@@ -735,9 +930,14 @@ window.addEventListener('resize', () => {
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
+  if (event === 'PASSWORD_RECOVERY') S.recovering = true;
+  if (S.recovering && !session) S.recovering = false;
+  if (event === 'PASSWORD_RECOVERY') { say(null); queueMicrotask(render); }
   if (session) {
+    const b = session.user && session.user.user_metadata && session.user.user_metadata.box;
+    if (BOXES.includes(b) && b !== S.box) { applyBox(b); document.querySelectorAll('.dot').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.box === b))); }
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
+  } else { S.userId = null; S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
