@@ -202,7 +202,36 @@ a.pdflink{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;
 .rp-title{font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:600}
 .rp .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rp .hint{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.5}
-.rp .thumb{display:flex;gap:12px;align-items:center;margin-top:14px;padding:10px;background:transparent}
+.rp .thumb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;padding:10px;background:transparent}
+.rp .thumb .nm{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+.rp .thumb .acts{flex:1 0 100%;display:flex;gap:18px;align-items:center;margin:0}
+.rdr .sug{margin-top:12px;padding:14px 16px;border-radius:var(--r);background:var(--tint);box-shadow:0 0 0 1px var(--tint-line)}
+.rdr .rr{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--tint-line);font-size:16px}
+.rdr .rr span{color:var(--muted)}
+.rdr .rr b{text-align:right;overflow-wrap:anywhere}
+.rdr .rr b.dim{font-weight:400;color:var(--muted)}
+.rdr .sugbtn{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+.viewable .acts{margin-top:8px}
+img.rcpt.zoomable{cursor:zoom-in}
+body.vw-open{overflow:hidden}
+.vw{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#000;color:#eee}
+.vw-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #333}
+.vw-top b{display:block;font-weight:600}
+.vw-top small{display:block;opacity:.7;overflow-wrap:anywhere}
+.vw-stage{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.vw-stage.zoomed{cursor:move}
+.vw-img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.vw-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px 16px;border-top:1px solid #333}
+.vw-btn{min-height:48px;padding:0 18px;border:1px solid #777;border-radius:10px;background:none;color:#fff;font-size:16px;font-family:inherit}
+.vw-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vw-sq{min-width:56px;padding:0;font-size:24px}
+.vw-pct{min-width:48px;text-align:center;font-size:14px;opacity:.8}
+.vw-hint{flex:1 0 100%;text-align:center;font-size:13px;opacity:.65}
+@media (min-width:700px){.vw-hint{flex:0 1 auto;margin-left:10px}}
+.tag.wait{border-color:#d9b24c;color:#e8c766}
+.menu .mrow,.menu .grp{border-bottom:1px solid var(--line)}
+.menu .grp{border-radius:0}
+.menu .mrow:has(+ .mdiv),.menu .mrow:last-child,.menu .grp:has(+ .mdiv){border-bottom:0}
 .rp .th{flex:none;width:46px;height:58px;border-radius:6px;object-fit:cover;background:var(--tint);border:1px solid var(--tint-line);display:grid;place-items:center;font-size:11px;font-weight:600}
 .rp .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
 .rp .nm small{display:block;color:var(--muted)}
@@ -503,6 +532,7 @@ function friendly(err){
   if (/(could not find the (function|table)|relation).*(save_draft|confirm_draft|delete_draft|drafts)/i.test(m) || /permission denied.*drafts/i.test(m)) return 'Quick entry needs one more setup step. Run setup-round6.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_entry_file|add_tax_rule|add_tax_payment|mark_exempt|entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m) || /permission denied.*(entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m)) return 'Extra information and Tax need one more setup step. Run setup-round7.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation|column).*(set_company_look|logo_display|logo_plate)/i.test(m)) return 'Logo and colour need one more setup step. Run setup-round8.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(invite_member|company_invites|cancel_invite|claim_invites)/i.test(m)) return 'Adding people before they sign up needs one more setup step. Run setup-round10.sql in Supabase (SQL Editor), then reload this page.';
   if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_investment|add_loan|attach_agreement|loans|investments|loan_repayments)/i.test(m)) return 'Investments and loans need one more setup step. Run setup-round5.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
@@ -630,19 +660,243 @@ async function uploadReceipt(cid, file, folder){
   if (up.error) throw up.error;
   return path;
 }
-/* holder.file keeps the chosen file, so a repaint does not lose it */
-function receiptPicker(holder, id, title){
+/* ---------- reading a receipt photo: it suggests, you confirm ---------- */
+const RC_MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function rcNum(s){const n=parseFloat(String(s).replace(/,/g,''));return isFinite(n)?n:NaN;}
+function rcTitle(s){s=String(s||'').trim();return s&&s===s.toUpperCase()?s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()):s;}
+function rcWhen(text,now){
+  now=now||new Date();
+  let y,m,d,found=false,r;
+  if((r=text.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))){y=+r[1];m=+r[2]-1;d=+r[3];found=true;}
+  else if((r=text.match(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})\b/))){d=+r[1];m=+r[2]-1;y=+r[3];found=true;}
+  else {for(const q of text.matchAll(/\b(\d{1,2})[-\s]([A-Za-z]{3})[a-z]*[-\s,]+(\d{2,4})\b/g)){if(RC_MONTHS[q[2].toLowerCase()]!==undefined){d=+q[1];m=RC_MONTHS[q[2].toLowerCase()];y=+q[3];found=true;break;}}}
+  if(found&&y<100)y+=2000;
+  if(found&&(m<0||m>11||d<1||d>31||y<2000||y>2100))found=false;
+  if(found){const t=new Date(y,m,d);if(t.getMonth()!==m||t.getDate()!==d)found=false;}
+  return {iso:found?(y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')):null};
+}
+const RC_SHOPS=['Naivas','Carrefour','Quickmart','Chandarana','Tuskys','Cleanshelf','Magunas','Eastmatt','Uchumi','Mulleys','Khetia','Jaza','Muthokinju','Java House','Artcaffe','KFC','Chicken Inn','Pizza Inn','Galitos','Goodlife','Shell','Rubis','TotalEnergies','Text Book Centre','Bata','Glovo','Bolt','Uber'];
+function rcParse(raw){
+  const lines=String(raw||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const out={amount:null,place:'',iso:null,guess:false,promo:0,paid:0,big:0};
+  const money=/(?<![\d.,])(?:\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{1,2})(?![\d.])(?!\s*(?:kg|g|gm|l|ltr|ml|pcs|pc)\b)/gi;
+  const clean=s=>s.replace(/\b\d{4}[.\/-]\d{1,2}[.\/-]\d{1,2}\b/g,' ').replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}\b/g,' ').replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g,' ').replace(/\b\d+(?:\.\d+)?\s*[xX×]\s*(?=\d)/g,' ');
+  const amtsOf=s=>(clean(s).match(money)||[]).map(rcNum).filter(v=>v>0);
+  const isTotal=/(?:^|[^a-z])(?:grand\s*)?total|amount\s*due|balance\s*due|net\s*(?:total|payable)|to\s*pay|amt\s*due/i;
+  const notTotal=/sub\s*-?\s*total|vat|tax|saving|discount|change|items?\b|qty|tender|cash\s*(?:given|paid)/i;
+  for(let k=0;k<lines.length;k++){const l=lines[k];
+    if(isTotal.test(l)&&!notTotal.test(l)){const a=amtsOf(l);if(a.length){out.amount=a[a.length-1];break;}
+      const i=l.match(/(?:total|due|pay)\D{0,6}(\d{2,}(?:,\d{3})*)\s*$/i);if(i){out.amount=rcNum(i[1]);break;}
+      const nx=lines[k+1]||'';if(nx&&!notTotal.test(nx)){const b=amtsOf(nx);if(b.length){out.amount=b[0];break;}}}
+  }
+  if(out.amount===null){let best=0;for(const l of lines){if(notTotal.test(l)||/price\s*k/i.test(l))continue;const m=l.match(/\bk(?:e|s)?sh?s?\b\.?\s*:?\s*([\d,]+(?:\.\d{1,2})?)/i);if(m){const v=rcNum(m[1]);if(v>best)best=v;}}if(best>0)out.amount=best;}
+  if(out.amount===null){
+    let best=0;
+    for(const l of lines){if(/change|tender|cash|given|paid|vat|tax|promo|voucher/i.test(l))continue;for(const a of amtsOf(l))if(a>best)best=a;}
+    if(best>0){out.amount=best;out.guess=true;}
+  }
+  {let bg=0;for(const l of lines){if(/change|tender|cash|given|paid|vat|tax|promo|voucher|payment|wallet/i.test(l))continue;for(const a of amtsOf(l))if(a>bg)bg=a;}out.big=bg;}
+  if(out.amount>0&&!out.guess){let pr=0;for(const l of lines){if(/promo|voucher|coupon|redeem|loyalty|points|gift\s*card|bonga/i.test(l)){const a=amtsOf(l);if(a.length)pr+=a[a.length-1];}}
+    pr=Math.round(pr*100)/100;if(pr>0&&pr<out.amount){out.promo=pr;out.paid=Math.round((out.amount-pr)*100)/100;}}
+  const all=lines.join(' ');
+  let known='';for(const n of RC_SHOPS){if(new RegExp('\\b'+n.replace(/ /g,'\\s*')+'\\b','i').test(all)){known=n;break;}}
+  {
+    const skip=/receipt|invoice|tel\b|phone|pin\b|vat\b|date|www\.|\.com|till|cashier|server|customer|care|order|delivery|box\b|\b(road|rd|street|avenue|ave|lane|drive|plaza|floor|building|total|item|items|price|qty|amount|thank|welcome|kes|ksh|payment|wallet|served)\b|^\W*\d/i;
+    const biz=/\b(ltd|limited|supermarket|butchery|hotel|restaurant|pharmacy|chemist|stores?|shop|cafe|caf\u00e9|bakery|hardware|enterprises?|kitchen|grill|mart)\b/i;
+    const good=l=>{const t=l.replace(/[^A-Za-z0-9&'.\- ]/g,' ').split(/\s+/).filter(Boolean);if(!t.length)return false;const g=t.filter(w=>/^[A-Z][A-Za-z'&.\-]+$/.test(w)||/^(&|and|of|the)$/i.test(w));return g.length>=2&&g.length/t.length>=0.6;};
+    const cand=lines.slice(0,10).filter(l=>!skip.test(l)&&good(l));
+    const pick=cand.find(l=>biz.test(l))||cand[0];
+    const trimT=l=>{const t=l.replace(/[^A-Za-z0-9&'.\- ]/g,' ').split(/\s+/).filter(Boolean),ok=w=>/^[A-Z][A-Za-z'&.\-]+$/.test(w);while(t.length&&!ok(t[0]))t.shift();while(t.length&&!ok(t[t.length-1]))t.pop();return t.join(' ');};
+    const gp=pick?rcTitle(trimT(pick)).slice(0,60):'';
+    out.place=known&&!(gp&&new RegExp('\\b'+known.replace(/ /g,'\\s*')+'\\b','i').test(gp))?known:gp;
+  }
+  out.iso=rcWhen(all).iso;
+  return out;
+}
+function rcLoadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+}
+async function rcPrep(file){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}catch(e){bmp=await createImageBitmap(file);}
+  const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const w=Math.round(bmp.width*sc),hh=Math.round(bmp.height*sc);
+  const c=document.createElement('canvas');c.width=w;c.height=hh;c.getContext('2d').drawImage(bmp,0,0,w,hh);
+  const g=document.createElement('canvas');g.width=w;g.height=hh;const gx=g.getContext('2d',{willReadFrequently:true});gx.drawImage(c,0,0);
+  try{const id=gx.getImageData(0,0,w,hh),p=id.data,n=w*hh,L=new Uint8Array(n),hist=new Uint32Array(256);let cnt=0;
+    for(let i=0,j=0;j<n;i+=4,j++){const r=p[i],g2=p[i+1],b=p[i+2],mx=Math.max(r,g2,b),mn=Math.min(r,g2,b);
+      if(mx-mn>58){L[j]=255;}else{const y=(r*77+g2*150+b*29)>>8;L[j]=y;hist[y]++;cnt++;}}
+    let lo=0,hi=255,acc=0;for(let v=0;v<256;v++){acc+=hist[v];if(acc>cnt*0.02){lo=v;break;}}acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>cnt*0.10){hi=v;break;}}
+    const sp=Math.max(30,hi-lo);
+    for(let i=0,j=0;j<n;i+=4,j++){let y=L[j];y=y===255&&p[i]!==p[i+1]?255:Math.max(0,Math.min(255,Math.round((y-lo)*255/sp)));p[i]=p[i+1]=p[i+2]=y;}
+    gx.putImageData(id,0,0);}catch(e){gx.filter='grayscale(1) contrast(1.35)';gx.drawImage(c,0,0);}
+  return g;
+}
+/* step(text, pct) reports progress. Resolves to { p } (the parsed receipt) or { fail } (a code). */
+async function rcRead(file, step){
+  step('Preparing photo…');
+  let cv;try{cv=await rcPrep(file);}catch(e){return {fail:'open'};}
+  let text='';
+  let first=true;try{first=!localStorage.getItem('te.ocr.v1');}catch(e){}
+  try{
+    step(first?'Getting the reader ready (first time only)…':'Loading the reader…');await rcLoadTess();
+    step('Reading receipt… 0%',0);
+    const r=await Tesseract.recognize(cv,'eng',{logger:m=>{if(m.status==='recognizing text')step('Reading receipt… '+Math.round(m.progress*100)+'%',m.progress);}});
+    text=(r.data&&r.data.text)||'';try{localStorage.setItem('te.ocr.v1','1');}catch(e){}
+    const p0=rcParse(text);
+    if(p0.amount===null||p0.guess||(p0.big>0&&p0.amount<p0.big-0.004)){
+      const TL=/(?:^|[^a-z])(?:grand\s*)?total|amount\s*due|to\s*pay/i,NT=/sub\s*-?\s*total|vat|tax|saving|discount|items?\b|qty/i;
+      const ln=((r.data&&r.data.lines)||[]).find(l=>TL.test(l.text)&&!NT.test(l.text));
+      if(ln&&ln.bbox){step('Reading the total again…');
+        const c=cv,y0=Math.max(0,ln.bbox.y0-8),y1=Math.min(c.height,ln.bbox.y1+8),cw=c.width,ch=Math.max(1,y1-y0);
+        const k=document.createElement('canvas');k.width=cw*2;k.height=ch*2;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,k.width,k.height);x.drawImage(c,0,y0,cw,ch,0,0,cw*2,ch*2);
+        try{const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_pageseg_mode:'7'});const r2=await w.recognize(k);await w.terminate();
+          const p2=rcParse(r2.data.text||'');if(p2.amount>0&&!p2.guess&&(!(p0.big>0)||p2.amount>=p0.big-0.004))text=text.replace(ln.text,r2.data.text||'');}catch(e){}}
+    }
+  }catch(err){return {fail:'net'};}
+  return {p:rcParse(text)};
+}
+
+/* ---------- full-screen viewer for a receipt picture ---------- */
+let VW = null;
+function closeViewer(){
+  if (!VW) return;
+  const v = VW; VW = null;
+  document.removeEventListener('keydown', v.onKey, true);
+  v.root.remove(); document.body.classList.remove('vw-open');
+  if (v.back && v.back.isConnected) v.back.focus();
+}
+function openViewer(o){
+  closeViewer();
+  let k = 1, tx = 0, ty = 0;
+  const img = h('img', { class: 'vw-img', src: o.url, alt: o.alt || 'Receipt', draggable: 'false' });
+  const stage = h('div', { class: 'vw-stage' }, img);
+  const apply = () => {
+    if (k <= 1.001) { k = 1; tx = ty = 0; }
+    else { const r = stage.getBoundingClientRect(), mx = Math.max(0, (img.clientWidth * k - r.width) / 2 + 40), my = Math.max(0, (img.clientHeight * k - r.height) / 2 + 40); tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); }
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
+    stage.classList.toggle('zoomed', k > 1.001);
+    out.textContent = Math.round(k * 100) + '%';
+  };
+  const setK = n => { k = Math.max(1, Math.min(6, n)); apply(); };
+  const out = h('span', { class: 'vw-pct', 'aria-live': 'polite' }, '100%');
+  const pts = new Map(); let d0 = 0, k0 = 1, moved = false, lastTap = 0;
+  stage.addEventListener('pointerdown', ev => {
+    try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); moved = false;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y) || 1; k0 = k; }
+  });
+  stage.addEventListener('pointermove', ev => {
+    const p = pts.get(ev.pointerId); if (!p) return;
+    const dx = ev.clientX - p.x, dy = ev.clientY - p.y; p.x = ev.clientX; p.y = ev.clientY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; setK(k0 * (Math.hypot(a.x - b.x, a.y - b.y) / d0)); }
+    else if (pts.size === 1 && k > 1) { tx += dx; ty += dy; apply(); }
+  });
+  const up = ev => {
+    const had = pts.has(ev.pointerId); pts.delete(ev.pointerId);
+    if (had && ev.type === 'pointerup' && pts.size === 0 && !moved) { const now = Date.now(); if (now - lastTap < 320) { setK(k > 1 ? 1 : 2.5); lastTap = 0; } else lastTap = now; }
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('dblclick', ev => { ev.preventDefault(); });
+  stage.addEventListener('wheel', ev => { ev.preventDefault(); setK(k * (ev.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+  const close = h('button', { class: 'vw-btn', type: 'button', onclick: closeViewer }, 'Close');
+  const mk = (t, label, fn) => h('button', { class: 'vw-btn vw-sq', type: 'button', 'aria-label': label, onclick: fn }, t);
+  const root = h('div', { class: 'vw', role: 'dialog', 'aria-modal': 'true', 'aria-label': (o.title || 'Receipt') + ' in full' },
+    h('div', { class: 'vw-top' }, h('div', {}, h('b', {}, o.title || 'Receipt'), o.sub ? h('small', {}, o.sub) : null), close),
+    stage,
+    h('div', { class: 'vw-bar' }, mk('−', 'Zoom out', () => setK(k / 1.4)), mk('+', 'Zoom in', () => setK(k * 1.4)), h('button', { class: 'vw-btn', type: 'button', onclick: () => setK(1) }, 'Fit'), out,
+      h('span', { class: 'vw-hint' }, 'Pinch, double-tap or scroll to zoom. Drag to move.')));
+  const onKey = ev => {
+    if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); closeViewer(); }
+    else if (ev.key === '+' || ev.key === '=') setK(k * 1.4);
+    else if (ev.key === '-' || ev.key === '_') setK(k / 1.4);
+    else if (ev.key === '0') setK(1);
+    else if (ev.key === 'Tab') { const f = [...root.querySelectorAll('button')]; const i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+  };
+  VW = { root, onKey, back: document.activeElement };
+  document.addEventListener('keydown', onKey, true);
+  document.body.classList.add('vw-open'); document.body.append(root); close.focus();
+  img.addEventListener('load', apply);
+}
+function viewFile(f){
+  if (isPdf(f)) { window.open(URL.createObjectURL(f), '_blank', 'noopener'); return; }
+  openViewer({ url: URL.createObjectURL(f), title: 'Receipt', sub: f.name || '', alt: 'Receipt you are attaching' });
+}
+function viewable(url, alt, title, sub){
+  return h('div', { class: 'viewable' },
+    h('img', { class: 'rcpt zoomable', src: url, alt, onclick: () => openViewer({ url, title, sub, alt }) }),
+    h('div', { class: 'acts' }, h('button', { class: 'link', type: 'button', onclick: () => openViewer({ url, title, sub, alt }) }, 'View full screen')));
+}
+
+/* holder.file keeps the chosen file, so a repaint does not lose it.
+   reader (optional) = { cur, fill({amount, place, iso}) }: shows "Read the receipt" for photos. */
+function receiptPicker(holder, id, title, reader){
   const note = h('div', { class: 'msg err', role: 'alert', hidden: true });
   const thumb = h('div', {});
+  const rd = h('div', { class: 'rdr' });
+  let tok = 0;
   const cam = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true, 'aria-label': 'Take a photo of the receipt' });
   const pick = h('input', { id: id, type: 'file', accept: 'image/*,application/pdf', hidden: true, 'aria-label': 'Choose a receipt file' });
+  const dateOk = iso => iso && iso >= '2000-01-01' && iso <= localDay(Date.now() + 86400000 * 2);
+  const niceDate = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[m - 1] + ' ' + y; };
+  const rrow = (a, b, dim) => h('div', { class: 'rr' }, h('span', {}, a), h('b', { class: dim ? 'dim' : '' }, b));
+  function idle(msg){
+    const kids = [];
+    if (msg) kids.push(h('div', { class: 'msg err', role: 'alert', style: 'margin:12px 0 0' }, msg));
+    kids.push(h('div', { style: 'margin-top:12px' }, h('button', { type: 'button', class: 'quiet', onclick: go }, msg ? 'Try again' : 'Read the receipt')));
+    if (!msg) kids.push(h('p', { class: 'hint' }, 'It suggests the total, shop and date. You check them before saving.'));
+    rd.replaceChildren(...kids);
+  }
+  function busy(text, pct){
+    rd.replaceChildren(h('p', { class: 'note', style: 'margin:12px 0 0', 'aria-live': 'polite' }, text),
+      h('div', { class: 'prog', style: 'margin-top:8px' }, h('i', { style: 'width:' + Math.round((pct == null ? 0.02 : pct) * 100) + '%' })));
+  }
+  function result(p){
+    const cur = reader.cur;
+    let warn = null;
+    if (p.amount === null) warn = 'No total found on the photo. Type the amount.';
+    else if (p.guess) warn = 'Could not spot the word Total, so the biggest amount was used (' + fmt(p.amount, cur) + '). Check it.';
+    else if (p.big > 0 && p.amount < p.big - 0.004) warn = 'The total read (' + fmt(p.amount, cur) + ') is smaller than a price on the receipt (' + fmt(p.big, cur) + '). Check it, or crop the photo and read it again.';
+    const iso = dateOk(p.iso) ? p.iso : null;
+    const any = p.amount !== null || p.place || iso;
+    const use = amount => {
+      reader.fill({ amount, place: p.place, iso });
+      rd.replaceChildren(h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Filled in. Check the amount, date and note, then save.'),
+        h('div', { style: 'margin-top:8px' }, h('button', { type: 'button', class: 'link', onclick: go }, 'Read again')));
+    };
+    rd.replaceChildren(h('div', { class: 'sug' },
+      warn ? h('div', { class: 'msg err', role: 'alert', style: 'margin:0 0 6px' }, warn) : h('p', { class: 'note', style: 'margin:0 0 4px' }, 'Read from the photo. Check it against the receipt.'),
+      rrow('Total', p.amount === null ? 'not found. Type it' : fmt(p.amount, cur), p.amount === null),
+      rrow('Shop', p.place || 'not clear. Type it', !p.place),
+      rrow('Date', iso ? niceDate(iso) : 'not found. Today is used', !iso),
+      p.promo > 0 ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'The receipt shows ' + fmt(p.promo, cur) + ' paid with a promo or voucher, so ' + fmt(p.paid, cur) + ' left your pocket. Use that instead?') : null,
+      h('div', { class: 'sugbtn' },
+        any ? h('button', { type: 'button', class: 'primary', onclick: () => use(p.amount) }, 'Use these') : null,
+        p.promo > 0 ? h('button', { type: 'button', class: 'quiet', onclick: () => use(p.paid) }, 'Use ' + fmtNum(p.paid)) : null,
+        h('button', { type: 'button', class: 'link', onclick: () => idle() }, any ? 'Ignore' : 'Close'))));
+  }
+  async function go(){
+    const f = holder.file; if (!f) return;
+    const mine = ++tok;
+    busy('Preparing photo…');
+    const r = await rcRead(f, (t, pct) => { if (mine === tok) busy(t, pct); });
+    if (mine !== tok) return;
+    if (r.fail === 'open') idle('Could not open that photo. Fill in the details yourself.');
+    else if (r.fail) idle('Could not read the text, which needs an internet connection the first time. Fill in the details yourself.');
+    else result(r.p);
+  }
   function paint(){
-    const f = holder.file;
-    if (!f) { thumb.replaceChildren(); return; }
+    const f = holder.file; tok++;
+    if (!f) { thumb.replaceChildren(); rd.replaceChildren(); return; }
     const pic = isPdf(f) ? h('div', { class: 'th', 'aria-hidden': 'true' }, 'PDF') : h('img', { class: 'th', alt: '', src: URL.createObjectURL(f) });
     thumb.replaceChildren(h('div', { class: 'thumb' }, pic,
       h('div', { class: 'nm' }, f.name || 'File', h('small', {}, sizeText(f.size) + ' · Ready to attach')),
-      h('button', { class: 'link', type: 'button', onclick: () => { holder.file = null; note.hidden = true; paint(); } }, 'Remove')));
+      h('div', { class: 'acts' },
+        h('button', { class: 'quiet', type: 'button', onclick: () => viewFile(f) }, isPdf(f) ? 'Open PDF' : 'View'),
+        h('button', { class: 'link', type: 'button', onclick: () => { holder.file = null; note.hidden = true; paint(); } }, 'Remove'))));
+    if (reader && !isPdf(f)) idle(); else rd.replaceChildren();
   }
   async function take(input){
     const f = input.files && input.files[0]; input.value = '';
@@ -665,7 +919,7 @@ function receiptPicker(holder, id, title){
       h('button', { type: 'button', onclick: () => cam.click() }, 'Take photo'),
       h('button', { type: 'button', onclick: () => pick.click() }, 'Choose file')),
     h('p', { class: 'hint' }, title ? 'A photo, a scan, a screenshot or a PDF.' : 'A photo, a screenshot or a PDF. A screenshot of an emailed receipt is fine.'),
-    cam, pick, thumb, note);
+    cam, pick, thumb, rd, note);
 }
 function localDay(ts){ const d = new Date(ts); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
 
@@ -682,6 +936,7 @@ async function fetchMine(){
 }
 async function load(){
   S.loading = true; render();
+  { const cl = await sb.rpc('claim_invites'); S.r10 = !cl.error; }
   let mine = await fetchMine();
   if (!mine.error && S.r4 && !(mine.data || []).some(r => r.companies && r.companies.is_practice) && S.pracTry !== S.userId) {
     S.pracTry = S.userId;
@@ -708,6 +963,11 @@ async function load(){
     .sort((a, b) => a.name.localeCompare(b.name));
   S.members = {};
   for (const m of all.data || []) (S.members[m.company_id] = S.members[m.company_id] || []).push(m);
+  S.invites = {};
+  if (S.r10 && S.companies.some(c => c.myRole === 'owner' && !c.is_practice)) {
+    const iv = await sb.from('company_invites').select('id,company_id,email,role,display_name,created_at').order('created_at');
+    if (iv.error) S.r10 = false; else for (const i of iv.data || []) (S.invites[i.company_id] = S.invites[i.company_id] || []).push(i);
+  }
   if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
   S.ek = null; S.il = null; S.trules = null; S.tax = null;
   await fetchDrafts();
@@ -1045,6 +1305,12 @@ function peoplePanel(c){
         await run(() => sb.rpc('remove_member', { p_company: c.id, p_user: p.user_id }), 'Person removed.'); await load();
       } }, 'Remove')));
   });
+  const waiting = owner && S.r10 ? ((S.invites && S.invites[c.id]) || []).map(i => h('li', {},
+    h('span', {}, (i.display_name || i.email.split('@')[0]) + '  ', h('small', { style: 'opacity:.75' }, i.email)),
+    h('span', { class: 'ctl' }, h('span', { class: 'tag wait' }, roleName(i.role) + ' · waiting for sign-up'),
+      h('button', { type: 'button', class: 'quiet', 'aria-label': 'Cancel the invite for ' + i.email, onclick: async () => {
+        const r = await run(() => sb.rpc('cancel_invite', { p_invite: i.id }), 'Invite cancelled.'); if (r) await load();
+      } }, 'Cancel')))) : [];
   let addForm = null;
   if (owner) {
     const em = h('input', { id: 'ae', type: 'email', required: true, placeholder: 'rhoda@example.com' });
@@ -1052,11 +1318,15 @@ function peoplePanel(c){
     const rl = h('select', { id: 'ar' }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === 'manager' }, r[1])));
     addForm = h('form', { class: 'card', onsubmit: async ev => {
         ev.preventDefault();
-        await run(() => sb.rpc('add_member', { p_company: c.id, p_email: em.value, p_role: rl.value, p_name: nm.value }), 'Person added.');
+        const email = em.value.trim().toLowerCase(), who = nm.value.trim();
+        if (S.r10) {
+          const r = await run(() => sb.rpc('invite_member', { p_company: c.id, p_email: email, p_role: rl.value, p_name: who }));
+          if (r) say(r.data && r.data.status === 'waiting' ? 'Added. ' + (who || email) + ' joins ' + c.name + ' as soon as they sign up with ' + email + '.' : 'Person added.');
+        } else await run(() => sb.rpc('add_member', { p_company: c.id, p_email: email, p_role: rl.value, p_name: who }), 'Person added.');
         await load();
       } },
       h('h3', { style: 'margin-top:0' }, 'Add a person'),
-      h('p', { class: 'note', style: 'margin-top:0' }, 'They need to create an account first, using the same email.'),
+      h('p', { class: 'note', style: 'margin-top:0' }, S.r10 ? 'They can sign up before or after you add them. When they sign up with this email, they join this company on their own.' : 'They need to create an account first, using the same email.'),
       h('label', { for: 'ae' }, 'Their email'), em,
       h('label', { for: 'an' }, 'Name shown (optional)'), nm,
       h('label', { for: 'ar' }, 'Role'), rl,
@@ -1064,7 +1334,7 @@ function peoplePanel(c){
   }
   return h('div', { role: 'tabpanel' },
     h('h3', {}, 'People'),
-    h('ul', { class: 'people' }, rows),
+    h('ul', { class: 'people' }, rows, waiting),
     owner ? addForm : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to this company.' : c.myRole === 'staff' ? 'You can see who is in this company. Staff claims arrive in a later step.' : 'Only owners can add or change people.'));
 }
 
@@ -1133,7 +1403,7 @@ function entryRow(c, e){
     op && op.kind === 'extra' ? extraViewer(e, xfs, op) : null,
     op && op.kind === 'receipt' ? (op.pdf
       ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
-      : h('img', { class: 'rcpt', src: op.url, alt: 'Receipt for ' + (e.note || e.category) })) : null,
+      : viewable(op.url, 'Receipt for ' + (e.note || e.category), 'Receipt', (e.note || e.category) + ' · ' + dayLabel(e.entry_date))) : null,
     op && op.kind === 'msg' ? h('pre', { class: 'src' }, e.source_text) : null);
 }
 
@@ -1194,7 +1464,7 @@ function extraViewer(e, xfs, op){
   return h('div', { class: 'xlist' }, xfs.map((f, i) => h('div', {},
     h('div', { class: 'xrow' }, h('button', { class: 'link', type: 'button', 'aria-expanded': String(op.idx === i), onclick: () => viewExtra(e, i, f) }, f.label || ('File ' + (i + 1))),
       h('small', { class: 'cap' }, dayLabel(localDay(f.added_at)))),
-    op.idx === i ? (op.pdf ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab') : h('img', { class: 'rcpt', src: op.url, alt: (f.label || 'Extra file') + ' for ' + (e.note || e.category) })) : null)));
+    op.idx === i ? (op.pdf ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab') : viewable(op.url, (f.label || 'Extra file') + ' for ' + (e.note || e.category), f.label || 'Extra file', (e.note || e.category) + ' · ' + dayLabel(e.entry_date))) : null)));
 }
 function addExtraForm(c, e){
   const A = S.addx;
@@ -1258,7 +1528,11 @@ function entryForm(c, dir0, pre, paste){
   const cat = h('select', { id: 'ec', class: 'sr', 'aria-hidden': 'true', tabindex: '-1' });
   const note = h('input', { id: 'en', type: 'text', maxlength: '300', placeholder: 'What was it for?' }); note.value = pre.note || '';
   const holder = { file: null };
-  const recWrap = receiptPicker(holder, 'er');
+  const recWrap = receiptPicker(holder, 'er', null, { cur: c.currency, fill: sug => {
+    if (sug.amount !== null && sug.amount !== undefined) amt.value = String(sug.amount);
+    if (sug.iso) date.value = sug.iso;
+    if (sug.place && !note.value.trim()) note.value = sug.place;
+  } });
   const holderX = { items: [], max: MAX_EXTRA };
   const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
   let exempt = false, taxId = pre.taxRule || null;
