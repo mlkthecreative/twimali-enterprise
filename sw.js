@@ -1,6 +1,6 @@
 /* Twimali Enterprise service worker: opens the app without signal.
    It only keeps the page shell. Your books are never stored here and always come live from the database. */
-const V = 'tw-ent-v1';
+const V = 'tw-ent-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 self.addEventListener('install', e => {
