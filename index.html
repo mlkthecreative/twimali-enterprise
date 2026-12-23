@@ -654,6 +654,38 @@ body.offline .bar{top:44px}
 .ent-panel .kv:first-child{margin-top:4px;border-top:0}
 .ent-panel .acts{margin:12px 0 0;gap:8px}
 .ent-panel .acts button.link{border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:40px;text-decoration:none;font-size:14px;color:var(--ink)}
+
+/* ===== round 19: pots and reinvestment ===== */
+.pots .psum{padding:18px 20px}
+.pots .psum small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.pots .psum .big{font-size:28px;font-weight:600;margin:2px 0 14px}
+.pots .pbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:0 0 10px;background:rgba(255,255,255,.06)}
+.pots .pbar i{display:block;height:100%}
+.pots .pexcl{margin-top:6px}
+.pots .plist{padding:4px 20px}
+.pot-row{padding:16px 0;border-top:1px solid var(--line)}
+.pot-row:first-child{border-top:0}
+.pot-row .ph{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.pot-row .ph b{font-weight:600}
+.pot-row .ps{color:var(--muted);font-size:13px;margin-top:4px}
+.pot-row .ps.over{color:#e0a05a}
+.pot-none .ph{color:var(--muted)}
+.pdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:0}
+.pwhere{padding:16px 20px}
+.pw-line{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14px}
+.pw-line span{color:var(--muted)}
+.pw-line b{font-weight:600;white-space:nowrap}
+.pe .pe-row{margin:14px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pe .pe-line{display:flex;align-items:flex-end;gap:8px}
+.pe .pe-name{flex:1 1 auto;min-width:0;margin:0}
+.pe .pe-pct{flex:0 0 64px;width:64px;margin:0;text-align:right}
+.pe .pe-sign{color:var(--muted);padding-bottom:10px}
+.pe .pe-del{min-width:44px;min-height:44px;padding:0;font-size:22px}
+.pe .pe-rein{margin-top:8px}
+.pe .pe-totrow{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 10px;font-size:15px}
+.pe .pe-ok{color:#6fcf97}
+.pe .pe-bad{color:#e0a05a}
+@media(min-width:900px){.pots .plist,.pots .pwhere,.pots .psum,.pots .pe{max-width:none}}
 </style>
 </head>
 <body>
@@ -787,6 +819,7 @@ function friendly(err){
   if (/(could not find the (function|table)|relation).*(add_entry_file|add_tax_rule|add_tax_payment|mark_exempt|entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m) || /permission denied.*(entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m)) return 'Extra information and Tax need one more setup step. Run setup-round7.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation|column).*(set_company_look|logo_display|logo_plate)/i.test(m)) return 'Logo and colour need one more setup step. Run setup-round8.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(invite_member|company_invites|cancel_invite|claim_invites)/i.test(m)) return 'Adding people before they sign up needs one more setup step. Run setup-round10.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(save_pots|set_entry_pot|entry_pots|pots)/i.test(m) || /permission denied.*pots/i.test(m)) return 'Pots need one more setup step. Run setup-round12.sql in Supabase (SQL Editor), then reload this page.';
   if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_investment|add_loan|attach_agreement|loans|investments|loan_repayments)/i.test(m)) return 'Investments and loans need one more setup step. Run setup-round5.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
@@ -807,7 +840,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r8 && t === 'brand' && c.myRole === 'owner');
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner');
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -823,7 +856,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* parser:start */
 function readMessage(raw){
@@ -1209,7 +1242,7 @@ async function load(){
       } else S.needNames = true;
     }
   }
-  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; }
+  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; }
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
@@ -1255,6 +1288,16 @@ async function fetchEntries(force){
       S.xe = new Set(ex.map(x => x.entry_id));
     } catch (e) { S.xf = {}; S.xe = new Set(); }
   } else { S.xf = {}; S.xe = new Set(); }
+  S.xp = {}; S.pmap = {};
+  if (S.r12 && canSee(c)) {
+    try {
+      const pl = await fetchAll('pots', q => q.select('id,name,is_reinvest').eq('company_id', c.id).order('id', { ascending: true }));
+      const lk = await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }));
+      if (S.ek !== k) return;
+      for (const p of pl) S.pmap[p.id] = p;
+      for (const l of lk) S.xp[l.entry_id] = l;
+    } catch (e) { S.xp = {}; S.pmap = {}; }
+  }
   paintLists();
   if (c.is_practice) loadTour(c);
   if (c.myRole === 'owner') { await loadAsante(c); if (S.ek !== k) return; paintLists(); }
@@ -1691,6 +1734,7 @@ function entryRow(c, e){
   const panel = isOpen ? h('div', { class: 'ent-panel' },
     kvRow('Date', dateLabel(e.entry_date)),
     kvRow('Category', e.category),
+    (S.xp && S.xp[e.id] && S.pmap && S.pmap[S.xp[e.id].pot_id]) ? kvRow('Pot', potLabel(S.xp[e.id])) : null,
     e.reference ? kvRow('Reference', e.reference) : null,
     (!v && S.amap[e.id]) ? kvRow('Asante', fmt(S.amap[e.id], c.currency)) : null,
     kvRow('Receipt', e.receipt_added_at ? 'Added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member') : (e.receipt_path ? 'Attached' : 'None yet')),
@@ -1854,6 +1898,27 @@ function entryForm(c, dir0, pre, paste){
       : h('p', { class: 'note', style: 'margin:6px 0' }, 'No tax rules yet. Add them on the Tax page first.'));
   }
   if (S.r7 && !(S.trules && S.trules.cid === c.id)) loadTaxRules(c).then(rs => { if (rs.length) { const v = cat.value; fill(); cat.value = v; paintChips(); sync(); } });
+  let potId = null, potTo;
+  const potWrap = h('div', { id: 'potwrap', hidden: true });
+  const potSel = () => { const pl = (S.potList && S.potList.cid === c.id) ? S.potList : null; return pl ? pl.pots.find(p => p.id === potId) || null : null; };
+  function paintPot(){
+    const pl = (S.potList && S.potList.cid === c.id) ? S.potList : null;
+    if (!(S.r12 && dir === 'out' && canSee(c)) || (pl && !pl.pots.length)) { potWrap.hidden = true; return; }
+    potWrap.hidden = false;
+    if (!pl) { potWrap.replaceChildren(h('label', {}, 'Pot (optional)'), h('p', { class: 'note', style: 'margin:6px 0' }, 'Loading your pots…')); return; }
+    const sel = potSel(), kids = [h('label', { id: 'pot-l' }, 'Pot (optional)'),
+      h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pot-l' }, pl.pots.map(p => h('button', { type: 'button', class: 'tc' + (potId === p.id ? ' on' : ''), role: 'radio', 'aria-checked': String(potId === p.id),
+        onclick: () => { if (potId === p.id) { potId = null; potTo = undefined; } else { potId = p.id; potTo = undefined; if (p.is_reinvest && !reinvTargets().length) potTo = null; } paintPot(); } }, p.name)))];
+    if (sel && sel.is_reinvest) {
+      const ts = reinvTargets();
+      kids.push(h('label', { id: 'pot-to-l' }, 'Which company receives it?'),
+        h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pot-to-l' }, [...ts.map(x => [x.id, x.name]), [null, 'Stays in this company']].map(([id, t]) => h('button', { type: 'button', class: 'tc' + (potTo === id ? ' on' : ''), role: 'radio', 'aria-checked': String(potTo === id),
+          onclick: () => { potTo = id; paintPot(); } }, t))));
+    }
+    potWrap.replaceChildren(...kids);
+  }
+  const reinvTargets = () => S.companies.filter(x => x.id !== c.id && x.myRole === 'owner' && !!x.is_practice === !!c.is_practice);
+  if (S.r12 && canSee(c) && !(S.potList && S.potList.cid === c.id)) loadPotList(c).then(paintPot).catch(() => { potWrap.hidden = true; });
   const feeChk = h('input', { id: 'ef', type: 'checkbox', checked: true });
   const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -1911,6 +1976,7 @@ function entryForm(c, dir0, pre, paste){
     invWrap.hidden = !isInv(); loanWrap.hidden = !isRep();
     exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
+    paintPot();
     noteLabel.textContent = isOther() ? 'Reason (required)' : 'Note';
     note.placeholder = isOther() ? 'Why? Even one word, like private' : 'What was it for?';
   }
@@ -1942,6 +2008,7 @@ function entryForm(c, dir0, pre, paste){
       }
       if (isRep() && !loanId) return fail('Choose which loan this repays.');
       if (isTaxPay() && !taxId) return fail('Choose which tax this pays.');
+      { const ps = dir === 'out' ? potSel() : null; if (ps && ps.is_reinvest && potTo === undefined) return fail('Choose which company receives the reinvestment, or "Stays in this company".'); }
       let asArg = null;
       if (st && dir === 'in' && !isInv()) {
         const v = asIn.value.trim() === '' ? 0 : numOf(asIn.value);
@@ -1974,6 +2041,7 @@ function entryForm(c, dir0, pre, paste){
         const newId = entryIdOf(r);
         if (S.r7 && newId && exempt && isSaleT() && !exWrap.hidden) { const mx = await sb.rpc('mark_exempt', { p_entry: newId }); if (mx.error) extra += ' It could not be marked exempt: ' + friendly(mx.error); }
         if (S.r7 && newId && holderX.items.length) extra += await saveExtras(c, newId, holderX);
+        if (S.r12 && newId && dir === 'out' && potSel()) { const px = await sb.rpc('set_entry_pot', { p_entry: newId, p_pot: potId, p_to_company: potTo || null }); if (px.error) extra += ' It could not be put in the pot: ' + friendly(px.error); S.pots = null; }
         if (dir === 'out' && pre.fee > 0 && feeChk.checked) {
           const r2 = await sb.rpc('add_entry', { p_company: c.id, p_direction: 'out', p_amount: pre.fee, p_date: date.value, p_category: 'Fees',
             p_note: 'Fee for ' + (note.value.trim() || 'payment'), p_reference: pre.reference ? pre.reference + '-fee' : null, p_source_text: null, p_receipt_path: null });
@@ -1992,7 +2060,7 @@ function entryForm(c, dir0, pre, paste){
     h('div', { class: 'two' },
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
       h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amt)),
-    catLabel, tchips, cat, invWrap, loanWrap, noteLabel, note,
+    catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
     exWrap, taxWrap, recWrap, xWrap, asWrap, feeWrap, fm, saveBtn);
 }
 
@@ -2302,8 +2370,156 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'brand' ? brandPanel(c) : peoplePanel(c),
-    h('p', { class: 'note', style: 'margin-top:28px' }, 'Pots and the reinvestment rule arrive in a later step.'));
+    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'brand' ? brandPanel(c) : peoplePanel(c));
+}
+
+
+/* ---------- pots and reinvestment (round 12) ---------- */
+const POT_COLS = ['#1D9E75', '#7F77DD', '#BA7517', '#878787', '#D4537E', '#378ADD', '#D85A30', '#639922'];
+const SPLIT_EXCL = ['investment', 'loan received', 'transfer in'];
+const DEFAULT_POTS = [{ name: 'Running costs', percent: 50 }, { name: 'Reinvestment', percent: 25, reinvest: true }, { name: 'Savings', percent: 15 }, { name: 'Giving', percent: 10 }];
+const potCents = n => Math.round(Number(n) * 100);
+const coNameOf = id => { const x = S.companies.find(y => y.id === id); return x ? x.name : 'another company'; };
+function potLabel(l){ const p = S.pmap && S.pmap[l.pot_id]; return (p ? p.name : 'A pot') + (l.to_company ? ' · into ' + coNameOf(l.to_company) : ''); }
+async function loadPotList(c){
+  const rows = await fetchAll('pots', q => q.select('*').eq('company_id', c.id).eq('archived', false).order('sort', { ascending: true }).order('id', { ascending: true }));
+  S.potList = { cid: c.id, pots: rows }; return S.potList;
+}
+async function loadPots(c, force){
+  if (!S.r12) return;
+  const key = c.id + '|' + S.month;
+  if (!force && S.pots && S.pots.key === key) return;
+  const my = ++S.potSeq || (S.potSeq = 1);
+  S.pots = { key, cid: c.id, loading: true }; paintPots();
+  try {
+    const pl = await loadPotList(c);
+    const start = S.month + '-01', next = shiftMonth(S.month, 1) + '-01';
+    const ents = await fetchAll('entries', q => q.select('id,direction,amount,category,entry_date,voided_at').eq('company_id', c.id).gte('entry_date', start).lt('entry_date', next).order('id', { ascending: true }));
+    const links = await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }));
+    if (my !== S.potSeq) return;
+    const lm = {}; for (const l of links) lm[l.entry_id] = l;
+    S.pots = { key, cid: c.id, pots: pl.pots, ents, lm };
+  } catch (e) { if (my !== S.potSeq) return; S.pots = { key, cid: c.id, err: friendly(e) }; }
+  paintPots();
+}
+function potFigures(P){
+  const lc = e => String(e.category || '').toLowerCase(), ids = new Set(P.pots.map(p => p.id));
+  let inc = 0, excl = 0, outNo = 0, outRet = 0; const spent = {}, sentTo = {};
+  for (const e of P.ents) {
+    if (e.voided_at) continue;
+    const a = potCents(e.amount);
+    if (e.direction === 'in') { if (SPLIT_EXCL.includes(lc(e))) excl += a; else inc += a; continue; }
+    const l = P.lm[e.id];
+    if (!l) outNo += a; else if (!ids.has(l.pot_id)) outRet += a;
+    else { spent[l.pot_id] = (spent[l.pot_id] || 0) + a; if (l.to_company) sentTo[l.to_company] = (sentTo[l.to_company] || 0) + a; }
+  }
+  const rows = P.pots.map(p => { const al = Math.round(inc * Number(p.percent) / 100), sp = spent[p.id] || 0; return { p, alloc: al / 100, spent: sp / 100, left: (al - sp) / 100, sentTotal: 0 }; });
+  const rein = rows.find(r => r.p.is_reinvest) || null;
+  if (rein) rein.sentTotal = Object.values(sentTo).reduce((a, b) => a + b, 0) / 100;
+  return { inc: inc / 100, excl: excl / 100, outNo: outNo / 100, outRet: outRet / 100, rows, rein, sentTo };
+}
+function paintPots(){ const el = document.getElementById('pots-panel'), c = cur(); if (!el || !c) return; el.replaceWith(potsPanel(c, true)); }
+function openPotEditor(c, addBlank){
+  const P = S.pots, has = P && P.pots && P.pots.length;
+  const rows = has ? P.pots.map(p => ({ id: p.id, name: p.name, percent: String(Number(p.percent)), reinvest: !!p.is_reinvest }))
+    : DEFAULT_POTS.map(p => ({ name: p.name, percent: String(p.percent), reinvest: !!p.reinvest }));
+  if (addBlank && rows.length < 8) rows.push({ name: '', percent: '0', reinvest: false });
+  S.potEdit = { cid: c.id, rows, msg: '' }; paintPots();
+  const f = document.querySelector('#pots-panel .pe-name:last-of-type'); if (f && addBlank) { const all = document.querySelectorAll('#pots-panel .pe-name'); all[all.length - 1].focus(); }
+}
+async function savePots(c){
+  const E = S.potEdit; if (!E) return;
+  const fail = t => { E.msg = t; paintPots(); };
+  const arr = [];
+  for (const r of E.rows) {
+    const nm = r.name.trim(), pc = numOf(r.percent);
+    if (!nm) return fail('Give every pot a name.');
+    if (!(pc >= 0 && pc <= 100)) return fail('Each percentage must be a number from 0 to 100.');
+    arr.push({ ...(r.id ? { id: r.id } : {}), name: nm, percent: pc, reinvest: !!r.reinvest });
+  }
+  if (new Set(arr.map(a => a.name.toLowerCase())).size !== arr.length) return fail('Two pots have the same name.');
+  const tot = arr.reduce((a, b) => a + potCents(b.percent), 0);
+  if (tot !== 10000) return fail('The percentages add up to ' + fmtNum(tot / 100) + ' but must add up to 100.');
+  if (arr.filter(a => a.reinvest).length > 1) return fail('Only one pot can be the reinvestment pot.');
+  const btn = document.getElementById('pe-save'); if (btn) { btn.textContent = 'Saving…'; btn.disabled = true; }
+  const r = await sb.rpc('save_pots', { p_company: c.id, p_pots: arr });
+  if (r.error) return fail(friendly(r.error));
+  S.potEdit = null; S.potList = null; S.pots = null;
+  say('Pots saved.'); paintPots(); await loadPots(c, true); flash('Pots saved.');
+}
+function potEditor(c){
+  const E = S.potEdit;
+  const total = () => E.rows.reduce((a, r) => a + (numOf(r.percent) > 0 ? potCents(numOf(r.percent)) : 0), 0) / 100;
+  const tot = h('b', { id: 'pe-total' });
+  const paintTot = () => { const t = total(); tot.textContent = fmtNum(t) + '%'; tot.className = t === 100 ? 'pe-ok' : 'pe-bad'; };
+  const rows = E.rows.map((r, i) => h('div', { class: 'pe-row' },
+    h('div', { class: 'pe-line' },
+      h('input', { class: 'pe-name', type: 'text', maxlength: '30', placeholder: 'Pot name', 'aria-label': 'Pot name ' + (i + 1), value: r.name, autocomplete: 'off', oninput: ev => { r.name = ev.target.value; } }),
+      h('input', { class: 'pe-pct', type: 'text', inputmode: 'decimal', 'aria-label': 'Percent for pot ' + (i + 1), value: r.percent, autocomplete: 'off', oninput: ev => { r.percent = ev.target.value; paintTot(); } }),
+      h('span', { class: 'pe-sign' }, '%'),
+      h('button', { type: 'button', class: 'quiet pe-del', 'aria-label': 'Remove pot ' + (i + 1), onclick: () => { E.rows.splice(i, 1); paintPots(); } }, '×')),
+    h('label', { class: 'chk pe-rein' }, h('input', { type: 'checkbox', checked: !!r.reinvest, onchange: ev => { for (const x of E.rows) x.reinvest = false; r.reinvest = ev.target.checked; paintPots(); } }), h('span', {}, 'This is the reinvestment pot'))));
+  paintTot();
+  return h('form', { class: 'card pe', novalidate: true, onsubmit: ev => { ev.preventDefault(); savePots(c); } },
+    h('h3', { style: 'margin:0 0 4px' }, 'Edit split'),
+    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'The percentages split your money in, and must add up to 100. This also changes how earlier months are shown. Entries already recorded keep their pot.'),
+    ...rows,
+    h('div', { class: 'pe-totrow' }, h('span', {}, 'Total'), tot),
+    E.rows.length < 8 ? h('button', { id: 'pe-add', type: 'button', class: 'quiet', onclick: () => { E.rows.push({ name: '', percent: '0', reinvest: false }); paintPots(); const all = document.querySelectorAll('#pots-panel .pe-name'); if (all.length) all[all.length - 1].focus(); } }, '+ Add a pot') : null,
+    h('div', { class: 'msg' + (E.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, E.msg || ''),
+    h('div', { class: 'btnrow' }, h('button', { id: 'pe-save', type: 'submit', class: 'primary' }, 'Save pots'), h('button', { id: 'pe-cancel', type: 'button', onclick: () => { S.potEdit = null; paintPots(); } }, 'Cancel')));
+}
+function potsPanel(c, noLoad){
+  const P = S.pots && S.pots.key === c.id + '|' + S.month ? S.pots : null;
+  if (!P && !noLoad) loadPots(c);
+  const write = canWrite(c), cu = c.currency;
+  const goM = k => { S.month = shiftMonth(S.month, k); S.potEdit = null; S.pots = null; paintPots(); loadPots(c); };
+  const body = [h('h2', { style: 'margin:0 0 4px' }, 'Pots'),
+    h('div', { class: 'monthnav' },
+      h('button', { type: 'button', class: 'quiet', 'aria-label': 'Previous month', onclick: () => goM(-1) }, '‹'),
+      h('b', { 'aria-live': 'polite' }, monthLabel(S.month)),
+      h('button', { type: 'button', class: 'quiet', 'aria-label': 'Next month', onclick: () => goM(1) }, '›')),
+    msgBox()];
+  if (!P || P.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (P.err) body.push(h('div', { class: 'msg err' }, P.err));
+  else if (S.potEdit && S.potEdit.cid === c.id) body.push(potEditor(c));
+  else if (!P.pots.length) {
+    body.push(h('div', { class: 'card' },
+      h('p', { class: 'note', style: 'margin:0 0 10px' }, 'No pots yet. Pots split your money in into parts, for example running costs, reinvestment, savings and giving, so you can see what each part is for. They do not move any real money.'),
+      write ? h('button', { id: 'pots-setup', type: 'button', class: 'primary', onclick: () => openPotEditor(c) }, 'Set up pots')
+        : h('p', { class: 'note', style: 'margin:0' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : 'Ask an owner or a manager to set them up.')));
+  } else {
+    const F = potFigures(P), tot = P.pots.reduce((a, p) => a + Number(p.percent), 0);
+    body.push(h('div', { class: 'card psum' },
+      h('small', {}, 'Money in this month'),
+      h('div', { class: 'big inc' }, (F.inc > 0 ? '+ ' : '') + fmt(F.inc, cu)),
+      F.inc > 0 ? h('div', { class: 'pbar', role: 'img', 'aria-label': 'Split of money in: ' + P.pots.map(p => p.name + ' ' + fmtNum(Number(p.percent)) + '%').join(', ') },
+        ...P.pots.filter(p => Number(p.percent) > 0).map(p => h('i', { style: 'width:' + (Number(p.percent) / tot * 100) + '%;background:' + POT_COLS[P.pots.indexOf(p) % POT_COLS.length] }))) : null,
+      h('small', {}, F.inc > 0 ? 'Split of money in: ' + P.pots.map(p => fmtNum(Number(p.percent))).join(' / ') + ' %' : 'No money in this month, so there is nothing to split yet.'),
+      F.excl > 0 ? h('small', { class: 'pexcl' }, fmt(F.excl, cu) + ' of investments, loans and transfers in is not split.') : null));
+    const list = h('div', { class: 'card plist' });
+    F.rows.forEach((r, i) => {
+      const rein = !!r.p.is_reinvest;
+      const sub = fmtNum(Number(r.p.percent)) + '% · ' + (rein && r.spent === 0 ? 'set aside to put back in' : 'spent ' + fmtNum(r.spent) + ' · ' + (r.left < 0 ? '' : 'left ') + (r.left < 0 ? 'over by ' + fmtNum(-r.left) : fmtNum(r.left)));
+      list.append(h('div', { class: 'pot-row', 'data-pot': r.p.name },
+        h('div', { class: 'ph' }, h('b', {}, h('span', { class: 'pdot', style: 'background:' + POT_COLS[i % POT_COLS.length] }), r.p.name), h('span', {}, fmt(r.alloc, cu))),
+        h('div', { class: 'ps' + (r.left < 0 ? ' over' : '') }, sub)));
+    });
+    if (F.outNo > 0) list.append(h('div', { class: 'pot-row pot-none' }, h('div', { class: 'ph' }, h('span', {}, 'Money out not in a pot'), h('span', {}, fmt(F.outNo, cu))), h('div', { class: 'ps' }, 'Choose a pot when you record money out.')));
+    if (F.outRet > 0) list.append(h('div', { class: 'pot-row pot-none' }, h('div', { class: 'ph' }, h('span', {}, 'Money out from retired pots'), h('span', {}, fmt(F.outRet, cu)))));
+    body.push(list);
+    if (F.rein) {
+      const R = F.rein, lines = [h('div', { class: 'pw-line' }, h('span', {}, 'Set aside'), h('b', {}, fmt(R.alloc, cu)))];
+      for (const id of Object.keys(F.sentTo)) lines.push(h('div', { class: 'pw-line' }, h('span', {}, 'Put back into ' + coNameOf(id)), h('b', {}, fmt(F.sentTo[id] / 100, cu))));
+      const other = Math.round((R.spent - R.sentTotal) * 100) / 100;
+      if (other > 0) lines.push(h('div', { class: 'pw-line' }, h('span', {}, 'Spent from the pot, not sent to a company'), h('b', {}, fmt(other, cu))));
+      lines.push(h('div', { class: 'pw-line' }, h('span', {}, R.left < 0 ? 'Over by' : 'Still waiting'), h('b', {}, fmt(Math.abs(R.left), cu))));
+      body.push(h('div', { class: 'card pwhere', id: 'pwhere' }, h('h3', { style: 'margin:0 0 8px' }, 'Reinvestment: where it went'), ...lines));
+    } else body.push(h('p', { class: 'note' }, 'None of your pots is marked as the reinvestment pot. Use Edit split to choose one.'));
+    body.push(write ? h('div', { class: 'btnrow' }, h('button', { id: 'pots-edit', type: 'button', onclick: () => openPotEditor(c) }, 'Edit split'), h('button', { id: 'pots-add', type: 'button', onclick: () => openPotEditor(c, true) }, '+ Pot'))
+      : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
+  }
+  return h('div', { id: 'pots-panel', class: 'pots', role: 'tabpanel' }, ...body);
 }
 
 
@@ -2519,10 +2735,11 @@ function arrowCircle(){
 function companyMenu(c){
   const prac = !!c.is_practice, tab = curTab(c);
   const sect = [];
-  const clear = () => { S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; say(null); };
+  const clear = () => { S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; if (S.tab === 'pots') S.pots = null; say(null); };
   const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (prac) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'learn'), onclick: () => { closeMenu(); S.view = 'learn'; S.tour = null; clear(); render(); window.scrollTo(0, 0); } }, h('span', {}, 'Learn step by step')));
   if (canSee(c)) sect.push(row('money', 'Money'));
+  if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r5 && canSee(c)) {
     sect.push(row('inv', 'Investments'));
     sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
@@ -2643,6 +2860,7 @@ function howtoView(){
       sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
       sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
+      sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Pots split your money in by percentages you choose, for example running costs, reinvestment, savings and giving. They show what each part is for. They do not move any real money.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Changing the split changes how earlier months are shown. Entries already recorded keep their pot. Investments, loans and transfers in are not split.')),
       sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Learn step by step walks you through money in, tax and loans. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
       sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
@@ -3875,6 +4093,14 @@ async function buildExport(c, withFiles, withAsante, say){
   const exSet = new Set(xex.map(x => x.entry_id));
   const ruleBy = {}; for (const r of trules) ruleBy[r.id] = r;
   const payRule = {}; for (const p of tpays) payRule[p.entry_id] = p.rule_id;
+  let potRows = [], potLinks = {};
+  if (S.r12 && canSee(c)) {
+    say('Collecting pots…');
+    potRows = await fetchAll('pots', q => q.select('*').eq('company_id', c.id).order('created_at', { ascending: true }).order('id', { ascending: true }));
+    for (const l of await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }))) potLinks[l.entry_id] = l;
+  }
+  const potBy = {}; for (const p of potRows) potBy[p.id] = p;
+  const coNm = id => { const x = S.companies.find(y => y.id === id); return x ? x.name : (id ? 'Another company' : ''); };
   let asRows = [];
   if (withAsante && c.myRole === 'owner') { say('Collecting the asante…'); asRows = await fetchAll('entry_asante', q => q.select('entry_id,amount').eq('company_id', c.id).order('entry_id', { ascending: true })); }
 
@@ -3890,6 +4116,7 @@ async function buildExport(c, withFiles, withAsante, say){
     ['Receipt', r => r.e.receipt_path ? 'Yes' : 'No'], ['Receipt file', r => r.rf],
     ['Extra files', r => r.xs.length || ''], ['Extra file names', r => r.xs.map(x => (x.f.label || 'File') + (x.z ? ' (' + x.z + ')' : '')).join('; ')],
     ['Tax status', r => exSet.has(r.e.id) ? 'Exempt' : ''], ['Tax paid for', r => payRule[r.e.id] && ruleBy[payRule[r.e.id]] ? ruleBy[payRule[r.e.id]].name + ' from ' + ruleBy[payRule[r.e.id]].starts_on : ''],
+    ['Pot', r => potLinks[r.e.id] && potBy[potLinks[r.e.id].pot_id] ? potBy[potLinks[r.e.id].pot_id].name : ''], ['Reinvested into', r => potLinks[r.e.id] ? coNm(potLinks[r.e.id].to_company) : ''],
     ['Message pasted', r => r.e.source_text], ['Status', r => live(r.e)],
     ['Confirmed by', r => who(r.e.confirmed_by)], ['Confirmed at', r => r.e.confirmed_at],
     ['Voided by', r => who(r.e.voided_by)], ['Voided at', r => r.e.voided_at], ['Reason for voiding', r => r.e.void_reason],
@@ -3920,6 +4147,9 @@ async function buildExport(c, withFiles, withAsante, say){
       ['Name', r => r.name], ['Country or region', r => r.region], ['Charged on', r => r.basis === 'other' ? 'Other: ' + r.basis_reason : BASIS_NAME[r.basis]], ['Rate %', r => Number(r.rate)],
       ['Starts on', r => r.starts_on], ['Amounts include tax', r => r.basis === 'sales' ? (r.includes_tax ? 'Yes' : 'No') : ''], ['Paid to', r => r.paid_to], ['How often', r => FREQ_NAME[r.frequency]],
       ['Reference number', r => r.reference_no], ['Rule ID', r => r.id]], trules));
+  }
+  if (S.r12 && canSee(c)) {
+    zip.file('pots.csv', toCsv([['Pot', r => r.name], ['Share of money in %', r => Number(r.percent)], ['Reinvestment pot', r => r.is_reinvest ? 'Yes' : ''], ['In use', r => r.archived ? 'No (retired)' : 'Yes']], potRows));
   }
   if (withAsante && c.myRole === 'owner') {
     zip.file('asante-PRIVATE.csv', toCsv([
