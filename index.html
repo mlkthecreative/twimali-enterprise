@@ -623,6 +623,15 @@ body.offline .bar{top:44px}
 .menu .vr .mpr span{padding:10px 12px;margin:0 0 0 -8px;border-radius:10px;font-size:15px}
 .menu .vr .mpr[aria-current="true"] span{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;box-shadow:none}
 .menu .mrow span.cnt{padding:0 8px;margin:0 14px 0 0;height:26px;min-width:26px;display:inline-grid;place-items:center;line-height:1;background:#2bb38c;color:#fff}
+
+/* ===== round 15: Twimali-style 52px pills; arrow sits inside the pill ===== */
+.menu .mrow>span:not(.cnt){display:flex;align-items:center;min-height:52px;height:52px;padding:0 14px;margin:0;box-sizing:border-box}
+.menu .mrow>span.sp{justify-content:space-between}
+.menu .drm{display:block;padding:7px 0;min-height:66px;box-sizing:border-box;background-position:8px 100%;background-size:calc(100% - 16px) 1px}
+.menu .drp{display:flex;align-items:center;height:52px}
+.menu .drp .mrow{flex:1 1 auto;min-width:0;height:52px;min-height:52px;background-image:none!important}
+.menu .drp .mrow>span{white-space:nowrap;padding:0 14px}
+.menu .drp .drx{flex:0 0 44px;height:52px;min-height:52px}
 </style>
 </head>
 <body>
@@ -2504,9 +2513,9 @@ function menuView(){
       h('span', { class: 'sp' }, 'Reviews', n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null)));
   }
   const coOpen = S.grpRep || S.view === 'reports';
-  sect.push(h('div', { class: 'drm' },
-    h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies and Practice')),
-    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show Reports and summaries', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen))));
+  sect.push(h('div', { class: 'drm' }, h('div', { class: 'drp' },
+    h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies')),
+    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show Reports and summaries', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
   if (coOpen) sect.push(vineList([{ cls: 'mpr', label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) }]));
   if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
   const goSet = v => go(() => { S.sel = null; S.view = v; S.grpSet = true; say(null); });
