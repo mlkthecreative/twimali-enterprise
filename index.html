@@ -158,6 +158,32 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .msg{margin:16px 0;padding:12px 16px;font-size:15px;line-height:1.55}
 .msg:empty{display:none}
 .msg.err{color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.sp{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu .go{flex:0 0 auto;color:var(--ink)}
+.cmname{font-size:22px;font-weight:600;line-height:1.3;padding:6px 0 0;min-width:0;overflow-wrap:anywhere}
+.cmback{display:block;width:calc(100% - 28px);margin:2px 14px 14px;text-align:left;min-height:50px;padding:0 12px;font-size:15px;white-space:nowrap;border:1px solid var(--accent);color:var(--accent);background:none;font-weight:600}
+.cogrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.cogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.cogrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cocard{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:84px;padding:14px 20px;border:0;border-radius:var(--r);background:var(--ca);box-shadow:0 0 0 1px var(--line);font-weight:400}
+.cocard .cc-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cocard .cc-name{font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:0}
+.cocard .cc-sub{font-size:14px;color:var(--muted)}
+.cocard .go{flex:0 0 auto}
+.cocard.prac{background:#261d14;box-shadow:0 0 0 1px #46392a}
+.cocard.addco{justify-content:center;margin-top:12px;min-height:64px;background:none;color:var(--ink);font-weight:600;border:1px dashed var(--line);box-shadow:none}
+.bnr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding:12px 16px;font-size:15px;line-height:1.55;border-radius:var(--rs);background:var(--ca);box-shadow:0 0 0 1px var(--line)}
+.bnr.bad{box-shadow:0 0 0 1px var(--danger)}
+.bnr button{min-height:42px;flex:0 0 auto}
+.bcard{padding-top:2px;padding-bottom:18px}
+.bstat{font-size:28px;font-weight:600;margin:4px 0 4px;line-height:1.2}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.bcard h3+.brow{border-top:0}
+.brow .bval{text-align:right;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.brow .bval.due{color:var(--danger)}
+.brow button{min-height:42px}
+button:disabled{opacity:.55;cursor:default}
+button.primary:disabled{background:var(--ca);border-color:var(--line);color:var(--muted);opacity:1}
 .tag{display:inline-block;font-size:13px;padding:2px 10px;border:1px solid var(--tint-line);border-radius:10px;color:var(--muted)}
 .co{display:block;width:100%;text-align:left;padding:18px 20px;margin-bottom:14px;font-weight:400}
 .co[aria-current="true"]{box-shadow:0 0 0 1px var(--accent)}
@@ -580,7 +606,9 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const roleName = r => (ROLES.find(x => x[0] === r) || [r, r])[1];
 const canSee = c => ['owner','manager','accountant'].includes(c.myRole);
-const canWrite = c => ['owner','manager'].includes(c.myRole);
+const billCo = c => ((S.r11 && S.bill && S.bill.companies) || []).find(x => x.id === c.id) || null;
+const billOk = c => { const b = billCo(c); return !b || b.writable !== false; };
+const canWrite = c => ['owner','manager'].includes(c.myRole) && billOk(c);
 
 const FONTS = ['sans','serif'];
 const CMODES = ['off','light','bold'];
@@ -598,7 +626,7 @@ const S = { cmode:'light', session:null, ready:false, userId:null, loading:false
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
   priv:null, aform:null, amap:{}, amonths:[], amsg:null, box:'glass', recovering:false, notice:null, view:null,
   profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, tour:null, tourStep:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
-  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false };
+  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -687,7 +715,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* parser:start */
 function readMessage(raw){
@@ -1086,6 +1114,7 @@ async function load(){
     const iv = await sb.from('company_invites').select('id,company_id,email,role,display_name,created_at').order('created_at');
     if (iv.error) S.r10 = false; else for (const i of iv.data || []) (S.invites[i.company_id] = S.invites[i.company_id] || []).push(i);
   }
+  { const b = await sb.rpc('my_billing'); if (b.error || !b.data) { S.r11 = false; S.bill = null; } else { S.r11 = true; S.bill = b.data; } }
   if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
   S.ek = null; S.il = null; S.trules = null; S.tax = null;
   await fetchDrafts();
@@ -1282,6 +1311,7 @@ function companyForm(){
     S.r8 ? [h('label', { id: 'nl-l' }, 'Logo (optional)'),
       h('p', { class: 'note', style: 'margin:0 0 8px' }, 'It shows at the top of the company\u2019s pages. You can add or change it later under Logo and colour.'),
       box, msg, file] : null,
+    (S.r11 && S.bill && !S.bill.exempt) ? h('p', { id: 'feenote', class: 'note', style: 'margin:14px 0 0' }, 'Each company has a one-off sign-up fee of KES ' + fmtNum(S.bill.fee) + '. The company is read-only until it is paid.') : null,
     h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
 }
 
@@ -1414,6 +1444,7 @@ function booksBanner(c){
   const wrap = h('div', { id: 'bk', class: 'banner' }, h('b', {}, 'BOOKS NOT OPENED YET. '),
     'Anything entered now counts as setting up and will be cleared when the books are opened. After that, entries can only be voided, never removed.');
   if (!owner) { wrap.append(h('p', { class: 'note' }, 'Only the owner can open the books.')); return wrap; }
+  if (!billOk(c)) { wrap.append(h('p', { class: 'note' }, 'The books can be opened once the company is no longer read-only.')); return wrap; }
   if (!S.openBooks) { wrap.append(h('div', {}, h('button', { class: 'quiet', type: 'button', onclick: () => { S.openBooks = true; const b = document.getElementById('bk'); if (b) b.replaceWith(booksBanner(c)); } }, 'Open the books…'))); return wrap; }
   const inp = h('input', { id: 'ob', type: 'text', autocomplete: 'off', placeholder: c.name });
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -2141,8 +2172,100 @@ function detailPane(){
   return h('section', { class: 'detail', 'aria-label': c.name },
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
+    roNote(c),
     tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'brand' ? brandPanel(c) : peoplePanel(c),
     h('p', { class: 'note', style: 'margin-top:28px' }, 'Pots and the reinvestment rule arrive in a later step.'));
+}
+
+
+/* ---------- plan and billing (round 11) ---------- */
+const billDate = (iso, yr) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(yr ? { year: 'numeric' } : {}) });
+const inDays = n => n === 1 ? 'in 1 day' : 'in ' + n + ' days';
+async function refreshBill(){ const b = await sb.rpc('my_billing'); if (!b.error && b.data) { S.bill = b.data; S.r11 = true; } }
+function goBilling(){ closeMenu(); if (S.sel) { S.billFrom = S.sel; S.sel = null; } S.view = 'billing'; say(null); render(); window.scrollTo(0, 0); refreshBill().then(() => { if (S.view === 'billing') render(); }); }
+function goBadmin(){ closeMenu(); S.view = 'badmin'; S.badm = null; S.bconf = null; say(null); render(); window.scrollTo(0, 0); loadBadm(); }
+function roNote(c){
+  const b = billCo(c);
+  if (!b || b.writable !== false || !['owner', 'manager'].includes(c.myRole)) return null;
+  const own = c.myRole === 'owner';
+  const why = b.reason === 'fee' ? 'its KES ' + fmtNum(b.fee) + ' sign-up fee has not been paid' : 'the plan has ended';
+  return h('div', { id: 'ronote', class: 'bnr bad', role: 'status' },
+    h('span', {}, h('b', {}, 'Read-only. '), 'This company is read-only because ' + why + '. You can still look and export.' + (own ? '' : ' Ask the owner.')),
+    own ? h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing') : null);
+}
+function billBanner(){
+  const b = S.bill;
+  if (!S.r11 || !b || b.exempt || !b.owns || S.view === 'billing' || S.view === 'print') return null;
+  const cc = (!S.view && S.sel) ? cur() : null;
+  if (b.status === 'ended' && cc && roNote(cc)) return null;
+  if (b.status === 'ended') return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr bad', role: 'status' },
+    h('span', {}, h('b', {}, 'Your plan has ended. '), 'Your companies are read-only: you can still view and export, but not add entries.'),
+    h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')));
+  if (b.soon) return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr', role: 'status' },
+    h('span', {}, h('b', {}, b.free_month ? 'Your free month ends ' : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + '). Pay KES ' + fmtNum(b.price) + ' to keep adding entries.'),
+    h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')));
+  return null;
+}
+function billingView(){
+  const b = S.bill;
+  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.sel = S.billFrom || null; S.billFrom = null; S.view = null; render(); } }, '\u2039 Back');
+  if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('h2', {}, 'Plan and billing'), h('p', { class: 'note' }, 'Loading\u2026'));
+  const st = { exempt: ['Free account', 'Your own companies do not pay anything.'],
+    free: ['Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
+    active: ['Active', 'Paid until ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
+    ended: ['Ended', 'Ended on ' + billDate(b.service_until, true) + '. Your companies are read-only: you can still view and export.'] }[b.status] || ['', ''];
+  const owned = (b.companies || []).filter(c => c.role === 'owner' && !c.practice);
+  const row = (a, z, cls) => h('div', { class: 'brow' }, h('span', {}, a), h('span', { class: cls || 'bval' }, z));
+  return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('h2', {}, 'Plan and billing'), msgBox(),
+    h('div', { class: 'card bcard', id: 'bstat' }, h('h3', { style: 'margin-top:18px' }, 'Your plan'),
+      h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1])),
+    b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
+      row('Each month', 'KES ' + fmtNum(b.price)),
+      row('Each company, once', 'KES ' + fmtNum(b.fee)),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Your first month is free. The KES ' + fmtNum(b.fee) + ' for each company is not covered by the free month. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
+    owned.length ? h('div', { class: 'card bcard', id: 'bcos' }, h('h3', { style: 'margin-top:18px' }, 'Your companies'),
+      ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? 'KES ' + fmtNum(c.fee) + ' paid' : 'KES ' + fmtNum(c.fee) + ' due', c.fee_paid || b.exempt ? 'bval' : 'bval due'))) : null,
+    b.exempt ? null : h('div', { class: 'card bcard' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
+      h('button', { type: 'button', class: 'primary', disabled: true, style: 'width:100%', id: 'paybtn' }, 'Pay online \u2014 coming next'),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.')),
+    (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
+      ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + (p.kind === 'fee' ? 'Company fee' : 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
+    b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
+}
+async function loadBadm(){
+  const r = await sb.rpc('admin_list');
+  S.badm = r.error ? { err: friendly(r.error) } : { rows: r.data || [] };
+  if (S.view === 'badmin') render();
+}
+async function badmAct(fn, ok){
+  S.bconf = null;
+  const r = await fn();
+  if (r.error) { say(friendly(r.error), 'err'); render(); return; }
+  say(ok); await loadBadm(); await refreshBill(); render();
+}
+function badminView(){
+  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBilling }, '\u2039 Back');
+  const head = [back, h('h2', {}, 'Billing admin'), msgBox()];
+  if (!S.bill || !S.bill.admin) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'note' }, 'This page is for the billing admin only.'));
+  if (!S.badm) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'note' }, 'Loading\u2026'));
+  if (S.badm.err) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'msg err' }, S.badm.err));
+  const confirm2 = (key, label, doit) => h('button', { type: 'button', class: S.bconf === key ? 'primary' : 'quiet', 'data-key': key,
+    onclick: () => { if (S.bconf === key) doit(); else { S.bconf = key; render(); } } }, S.bconf === key ? 'Tap again to confirm' : label);
+  const monthsSel = h('select', { id: 'bmonths', 'aria-label': 'Months to mark paid', style: 'width:auto;min-height:44px' }, [1, 2, 3, 6, 12].map(n => h('option', { value: String(n) }, n + (n === 1 ? ' month' : ' months'))));
+  const rows = S.badm.rows;
+  return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head,
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Payments are recorded here by hand for now. Marking a month paid adds time on top of what is left.'),
+    h('div', { class: 'brow', style: 'border-top:0' }, h('span', {}, 'Months to add'), monthsSel),
+    rows.length ? rows.map(a => h('div', { class: 'card bcard badm', 'data-user': a.user_id },
+      h('h3', { style: 'margin-top:18px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)' }, a.email || 'No email'),
+      h('p', { class: 'note', style: 'margin:0 0 8px' }, ({ exempt: 'Free account', free: 'Free month, until ' + billDate(a.service_until, true), active: 'Active, until ' + billDate(a.service_until, true), ended: 'Ended ' + billDate(a.service_until, true) }[a.status] || a.status)),
+      ...a.companies.map(c => h('div', { class: 'brow' }, h('span', {}, c.name),
+        c.fee_paid ? h('span', { class: 'bval' }, 'KES ' + fmtNum(c.fee) + ' paid ', confirm2('u' + c.id, 'Undo', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: false }), 'Fee marked unpaid.')))
+          : confirm2('f' + c.id, 'Mark KES ' + fmtNum(c.fee) + ' paid', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: true }), 'Fee marked paid.')))),
+      h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px' },
+        confirm2('m' + a.user_id, 'Mark month paid', () => badmAct(() => sb.rpc('admin_mark_paid', { p_user: a.user_id, p_months: Number(monthsSel.value) }), 'Payment recorded.')),
+        confirm2('x' + a.user_id, a.exempt ? 'Make it a paying account' : 'Make it free', () => badmAct(() => sb.rpc('admin_set_exempt', { p_user: a.user_id, p_on: !a.exempt }), a.exempt ? 'Now a paying account.' : 'Now a free account.')))))
+      : h('p', { class: 'note' }, 'No accounts own a company yet.'));
 }
 
 /* ----- menu and about ----- */
@@ -2210,59 +2333,66 @@ function vineList(rows){
   return h('ul', { class: 'vine' }, rows.map((r, i) => h('li', { class: 'vr' }, vineSvg(i === rows.length - 1),
     h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), onclick: r.click }, h('span', {}, r.label), r.badge || null))));
 }
+const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'learn' || S.view === 'print'));
+function pageTitle(){
+  const v = S.view;
+  if (v === 'review') return 'Reviews';
+  if (v === 'companies' || v === 'add') return 'Companies and Practice';
+  if (v === 'billing') return 'Plan and billing';
+  if (v === 'badmin') return 'Billing admin';
+  if (v === 'about') return 'About';
+  if (v === 'names') return 'Your names';
+  if ((!v || v === 'quick') && S.r6 && keyCos().length) return 'Entries';
+  return 'Twimali Enterprise';
+}
+function leaveCompany(){
+  S.sel = null; S.view = 'companies'; S.tab = null; S.il = null; S.form = null; S.open = null; S.tax = null; S.look = null; S.openBooks = false; say(null);
+  render(); window.scrollTo(0, 0);
+  setTimeout(() => { const f = document.querySelector('#menu .mrow'); if (f) f.focus(); }, 30);
+}
+function companyMenu(c){
+  const prac = !!c.is_practice, tab = curTab(c);
+  const sect = [];
+  const clear = () => { S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; say(null); };
+  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+  if (prac) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'learn'), onclick: () => { closeMenu(); S.view = 'learn'; S.tour = null; clear(); render(); window.scrollTo(0, 0); } }, h('span', {}, 'Learn step by step')));
+  if (canSee(c)) sect.push(row('money', 'Money'));
+  if (S.r5 && canSee(c)) {
+    sect.push(row('inv', 'Investments'));
+    sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
+      h('span', { class: 'sp' }, 'Obligations', chevSvg(S.grpOb))));
+    if (S.grpOb) {
+      const go2 = id => () => { closeMenu(); S.view = null; S.tab = id; clear(); S.grpOb = true; render(); window.scrollTo(0, 0); };
+      sect.push(vineList([{ cls: 'mpr', label: 'Loans', cur: !S.view && tab === 'loans', click: go2('loans') }, ...(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: !S.view && tab === 'tax', click: go2('tax') }] : [])]));
+    }
+  }
+  if (!prac) sect.push(row('people', 'People'));
+  if (S.r8 && c.myRole === 'owner') sect.push(row('brand', 'Logo and colour'));
+  return h('aside', { id: 'menu', class: 'menu', 'aria-label': 'Company menu' },
+    h('div', { class: 'drhr' }, h('div', { class: 'cmname' }, coLabel(c)),
+      h('button', { class: 'mclose', type: 'button', 'aria-label': 'Close menu', onclick: () => closeMenu(true) }, '×')),
+    h('p', { class: 'mwho' }, whoName() + ' · ' + roleName(c.myRole)),
+    h('button', { id: 'backent', class: 'cmback', type: 'button', onclick: leaveCompany }, '\u2039 Back to Enterprise Menu'),
+    ...sect);
+}
 function menuView(){
-  const real = realCos(), prac = (S.r4 && pracCo()) || null, c = cur();
-  const coOpen = S.grpCo, prOpen = S.grpPr || !!(c && c.is_practice);
+  const c = cur();
+  if (inCompany()) return companyMenu(c);
   const go = (fn) => () => { closeMenu(); fn(); render(); window.scrollTo(0, 0); };
   const sect = [];
-  if (S.r6 && keyCos().length) {
-    const n = (S.drafts || []).length;
-    sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'quick' || (!S.view && !S.sel)), onclick: go(() => { S.view = 'quick'; S.dedit = null; say(null); }) }, h('span', {}, 'Entry')));
-    sect.push(vineList([{ cls: 'mpr', label: 'To review', cur: S.view === 'review', badge: n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null,
-      click: go(() => { S.view = 'review'; S.dedit = null; S.ddel = null; S.dmsg = null; say(null); fetchDrafts().then(render); }) }]));
+  const keyed = S.r6 && keyCos().length;
+  const n = (S.drafts || []).length;
+  if (keyed) {
+    sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view || S.view === 'quick'), onclick: go(() => { S.sel = null; S.view = 'quick'; S.dedit = null; say(null); }) }, h('span', {}, 'Entries')));
+    sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'review'), onclick: go(() => { S.sel = null; S.view = 'review'; S.dedit = null; S.ddel = null; S.dmsg = null; say(null); fetchDrafts().then(render); }) },
+      h('span', { class: 'sp' }, 'Reviews', n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null)));
   }
-  if (S.r6 && keyCos().length) sect.push(h('hr', { class: 'mdiv' }));
-  sect.push(grpBtn('g-co', (c && !c.is_practice) ? c.name : 'Your companies', coOpen, () => { S.grpCo = !S.grpCo; repaintMenu('g-co'); }));
-  if (coOpen) {
-    sect.push(real.length ? vineList(real.map(x => ({ cls: 'mco', label: coLabel(x), cur: x.id === S.sel && !S.view, click: () => pickCompany(x.id) })))
-      : h('p', { class: 'note', style: 'margin:6px 14px' }, S.loading ? 'Loading…' : 'None yet.'));
-    sect.push(h('button', { class: 'madd', type: 'button', onclick: go(() => { S.view = 'add'; S.nlogo = null; S.sel = null; S.form = null; say(null); }) }, '+ Add a company'));
-  }
-  if (prac) {
-    sect.push(h('hr', { class: 'mdiv' }));
-    sect.push(grpBtn('g-pr', 'Practice', prOpen, () => { S.grpPr = !prOpen; repaintMenu('g-pr'); }));
-    if (prOpen) sect.push(vineList([
-      { cls: 'mpr', label: 'Learn step by step', cur: S.view === 'learn', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = 'learn'; S.tour = null; S.form = null; say(null); }) },
-      { cls: 'mpr', label: 'Practice books', cur: S.sel === prac.id && !S.view && curTab(prac) === 'money', click: () => pickCompany(prac.id) },
-      ...(S.r5 ? [
-        { cls: 'mpr', label: 'Investments', cur: S.sel === prac.id && !S.view && curTab(prac) === 'inv', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'inv'; S.il = null; S.form = null; say(null); }) },
-        { cls: 'mpr', label: 'Loans', cur: S.sel === prac.id && !S.view && curTab(prac) === 'loans', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'loans'; S.il = null; S.form = null; say(null); }) }] : [])
-        .concat(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: S.sel === prac.id && !S.view && curTab(prac) === 'tax', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'tax'; S.tax = null; S.form = null; say(null); }) }] : [])
-        .concat(S.r8 ? [{ cls: 'mpr', label: 'Logo and colour', cur: S.sel === prac.id && !S.view && curTab(prac) === 'brand', click: go(() => { S.sel = prac.id; S.grpPr = true; S.view = null; S.tab = 'brand'; S.look = null; S.form = null; say(null); }) }] : [])]));
-  }
-  sect.push(h('hr', { class: 'mdiv' }));
-  if (c && !c.is_practice && (!S.view || S.view === 'quick' || S.view === 'review' || S.view === 'print')) {
-    sect.push(h('p', { class: 'mk' }, c.name.toUpperCase()));
-    const tab = curTab(c);
-    const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; if (id === 'loans' || id === 'tax') S.grpOb = true; S.tax = null; S.look = null; say(null); render(); window.scrollTo(0, 0); } }, h('span', {}, label));
-    if (canSee(c)) sect.push(row('money', 'Money'));
-    if (S.r5 && canSee(c)) {
-      sect.push(row('inv', 'Investments'));
-      sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
-        h('span', { class: 'sp' }, 'Obligations', chevSvg(S.grpOb))));
-      if (S.grpOb) {
-        const go2 = id => () => { closeMenu(); S.view = null; S.tab = id; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.grpOb = true; S.tax = null; S.look = null; say(null); render(); window.scrollTo(0, 0); };
-        sect.push(vineList([{ cls: 'mpr', label: 'Loans', cur: !S.view && tab === 'loans', click: go2('loans') }, ...(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: !S.view && tab === 'tax', click: go2('tax') }] : [])]));
-      }
-    }
-    sect.push(row('people', 'People'));
-    if (S.r8 && c.myRole === 'owner') sect.push(row('brand', 'Logo and colour'));
-    sect.push(h('hr', { class: 'mdiv' }));
-  }
+  sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies and Practice', goSvg())));
+  if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
   return h('aside', { id: 'menu', class: 'menu', 'aria-label': 'Menu' },
     h('div', { class: 'drhr' }, h('div', { class: 'wm' }, h('img', { class: 'wmimg', src: WORDMARK, alt: 'Twimali', width: '176', height: '70' }), h('span', { class: 'wmtag' }, 'ENTERPRISE')),
       h('button', { class: 'mclose', type: 'button', 'aria-label': 'Close menu', onclick: () => closeMenu(true) }, '×')),
-    h('p', { class: 'mwho' }, whoName() + (c ? ' · ' + roleName(c.myRole) : '')),
+    h('p', { class: 'mwho' }, whoName() + (realCos().some(x => x.myRole === 'owner') ? ' · Owner' : '')),
     ...sect,
     h('hr', { class: 'mdiv' }),
     h('button', { id: 'g-set', class: 'grp', type: 'button', 'aria-expanded': String(S.grpSet), onclick: () => { S.grpSet = !S.grpSet; repaintMenu('g-set'); } }, h('span', {}, 'Settings'), chevSvg(S.grpSet)),
@@ -2276,9 +2406,35 @@ function menuView(){
         h('p', { class: 'note' }, 'Each company’s logo colour, so you can tell them apart. Practice stays plain.')),
       installBlock(),
       vineList([
-        { cls: 'mpr', label: 'About Twimali Enterprise', cur: S.view === 'about', click: () => { closeMenu(); S.view = 'about'; render(); window.scrollTo(0, 0); } },
-        ...(S.r4 ? [{ cls: 'mpr', label: 'Your names', cur: S.view === 'names', click: () => { closeMenu(); S.view = 'names'; render(); window.scrollTo(0, 0); } }] : []),
+        { cls: 'mpr', label: 'About Twimali Enterprise', cur: S.view === 'about', click: () => { closeMenu(); S.sel = null; S.view = 'about'; render(); window.scrollTo(0, 0); } },
+        ...(S.r4 ? [{ cls: 'mpr', label: 'Your names', cur: S.view === 'names', click: () => { closeMenu(); S.sel = null; S.view = 'names'; render(); window.scrollTo(0, 0); } }] : []),
         { cls: 'mpr', label: 'Sign out', cur: false, click: () => { closeMenu(); sb.auth.signOut(); } }])] : []));
+}
+function goSvg(){
+  const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+  sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('width', '20'); sv.setAttribute('height', '20'); sv.setAttribute('aria-hidden', 'true'); sv.setAttribute('class', 'go');
+  pa.setAttribute('d', 'M9 5l7 7-7 7'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', '2'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round');
+  sv.append(pa); return sv;
+}
+
+/* ----- companies and practice page ----- */
+function coSub(x){
+  if (x.is_practice) return 'Learn here. Nothing is real.';
+  let t = roleName(x.myRole);
+  const b = billCo(x);
+  if (b && b.writable === false && ['owner', 'manager'].includes(x.myRole)) t += ' \u00b7 read-only (' + (b.reason === 'fee' ? 'KES ' + fmtNum(b.fee) + ' due' : 'plan ended') + ')';
+  return t;
+}
+function companiesView(){
+  const prac = (S.r4 && pracCo()) || null, real = realCos();
+  const card = x => h('button', { class: 'cocard' + (x.is_practice ? ' prac' : ''), type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
+    h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, x.is_practice ? 'Practice Page' : coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
+  return h('section', { class: 'detail', 'aria-label': 'Companies and Practice' },
+    h('h2', {}, 'Companies and Practice'), msgBox(),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Tap one to open its books.'),
+    h('div', { class: 'cogrid' }, ...(prac ? [card(prac)] : []), ...real.map(card)),
+    (!real.length && !S.loading) ? h('p', { class: 'note' }, 'No companies yet. Add your first one below.') : null,
+    h('button', { id: 'addco', class: 'cocard addco', type: 'button', onclick: () => { S.view = 'add'; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); } }, '+ Add a company'));
 }
 
 function aboutView(){
@@ -2299,7 +2455,7 @@ function aboutView(){
 
 function addView(){
   return h('section', { class: 'detail', 'aria-label': 'Add a company' },
-    h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.view = null; render(); } }, '‹ Back'),
+    h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.view = 'companies'; render(); } }, '‹ Back'),
     h('h2', {}, 'Add a company'), msgBox(), companyForm());
 }
 
@@ -2307,6 +2463,9 @@ function mainView(){
   if (S.needNames) return namesView(true);
   if (S.view === 'about') return aboutView();
   if (S.view === 'add') return addView();
+  if (S.view === 'companies') return companiesView();
+  if (S.view === 'billing' && S.r11) return billingView();
+  if (S.view === 'badmin' && S.r11) return badminView();
   if (S.view === 'names') return namesView(false);
   if (S.view === 'learn') return learnView();
   if (S.view === 'print') return printView();
@@ -2825,8 +2984,8 @@ function quickView(home){
   const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:18px' }, 'Save to review');
   const n = (S.drafts || []).length;
   const real = realCos();
-  return h('section', { class: 'qpage', 'aria-label': home ? 'Welcome' : 'Entry' },
-    home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : h('h2', {}, 'Entry'),
+  return h('section', { class: 'qpage', 'aria-label': home ? 'Welcome' : 'Entries' },
+    home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : h('h2', {}, 'Entries'),
     home ? msgBox() : null,
     (home && !real.length) ? h('p', { class: 'note lead', style: 'margin:0 0 6px' }, 'No companies yet. Add your first one below. You can practise with Entry in the meantime.') : null,
     h('p', { class: 'note', style: 'margin:0 0 10px' }, 'Key it in now, finish the details later. Nothing here goes into the books until you confirm it.'),
@@ -2845,7 +3004,7 @@ function quickView(home){
           amt.value = ''; note.value = '';
           const c2 = f.co ? coById(f.co) : null;
           fm.className = 'msg'; fm.replaceChildren('Saved to review' + (c2 ? ' for ' + (c2.is_practice ? 'Practice' : c2.name) : '') + '. ',
-            h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'To review (' + (S.drafts || []).length + ')'));
+            h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.sel = null; S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'Reviews (' + (S.drafts || []).length + ')'));
           amt.focus();
         } catch (e) { fail(friendly(e)); }
         finally { S.saving = false; save.textContent = 'Save to review'; }
@@ -2855,7 +3014,7 @@ function quickView(home){
       h('label', { id: 'qco-l' }, 'Where does it belong?'), co,
       fm, save),
     (home && !S.loading && !real.length) ? h('div', { style: 'margin-top:26px' }, companyForm()) : null,
-    n ? h('p', { class: 'note', style: 'margin:14px 0 0' }, n + ' waiting in ', h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'To review'), '.') : null);
+    n ? h('p', { class: 'note', style: 'margin:14px 0 0' }, n + ' waiting in ', h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.sel = null; S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'Reviews'), '.') : null);
 }
 
 function draftIssues(d){
@@ -2879,10 +3038,10 @@ function reviewView(){
   const list = S.drafts || [];
   const body = !list.length
     ? h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'Nothing is waiting. Use Entry to key something in, and it will appear here.'),
-        h('button', { class: 'quiet', type: 'button', style: 'margin-top:12px', onclick: () => { S.view = 'quick'; render(); } }, 'Entry'))
+        h('button', { class: 'quiet', type: 'button', style: 'margin-top:12px', onclick: () => { S.sel = null; S.view = 'quick'; render(); } }, 'Entry'))
     : list.map(d => S.dedit === d.id ? draftEditor(d) : draftCard(d));
-  return h('section', { class: 'qpage', 'aria-label': 'To review' },
-    h('h2', {}, 'To review', list.length ? h('span', { class: 'note', style: 'font-size:15px;font-weight:400;margin-left:10px' }, list.length + (list.length === 1 ? ' waiting' : ' waiting')) : null),
+  return h('section', { class: 'qpage', 'aria-label': 'Reviews' },
+    h('h2', {}, 'Reviews', list.length ? h('span', { class: 'note', style: 'font-size:15px;font-weight:400;margin-left:10px' }, list.length + (list.length === 1 ? ' waiting' : ' waiting')) : null),
     h('p', { class: 'note', style: 'margin:0 0 14px' }, 'Nothing here is in the books until you confirm it. Check each one, add what is missing, then confirm.'),
     S.dmsg ? h('p', { class: 'msg', role: 'status', 'aria-live': 'polite', style: 'margin:0 0 14px' }, S.dmsg) : null,
     h('div', { id: 'dlist' }, body));
@@ -3006,7 +3165,7 @@ function draftEditor(d){
     const c = co0();
     const have = d.receipt_path && st.co === d.company_id && !st.dropRec;
     if (!c) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, 'Choose where it belongs first, then you can add a receipt.'));
-    else if (!canWrite(c)) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, 'An owner or manager adds the receipt when reviewing.'));
+    else if (!canWrite(c)) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, ['owner', 'manager'].includes(c.myRole) ? 'This company is read-only, so a receipt cannot be added now.' : 'An owner or manager adds the receipt when reviewing.'));
     else if (have) recWrap.replaceChildren(h('div', { class: 'thumb', style: 'margin-top:14px' }, h('div', { class: 'nm' }, 'A receipt is attached.'), h('button', { class: 'link', type: 'button', onclick: () => { st.dropRec = true; paintRec(); } }, 'Remove')));
     else recWrap.replaceChildren(...[d.receipt_path && st.co !== d.company_id ? h('p', { class: 'note', style: 'margin:14px 0 0' }, 'The attached receipt belongs to the other company, so it was taken off. Add it again if needed.') : null, recPicker].filter(Boolean));
   }
@@ -3617,7 +3776,7 @@ function addSheet(c){
     opt('+', 'Money in', 'A sale, a donation, an investment', money('in')),
     opt('\u2212', 'Money out', 'A cost, supplies, a repayment', money('out')),
     opt('\u2709', 'Paste a message', 'An M-Pesa or bank message', money('paste'))];
-  if (S.r6 && keyCos().length) opts.push(opt('\u270E', 'Entry', 'Key it in now, confirm it later', () => { S.view = 'quick'; S.dedit = null; say(null); }));
+  if (S.r6 && keyCos().length) opts.push(opt('\u270E', 'Entry', 'Key it in now, confirm it later', () => { S.sel = null; S.view = 'quick'; S.dedit = null; say(null); }));
   const sheet = h('div', { id: 'asheet', class: 'sheetscrim', onclick: ev => { if (ev.target === ev.currentTarget) closeAddSheet(); } },
     h('div', { class: 'asheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ast' },
       h('h2', { id: 'ast' }, 'Add to ' + c.name), ...opts,
@@ -3636,11 +3795,12 @@ function homeView(){
     h('div', { class: 'col' },
       h('header', { class: 'bar' + ((hc && S.r8 && !hc.is_practice && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
-        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [h('h1', {}, 'Twimali Enterprise')]), (hc && hc.is_practice) ? h('span', { class: 'warmtag' }, 'PRACTICE · NOT REAL MONEY') : null),
-        (() => { const ec = S.sel ? cur() : null; return (ec && canSee(ec) && S.view !== 'quick' && S.view !== 'review')
+        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [h('h1', {}, pageTitle())]), (hc && hc.is_practice) ? h('span', { class: 'warmtag' }, 'PRACTICE · NOT REAL MONEY') : null),
+        (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
           ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); toggleDots(ec); } }, h('i'))
           : h('div'); })())),
       S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
+      billBanner(),
       h('main', { class: 'wrap layout' + (S.sel ? ' has-sel' : '') + (showFab ? ' fabpad' : '') }, mainView()),
       showFab ? h('button', { id: 'fab', class: 'fab', type: 'button', 'aria-haspopup': 'dialog', onclick: () => addSheet(fc) }, '+ Add') : null));
 }
