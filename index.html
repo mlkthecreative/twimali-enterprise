@@ -632,6 +632,27 @@ body.offline .bar{top:44px}
 .menu .drp .mrow{flex:1 1 auto;min-width:0;height:52px;min-height:52px;background-image:none!important}
 .menu .drp .mrow>span{white-space:nowrap;padding:0 14px}
 .menu .drp .drx{flex:0 0 44px;height:52px;min-height:52px}
+
+/* ===== round 16: Twimali-style entry cards (Money list) ===== */
+.blk{padding:6px 20px 8px;background-image:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,0) 55%)}
+.m-list .blk:not(:first-child){opacity:.62;transition:opacity .2s ease}
+.m-list .blk:not(:first-child):hover,.m-list .blk:not(:first-child):focus-within,.m-list .blk:has([aria-expanded="true"]){opacity:1}
+.day{padding:16px 0 12px;font-size:19px;border-bottom:1px solid var(--line)}
+.day span:last-child{font-size:17px}
+.ents>.ent{margin:0;padding:0;border-bottom:1px solid var(--tint-line)}
+.ents>.ent:last-child{border-bottom:0}
+.ent-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 0;border:0;border-radius:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.ent-l{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.ent-l .ent-title{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.ent-l .ent-sub{margin-top:3px}
+.ent-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.ent-r .amt{font-size:17px}
+.ent-r .ar{color:var(--muted);display:inline-flex;align-items:center}
+.ent-r .ar svg{width:20px;height:20px}
+.ent-panel{background:rgba(0,0,0,.28);border-radius:14px;padding:4px 16px 14px;margin:0 0 12px}
+.ent-panel .kv:first-child{margin-top:4px;border-top:0}
+.ent-panel .acts{margin:12px 0 0;gap:8px}
+.ent-panel .acts button.link{border:1px solid var(--line);border-radius:12px;padding:0 16px;min-height:40px;text-decoration:none;font-size:14px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1652,15 +1673,18 @@ function entryRow(c, e){
       } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
       h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
   }
-  return h('li', { class: 'ent' + (v ? ' void' : '') },
-    h('div', { class: 'ent-main' },
-      h('div', {},
-        h('div', { class: 'ent-title' }, e.note || e.category),
-        h('div', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
-        (!v && S.amap[e.id]) ? h('div', { class: 'ent-sub' }, 'Asante ' + fmt(S.amap[e.id], c.currency)) : null),
-      h('div', { class: 'amt' + (e.direction === 'in' ? ' inc' : '') }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount))),
-    v ? h('div', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null,
-    e.receipt_added_at ? h('div', { class: 'ent-sub' }, 'Receipt added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member')) : null,
+  const isOpen = window.__expandAll === true || S.ex === e.id || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id;
+  const toggleRow = () => {
+    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; S.ex = null; }
+    else S.ex = e.id;
+    paintLists();
+  };
+  const panel = isOpen ? h('div', { class: 'ent-panel' },
+    kvRow('Date', dateLabel(e.entry_date)),
+    kvRow('Category', e.category),
+    e.reference ? kvRow('Reference', e.reference) : null,
+    (!v && S.amap[e.id]) ? kvRow('Asante', fmt(S.amap[e.id], c.currency)) : null,
+    kvRow('Receipt', e.receipt_added_at ? 'Added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member') : (e.receipt_path ? 'Attached' : 'None yet')),
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
     S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
@@ -1669,7 +1693,15 @@ function entryRow(c, e){
     op && op.kind === 'receipt' ? (op.pdf
       ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
       : viewable(op.url, 'Receipt for ' + (e.note || e.category), 'Receipt', (e.note || e.category) + ' · ' + dayLabel(e.entry_date))) : null,
-    op && op.kind === 'msg' ? h('pre', { class: 'src' }, e.source_text) : null);
+    op && op.kind === 'msg' ? h('pre', { class: 'src' }, e.source_text) : null) : null;
+  return h('li', { class: 'ent' + (v ? ' void' : '') + (isOpen ? ' open' : '') },
+    h('button', { class: 'ent-head', type: 'button', 'aria-expanded': String(isOpen), onclick: toggleRow },
+      h('span', { class: 'ent-l' },
+        h('span', { class: 'ent-title' }, e.note || e.category),
+        h('span', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
+        v ? h('span', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null),
+      h('span', { class: 'ent-r' }, h('b', { class: 'amt' + (e.direction === 'in' ? ' inc' : '') }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount)), chevSvg(isOpen))),
+    panel);
 }
 
 function addReceiptForm(c, e){
@@ -1699,7 +1731,7 @@ function dayBlocks(c){
     for (const e of by[d]) { if (e.voided_at) continue; const k = Math.round(Number(e.amount) * 100); cents += e.direction === 'in' ? k : -k; }
     const net = cents / 100;
     return h('section', { class: 'blk', 'aria-label': 'Entries for ' + dayLabel(d) },
-      h('div', { class: 'day' }, h('span', {}, dayLabel(d)), h('span', {}, net === 0 ? '0' : (net < 0 ? '− ' : '+ ') + fmtNum(Math.abs(net)))),
+      h('div', { class: 'day' }, h('span', {}, dayLong(d)), h('span', {}, net === 0 ? '0' : (net < 0 ? '− ' : '+ ') + fmt(Math.abs(net), c.currency))),
       h('ul', { class: 'ents' }, by[d].map(e => entryRow(c, e))));
   }));
 }
@@ -2028,6 +2060,8 @@ function asanteCard(c){
 const IL_CATS = ['Investment', 'Loan received', 'Loan repayment'];
 const r2 = n => Math.round(n * 100) / 100;
 function daysBetween(a, b){ return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function dayLong(iso){ const [y, mo, d] = iso.split('-').map(Number); return DAYS_LONG[new Date(y, mo - 1, d).getDay()] + ' ' + d + ' ' + MONTHS[mo - 1]; }
 function dateLabel(iso){ const [y, mo, d] = iso.split('-').map(Number); return d + ' ' + MONTHS[mo - 1] + ' ' + y; }
 function wantIL(){ const c = cur(); if (!c || S.view || !S.r5) return null; const t = curTab(c); return (t === 'inv' || t === 'loans') ? c.id : null; }
 async function loadIL(c, force){
