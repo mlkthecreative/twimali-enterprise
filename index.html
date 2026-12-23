@@ -639,8 +639,9 @@ body.offline .bar{top:44px}
 .m-list .blk:not(:first-child):hover,.m-list .blk:not(:first-child):focus-within,.m-list .blk:has([aria-expanded="true"]){opacity:1}
 .day{padding:16px 0 12px;font-size:19px;border-bottom:1px solid var(--line)}
 .day span:last-child{font-size:17px}
-.ents>.ent{margin:0;padding:0;border-bottom:1px solid var(--tint-line)}
-.ents>.ent:last-child{border-bottom:0}
+.ents>.ent{margin:0 -12px;padding:0 12px;border-bottom:0;position:relative;display:flow-root}
+.ents>.ent:not(:last-child)::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--tint-line)}
+.ents>.ent:hover::after{opacity:0}
 .ent-head{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 0;border:0;border-radius:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .ent-l{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
 .ent-l .ent-title{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
@@ -1477,7 +1478,7 @@ const TOUR_ALL = [
       h('div', { class: 'sample' }, sampleMessage()),
       h('button', { type: 'button', class: 'quiet', onclick: async () => { try { await navigator.clipboard.writeText(sampleMessage()); flash('Copied. Now press Paste message.'); } catch (e) { flash('Select the message above and copy it.', 'err'); } } }, 'Copy this message')] },
   { t: 'Void a mistake, with a reason', done: r => r.some(x => x.voided_at),
-    body: () => [h('p', {}, 'Nothing in the books is ever deleted. Find an entry below, press “Void”, type a reason such as “Entered twice”, and confirm. It stays on the page, struck through, with who voided it and why.')] },
+    body: () => [h('p', {}, 'Once you start for real, nothing in the books is ever deleted. Find an entry below, press “Void”, type a reason such as “Entered twice”, and confirm. It stays on the page, struck through, with who voided it and why.')] },
   { t: 'Record an investment', done: r => r.some(x => x.category === 'Investment' && !x.voided_at),
     body: () => [h('p', {}, 'Businesses get investors. Press “+ Money in” and choose Investment. Write “Marcus Sample Ltd” as the investor, 10 as the stake and 50,000 as the amount. If you like, attach any file as the agreement. Save. You will find it again under Investments in the menu.')] },
   { t: 'Record a loan and a repayment', done: r => r.some(x => x.category === 'Loan received' && !x.voided_at) && r.some(x => x.category === 'Loan repayment' && !x.voided_at),
@@ -1546,32 +1547,40 @@ async function resetPractice(c){
   clearPrintSeen(); S.tour = { cid: c.id, rows: [] }; S.il = null; S.tourStep = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null;
   render();
 }
-function booksBanner(c){
-  if (!S.r4 || c.is_practice || c.books_opened_at) return null;
+function openClearBooks(c){
+  if (document.getElementById('cbscrim')) return;
   const owner = c.myRole === 'owner';
-  const wrap = h('div', { id: 'bk', class: 'banner' }, h('b', {}, 'BOOKS NOT OPENED YET. '),
-    'Anything entered now counts as setting up and will be cleared when the books are opened. After that, entries can only be voided, never removed.');
-  if (!owner) { wrap.append(h('p', { class: 'note' }, 'Only the owner can open the books.')); return wrap; }
-  if (!billOk(c)) { wrap.append(h('p', { class: 'note' }, 'The books can be opened once the company is no longer read-only.')); return wrap; }
-  if (!S.openBooks) { wrap.append(h('div', {}, h('button', { class: 'quiet', type: 'button', onclick: () => { S.openBooks = true; const b = document.getElementById('bk'); if (b) b.replaceWith(booksBanner(c)); } }, 'Open the books…'))); return wrap; }
-  const inp = h('input', { id: 'ob', type: 'text', autocomplete: 'off', placeholder: c.name });
-  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
-  wrap.append(h('form', { onsubmit: async ev => {
-      ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
-      if (inp.value.trim().toLowerCase() !== c.name.trim().toLowerCase()) { fm.textContent = 'Type the company name exactly to confirm.'; fm.className = 'msg err'; return; }
-      if (!confirm('Clear everything entered so far in ' + c.name + ' and open the books for good?')) return;
-      const r = await sb.rpc('open_books', { p_company: c.id, p_confirm: inp.value });
-      if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
-      S.openBooks = false; S.rows = []; S.ek = null; S.form = null; S.open = null;
-      say('Books opened. ' + (r.data.books_cleared || 0) + ' setup ' + (r.data.books_cleared === 1 ? 'entry was' : 'entries were') + ' cleared.');
-      await load();
-    } },
-    h('label', { for: 'ob' }, 'Type the company name to confirm'), inp, fm,
-    h('div', { style: 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px' },
-      h('button', { class: 'primary', type: 'submit' }, 'Clear everything and open the books'),
-      h('button', { class: 'link', type: 'button', onclick: () => { S.openBooks = false; const b = document.getElementById('bk'); if (b) b.replaceWith(booksBanner(c)); } }, 'Cancel'))));
-  return wrap;
+  const close = () => { const el = document.getElementById('cbscrim'); if (el) el.remove(); document.removeEventListener('keydown', onKey); const d = document.getElementById('dots'); if (d) d.focus(); };
+  const onKey = ev => { if (ev.key === 'Escape') { ev.preventDefault(); close(); } };
+  let body;
+  if (!owner) body = h('p', { class: 'note' }, 'Only the owner can clear the books.');
+  else if (!billOk(c)) body = h('p', { class: 'note' }, 'The books can be cleared once the company is no longer read-only.');
+  else {
+    const inp = h('input', { id: 'ob', type: 'text', autocomplete: 'off', placeholder: c.name });
+    const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+    body = h('form', { onsubmit: async ev => {
+        ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
+        if (inp.value.trim().toLowerCase() !== c.name.trim().toLowerCase()) { fm.textContent = 'Type the company name exactly to confirm.'; fm.className = 'msg err'; return; }
+        if (!confirm('Clear everything entered so far in ' + c.name + '? This can only be done once.')) return;
+        const r = await sb.rpc('open_books', { p_company: c.id, p_confirm: inp.value });
+        if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
+        close(); S.openBooks = false; S.rows = []; S.ek = null; S.form = null; S.open = null;
+        say('Books cleared. ' + (r.data.books_cleared || 0) + ' setup ' + (r.data.books_cleared === 1 ? 'entry was' : 'entries were') + ' cleared. Start for real: everything you add from now on is permanent and can only be voided.');
+        await load();
+      } },
+      h('label', { for: 'ob' }, 'Type the company name to confirm'), inp, fm,
+      h('div', { class: 'xbtns' }, h('button', { class: 'primary', type: 'submit' }, 'Clear the books'), h('button', { class: 'link', type: 'button', id: 'cbcancel', onclick: close }, 'Cancel')));
+  }
+  const scrim = h('div', { id: 'cbscrim', class: 'xscrim', onclick: ev => { if (ev.target === scrim) close(); } },
+    h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cbt' },
+      h('h2', { id: 'cbt' }, 'Clear the books'),
+      h('p', { class: 'note', style: 'margin:0' }, c.name + ' is still in setup. Anything entered so far is for setting up and will be cleared. This can only be done once.'),
+      h('p', { class: 'note', style: 'margin:10px 0 0' }, 'After that you start for real: entries are permanent and can only be voided, never removed.'),
+      body));
+  document.body.append(scrim); document.addEventListener('keydown', onKey);
+  const f = scrim.querySelector('input, button'); if (f) f.focus();
 }
+const canClearBooks = c => !!(S.r4 && c && !c.is_practice && !c.books_opened_at && c.myRole === 'owner');
 
 /* ----- people tab (round 1) ----- */
 function peoplePanel(c){
@@ -1648,7 +1657,7 @@ function moneyHead(c){
       h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
 }
 
-function gotoMonth(m){ S.month = m; S.open = null; S.voiding = null; S.adding = null; S.ek = null; fetchEntries(); }
+function gotoMonth(m){ S.month = m; S.exs = null; S.open = null; S.voiding = null; S.adding = null; S.ek = null; fetchEntries(); }
 
 function entryRow(c, e){
   const v = !!e.voided_at;
@@ -1673,10 +1682,10 @@ function entryRow(c, e){
       } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
       h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
   }
-  const isOpen = window.__expandAll === true || S.ex === e.id || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id;
+  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id;
   const toggleRow = () => {
-    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; S.ex = null; }
-    else S.ex = e.id;
+    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.exs) S.exs.delete(e.id); }
+    else { S.exs = S.exs || new Set(); S.exs.add(e.id); }
     paintLists();
   };
   const panel = isOpen ? h('div', { class: 'ent-panel' },
@@ -2280,7 +2289,6 @@ function moneyPanel(c){
   return h('div', { role: 'tabpanel' },
     c.is_practice ? pracBanner(c) : null,
     c.is_practice ? tourCard(c) : null,
-    booksBanner(c),
     h('div', { class: 'money' }, moneyHead(c), moneyForm(c), moneyList(c)),
     c.myRole === 'owner' ? asanteCard(c) : null,
     c.myRole === 'owner' ? categoriesCard(c) : null);
@@ -2608,7 +2616,7 @@ function aboutView(){
     h('p', { class: 'lead' }, 'What this tool is, what it does, and what stays your responsibility.'),
     h('div', { class: 'about-grid' },
       sec('What it is', h('p', {}, "A bookkeeping tool for small companies. It records the money you enter under 'Money in' and 'Money out' and keeps it organised."), h('p', {}, 'It is a record keeper. It is not a bank and not a legal entity.')),
-      sec('What it does', ul('Never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.')),
+      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.')),
       sec('What it does not do', ul('Check that an amount, a receipt or a message is true.', 'Give legal, tax or accounting advice, or file returns.', 'Make a print into proof by itself. The certificate page is a template for you to complete.')),
       sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))),
     installBlock());
@@ -2631,9 +2639,10 @@ function howtoView(){
     backLink(),
     h('p', { class: 'lead' }, 'Short explainers, so you know where things are and why.'),
     h('div', { class: 'about-grid' },
-      sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'An entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
+      sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'Once you start for real, an entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
       sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
       sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
+      sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
       sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Learn step by step walks you through money in, tax and loans. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
       sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
@@ -3762,8 +3771,8 @@ function prBlocks(M){
       'Entries are keyed in by signed-in people. Only an owner or a manager can add an entry to the books, and a draft made by anyone else is confirmed by an owner or a manager first.',
       'Each entry carries the time it was recorded and who recorded it. Entries are never edited or deleted, only voided with a reason. A receipt can be added later, and the app records who added it and when. Times are shown in the time zone of the printing device (' + M.tz + ').',
       M.practice ? 'This is a practice company. Nothing in it is an official record.'
-        : M.opened ? 'The books were opened on ' + ddmy(M.opened) + '. ' + (M.cleared > 0 ? M.cleared + (M.cleared === 1 ? ' setup entry made before that was cleared.' : ' setup entries made before that were cleared.') : 'Nothing had been entered before that.')
-        : 'The books have not been opened yet. Anything entered before they are opened is setup and will be cleared.',
+        : M.opened ? 'The books were cleared on ' + ddmy(M.opened) + ', and the company started for real. ' + (M.cleared > 0 ? M.cleared + (M.cleared === 1 ? ' setup entry made before that was cleared.' : ' setup entries made before that were cleared.') : 'Nothing had been entered before that.')
+        : 'The books have not been cleared yet. Anything entered before they are cleared is setup and will be cleared.',
       'Printed by ' + M.me + ', ' + roleName(M.role) + ', on ' + when + ' from the live records.'];
     const ex = M.lines.filter(l => l.extra).map(l => l.extra + (l.extra === 1 ? ' file' : ' files') + ' on entry ' + l.no);
     extra = [
@@ -3808,7 +3817,8 @@ function toggleDots(c){
   b.setAttribute('aria-expanded', 'true');
   bar.append(h('div', { id: 'dmenu', class: 'dmenu', role: 'menu' },
     h('button', { type: 'button', role: 'menuitem', onclick: () => { closeDots(); openPrint(c); } }, 'Print…', h('small', {}, 'A statement for ' + c.name + ', on paper or as a PDF')),
-    h('button', { type: 'button', role: 'menuitem', onclick: () => { closeDots(); openExport(c); } }, 'Export everything', h('small', {}, c.name + ': all entries, people' + (S.r5 ? ', investments, loans' : '')))));
+    h('button', { type: 'button', role: 'menuitem', onclick: () => { closeDots(); openExport(c); } }, 'Export everything', h('small', {}, c.name + ': all entries, people' + (S.r5 ? ', investments, loans' : ''))),
+    canClearBooks(c) ? h('button', { id: 'dclear', type: 'button', role: 'menuitem', onclick: () => { closeDots(); openClearBooks(c); } }, 'Clear the books…', h('small', {}, 'Once only. Clears setup entries, then you start for real')) : null));
   const first = document.querySelector('#dmenu button'); if (first) first.focus();
 }
 document.addEventListener('click', ev => { if (document.getElementById('dmenu') && !ev.target.closest('#dmenu') && !ev.target.closest('#dots')) closeDots(); });
