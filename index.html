@@ -559,6 +559,52 @@ body.offline .bar{top:44px}
 .mpr span.cnt{flex:0 0 auto;width:auto;min-width:26px;height:26px;padding:0 8px;margin-right:12px;border-radius:13px;background:var(--accent);color:var(--btn-ink);font-size:14px;font-weight:700;display:inline-grid;place-items:center;line-height:1}
 .mpr span:first-child{flex:1 1 auto;width:auto}
 @media (min-width:1280px){.money:has(>.m-form:empty){grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "list";grid-template-rows:auto}.money>.m-form:empty{display:none}}
+
+/* ===== round 13: hover on entries, gradient menus, 1px line, spacing, pill, back controls, companies page ===== */
+.bar.tinted,.bar.pv.tinted{border-bottom:1px solid var(--co)}
+.ents>.ent{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+.bar h1.long{font-size:16px;line-height:1.25}
+.dcard,#a-card{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease,background .3s ease}
+@media (hover:hover) and (pointer:fine){
+  main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover),[role="tabpanel"]:has(#a-card:hover)>.card:not(#a-card){opacity:.4;transform:scale(.97)}
+  .ent:hover{border-radius:12px;box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
+  .dcard:hover{box-shadow:0 0 0 1px var(--muted),0 6px 14px rgba(0,0,0,.35);transform:translateY(-1px)}
+  #a-card:hover{box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){.dcard,#a-card{transition:none}main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover),[role="tabpanel"]:has(#a-card:hover)>.card:not(#a-card){transform:none}}
+.menu.mgrad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--mg) 13%,var(--bg)) 0,var(--bg) 62%)}
+.menu .mrow,.menu .grp,.menu .mco,.menu .mpr{min-height:66px}
+.menu .mrow span,.menu .mco span,.menu .mpr span{padding:21px 14px}
+.menu .mrow:has(+ .vine){background-image:none}
+.vr{min-height:62px;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-position:62px 100%;background-size:calc(100% - 70px) 1px}
+.vr .mpr{min-height:62px}
+.vr .mpr span{padding:19px 14px}
+.menu>.vine:last-child .vr:last-child,.menu .grp:last-child{background-image:none}
+.mwho{display:inline-block;margin:12px 14px 16px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted);font-size:13px;font-weight:500;line-height:1.3}
+.cmnav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:2px 14px 16px}
+.cmprev{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid var(--line);background:none;color:var(--ink)}
+.cmback{display:inline-flex;align-items:center;gap:10px;width:auto;margin:0;min-height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap;text-align:left}
+.cmback .cmarr{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#2bb38c}
+.cmback .cmarr svg{width:22px;height:22px;display:block}
+.cosec{margin:0 0 30px}
+.detail>.cosec:first-of-type{padding-top:16px}
+.menu .mrow span,.menu .mpr span{margin-bottom:1px}
+.cogrid.one{grid-template-columns:minmax(0,1fr)}
+.cosh{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cosn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:12px;letter-spacing:0}
+.cocard.prac{display:block;padding:22px;min-height:0}
+.cocard.prac .cc-name{font-size:20px}
+.cc-desc{display:block;font-size:15px;line-height:1.55;color:var(--ink);margin:8px 0 12px}
+.cc-why{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+.cc-why b{color:var(--ink);font-weight:600}
+.cc-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#f6efe3;color:#1b140d;font-weight:700;font-size:15px}
+.rvhead{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 22px;text-align:center}
+.rvhead .rvnote{margin:0;max-width:34em}
+.wpill{display:inline-grid;place-items:center;min-height:36px;padding:0 18px;border-radius:999px;background:#2bb38c;color:#fff;font-weight:700;font-size:16px;line-height:1}
+.appear .aprow{padding:8px 0 16px;border-bottom:1px solid var(--line)}
+.appear .aprow:last-child{border-bottom:0;padding-bottom:6px}
+.appear .setrow,.appear .fontrow{padding:12px 6px 0;border-bottom:0}
+.appear .note{padding:0 6px;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -612,6 +658,7 @@ const canWrite = c => ['owner','manager'].includes(c.myRole) && billOk(c);
 
 const FONTS = ['sans','serif'];
 const CMODES = ['off','light','bold'];
+const MGRADS = ['off','co','all'];
 const WORDMARK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"248\" height=\"99\" viewBox=\"0 -9 248 99\" role=\"img\" aria-label=\"Twimali\"><path fill=\"#f4f4f1\" d=\"M45.72 32.0 46.22 42.85H44.09Q43.90 39.59 42.93 37.79Q41.97 35.99 40.22 35.28Q38.47 34.56 35.80 34.56Q33.29 34.56 32.00 34.68Q30.72 34.81 30.32 35.15Q29.93 35.50 29.93 36.09V61.95Q29.93 64.07 30.37 65.38Q30.82 66.69 32.25 67.31Q33.68 67.92 36.59 68.02V70.0H15.91V68.02Q18.88 67.92 20.31 67.31Q21.74 66.69 22.21 65.38Q22.68 64.07 22.68 61.95V36.09Q22.68 35.50 22.33 35.15Q21.98 34.81 20.90 34.68Q19.81 34.56 17.59 34.56Q15.82 34.56 14.19 34.76Q12.56 34.96 11.32 35.72Q10.09 36.49 9.35 38.16Q8.61 39.84 8.51 42.85H6.59L7.08 32.0Z\"/><path fill=\"#f4f4f1\" d=\"M60.75 70.49 53.99 50.21Q53.50 48.63 52.86 47.69Q52.22 46.75 51.38 46.31Q50.54 45.86 49.40 45.81V43.84H63.52V45.81Q61.74 45.86 61.05 46.33Q60.36 46.80 60.36 47.94Q60.36 48.43 60.53 49.1Q60.70 49.76 60.90 50.60L64.01 62.15H64.21L71.12 43.84H75.16L80.35 62.15H80.59L84.54 51.93Q84.89 51.09 85.06 50.43Q85.23 49.76 85.33 49.19Q85.43 48.63 85.43 48.18Q85.43 46.90 84.59 46.36Q83.75 45.81 82.32 45.81V43.84H92.93V45.81Q92.04 45.81 91.45 46.01Q90.86 46.21 90.29 46.95Q89.72 47.69 89.01 49.22Q88.29 50.75 87.25 53.41L80.44 70.49H76.55L71.31 52.97H71.12L64.45 70.49Z\"/><path fill=\"#f4f4f1\" d=\"M107.86 43.35V61.90Q107.86 64.52 108.13 65.80Q108.41 67.08 109.34 67.50Q110.28 67.92 112.16 68.02V70.0H96.61V68.02Q98.49 67.92 99.42 67.45Q100.36 66.98 100.68 65.78Q101.00 64.57 101.00 62.25V56.18Q101.00 53.31 100.90 51.44Q100.81 49.56 100.66 48.92Q100.41 47.69 99.55 47.29Q98.68 46.90 96.41 46.90V45.22Z\"/><g transform=\"translate(104.09,40.95) scale(1.27)\"><path d=\"M-1.15,-13.8 L-1.8,-17.2 M1.15,-13.8 L1.8,-17.2\" stroke=\"#f4f4f1\" stroke-width=\"1.25\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-1.85\" cy=\"-17.7\" r=\"1.0\" fill=\"#f4f4f1\"/><circle cx=\"1.85\" cy=\"-17.7\" r=\"1.0\" fill=\"#f4f4f1\"/><path d=\"M-2.7,-11.8 C-4.6,-13.4 -7.2,-14.4 -9.5,-14 C-8.5,-11.5 -5.6,-10 -2.8,-10 Z\" fill=\"#f4f4f1\"/><path d=\"M2.7,-11.8 C4.6,-13.4 7.2,-14.4 9.5,-14 C8.5,-11.5 5.6,-10 2.8,-10 Z\" fill=\"#f4f4f1\"/><path d=\"M3.7,-11.3 C5.6,-12.3 7.5,-13 8.6,-13.3 M-3.7,-11.3 C-5.6,-12.3 -7.5,-13 -8.6,-13.3\" stroke=\"var(--bgc,#fff)\" stroke-width=\".55\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M-1.5,-1.2 C-1.5,-.3 -.8,0 0,0 C.8,0 1.5,-.3 1.5,-1.2 C1.6,-3.5 1.9,-5.5 2.4,-7.5 C2.9,-9.5 3.1,-11 2.9,-12.2 C2.7,-13.5 1.6,-14.2 0,-14.2 C-1.6,-14.2 -2.7,-13.5 -2.9,-12.2 C-3.1,-11 -2.9,-9.5 -2.4,-7.5 C-1.9,-5.5 -1.6,-3.5 -1.5,-1.2 Z\" fill=\"#f4f4f1\"/><ellipse cx=\"-1.9\" cy=\"-10.3\" rx=\".6\" ry=\".42\" fill=\"var(--bgc,#fff)\" transform=\"rotate(-12 -1.9 -10.3)\"/><ellipse cx=\"1.9\" cy=\"-10.3\" rx=\".6\" ry=\".42\" fill=\"var(--bgc,#fff)\" transform=\"rotate(12 1.9 -10.3)\"/><ellipse cx=\"-.62\" cy=\"-1.5\" rx=\".26\" ry=\".42\" fill=\"var(--bgc,#fff)\"/><ellipse cx=\".62\" cy=\"-1.5\" rx=\".26\" ry=\".42\" fill=\"var(--bgc,#fff)\"/><ellipse cx=\"0\" cy=\"-12.4\" rx=\"0.55\" ry=\"0.38\" fill=\"var(--bgc,#fff)\" transform=\"rotate(25 0 -12.4)\"/><ellipse cx=\"-0.9\" cy=\"-8.2\" rx=\"0.62\" ry=\"0.45\" fill=\"var(--bgc,#fff)\" transform=\"rotate(25 -0.9 -8.2)\"/><ellipse cx=\"1.05\" cy=\"-7.2\" rx=\"0.55\" ry=\"0.42\" fill=\"var(--bgc,#fff)\" transform=\"rotate(25 1.05 -7.2)\"/><ellipse cx=\"-0.1\" cy=\"-4.6\" rx=\"0.5\" ry=\"0.62\" fill=\"var(--bgc,#fff)\" transform=\"rotate(25 -0.1 -4.6)\"/></g><path fill=\"#f4f4f1\" d=\"M127.93 55.34V61.85Q127.93 64.57 128.17 65.85Q128.42 67.13 129.31 67.50Q130.20 67.87 132.17 68.02V70.0H116.58V68.02Q118.55 67.87 119.49 67.48Q120.43 67.08 120.72 65.90Q121.02 64.71 121.02 62.25V56.13Q121.02 53.31 120.94 51.41Q120.87 49.51 120.67 48.87Q120.38 47.59 119.61 47.24Q118.85 46.90 116.48 46.90V45.22L126.00 43.35L126.60 47.64H126.89Q128.96 45.32 131.09 44.33Q133.21 43.35 135.92 43.35Q139.18 43.35 141.30 44.48Q143.42 45.62 144.51 47.74H144.71Q146.48 45.67 148.98 44.51Q151.47 43.35 154.23 43.35Q157.14 43.35 159.36 44.09Q161.58 44.83 162.82 46.21Q163.81 47.29 164.27 49.17Q164.74 51.04 164.74 54.25V61.85Q164.74 64.57 165.01 65.82Q165.29 67.08 166.20 67.48Q167.11 67.87 169.04 68.02V70.0H153.44V68.02Q155.42 67.92 156.35 67.53Q157.29 67.13 157.56 65.92Q157.83 64.71 157.83 62.25V55.78Q157.83 50.65 156.60 48.60Q155.37 46.55 152.31 46.55Q150.58 46.55 149.47 47.39Q148.36 48.23 147.62 49.56Q147.22 50.30 146.93 51.24Q146.63 52.18 146.48 53.19Q146.34 54.20 146.34 55.34V61.85Q146.34 64.57 146.58 65.82Q146.83 67.08 147.74 67.48Q148.65 67.87 150.68 68.02V70.0H135.03V68.02Q137.01 67.87 137.95 67.48Q138.88 67.08 139.15 65.90Q139.43 64.71 139.43 62.25V55.78Q139.43 52.33 138.88 50.30Q138.34 48.28 137.11 47.42Q135.87 46.55 133.70 46.55Q132.07 46.55 131.01 47.34Q129.95 48.13 129.26 49.47Q128.87 50.25 128.54 51.19Q128.22 52.13 128.08 53.19Q127.93 54.25 127.93 55.34Z\"/><path fill=\"#f4f4f1\" d=\"M194.33 70.49Q192.06 70.49 190.85 69.13Q189.64 67.77 189.64 65.21H189.40Q188.07 67.68 185.75 69.06Q183.43 70.44 180.66 70.44Q178.39 70.44 176.81 69.58Q175.23 68.71 174.44 67.33Q173.65 65.95 173.65 64.37Q173.65 61.95 175.65 60.05Q177.65 58.15 182.04 56.28L188.95 53.31V51.24Q188.95 48.43 187.94 47.10Q186.93 45.76 184.86 45.76Q183.43 45.76 182.69 46.48Q181.95 47.2 181.25 49.07Q180.86 50.21 180.02 50.95Q179.18 51.69 177.80 51.69Q176.42 51.69 175.65 50.87Q174.89 50.06 174.89 48.68Q174.89 46.16 177.50 44.75Q180.12 43.35 185.20 43.35Q190.83 43.35 193.20 45.32Q195.57 47.29 195.57 52.03V62.84Q195.57 65.01 195.99 66.02Q196.41 67.03 197.34 67.03Q197.74 67.03 198.16 66.89Q198.58 66.74 198.97 66.39L199.71 67.82Q199.07 69.01 197.59 69.75Q196.11 70.49 194.33 70.49ZM183.72 65.85Q185.10 65.85 186.29 65.16Q187.47 64.47 188.21 63.26Q188.95 62.05 188.95 60.62V55.93Q185.84 57.41 184.02 58.55Q182.19 59.68 181.40 60.72Q180.61 61.75 180.61 62.94Q180.61 64.27 181.45 65.06Q182.29 65.85 183.72 65.85Z\"/><path fill=\"#f4f4f1\" d=\"M214.69 29.03V61.90Q214.69 64.52 214.97 65.80Q215.24 67.08 216.17 67.50Q217.11 67.92 218.99 68.02V70.0H203.44V68.02Q205.32 67.92 206.25 67.45Q207.19 66.98 207.51 65.78Q207.83 64.57 207.83 62.25V41.87Q207.83 39.00 207.74 37.13Q207.64 35.25 207.49 34.61Q207.24 33.38 206.38 32.98Q205.51 32.59 203.24 32.59V30.91Z\"/><path fill=\"#f4f4f1\" d=\"M234.91 43.35V61.90Q234.91 64.52 235.18 65.80Q235.45 67.08 236.39 67.50Q237.32 67.92 239.20 68.02V70.0H223.65V68.02Q225.53 67.92 226.47 67.45Q227.41 66.98 227.73 65.78Q228.05 64.57 228.05 62.25V56.18Q228.05 53.31 227.95 51.44Q227.85 49.56 227.70 48.92Q227.45 47.69 226.59 47.29Q225.73 46.90 223.46 46.90V45.22ZM227.65 32.83Q227.65 31.25 228.76 30.14Q229.87 29.03 231.50 29.03Q233.08 29.03 234.19 30.14Q235.30 31.25 235.30 32.83Q235.30 34.46 234.19 35.57Q233.08 36.68 231.50 36.68Q229.87 36.68 228.76 35.57Q227.65 34.46 227.65 32.83Z\"/></svg>");
 const PALETTE = ['#E2724A','#E5594F','#E56FA8','#A77BE8','#7C8CF5','#4DA3F0','#2AA7B8','#2bb38c','#8DC63F','#E0A33A','#D9963F','#C8B08A'];
 const RESET_URL = location.origin + location.pathname;
@@ -626,7 +673,7 @@ const S = { cmode:'light', session:null, ready:false, userId:null, loading:false
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
   priv:null, aform:null, amap:{}, amonths:[], amsg:null, box:'glass', recovering:false, notice:null, view:null,
   profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, tour:null, tourStep:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
-  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null };
+  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], mgrad:'co', printFrom:null };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -665,6 +712,18 @@ function setCmode(m){
   const on = document.querySelector('.cmrow .tc.on'); if (on) on.focus();
 }
 try { applyCmode(localStorage.getItem('tw_cmode') || 'light'); } catch (e) { applyCmode('light'); }
+function applyMgrad(m){
+  if (!MGRADS.includes(m)) m = 'co';
+  S.mgrad = m;
+  try { localStorage.setItem('tw_mgrad', m); } catch (e) {}
+}
+function setMgrad(m){
+  applyMgrad(m);
+  try { sb.auth.updateUser({ data: { mgrad: m } }).catch(() => {}); } catch (e) {}
+  render();
+  const on = document.querySelector('.mgrow .tc.on'); if (on) on.focus();
+}
+try { applyMgrad(localStorage.getItem('tw_mgrad') || 'co'); } catch (e) { applyMgrad('co'); }
 if (/type=recovery/.test(HASH) && !HASH_ERR) S.recovering = true;
 if (HASH_ERR) { S.mode = 'forgot'; S.msg = { text: 'That link has expired or was already used. Type your email and we will send a new one.', kind: 'err' }; }
 function say(text, kind){ S.msg = text ? { text, kind: kind || 'ok' } : null; }
@@ -1336,21 +1395,22 @@ function namesView(first){
   on.addEventListener('input', upd); pn.addEventListener('input', upd); upd();
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   return h('section', { class: 'detail', 'aria-label': 'Your names' },
-    first ? null : h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.view = null; render(); } }, '‹ Back'),
-    h('h2', {}, first ? 'Before you start' : 'Your names'),
+    first ? null : backLink(),
+    first ? h('h2', {}, 'Before you start') : null,
     h('p', { class: 'note', style: 'margin-top:0' }, 'Prints and official statements use your official names, with the name you like to be called in quotes. The app itself uses the name you choose.'),
     h('form', { class: 'card', onsubmit: async ev => {
         ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
         const r = await sb.rpc('set_profile', { p_official: on.value, p_preferred: pn.value });
         if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
-        S.profile = { official_name: r.data.official_name, preferred_name: r.data.preferred_name }; S.needNames = false; S.view = null;
+        S.profile = { official_name: r.data.official_name, preferred_name: r.data.preferred_name }; S.needNames = false; S.view = first ? null : S.view;
         try { sb.auth.updateUser({ data: { name: S.profile.preferred_name, official_name: S.profile.official_name } }).catch(() => {}); } catch (e) {}
         say('Names saved.'); await load();
       } },
       h('label', { for: 'on2' }, 'Official names (as on your ID)'), on,
       h('label', { for: 'pn2' }, 'What should the app call you?'), pn,
       h('p', { class: 'note', style: 'margin:22px 0 4px' }, 'On prints and official statements'), prev,
-      fm, h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:22px' }, 'Save names')));
+      fm, h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:22px' }, 'Save names')),
+    first ? h('p', { style: 'text-align:center;margin:18px 0 0' }, h('button', { id: 'signout', class: 'link', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out')) : null);
 }
 
 /* ----- practice company and the tour ----- */
@@ -2208,15 +2268,15 @@ function billBanner(){
 }
 function billingView(){
   const b = S.bill;
-  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.sel = S.billFrom || null; S.billFrom = null; S.view = null; render(); } }, '\u2039 Back');
-  if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('h2', {}, 'Plan and billing'), h('p', { class: 'note' }, 'Loading\u2026'));
+  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { goBack(); } }, '\u2039 Back');
+  if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('p', { class: 'note' }, 'Loading\u2026'));
   const st = { exempt: ['Free account', 'Your own companies do not pay anything.'],
     free: ['Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     active: ['Active', 'Paid until ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     ended: ['Ended', 'Ended on ' + billDate(b.service_until, true) + '. Your companies are read-only: you can still view and export.'] }[b.status] || ['', ''];
   const owned = (b.companies || []).filter(c => c.role === 'owner' && !c.practice);
   const row = (a, z, cls) => h('div', { class: 'brow' }, h('span', {}, a), h('span', { class: cls || 'bval' }, z));
-  return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('h2', {}, 'Plan and billing'), msgBox(),
+  return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, msgBox(),
     h('div', { class: 'card bcard', id: 'bstat' }, h('h3', { style: 'margin-top:18px' }, 'Your plan'),
       h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1])),
     b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
@@ -2245,7 +2305,7 @@ async function badmAct(fn, ok){
 }
 function badminView(){
   const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBilling }, '\u2039 Back');
-  const head = [back, h('h2', {}, 'Billing admin'), msgBox()];
+  const head = [back, msgBox()];
   if (!S.bill || !S.bill.admin) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'note' }, 'This page is for the billing admin only.'));
   if (!S.badm) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'note' }, 'Loading\u2026'));
   if (S.badm.err) return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head, h('p', { class: 'msg err' }, S.badm.err));
@@ -2313,15 +2373,16 @@ function grpBtn(id, label, open, on){
 let deferredInstall = null;
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function repaintInst(){ if (S.view === 'about' && S.session && S.ready) render(); else if (document.getElementById('menu')) repaintMenu(); }
 function installBlock(){
   if (isStandalone()) return null;
   if (deferredInstall) return h('div', { class: 'inst', id: 'inst' }, h('b', {}, 'Install Twimali Enterprise'), h('span', {}, 'Opens like an app, full screen, with its own icon.'),
-    h('button', { type: 'button', id: 'inst-btn', onclick: async () => { const ev = deferredInstall; if (!ev) return; try { ev.prompt(); await ev.userChoice; } catch (e) {} deferredInstall = null; repaintMenu(); } }, 'Install'));
+    h('button', { type: 'button', id: 'inst-btn', onclick: async () => { const ev = deferredInstall; if (!ev) return; try { ev.prompt(); await ev.userChoice; } catch (e) {} deferredInstall = null; repaintInst(); } }, 'Install'));
   if (isIOS()) return h('div', { class: 'inst', id: 'inst' }, h('b', {}, 'Add to your Home Screen'), h('span', {}, 'In Safari, tap the Share button, then Add to Home Screen.'));
   return null;
 }
-window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); deferredInstall = ev; if (document.getElementById('menu')) repaintMenu(); });
-window.addEventListener('appinstalled', () => { deferredInstall = null; if (document.getElementById('menu')) repaintMenu(); });
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); deferredInstall = ev; repaintInst(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; repaintInst(); });
 const offbar = h('div', { id: 'offbar', role: 'status', hidden: true }, 'You are offline. You can look at what is already loaded. Adding needs internet.');
 function syncOnline(){ const off = navigator.onLine === false; offbar.hidden = !off; document.body.classList.toggle('offline', off); }
 document.body.append(offbar);
@@ -2336,19 +2397,40 @@ function vineList(rows){
 const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'learn' || S.view === 'print'));
 function pageTitle(){
   const v = S.view;
+  if (S.needNames) return 'Twimali Enterprise';
   if (v === 'review') return 'Reviews';
-  if (v === 'companies' || v === 'add') return 'Companies and Practice';
+  if (v === 'quick') return 'Entries';
+  if (v === 'companies') return 'Companies and Practice';
+  if (v === 'add') return 'Add a company';
+  if (v === 'reports') return 'Reports and summaries';
   if (v === 'billing') return 'Plan and billing';
   if (v === 'badmin') return 'Billing admin';
-  if (v === 'about') return 'About';
-  if (v === 'names') return 'Your names';
-  if ((!v || v === 'quick') && S.r6 && keyCos().length) return 'Entries';
+  if (v === 'about') return 'About Twimali';
+  if (v === 'you' || v === 'names') return 'You';
+  if (v === 'appearance') return 'Appearance';
+  if (v === 'howto') return 'How to use Twimali Enterprise';
+  if (v === 'privacy') return 'Privacy Policy';
+  if (!v && S.r6 && keyCos().length) return 'Entries';
   return 'Twimali Enterprise';
 }
 function leaveCompany(){
   S.sel = null; S.view = 'companies'; S.tab = null; S.il = null; S.form = null; S.open = null; S.tax = null; S.look = null; S.openBooks = false; say(null);
   render(); window.scrollTo(0, 0);
   setTimeout(() => { const f = document.querySelector('#menu .mrow'); if (f) f.focus(); }, 30);
+}
+function menuGrad(c){
+  if (S.mgrad === 'off') return null;
+  if (c) {
+    if (c.is_practice) return '#c8a06a';
+    return ((S.r8 && S.cmode !== 'off') ? showColour(c.colour) : null) || '#2bb38c';
+  }
+  return S.mgrad === 'all' ? '#2bb38c' : null;
+}
+function arrowCircle(){
+  const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
+  sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true');
+  pa.setAttribute('d', 'M19 12H5M11 6l-6 6 6 6'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', '#fff'); pa.setAttribute('stroke-width', '2.2'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round');
+  sv.append(pa); return h('i', { class: 'cmarr' }, sv);
 }
 function companyMenu(c){
   const prac = !!c.is_practice, tab = curTab(c);
@@ -2368,11 +2450,15 @@ function companyMenu(c){
   }
   if (!prac) sect.push(row('people', 'People'));
   if (S.r8 && c.myRole === 'owner') sect.push(row('brand', 'Logo and colour'));
-  return h('aside', { id: 'menu', class: 'menu', 'aria-label': 'Company menu' },
+  const mg = menuGrad(c), props = { id: 'menu', class: 'menu' + (mg ? ' mgrad' : ''), 'aria-label': 'Company menu' };
+  if (mg) props.style = '--mg:' + mg;
+  return h('aside', props,
     h('div', { class: 'drhr' }, h('div', { class: 'cmname' }, coLabel(c)),
       h('button', { class: 'mclose', type: 'button', 'aria-label': 'Close menu', onclick: () => closeMenu(true) }, '×')),
     h('p', { class: 'mwho' }, whoName() + ' · ' + roleName(c.myRole)),
-    h('button', { id: 'backent', class: 'cmback', type: 'button', onclick: leaveCompany }, '\u2039 Back to Enterprise Menu'),
+    h('div', { class: 'cmnav' },
+      h('button', { id: 'backprev', class: 'cmprev', type: 'button', onclick: goBack }, '\u2039 Back'),
+      h('button', { id: 'backent', class: 'cmback', type: 'button', 'aria-label': 'Back to Enterprise', onclick: leaveCompany }, arrowCircle(), h('span', {}, 'Back to Enterprise'))),
     ...sect);
 }
 function menuView(){
@@ -2388,27 +2474,23 @@ function menuView(){
       h('span', { class: 'sp' }, 'Reviews', n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null)));
   }
   sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies and Practice', goSvg())));
+  sect.push(vineList([{ cls: 'mpr', label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; say(null); }) }]));
   if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
-  return h('aside', { id: 'menu', class: 'menu', 'aria-label': 'Menu' },
+  const goSet = v => go(() => { S.sel = null; S.view = v; S.grpSet = true; say(null); });
+  const mg = menuGrad(null), props = { id: 'menu', class: 'menu' + (mg ? ' mgrad' : ''), 'aria-label': 'Menu' };
+  if (mg) props.style = '--mg:' + mg;
+  return h('aside', props,
     h('div', { class: 'drhr' }, h('div', { class: 'wm' }, h('img', { class: 'wmimg', src: WORDMARK, alt: 'Twimali', width: '176', height: '70' }), h('span', { class: 'wmtag' }, 'ENTERPRISE')),
       h('button', { class: 'mclose', type: 'button', 'aria-label': 'Close menu', onclick: () => closeMenu(true) }, '×')),
     h('p', { class: 'mwho' }, whoName() + (realCos().some(x => x.myRole === 'owner') ? ' · Owner' : '')),
     ...sect,
-    h('hr', { class: 'mdiv' }),
     h('button', { id: 'g-set', class: 'grp', type: 'button', 'aria-expanded': String(S.grpSet), onclick: () => { S.grpSet = !S.grpSet; repaintMenu('g-set'); } }, h('span', {}, 'Settings'), chevSvg(S.grpSet)),
-    ...(S.grpSet ? [
-      h('div', { class: 'setrow fontrow' }, h('span', { id: 'ft-l' }, 'Font'),
-        h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'ft-l' }, [['sans', 'Sans'], ['serif', 'Serif']].map(([k, t]) =>
-          h('button', { type: 'button', class: 'tc' + (S.font === k ? ' on' : ''), role: 'radio', 'aria-checked': String(S.font === k), 'data-font': k, onclick: () => setFont(k) }, t)))),
-      h('div', { class: 'setrow cmrow' }, h('span', { id: 'cm-l' }, 'Company colour'),
-        h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'cm-l' }, [['off', 'Off'], ['light', 'Light'], ['bold', 'Bold']].map(([k, t]) =>
-          h('button', { type: 'button', class: 'tc' + (S.cmode === k ? ' on' : ''), role: 'radio', 'aria-checked': String(S.cmode === k), 'data-cm': k, onclick: () => setCmode(k) }, t))),
-        h('p', { class: 'note' }, 'Each company’s logo colour, so you can tell them apart. Practice stays plain.')),
-      installBlock(),
-      vineList([
-        { cls: 'mpr', label: 'About Twimali Enterprise', cur: S.view === 'about', click: () => { closeMenu(); S.sel = null; S.view = 'about'; render(); window.scrollTo(0, 0); } },
-        ...(S.r4 ? [{ cls: 'mpr', label: 'Your names', cur: S.view === 'names', click: () => { closeMenu(); S.sel = null; S.view = 'names'; render(); window.scrollTo(0, 0); } }] : []),
-        { cls: 'mpr', label: 'Sign out', cur: false, click: () => { closeMenu(); sb.auth.signOut(); } }])] : []));
+    ...(S.grpSet ? [vineList([
+      { cls: 'mpr', label: 'You', cur: S.view === 'you' || S.view === 'names', click: goSet('you') },
+      { cls: 'mpr', label: 'Appearance', cur: S.view === 'appearance', click: goSet('appearance') },
+      { cls: 'mpr', label: 'About Twimali', cur: S.view === 'about', click: goSet('about') },
+      { cls: 'mpr', label: 'How to use Twimali Enterprise', cur: S.view === 'howto', click: goSet('howto') },
+      { cls: 'mpr', label: 'Privacy Policy', cur: S.view === 'privacy', click: goSet('privacy') }])] : []));
 }
 function goSvg(){
   const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
@@ -2427,46 +2509,112 @@ function coSub(x){
 }
 function companiesView(){
   const prac = (S.r4 && pracCo()) || null, real = realCos();
-  const card = x => h('button', { class: 'cocard' + (x.is_practice ? ' prac' : ''), type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
-    h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, x.is_practice ? 'Practice Page' : coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
+  const card = x => h('button', { class: 'cocard', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
+    h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
+  const pcard = x => h('button', { class: 'cocard prac', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
+    h('span', { class: 'cc-name' }, 'Practice Page'),
+    h('span', { class: 'cc-desc' }, 'A safe copy of the app with pretend money. Add, change and delete freely: nothing here is real and nothing counts in any books.'),
+    h('span', { class: 'cc-why' }, h('b', {}, 'Why it matters. '), 'Learn each step here (money in, tax, loans) before you touch a real company.'),
+    h('span', { class: 'cc-pill' }, 'Open Practice'));
+  const sec = (n, title, ...kids) => h('section', { class: 'cosec', 'aria-label': title }, h('h3', { class: 'cosh' }, h('span', { class: 'cosn' }, n), title), ...kids);
   return h('section', { class: 'detail', 'aria-label': 'Companies and Practice' },
-    h('h2', {}, 'Companies and Practice'), msgBox(),
-    h('p', { class: 'note', style: 'margin-top:0' }, 'Tap one to open its books.'),
-    h('div', { class: 'cogrid' }, ...(prac ? [card(prac)] : []), ...real.map(card)),
-    (!real.length && !S.loading) ? h('p', { class: 'note' }, 'No companies yet. Add your first one below.') : null,
-    h('button', { id: 'addco', class: 'cocard addco', type: 'button', onclick: () => { S.view = 'add'; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); } }, '+ Add a company'));
+    msgBox(),
+    prac ? sec('1', 'Practice', h('div', { class: 'cogrid one' }, pcard(prac))) : null,
+    sec(prac ? '2' : '1', 'Companies',
+      h('div', { class: 'cogrid' }, ...real.map(card)),
+      (!real.length && !S.loading) ? h('p', { class: 'note' }, 'No companies yet. Add your first one below.') : null,
+      h('button', { id: 'addco', class: 'cocard addco', type: 'button', onclick: () => { S.view = 'add'; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); } }, '+ Add a company')));
 }
 
+const aboutSec = (title, ...kids) => h('section', {}, h('h3', {}, title), ...kids);
+const aboutUl = (...li) => h('ul', {}, li.map(t => h('li', {}, t)));
 function aboutView(){
-  const sec = (title, ...kids) => h('section', {}, h('h3', {}, title), ...kids);
-  const ul = (...li) => h('ul', {}, li.map(t => h('li', {}, t)));
-  return h('section', { class: 'about', 'aria-label': 'About Twimali Enterprise' },
-    h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.view = null; render(); } }, '‹ Back'),
-    h('h2', {}, 'About Twimali Enterprise'),
+  const sec = aboutSec, ul = aboutUl;
+  return h('section', { class: 'about', 'aria-label': 'About Twimali' },
+    backLink(),
     h('p', { class: 'lead' }, 'What this tool is, what it does, and what stays your responsibility.'),
     h('div', { class: 'about-grid' },
       sec('What it is', h('p', {}, "A bookkeeping tool for small companies. It records the money you enter under 'Money in' and 'Money out' and keeps it organised."), h('p', {}, 'It is a record keeper. It is not a bank and not a legal entity.')),
       sec('What it does', ul('Never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.')),
       sec('What it does not do', ul('Check that an amount, a receipt or a message is true.', 'Give legal, tax or accounting advice, or file returns.', 'Make a print into proof by itself. The certificate page is a template for you to complete.')),
-      sec('Your side', ul('What you enter is your responsibility.', 'Keep the original receipts and statements.', 'Print and keep your own copies.', 'Keep your sign-in safe.')),
+      sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))),
+    installBlock());
+}
+function privacyView(){
+  const sec = aboutSec, ul = aboutUl;
+  return h('section', { class: 'about', 'aria-label': 'Privacy Policy' },
+    backLink(),
+    h('p', { class: 'lead' }, 'What is kept, who can see it, and where it lives.'),
+    h('div', { class: 'about-grid' },
+      sec('What is kept', ul('Your email, your names, and the companies you belong to.', 'The entries, receipts, loans, investments and tax details you key in.', 'Who recorded what, and when.')),
+      sec('Who can see it', h('p', {}, 'Only people you have added to a company, and only what their role allows. The asante is for the owner only.')),
       sec('Where your data lives', h('p', {}, 'In a private database (Supabase). Access depends on role. Online does not mean public.'), h('p', {}, 'The site is hosted on GitHub Pages and sign-in emails are sent by Supabase. We cannot control either of them, or your own device.')),
-      sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))));
+      sec('Your side', ul('What you enter is your responsibility.', 'Keep the original receipts and statements.', 'Print and keep your own copies.', 'Keep your sign-in safe.')),
+      sec('Questions', h('p', {}, 'Write to ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com'), '.'))));
+}
+function howtoView(){
+  const sec = aboutSec;
+  return h('section', { class: 'about', 'aria-label': 'How to use Twimali Enterprise' },
+    backLink(),
+    h('p', { class: 'lead' }, 'Short explainers, so you know where things are and why.'),
+    h('div', { class: 'about-grid' },
+      sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'An entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
+      sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
+      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
+      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Learn step by step walks you through money in, tax and loans. Nothing there counts in any books.')),
+      sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
+      sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
+      sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
+      sec('Plan and billing', h('p', {}, 'Shows your plan, what is due and when. Practice is always free.'))));
+}
+function reportsView(){
+  const list = realCos().filter(x => canSee(x));
+  return h('section', { class: 'detail', 'aria-label': 'Reports and summaries' },
+    backLink(), msgBox(),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Pick a company to open its statement and print options.'),
+    list.length ? h('div', { class: 'cogrid' }, ...list.map(x => h('button', { class: 'cocard', type: 'button', 'data-rep': x.id, onclick: () => { S.sel = x.id; S.tab = null; openPrint(x, 'reports'); } },
+      h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, 'Statement and print options')), goSvg())))
+      : h('p', { class: 'note' }, 'No companies yet. Add one under Companies and Practice.'),
+    h('p', { class: 'note', style: 'margin-top:22px' }, 'A summary across all your companies will come later.'));
+}
+function appearanceView(){
+  const chips = (cls, id, label, items, cur, attr, fn) => h('div', { class: 'setrow ' + cls }, h('span', { id }, label),
+    h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': id }, items.map(([k, t]) =>
+      h('button', { type: 'button', class: 'tc' + (cur === k ? ' on' : ''), role: 'radio', 'aria-checked': String(cur === k), [attr]: k, onclick: () => fn(k) }, t))));
+  return h('section', { class: 'detail appear', 'aria-label': 'Appearance' },
+    backLink(),
+    h('div', { class: 'card' },
+      h('div', { class: 'aprow' }, chips('fontrow', 'ft-l', 'Font', [['sans', 'Sans'], ['serif', 'Serif']], S.font, 'data-font', setFont)),
+      h('div', { class: 'aprow' }, chips('cmrow', 'cm-l', 'Company colour', [['off', 'Off'], ['light', 'Light'], ['bold', 'Bold']], S.cmode, 'data-cm', setCmode),
+        h('p', { class: 'note' }, 'Each company\u2019s logo colour, so you can tell them apart. Practice stays plain.')),
+      h('div', { class: 'aprow' }, chips('mgrow', 'mg-l', 'Menu gradient', [['off', 'Off'], ['co', 'Company menus'], ['all', 'All menus']], S.mgrad, 'data-mg', setMgrad),
+        h('p', { class: 'note' }, 'A faint wash of colour at the top of the menu. Company menus use the company colour, and Practice uses brown.'))));
+}
+function youView(){
+  return h('div', {}, S.r4 ? namesView(false) : backLink(),
+    h('section', { class: 'detail', 'aria-label': 'Sign out' },
+      h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Sign out'), h('p', { class: 'note' }, 'Signs you out on this device. Your entries stay safe.'),
+        h('button', { id: 'signout', class: 'quiet', type: 'button', onclick: () => { closeMenu(); sb.auth.signOut(); } }, 'Sign out'))));
 }
 
 function addView(){
   return h('section', { class: 'detail', 'aria-label': 'Add a company' },
-    h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { S.view = 'companies'; render(); } }, '‹ Back'),
-    h('h2', {}, 'Add a company'), msgBox(), companyForm());
+    backLink(), msgBox(), companyForm());
 }
 
 function mainView(){
   if (S.needNames) return namesView(true);
   if (S.view === 'about') return aboutView();
+  if (S.view === 'privacy') return privacyView();
+  if (S.view === 'howto') return howtoView();
+  if (S.view === 'appearance') return appearanceView();
+  if (S.view === 'reports') return reportsView();
+  if (S.view === 'you') return youView();
   if (S.view === 'add') return addView();
   if (S.view === 'companies') return companiesView();
   if (S.view === 'billing' && S.r11) return billingView();
   if (S.view === 'badmin' && S.r11) return badminView();
-  if (S.view === 'names') return namesView(false);
+  if (S.view === 'names') return youView();
   if (S.view === 'learn') return learnView();
   if (S.view === 'print') return printView();
   if (S.view === 'quick' && S.r6) return quickView();
@@ -2514,7 +2662,7 @@ function brandMid(c, disp){
   if (disp === 'none') return [h('h1', { class: 'sr' }, nm)];
   return [h('h1', {}, nm)];
 }
-const dotFor = c => { const col = (S.r8 && c && S.cmode !== 'off' && !c.is_practice) ? showColour(c.colour) : null; return col ? h('i', { class: 'cdot', style: 'background:' + col, 'aria-hidden': 'true' }) : null; };
+const dotFor = () => null;
 function coLabel(x){
   const kids = [];
   if (S.r8 && x.logo && (dispOf(x) === 'logo' || dispOf(x) === 'both')) kids.push(h('b', { class: 'mini ' + plateOf(x), 'aria-hidden': 'true' }, h('img', { src: x.logo, alt: '' })));
@@ -2985,7 +3133,7 @@ function quickView(home){
   const n = (S.drafts || []).length;
   const real = realCos();
   return h('section', { class: 'qpage', 'aria-label': home ? 'Welcome' : 'Entries' },
-    home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : h('h2', {}, 'Entries'),
+    home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : null,
     home ? msgBox() : null,
     (home && !real.length) ? h('p', { class: 'note lead', style: 'margin:0 0 6px' }, 'No companies yet. Add your first one below. You can practise with Entry in the meantime.') : null,
     h('p', { class: 'note', style: 'margin:0 0 10px' }, 'Key it in now, finish the details later. Nothing here goes into the books until you confirm it.'),
@@ -3037,12 +3185,13 @@ function draftIssues(d){
 function reviewView(){
   const list = S.drafts || [];
   const body = !list.length
-    ? h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'Nothing is waiting. Use Entry to key something in, and it will appear here.'),
-        h('button', { class: 'quiet', type: 'button', style: 'margin-top:12px', onclick: () => { S.sel = null; S.view = 'quick'; render(); } }, 'Entry'))
+    ? h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'Key something in under Entries and it will appear here.'),
+        h('button', { class: 'quiet', type: 'button', style: 'margin-top:12px', onclick: () => { S.sel = null; S.view = 'quick'; render(); } }, 'Entries'))
     : list.map(d => S.dedit === d.id ? draftEditor(d) : draftCard(d));
   return h('section', { class: 'qpage', 'aria-label': 'Reviews' },
-    h('h2', {}, 'Reviews', list.length ? h('span', { class: 'note', style: 'font-size:15px;font-weight:400;margin-left:10px' }, list.length + (list.length === 1 ? ' waiting' : ' waiting')) : null),
-    h('p', { class: 'note', style: 'margin:0 0 14px' }, 'Nothing here is in the books until you confirm it. Check each one, add what is missing, then confirm.'),
+    h('div', { class: 'rvhead' },
+      list.length ? h('span', { class: 'wpill', role: 'status' }, list.length + ' waiting') : null,
+      h('p', { class: 'note rvnote' }, list.length ? 'Nothing here is in the books until you confirm it. Check each one, then confirm.' : 'Nothing waiting.')),
     S.dmsg ? h('p', { class: 'msg', role: 'status', 'aria-live': 'polite', style: 'margin:0 0 14px' }, S.dmsg) : null,
     h('div', { id: 'dlist' }, body));
 }
@@ -3249,14 +3398,15 @@ function printSeen(){ if (S.printSeen) return true; try { return localStorage.ge
 function markPrintSeen(){ S.printSeen = true; try { localStorage.setItem('tw_prseen_' + S.userId, '1'); } catch (e) {} }
 function clearPrintSeen(){ S.printSeen = false; try { localStorage.removeItem('tw_prseen_' + S.userId); } catch (e) {} }
 
-function openPrint(c){
+function openPrint(c, from){
+  S.printFrom = from || null;
   S.print = { cid: c.id, month: S.month, kind: 'personal', inc: { inv: false, loans: false, tax: false }, voided: true, who: true, stage: 'options', busy: false, err: null, sheets: null, zoom: 'fit' };
   S.view = 'print'; S.form = null; say(null); render(); window.scrollTo(0, 0);
 }
 function paintPrint(){ const el = document.getElementById('print-view'); if (el) el.replaceWith(printView()); }
 let PR_OLD_TITLE = null;
 function dropPrintLayer(){ document.documentElement.classList.remove('printing'); const l = document.getElementById('printlayer'); if (l) l.remove(); if (PR_OLD_TITLE != null) { document.title = PR_OLD_TITLE; PR_OLD_TITLE = null; } }
-function leavePrint(){ dropPrintLayer(); S.view = null; S.print = null; render(); window.scrollTo(0, 0); }
+function leavePrint(){ dropPrintLayer(); const fr = S.printFrom === 'reports'; S.printFrom = null; if (fr) { S.sel = null; S.tab = null; S.view = 'reports'; } else S.view = null; S.print = null; render(); window.scrollTo(0, 0); }
 
 function printView(){
   const c = cur(), P = S.print;
@@ -3795,7 +3945,7 @@ function homeView(){
     h('div', { class: 'col' },
       h('header', { class: 'bar' + ((hc && S.r8 && !hc.is_practice && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
-        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [h('h1', {}, pageTitle())]), (hc && hc.is_practice) ? h('span', { class: 'warmtag' }, 'PRACTICE · NOT REAL MONEY') : null),
+        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [(() => { const t = pageTitle(); return t.length > 20 ? h('h1', { class: 'long' }, t) : h('h1', {}, t); })()]), (hc && hc.is_practice) ? h('span', { class: 'warmtag' }, 'PRACTICE · NOT REAL MONEY') : null),
         (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
           ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); toggleDots(ec); } }, h('i'))
           : h('div'); })())),
@@ -3805,7 +3955,38 @@ function homeView(){
       showFab ? h('button', { id: 'fab', class: 'fab', type: 'button', 'aria-haspopup': 'dialog', onclick: () => addSheet(fc) }, '+ Add') : null));
 }
 
+function trackNav(){
+  if (!(S.session && S.ready && !S.recovering)) return;
+  const st = { sel: S.sel, view: S.view, tab: S.tab }, key = [st.sel, st.view, st.tab].join('|');
+  if (S._navKey == null) { S._navKey = key; S._nav = st; S._goingBack = false; return; }
+  if (key !== S._navKey) {
+    if (!S._goingBack && S._nav && S._nav.view !== 'print') { S.hist.push({ sel: S._nav.sel, view: S._nav.view, tab: S._nav.tab, key: S._navKey }); if (S.hist.length > 25) S.hist.shift(); }
+    S._navKey = key; S._nav = st;
+  }
+  S._goingBack = false;
+}
+function goBack(){
+  let p = null;
+  while (S.hist.length && !p) {
+    const x = S.hist.pop();
+    if (x.key === S._navKey) continue;
+    if (x.view === 'add') continue;
+    if (x.sel && !S.companies.some(c => c.id === x.sel)) continue;
+    if ((x.view === 'billing' || x.view === 'badmin') && !S.r11) continue;
+    p = x;
+  }
+  S._goingBack = true;
+  if (p) { S.sel = p.sel; S.view = p.view; S.tab = p.tab; }
+  else if (S.sel && cur()) { S.view = null; S.tab = null; }
+  else { S.sel = null; S.view = 'companies'; S.tab = null; }
+  S.il = null; S.form = null; S.open = null; S.tax = null; S.look = null; S.voiding = null; S.adding = null; S.aopen = null; S.aadd = null; S.dedit = null; S.billFrom = null; say(null);
+  closeMenu();
+  if (S.view === 'review') fetchDrafts().then(render);
+  render(); window.scrollTo(0, 0);
+}
+const backLink = () => h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBack }, '\u2039 Back');
 function render(){
+  trackNav();
   if (S.view !== 'print') dropPrintLayer();
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
@@ -3830,8 +4011,10 @@ sb.auth.onAuthStateChange((event, session) => {
     if (FONTS.includes(b) && b !== S.font) { applyFont(b); paintFontChips(b); }
     const cm = session.user && session.user.user_metadata && session.user.user_metadata.cmode;
     if (CMODES.includes(cm) && cm !== S.cmode) { applyCmode(cm); queueMicrotask(render); }
+    const mg = session.user && session.user.user_metadata && session.user.user_metadata.mgrad;
+    if (MGRADS.includes(mg) && mg !== S.mgrad) { applyMgrad(mg); queueMicrotask(render); }
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-  } else { S.userId = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
+  } else { S.userId = null; S.hist = []; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
