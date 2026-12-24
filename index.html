@@ -36,12 +36,12 @@ button.link{border:0;background:none;padding:0 8px;min-height:44px;color:var(--a
 a.mail{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
 label{display:block;font-size:14px;color:var(--muted);margin:26px 0 6px;font-weight:600}
-input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:50px;padding:12px 2px;background:transparent;border:0;border-bottom:1.5px solid #8e9c98;border-radius:0;color:var(--ink);font-size:17px}
-select{padding-right:6px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:50px;padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid #5c5e58;border-radius:var(--rs);color:var(--ink);font-size:17px}
+select{padding-right:40px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%232bb38c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
 select option{background:#1f1f1c;color:#efede6}
 textarea{min-height:110px;resize:vertical;line-height:1.5}
 input::placeholder,textarea::placeholder{color:#77756e}
-input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#2bb38c;box-shadow:0 0 0 1px #2bb38c}
 input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transition:background-color 99999s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{color:var(--muted);font-size:15px;line-height:1.6}
@@ -134,7 +134,7 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .xcard{width:100%;max-width:440px;background:var(--ca);border:1px solid var(--rim);border-radius:16px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .xcard h2{margin:0 0 4px;font-size:22px}
 .xchk{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;font-size:17px;color:var(--ink);font-weight:400}
-.xchk input{width:22px;height:22px;min-height:0;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+.xchk input{width:22px;height:22px;min-height:0;margin:3px 0 0;flex:none}
 .xchk small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:2px}
 .xbtns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
 .drg{display:block;width:46px;height:auto}
@@ -200,7 +200,7 @@ button.primary:disabled{background:var(--ca);border-color:var(--line);color:var(
 .metric{padding:16px 18px}
 .metric small{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
 .metric b{font-size:20px;font-weight:600;overflow-wrap:anywhere}
-.btnrow{display:flex;gap:12px;margin:0 0 32px}
+.btnrow{display:flex;gap:12px;margin:22px 0 32px}
 .btnrow button{flex:1 1 0;min-width:0;min-height:54px;padding:0 6px;font-size:15px;line-height:1.2}
 @media (min-width:460px){.btnrow button{white-space:nowrap;padding:0 14px}}
 .money{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "list"}
@@ -225,7 +225,7 @@ button.primary:disabled{background:var(--ca);border-color:var(--line);color:var(
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .chip{display:inline-flex;align-items:center;border:1px solid var(--tint-line);border-radius:10px;padding:0 4px 0 14px;min-height:42px}
-.chip button{min-height:40px;min-width:40px;border:0;background:none;padding:0;font-size:18px}
+.chip button{min-height:40px;min-width:40px;border:0;background:none;padding:0;font-size:15px;color:#ff5a5a}
 .chk{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16px;margin:16px 0;font-weight:400}
 .chk input{width:22px;min-height:22px;margin-top:4px}
 .amonths{list-style:none;margin:16px 0 0;padding:0}
@@ -675,7 +675,7 @@ body.offline .bar{top:44px}
 .pe .pe-name{flex:1 1 auto;min-width:0;margin:0}
 .pe .pe-pct{flex:0 0 64px;width:64px;margin:0;text-align:right}
 .pe .pe-sign{color:var(--muted);padding-bottom:10px}
-.pe .pe-del{min-width:44px;min-height:44px;padding:0;font-size:22px}
+.pe .pe-del{min-width:44px;min-height:44px;padding:0;font-size:20px;border:0;background:none;color:#ff5a5a}
 .pe .pe-rein{margin-top:8px}
 .pe .pe-totrow{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 10px;font-size:15px}
 .pe .pe-ok{color:#6fcf97}
@@ -719,7 +719,7 @@ body.offline .bar{top:44px}
 body.gmodal{overflow:hidden}
 #gb{position:fixed;z-index:190;left:50%;transform:translateX(-50%);top:70px;bottom:auto;width:min(94vw,440px);box-sizing:border-box;background:#fff;color:#161614;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.4}
 #gb .gstripe{display:flex;height:5px}#gb .gstripe i{flex:1}#gb .gstripe i:nth-child(1){background:#2bb38c}#gb .gstripe i:nth-child(2){background:#d9a441}#gb .gstripe i:nth-child(3){background:#8a5a3b}
-#gv{position:fixed;inset:0;z-index:180;background:rgba(10,10,9,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#gv{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.26)}
 #gvine{position:fixed;left:0;top:0;z-index:185;pointer-events:none;overflow:visible}
 
 
@@ -733,15 +733,15 @@ body.gmodal{overflow:hidden}
 /* Round 21: money forms as a sheet, tappable totals */
 .m-form.sheeton{position:fixed;inset:0;z-index:70;display:block}
 .sheetbk{position:absolute;inset:0;background:rgba(0,0,0,.66)}
-.sheetpanel{position:absolute;left:0;right:0;bottom:0;top:124px;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:18px 18px 0 0;padding:12px 16px 36px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheetpanel{position:absolute;left:0;right:0;bottom:var(--kb,0px);top:calc(var(--vvt,0px) + max(8px,min(124px,calc(100% - var(--kb,0px) - var(--vvt,0px) - 300px))));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:var(--bg);border-radius:18px 18px 0 0;padding:12px 16px 36px}
 .sheetpanel>.card,.sheetpanel>form,.sheetpanel>.blk{box-shadow:none;background:none;padding-left:0;padding-right:0}
 .sheethd{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px}
 .sheethd b{font-size:18px;font-weight:600}
-.sheetx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px}
-@media (min-width:700px){.sheetpanel{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:88vh;border-radius:18px;padding:16px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+.sheetx{width:48px;height:48px;min-height:48px;margin-right:-10px;border:0;border-radius:0;background:none;color:#ff5a5a;font-size:22px;font-weight:400;padding:0;display:grid;place-items:center}
+@media (min-width:700px){.sheetpanel{left:50%;right:auto;top:calc(50% - var(--kb,0px)/2);bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:calc(88vh - var(--kb,0px));border-radius:18px;padding:16px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
 body.sheet-open{overflow:hidden}
-body.gsheetchip .sheetpanel{top:176px}
-@media (min-width:700px){body.gsheetchip .sheetpanel{top:calc(50% + 90px);max-height:calc(100vh - 210px)}}
+body.gsheetchip .sheetpanel{top:calc(var(--vvt,0px) + max(8px,min(var(--gch,176px),calc(100% - var(--kb,0px) - var(--vvt,0px) - 300px))))}
+@media (min-width:700px){body.gsheetchip .sheetpanel{top:calc(50% + 90px - var(--kb,0px)/2);max-height:calc(100vh - 210px - var(--kb,0px))}}
 #m-head .metrics{scroll-margin-top:76px}
 .metric.tap{cursor:pointer}
 .metric.sel{box-shadow:0 0 0 2px #2bb38c!important}
@@ -791,13 +791,134 @@ body.gsheetchip .sheetpanel{top:176px}
 .calcbtn svg{width:20px;height:20px;display:block}
 .calcov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px}
 .calc{width:min(100%,340px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);outline:0}
-.calc .cd{min-height:70px;text-align:right;overflow:hidden;margin-top:6px}
-.calc .cx{font-size:14px;color:var(--muted);min-height:20px;overflow-wrap:anywhere}
-.calc .cr{font-size:30px;font-weight:600}
+.calc .cd{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;min-height:88px;margin:12px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);overflow:hidden}
+.calc .cx{max-width:100%;font-size:15px;color:var(--muted);min-height:20px;text-align:right;overflow-wrap:anywhere;word-break:break-all;line-height:1.35}
+.calc .cr{max-width:100%;font-size:30px;font-weight:600;text-align:right;overflow-wrap:anywhere;line-height:1.2}.calc .cr.sm{font-size:22px}
 .calc .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .calc .ck button{min-height:50px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:var(--ink);font-size:18px}
 .calc .ck button.op{background:rgba(255,255,255,.15)}
 .calc .ck button.use{grid-column:span 2;background:#2bb38c;color:#06251c;font-weight:600}
+/* ===== batch 1: look ===== */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:22px;margin:0;border:1.5px solid #8d8f89;border-radius:6px;background:transparent;display:inline-grid;place-content:center;flex:none;cursor:pointer;vertical-align:middle}
+input[type=checkbox]:checked{background:#2bb38c;border-color:#2bb38c}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #0b0b0b;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input[type=checkbox]:disabled{opacity:.5;cursor:default}
+input[type=radio]{accent-color:#2bb38c}
+input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:none;border:1px solid #5c5e58;border-radius:var(--rs);padding:10px 14px;margin-right:12px;cursor:pointer}
+.pe .pe-totrow{margin:16px 0 20px}
+#pe-add{margin:0 0 22px}
+.pe .btnrow{margin-top:22px}
+.pe .pe-pct{flex:0 0 76px;width:76px}
+.card+.btnrow,.card+.xbtns,.card+button.primary,.plist+.btnrow{margin-top:22px}
+.xbtns{margin-top:24px}
+.addrow .go,.formcard .go{margin-top:20px}
+/* ===== batch 1: guide ===== */
+body.sheet-open #gv{pointer-events:none}
+#gvine .gvg{stroke-dasharray:1;stroke-dashoffset:1;animation:gvgrow 1.1s ease-out .15s forwards}
+#gvine .gvl{opacity:0;animation:gvfade .35s ease-out forwards;animation-delay:calc(var(--d,0)*1s)}
+#gvine .gva{opacity:0;animation:gvfade .3s ease-out 1.25s forwards}
+@keyframes gvgrow{to{stroke-dashoffset:0}}
+@keyframes gvfade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#gvine .gvg{animation:none;stroke-dashoffset:0}#gvine .gvl,#gvine .gva{animation:none;opacity:1}}
+body.kbopen #gb .gk,body.kbopen #gb .gnext,body.kbopen #gb .ginst{display:none}
+/* ===== batch 1: date picker and pop-ups ===== */
+.dateinp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5' fill='none' stroke='%232bb38c' stroke-width='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4' fill='none' stroke='%232bb38c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:46px;cursor:pointer}
+.calov,.askov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.66)}
+.calov.caldate{z-index:250}.askov{z-index:300}
+.calbox,.askbox{width:min(100%,340px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);outline:0}
+.askbox{width:min(100%,380px);padding:20px 18px 16px}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.calnav{width:48px;min-height:48px;height:48px;padding:0;border:0;background:none;color:#2bb38c;font-size:30px;line-height:1}
+.caltitle{flex:1;min-height:48px;border:0;background:none;font-size:17px;font-weight:600;color:var(--ink)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.calw{font-size:12px;color:var(--muted);padding:6px 0}
+.cald{min-height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:400}
+.cald.today{box-shadow:inset 0 0 0 1.5px #2bb38c}
+.cald.on{background:#2bb38c;color:#0b0b0b;font-weight:600}
+.calm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0}
+.calmo{min-height:48px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:400}
+.calmo.on{background:#2bb38c;color:#0b0b0b;border-color:#2bb38c;font-weight:600}
+.calft{display:flex;align-items:center;gap:8px;margin-top:12px}
+.calft .link{margin-right:auto;padding:0 4px}
+.calft button:not(.link){flex:none;min-height:46px;padding:0 16px}
+.askbox b{display:block;font-size:18px;font-weight:600;line-height:1.35}
+.askbox p{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+.askbtns{display:flex;gap:10px;margin-top:18px}
+.askbtns button{flex:1}
+.askbtns button.danger{border-color:#ff5a5a;color:#ff5a5a}
+/* ===== batch 1: Practice pinned, company shading ===== */
+.pinmk{display:inline-flex;align-items:center;gap:4px;color:#2bb38c;font-size:12px;font-weight:600;letter-spacing:.02em}
+.pinmk svg{width:14px;height:14px;display:block;flex:none}
+.tc .pinmk{margin-right:7px;font-size:0}
+.cocard.prac{position:relative}
+.cocard.prac .cc-pin{position:absolute;top:16px;right:18px}
+/* ===== batch 1: Brainstorm notepad, like Twimali ===== */
+.bs-grid{columns:2;column-gap:10px;margin-top:12px}
+@media (min-width:700px){.bs-grid{columns:3}}
+@media (min-width:1100px){.bs-grid{columns:5}}
+.bs-card{border-color:#5c5e58}
+.bs-p{min-height:1.2em}
+.bs-body u{text-decoration:underline}
+.bs-ck{position:relative;padding-left:21px}
+.bs-bx{position:absolute;left:0;top:3px;width:14px;height:14px;border:1.5px solid #8d8f89;border-radius:4px;font-style:normal;font-size:10px;line-height:11px;text-align:center;color:#06251c}
+.bs-ck.done{color:var(--muted);text-decoration:line-through}
+.bs-ck.done .bs-bx{background:#2bb38c;border-color:#2bb38c}
+mark.hl-g,mark.hl-p,mark.hl-b{color:inherit;border-radius:3px;padding:0 1px}
+mark.hl-g{background:#2e6b53}mark.hl-p{background:#7a3a52}mark.hl-b{background:#2f5c85}
+.bs-take{border-color:#5c5e58;background:rgba(255,255,255,.04)}
+.nbox{position:relative;border:1px solid #5c5e58;border-radius:14px;padding:10px 14px 8px;margin-top:10px;background-color:rgba(255,255,255,.03)}
+.nbox.n-gold{background-image:linear-gradient(rgba(217,164,65,.13),rgba(217,164,65,.13))}
+.nbox.n-green{background-image:linear-gradient(rgba(43,179,140,.14),rgba(43,179,140,.14))}
+.nbox input.nti:not([type=x]):not([type=y]):not([type=z]){border:0;background:transparent;box-shadow:none;border-radius:0;width:100%;font-size:19px;font-weight:600;min-height:44px;padding:6px 46px 6px 0}
+.nexp{position:absolute;top:8px;right:8px;width:40px;min-height:40px;height:40px;padding:0;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.nexp svg{width:20px;height:20px;display:block}
+.ntx{display:block;position:relative;min-height:150px;max-height:40vh;overflow-y:auto;overflow-wrap:anywhere;outline:0;font-size:16px;line-height:1.5;padding:6px 0 10px;-webkit-user-select:text;user-select:text;caret-color:#2bb38c;white-space:pre-wrap}
+.ntx.emp::before{content:attr(data-ph);position:absolute;left:0;top:6px;color:#77756e;pointer-events:none}
+.ntx>div{min-height:1.5em}
+.ntx .b{position:relative;padding-left:22px}
+.ntx .b::before{content:"\2022";position:absolute;left:6px;color:#2bb38c;font-weight:700}
+.ntx .h{font-weight:600;color:#2bb38c;font-size:18px;line-height:1.35;margin-top:6px}
+.ntx>div:first-child{margin-top:0}
+.fmt{display:flex;gap:8px;margin:10px 0 2px}
+.fmt button{flex:1;min-height:42px;border:1px solid #5c5e58;background:none;border-radius:10px;font-size:14px;padding:0 6px;touch-action:manipulation}
+.fmt button[data-f=b],.fmt button[data-f=h]{flex:2}
+.fmt button[aria-pressed=true]{background:#2bb38c;border-color:#2bb38c;color:#06251c}
+.hlr{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.hlr .hll{font-size:13px;color:var(--muted);margin-right:2px}
+.hlr button{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid #8d8f89;touch-action:manipulation}
+.hlr .hg{background:#2e6b53}.hlr .hp{background:#7a3a52}.hlr .hb{background:#2f5c85}
+.hlr .hx{width:auto;border-radius:10px;padding:0 12px;background:none;font-size:14px}
+.ntool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ntool button{min-height:42px;padding:0 14px;border-radius:10px;font-size:14px}
+.ntool button[aria-pressed=true]{background:#2bb38c;border-color:#2bb38c;color:#06251c}
+.ntool .sw{display:inline-flex;gap:8px;align-items:center}
+.ntool .swb{flex:none;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;border-radius:50%;border:1.5px solid #8d8f89;padding:0!important;background:none}
+.ntool .swb[aria-pressed=true]{box-shadow:0 0 0 2px #2bb38c}
+.ntool .swb.none{background:linear-gradient(135deg,transparent 46%,#8d8f89 46%,#8d8f89 54%,transparent 54%)}.ntool .swb.gold{background:rgba(217,164,65,.6)}.ntool .swb.green{background:rgba(43,179,140,.6)}
+.nbx{display:inline-block;width:14px;height:14px;border:1.5px solid currentColor;border-radius:3px;margin-right:8px;vertical-align:-2px}
+.nri{display:flex;align-items:center;gap:10px;padding:3px 0}
+.nrb{flex:none;width:34px;min-height:34px;height:34px;padding:0;border:1.5px solid #8d8f89;border-radius:7px;background:none;display:grid;place-items:center;color:#06251c;font-size:16px;font-weight:700}
+.nrb[aria-pressed=true]{background:#2bb38c;border-color:#2bb38c}
+.nbox input.nrt:not([type=x]):not([type=y]):not([type=z]){flex:1;min-width:0;border:0;background:transparent;box-shadow:none;border-radius:0;padding:8px 0;min-height:42px;font-size:16px}
+.nri.d .nrt{text-decoration:line-through;color:var(--muted)}
+.nadd{margin:6px 0 4px;min-height:42px;border:0;background:none;color:#2bb38c;padding:0}
+.sheetpanel.nfull{top:var(--vvt,0px)!important;bottom:var(--kb,0px);border-radius:0}
+.sheetpanel.nfull .bs-ed{display:flex;flex-direction:column;min-height:calc(100% - 4px)}
+.sheetpanel.nfull .nbox{flex:1 1 auto;display:flex;flex-direction:column}
+.sheetpanel.nfull .ntx{flex:1 1 auto;max-height:none}
+@media (min-width:700px){.sheetpanel.nfull{left:0;right:0;transform:none;width:auto;max-height:none;top:0!important;bottom:0}}
+/* ===== batch 1: Investments and Loans cards in the entry style ===== */
+.ilc{background:var(--ca);padding:6px 16px 14px;margin:0 0 14px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.ilc .il-top{min-height:56px;align-items:center;padding:6px 0}
+.ilc .il-name{font-size:17px;line-height:1.35;font-weight:500}
+.ilc .il-top .amt{font-size:17px}
+.ilc .il-top+.kv{border-top:0}
+.ilc .kv{padding:9px 0}
+.ilc .acts{margin:10px 0 0;gap:8px}
+.ilc .reps{margin-top:8px}
+.people .ctl{flex-wrap:wrap;justify-content:flex-end;max-width:100%;min-width:0}
+.people .ctl select{width:auto;flex:1 1 140px;min-width:0}
+.people .ctl button{flex:none}
 </style>
 </head>
 <body>
@@ -1360,7 +1481,7 @@ async function load(){
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
   S.companies = (mine.data || []).filter(r => r.companies).map(r => ({ ...r.companies, is_practice: !!r.companies.is_practice, categories: r.companies.categories || ['Other'], myRole: r.role }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => (b.is_practice ? 1 : 0) - (a.is_practice ? 1 : 0) || a.name.localeCompare(b.name));
   S.members = {};
   for (const m of all.data || []) (S.members[m.company_id] = S.members[m.company_id] || []).push(m);
   S.invites = {};
@@ -1624,7 +1745,7 @@ function sampleMessage(){
   return SAMPLE_REF + ' Confirmed. Ksh400.00 sent to Marcus Sample on ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + p(d.getFullYear() % 100) + ' at 3:48 PM. Transaction cost, Ksh7.00.';
 }
 async function resetPractice(c){
-  if (!confirm('Clear everything in your practice company and start again?')) return;
+  if (!await askOk('Clear everything in your practice company?', 'It starts again from empty. Nothing real is affected.', 'Clear it')) return;
   const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can run Step by Step again from the Practice menu.');
   if (!r) return;
   if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
@@ -1646,7 +1767,7 @@ function openClearBooks(c){
     body = h('form', { onsubmit: async ev => {
         ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
         if (inp.value.trim().toLowerCase() !== c.name.trim().toLowerCase()) { fm.textContent = 'Type the company name exactly to confirm.'; fm.className = 'msg err'; return; }
-        if (!confirm('Clear everything entered so far in ' + c.name + '? This can only be done once.')) return;
+        if (!await askOk('Clear everything entered so far in ' + c.name + '?', 'This can only be done once.', 'Clear the books')) return;
         const r = await sb.rpc('open_books', { p_company: c.id, p_confirm: inp.value });
         if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
         close(); S.openBooks = false; S.rows = []; S.ek = null; S.form = null; S.open = null;
@@ -1681,7 +1802,7 @@ function peoplePanel(c){
       } }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === p.role }, r[1])));
     return h('li', {}, h('span', {}, label), h('span', { class: 'ctl' }, sel,
       h('button', { type: 'button', class: 'quiet', onclick: async () => {
-        if (!confirm('Remove ' + p.display_name + ' from ' + c.name + '?')) return;
+        if (!await askOk('Remove ' + p.display_name + ' from ' + c.name + '?', 'They will no longer be able to open its books.', 'Remove')) return;
         await run(() => sb.rpc('remove_member', { p_company: c.id, p_user: p.user_id }), 'Person removed.'); await load();
       } }, 'Remove')));
   });
@@ -1911,9 +2032,25 @@ function moneyForm(c){
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
   document.body.classList.toggle('sheet-open', on);
-  if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && document.activeElement !== i) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+  if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && !gActive() && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-form .sheetpanel'))) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
   if (!on) S._sheet = false;
 }
+
+/* keyboard space: size the sheets to what the keyboard leaves visible */
+let kbMax = 0;
+function kbSync(){
+  const vv = window.visualViewport; let kb = 0, top = 0;
+  kbMax = Math.max(kbMax, innerHeight);
+  if (vv) { top = Math.max(0, Math.round(vv.offsetTop)); kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); }
+  const coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  const open = kb > 80 || (coarse && innerHeight < kbMax - 120);
+  const r = document.documentElement.style;
+  r.setProperty('--kb', kb + 'px'); r.setProperty('--vvt', top + 'px');
+  document.body.classList.toggle('kbopen', open);
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', () => { kbSync(); if (typeof gSoon === 'function') gSoon(); }); visualViewport.addEventListener('scroll', kbSync); }
+window.addEventListener('orientationchange', () => { kbMax = 0; setTimeout(kbSync, 350); });
+kbSync();
 
 function pasteCard(c, f){
   const ta = h('textarea', { id: 'pm', rows: '4', placeholder: 'Paste an M-Pesa or bank message here' });
@@ -1935,7 +2072,7 @@ function pasteCard(c, f){
 
 function entryForm(c, dir0, pre, paste){
   let dir = dir0;
-  const date = h('input', { id: 'ed', type: 'date', required: true }); date.value = pre.date || todayISO();
+  const date = dateInput({ id: 'ed', required: true }); date.value = pre.date || todayISO();
   const amt = h('input', { id: 'ea', type: 'text', inputmode: 'decimal', required: true, placeholder: '0', autocomplete: 'off' });
   if (pre.amount != null) amt.value = String(pre.amount);
   const cat = h('select', { id: 'ec', class: 'sr', 'aria-hidden': 'true', tabindex: '-1' });
@@ -1975,7 +2112,7 @@ function entryForm(c, dir0, pre, paste){
     if (sel && sel.is_reinvest) {
       const ts = reinvTargets();
       kids.push(h('label', { id: 'pot-to-l' }, 'Which company receives it?'),
-        h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pot-to-l' }, [...ts.map(x => [x.id, x.name]), [null, 'Stays in this company']].map(([id, t]) => h('button', { type: 'button', class: 'tc' + (potTo === id ? ' on' : ''), role: 'radio', 'aria-checked': String(potTo === id),
+        h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pot-to-l' }, [...ts.map(x => [x.id, x.name, x]), [null, 'Stays in this company']].map(([id, t, x]) => h('button', { type: 'button', class: 'tc' + (potTo === id ? ' on' : ''), role: 'radio', 'aria-checked': String(potTo === id), style: x ? coTint(x) : '',
           onclick: () => { potTo = id; paintPot(); } }, t))));
     }
     potWrap.replaceChildren(...kids);
@@ -2063,7 +2200,7 @@ function entryForm(c, dir0, pre, paste){
       if (!(a > 0)) return fail('Enter an amount above zero.');
       if (!cat.value) return fail('Choose a ' + (dir === 'in' ? 'type' : 'category') + '.');
       if (isOther() && note.value.trim().length < 3) return fail('Please give a reason for Other, even one word such as "private".');
-      if (!date.value) return fail('Choose a date.');
+      if (!isoDate(date.value)) return fail('Choose a date.');
       let sk = null;
       if (isInv()) {
         if (invName.value.trim().length < 3) return fail('Give the investor’s official name.');
@@ -2138,7 +2275,7 @@ function categoriesCard(c){
     h('button', { type: 'button', 'aria-label': 'Remove ' + x, onclick: () => {
       if (c.categories.length <= 1) { flash('Keep at least one category.', 'err'); return; }
       save(c.categories.filter(y => y !== x));
-    } }, '×')));
+    } }, '✕')));
   const d = h('details', { class: 'card', open: S.catsOpen, ontoggle: ev => { S.catsOpen = ev.target.open; } },
     h('summary', {}, 'Categories for money out'),
     h('div', { class: 'chips' }, chips),
@@ -2366,8 +2503,8 @@ function loanForm(c){
   const lender = h('input', { id: 'll', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the lender' });
   const amt = h('input', { id: 'la', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0' });
   const rate = h('input', { id: 'lr', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if there is no interest' });
-  const recd = h('input', { id: 'lrd', type: 'date' }); recd.value = todayISO();
-  const due = h('input', { id: 'ldu', type: 'date' });
+  const recd = dateInput({ id: 'lrd' }); recd.value = todayISO();
+  const due = dateInput({ id: 'ldu' });
   const note = h('input', { id: 'ln', type: 'text', maxlength: '300', placeholder: 'Optional' });
   const holder = { file: null };
   { const pre = (S.form && S.form.pre) || null; if (pre) { if (pre.amount) amt.value = pre.amount; if (pre.note) note.value = pre.note; } }
@@ -2390,8 +2527,8 @@ function loanForm(c){
     const rt = numOf(rate.value);
     if (!(rt >= 0 && rt <= 1000)) return fail('Enter the interest as a number from 0 to 1000.');
     if (rt > 0 && !basis) return fail('Say whether the interest is per year, per month or one-off.');
-    if (!recd.value) return fail('Choose the date the money was received.');
-    if (!due.value) return fail('Choose the due date.');
+    if (!isoDate(recd.value)) return fail('Choose the date the money was received.');
+    if (!isoDate(due.value)) return fail('Choose the due date.');
     if (due.value < recd.value) return fail('The due date cannot be before the date the money was received.');
     S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
     try {
@@ -2518,7 +2655,7 @@ function potEditor(c){
       h('input', { class: 'pe-name', type: 'text', maxlength: '30', placeholder: 'Pot name', 'aria-label': 'Pot name ' + (i + 1), value: r.name, autocomplete: 'off', oninput: ev => { r.name = ev.target.value; } }),
       h('input', { class: 'pe-pct', type: 'text', inputmode: 'decimal', 'aria-label': 'Percent for pot ' + (i + 1), value: r.percent, autocomplete: 'off', oninput: ev => { r.percent = ev.target.value; paintTot(); } }),
       h('span', { class: 'pe-sign' }, '%'),
-      h('button', { type: 'button', class: 'quiet pe-del', 'aria-label': 'Remove pot ' + (i + 1), onclick: () => { E.rows.splice(i, 1); paintPots(); } }, '×')),
+      h('button', { type: 'button', class: 'pe-del', 'aria-label': 'Remove pot ' + (i + 1), onclick: () => { E.rows.splice(i, 1); paintPots(); } }, '✕')),
     h('label', { class: 'chk pe-rein' }, h('input', { type: 'checkbox', checked: !!r.reinvest, onchange: ev => { for (const x of E.rows) x.reinvest = false; r.reinvest = ev.target.checked; paintPots(); } }), h('span', {}, 'This is the reinvestment pot'))));
   paintTot();
   return h('form', { class: 'card pe', novalidate: true, onsubmit: ev => { ev.preventDefault(); savePots(c); } },
@@ -2873,9 +3010,10 @@ function coSub(x){
 }
 function companiesView(){
   const prac = (S.r4 && pracCo()) || null, real = realCos();
-  const card = x => h('button', { class: 'cocard', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
+  const card = x => h('button', { class: 'cocard', type: 'button', 'data-co': x.id, style: coTint(x), onclick: () => pickCompany(x.id) },
     h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
   const pcard = x => h('button', { class: 'cocard prac', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
+    h('span', { class: 'cc-pin' }, pinMark('Pinned')),
     h('span', { class: 'cc-name' }, 'Practice'),
     h('span', { class: 'cc-desc' }, 'A safe copy of the app with pretend money. Add, change and delete freely: nothing here is real and nothing counts in any books.'),
     h('span', { class: 'cc-why' }, h('b', {}, 'Why it matters. '), 'Try each step here (money in and out, pots, loans, tax) before you touch a real company.'),
@@ -2940,7 +3078,7 @@ function reportsView(){
   return h('section', { class: 'detail', 'aria-label': 'Reports and summaries' },
     backLink(), msgBox(),
     h('p', { class: 'note', style: 'margin-top:0' }, 'Pick a company to open its statement and print options.'),
-    list.length ? h('div', { class: 'cogrid' }, ...list.map(x => h('button', { class: 'cocard', type: 'button', 'data-rep': x.id, onclick: () => { S.sel = x.id; S.tab = null; openPrint(x, 'reports'); } },
+    list.length ? h('div', { class: 'cogrid' }, ...list.map(x => h('button', { class: 'cocard', type: 'button', 'data-rep': x.id, style: coTint(x), onclick: () => { S.sel = x.id; S.tab = null; openPrint(x, 'reports'); } },
       h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, 'Statement and print options')), goSvg())))
       : h('p', { class: 'note' }, 'No companies yet. Add one under Companies and Practice.'),
     h('p', { class: 'note', style: 'margin-top:22px' }, 'A summary across all your companies will come later.'));
@@ -3034,6 +3172,17 @@ function brandMid(c, disp){
   return [h('h1', {}, nm)];
 }
 const dotFor = () => null;
+function pinMark(label){
+  const sv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+  sv.append(svgEl('path', { d: 'M9 4h6l-1 6 3 3v2h-5v5l-1 1-1-1v-5H5v-2l3-3-1-6z', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  return h('span', { class: 'pinmk' }, sv, label || null);
+}
+function coTint(c){
+  if (!c || c.is_practice || !S.r8 || S.cmode === 'off') return '';
+  const col = showColour(c.colour); if (!col) return '';
+  const [r, g, b] = hexRgb(col), a = 'rgba(' + r + ',' + g + ',' + b + ',.1)';
+  return 'background-image:linear-gradient(' + a + ',' + a + ')';
+}
 function coLabel(x){
   const kids = [];
   if (S.r8 && x.logo && (dispOf(x) === 'logo' || dispOf(x) === 'both')) kids.push(h('b', { class: 'mini ' + plateOf(x), 'aria-hidden': 'true' }, h('img', { src: x.logo, alt: '' })));
@@ -3434,7 +3583,7 @@ function taxRuleForm(c){
   const region = h('input', { id: 'tg', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'Country or region' });
   const reason = h('input', { id: 'tbr', type: 'text', maxlength: '200', autocomplete: 'off', placeholder: 'What is it charged on?' });
   const rate = h('input', { id: 'tr', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if there is none' });
-  const start = h('input', { id: 'ts', type: 'date' }); start.value = todayISO();
+  const start = dateInput({ id: 'ts' }); start.value = todayISO();
   const to = h('input', { id: 'tp', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of who it is paid to' });
   const ref = h('input', { id: 'tf', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'Optional' });
   const incChk = h('input', { id: 'ti', type: 'checkbox' }); incChk.addEventListener('change', () => { inc = incChk.checked; });
@@ -3458,7 +3607,7 @@ function taxRuleForm(c){
       if (basis === 'other' && reason.value.trim().length < 3) return fail('Say what it is charged on, at least 3 characters.');
       if (rate.value.trim() === '') return fail('The rate is always required. Write 0 if there is none.');
       const rt = numOf(rate.value); if (!(rt >= 0 && rt <= 100)) return fail('The rate must be a number from 0 to 100.');
-      if (!start.value) return fail('Choose the date it starts from.');
+      if (!isoDate(start.value)) return fail('Choose the date it starts from.');
       if (to.value.trim().length < 3) return fail('Give the official name of who it is paid to.');
       if (!freq) return fail('Choose how often it is paid.');
       S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
@@ -3495,7 +3644,7 @@ function coChips(label, selected, onpick, withLater){
   const list = keyCos();
   const box = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': label });
   const paint = sel => {
-    box.replaceChildren(...list.map(c => h('button', { type: 'button', class: 'tc' + (sel === c.id ? ' on' : ''), role: 'radio', 'aria-checked': String(sel === c.id), onclick: () => { onpick(c.id); paint(c.id); } }, dotFor(c), c.is_practice ? 'Practice' : c.name)),
+    box.replaceChildren(...list.map(c => h('button', { type: 'button', class: 'tc' + (sel === c.id ? ' on' : ''), role: 'radio', 'aria-checked': String(sel === c.id), style: coTint(c), onclick: () => { onpick(c.id); paint(c.id); } }, c.is_practice ? [pinMark(), 'Practice'] : c.name)),
       withLater ? h('button', { type: 'button', class: 'tc' + (sel === '' ? ' on' : ''), role: 'radio', 'aria-checked': String(sel === ''), onclick: () => { onpick(''); paint(''); } }, 'Decide later') : null);
   };
   paint(selected); return box;
@@ -3504,7 +3653,7 @@ function coChips(label, selected, onpick, withLater){
 function quickView(home){
   const f = S.quick || (S.quick = { dir: 'in', co: null });
   const amt = h('input', { id: 'qa', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-describedby': 'qa-c' });
-  const date = h('input', { id: 'qd', type: 'date' }); date.value = todayISO();
+  const date = dateInput({ id: 'qd' }); date.value = todayISO();
   const note = h('input', { id: 'qn', type: 'text', maxlength: '300', placeholder: 'What was it? Optional' });
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
@@ -3524,7 +3673,7 @@ function quickView(home){
         ev.preventDefault(); if (S.saving) return;
         const a = Math.round(numOf(amt.value) * 100) / 100;
         if (!(a > 0)) return fail('Enter an amount above zero.');
-        if (!date.value) return fail('Choose a date.');
+        if (!isoDate(date.value)) return fail('Choose a date.');
         if (f.co === null) return fail('Choose where it belongs, or Decide later.');
         S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
         try {
@@ -3623,14 +3772,14 @@ function draftEditor(d){
   const st = { dir: d.direction, co: d.company_id || '', cat: d.category || '', loan: x.loan_id || null, basis: x.basis || '', dropRec: false, files: (x.files || []).map(f => ({ path: f.path, label: f.label || '' })), exempt: !!x.exempt, tax: x.tax_rule || null };
   const holderX = { items: [], max: MAX_EXTRA };
   const amt = h('input', { id: 'dea', type: 'text', inputmode: 'decimal', autocomplete: 'off' }); amt.value = String(Number(d.amount));
-  const date = h('input', { id: 'ded', type: 'date' }); date.value = d.entry_date;
+  const date = dateInput({ id: 'ded' }); date.value = d.entry_date;
   const note = h('input', { id: 'den', type: 'text', maxlength: '300' }); note.value = d.note || '';
   const ref = h('input', { id: 'dref', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'M-Pesa or bank reference, optional' }); ref.value = d.reference || '';
   const inv = h('input', { id: 'dei', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the investor' }); inv.value = x.investor || '';
   const stake = h('input', { id: 'des', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional, for example 10' }); stake.value = x.stake != null ? String(x.stake) : '';
   const lend = h('input', { id: 'del', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the lender' }); lend.value = x.lender || '';
   const intr = h('input', { id: 'dep', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if none' }); intr.value = x.interest != null ? String(x.interest) : '';
-  const due = h('input', { id: 'dedu', type: 'date' }); due.value = x.due || '';
+  const due = dateInput({ id: 'dedu', clear: true }); due.value = x.due || '';
   const asIn = h('input', { id: 'deas', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Leave empty to use your usual ratio' }); asIn.value = x.asante != null ? String(x.asante) : '';
   const holder = { file: null };
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -3722,7 +3871,7 @@ function draftEditor(d){
       ev.preventDefault(); if (S.saving) return;
       const a = Math.round(numOf(amt.value) * 100) / 100;
       if (!(a > 0)) return fail('Enter an amount above zero.');
-      if (!date.value) return fail('Choose a date.');
+      if (!isoDate(date.value)) return fail('Choose a date.');
       const ex = {};
       if (isIn() && cl() === 'investment') {
         if (inv.value.trim()) ex.investor = inv.value.trim();
@@ -3731,7 +3880,7 @@ function draftEditor(d){
       if (isIn() && cl() === 'loan received') {
         if (lend.value.trim()) ex.lender = lend.value.trim();
         if (intr.value.trim() !== '') { const iv = numOf(intr.value); if (!(iv >= 0 && iv <= 1000)) return fail('The interest must be a number from 0 up.'); ex.interest = iv; if (iv > 0 && st.basis) ex.basis = st.basis; }
-        if (due.value) ex.due = due.value;
+        if (isoDate(due.value)) ex.due = due.value;
       }
       if (!isIn() && cl() === 'loan repayment' && st.loan) ex.loan_id = st.loan;
       if (S.r7 && isSaleD() && st.exempt && !exWrap.hidden) ex.exempt = true;
@@ -4407,6 +4556,83 @@ window.addEventListener('resize', () => {
   if (S.session && S.ready) render();
 });
 
+/* ===== batch 1: themed pop-ups and date picker ===== */
+function askOk(title, note, okLabel, plain){
+  if (window.__autoAsk === true) return Promise.resolve(true);
+  return new Promise(res => {
+    const old = document.getElementById('ask'); if (old) old.remove();
+    const back = document.activeElement;
+    const done = v => { ov.remove(); try { if (back && back.isConnected) back.focus({ preventScroll: true }); } catch (e) {} res(v); };
+    const no = h('button', { type: 'button', id: 'ask-no', onclick: () => done(false) }, 'Cancel');
+    const ov = h('div', { id: 'ask', class: 'askov', onclick: ev => { if (ev.target === ev.currentTarget) done(false); }, onkeydown: ev => { if (ev.key === 'Escape') { ev.preventDefault(); done(false); } } },
+      h('div', { class: 'askbox', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': title },
+        h('b', {}, title), note ? h('p', {}, note) : null,
+        h('div', { class: 'askbtns' }, no, h('button', { type: 'button', id: 'ask-ok', class: plain ? '' : 'danger', onclick: () => done(true) }, okLabel || 'OK'))));
+    document.body.append(ov);
+    try { no.focus({ preventScroll: true }); } catch (e) {}
+  });
+}
+const isoDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !isNaN(Date.parse(v + 'T00:00:00'));
+function dateInput(o){
+  const i = h('input', { id: o.id, type: 'text', inputmode: 'none', autocomplete: 'off', placeholder: 'YYYY-MM-DD', maxlength: '10', class: 'dateinp', 'aria-haspopup': 'dialog', 'data-clear': o.clear ? '1' : '' });
+  if (o.required) i.required = true;
+  const go = () => openCal(i);
+  i.addEventListener('click', go);
+  i.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'ArrowDown') { ev.preventDefault(); go(); } });
+  return i;
+}
+function closeCal(){ const o = document.getElementById('cal'); if (o) o.remove(); }
+function openCal(input){
+  if (document.getElementById('cal')) return;
+  const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const p2 = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  let sel = isoDate(input.value) ? input.value : '';
+  const base = sel || todayISO();
+  let vy = +base.slice(0, 4), vm = +base.slice(5, 7) - 1, mode = 'days';
+  const box = h('div', { class: 'calbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Choose a date', tabindex: '-1' });
+  const step = n => {
+    const d = new Date((sel || todayISO()) + 'T00:00:00'); d.setDate(d.getDate() + n);
+    sel = ymd(d); vy = d.getFullYear(); vm = d.getMonth(); mode = 'days'; paint();
+    const b = box.querySelector('.cald.on'); if (b) b.focus({ preventScroll: true });
+  };
+  const ov = h('div', { id: 'cal', class: 'calov caldate', onclick: ev => { if (ev.target === ev.currentTarget) closeCal(); }, onkeydown: ev => {
+    if (ev.key === 'Escape') { ev.preventDefault(); closeCal(); return; }
+    const m = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
+    if (m) { ev.preventDefault(); step(m); }
+  } }, box);
+  const commit = v => {
+    input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
+    closeCal(); try { input.focus({ preventScroll: true }); } catch (e) {}
+  };
+  function paint(){
+    const today = todayISO();
+    const nav = dir => () => { if (mode === 'days') { vm += dir; if (vm < 0) { vm = 11; vy--; } if (vm > 11) { vm = 0; vy++; } } else vy += dir; paint(); };
+    const head = h('div', { class: 'calhd' },
+      h('button', { type: 'button', id: 'cal-prev', class: 'calnav', 'aria-label': mode === 'days' ? 'Previous month' : 'Previous year', onclick: nav(-1) }, '‹'),
+      h('button', { type: 'button', id: 'cal-title', class: 'caltitle', 'aria-label': 'Choose month and year', onclick: () => { mode = mode === 'days' ? 'months' : 'days'; paint(); } }, mode === 'days' ? MN[vm] + ' ' + vy : String(vy)),
+      h('button', { type: 'button', id: 'cal-next', class: 'calnav', 'aria-label': mode === 'days' ? 'Next month' : 'Next year', onclick: nav(1) }, '›'));
+    let body;
+    if (mode === 'days') {
+      const lead = (new Date(vy, vm, 1).getDay() + 6) % 7, dim = new Date(vy, vm + 1, 0).getDate(), cells = [];
+      ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(d => cells.push(h('span', { class: 'calw', 'aria-hidden': 'true' }, d)));
+      for (let k = 0; k < lead; k++) cells.push(h('span', { 'aria-hidden': 'true' }));
+      for (let d = 1; d <= dim; d++) {
+        const v = vy + '-' + p2(vm + 1) + '-' + p2(d);
+        cells.push(h('button', { type: 'button', class: 'cald' + (v === sel ? ' on' : '') + (v === today ? ' today' : ''), 'data-d': v, 'aria-pressed': String(v === sel), 'aria-label': d + ' ' + MN[vm] + ' ' + vy, onclick: () => { sel = v; paint(); } }, String(d)));
+      }
+      body = h('div', { class: 'calg' }, ...cells);
+    } else body = h('div', { class: 'calm' }, ...MN.map((m, i) => h('button', { type: 'button', class: 'calmo' + (i === vm ? ' on' : ''), 'data-m': String(i), onclick: () => { vm = i; mode = 'days'; paint(); } }, m.slice(0, 3))));
+    const ft = [h('button', { type: 'button', id: 'cal-today', class: 'link', onclick: () => { sel = today; vy = +today.slice(0, 4); vm = +today.slice(5, 7) - 1; mode = 'days'; paint(); } }, 'Today')];
+    if (input.dataset.clear === '1') ft.push(h('button', { type: 'button', id: 'cal-clear', class: 'quiet', onclick: () => commit('') }, 'Clear'));
+    ft.push(h('button', { type: 'button', id: 'cal-no', class: 'quiet', onclick: closeCal }, 'Cancel'), h('button', { type: 'button', id: 'cal-ok', class: 'primary', onclick: () => { if (sel) commit(sel); else closeCal(); } }, 'Done'));
+    box.replaceChildren(head, body, h('div', { class: 'calft' }, ...ft));
+  }
+  paint();
+  document.body.append(ov);
+  try { (box.querySelector('.cald.on') || box.querySelector('.cald.today') || box).focus({ preventScroll: true }); } catch (e) {}
+}
+
 /* ===== round 22: Brainstorm and the calculator ===== */
 const BS_QS = [
   'What is working well right now?',
@@ -4437,14 +4663,74 @@ async function loadBS(cid, force){
   S.bs = r.error ? { key, notes: [], err: friendly(r.error) } : { key, notes: r.data || [] };
   paintBS(); return S.bs;
 }
+const BS_HL = { hg: 'hl-g', hp: 'hl-p', hb: 'hl-b' };
+function bsInline(parent, text){
+  const stack = [parent], re = /<(\/?)(u|i|hg|hp|hb)>|&(amp|lt|gt);|[^<&]+|[<&]/g; let m;
+  while ((m = re.exec(text))) {
+    const top = stack[stack.length - 1];
+    if (m[2]) {
+      if (m[1]) { for (let k = stack.length - 1; k > 0; k--) { if (stack[k].dataset.t === m[2]) { stack.length = k; break; } } }
+      else {
+        const el = document.createElement(m[2] === 'u' ? 'u' : m[2] === 'i' ? 'i' : 'mark'); el.dataset.t = m[2];
+        if (BS_HL[m[2]]) el.className = BS_HL[m[2]];
+        top.append(el); stack.push(el);
+      }
+    } else if (m[3]) top.append(document.createTextNode({ amp: '&', lt: '<', gt: '>' }[m[3]]));
+    else top.append(document.createTextNode(m[0]));
+  }
+}
+function bsKind(line){
+  if (line.startsWith('• ')) return ['b', line.slice(2)];
+  if (line.startsWith('## ')) return ['h', line.slice(3)];
+  if (line.startsWith('[ ] ')) return ['c', line.slice(4)];
+  if (line.startsWith('[x] ')) return ['cx', line.slice(4)];
+  return ['', line];
+}
+const bsPlain = s => String(s || '').replace(/^(• |## |\[ \] |\[x\] )/gm, '').replace(/<\/?(u|i|hg|hp|hb)>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const bsEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function bsBody(text, cls){
   const box = h('div', { class: cls });
   String(text || '').split('\n').forEach(line => {
-    if (line.startsWith('• ')) box.append(h('div', { class: 'bs-b' }, line.slice(2)));
-    else if (line.startsWith('## ')) box.append(h('div', { class: 'bs-h' }, line.slice(3)));
-    else box.append(h('div', { class: 'bs-p' }, line || '\u00a0'));
+    const [k, t] = bsKind(line), d = document.createElement('div');
+    d.className = k === 'b' ? 'bs-b' : k === 'h' ? 'bs-h' : (k === 'c' || k === 'cx') ? 'bs-ck' + (k === 'cx' ? ' done' : '') : 'bs-p';
+    if (k === 'c' || k === 'cx') { const bx = document.createElement('i'); bx.className = 'bs-bx'; bx.textContent = k === 'cx' ? '✓' : ''; d.append(bx); }
+    if (!t) d.append(document.createTextNode('\u00a0')); else bsInline(d, t);
+    box.append(d);
   });
   return box;
+}
+function bsFill(ed, body){
+  ed.replaceChildren();
+  String(body || '').split('\n').forEach(line => {
+    const [k, t] = bsKind(line), d = document.createElement('div');
+    if (k === 'b' || k === 'h') d.className = k;
+    if (t) bsInline(d, t); else d.append(document.createElement('br'));
+    ed.append(d);
+  });
+  if (!ed.firstChild) { const d = document.createElement('div'); d.append(document.createElement('br')); ed.append(d); }
+}
+function bsInlineOut(node){
+  let out = '';
+  node.childNodes.forEach(n => {
+    if (n.nodeType === 3) { out += bsEsc(n.nodeValue.replace(/\u200b/g, '')); return; }
+    if (n.nodeType !== 1 || n.tagName === 'BR') return;
+    const inner = bsInlineOut(n); if (!inner) return;
+    const tg = n.tagName;
+    if (tg === 'U') out += '<u>' + inner + '</u>';
+    else if (tg === 'I' || tg === 'EM') out += '<i>' + inner + '</i>';
+    else if (tg === 'MARK') { const c = n.className, k = /hl-p/.test(c) ? 'hp' : /hl-b/.test(c) ? 'hb' : 'hg'; out += '<' + k + '>' + inner + '</' + k + '>'; }
+    else out += inner;
+  });
+  return out;
+}
+function bsOut(ed){
+  const lines = [];
+  [...ed.childNodes].forEach(n => {
+    if (n.nodeType === 1 && n.tagName === 'DIV') lines.push((n.classList.contains('h') ? '## ' : n.classList.contains('b') ? '• ' : '') + bsInlineOut(n));
+    else { const w = document.createElement('div'); w.append(n.cloneNode(true)); const t = bsInlineOut(w); if (t) lines.push(t); }
+  });
+  while (lines.length && (lines[lines.length - 1] === '' || lines[lines.length - 1] === '• ' || lines[lines.length - 1] === '## ')) lines.pop();
+  return lines.join('\n');
 }
 function bsCard(c, n){
   const meta = [h('span', { class: 'bs-pill ' + n.status }, (BS_STATUS.find(x => x[0] === n.status) || ['new', 'New'])[1])];
@@ -4486,14 +4772,155 @@ function brainEntView(){
 }
 function bsSheet(c){
   const F = S.bform;
-  const title = h('input', { id: 'bs-t', type: 'text', maxlength: '120', placeholder: 'Title', autocomplete: 'off', oninput: ev => { F.title = ev.target.value; } }); title.value = F.title;
-  const body = h('textarea', { id: 'bs-b', rows: '7', maxlength: '4000', placeholder: 'Take a note…', oninput: ev => { F.body = ev.target.value; } }); body.value = F.body;
-  const lineFmt = prefix => () => {
-    const t = body.value, a = body.selectionStart, z = body.selectionEnd;
-    const s0 = a === 0 ? 0 : t.lastIndexOf('\n', a - 1) + 1; let e0 = t.indexOf('\n', z); if (e0 < 0) e0 = t.length;
-    const lines = t.slice(s0, e0).split('\n'), all = lines.every(l => l.startsWith(prefix));
-    const out = lines.map(l => all ? l.slice(prefix.length) : prefix + l.replace(/^(• |## )/, '')).join('\n');
-    body.value = t.slice(0, s0) + out + t.slice(e0); F.body = body.value; body.focus(); body.setSelectionRange(s0, s0 + out.length);
+  if (F.list === undefined) { const first = String(F.body || '').split('\n').find(l => l.trim()); F.list = !!first && /^\[( |x)\] /.test(first); }
+  if (F.list && !F.items) F.items = String(F.body || '').split('\n').filter(l => l.trim()).map(l => { const [k, t] = bsKind(l); return { t: bsPlain(t), d: k === 'cx' }; });
+  if (F.list && !F.items.length) F.items = [{ t: '', d: false }];
+  const title = h('input', { id: 'bs-t', class: 'nti', type: 'text', maxlength: '120', placeholder: 'Title', autocomplete: 'off', oninput: ev => { F.title = ev.target.value; } }); title.value = F.title;
+  const nbox = h('div', { class: 'nbox n-' + (F.tint || 'none'), id: 'nbox' });
+  const bodyWrap = h('div', { id: 'bs-body-wrap' });
+  const fmt = h('div', { class: 'fmt', id: 'bs-fmt' });
+  const hlr = h('div', { class: 'hlr', id: 'bs-hl' });
+  let ed = null, saved = null;
+  const edOf = () => ed;
+  const normalise = () => {
+    let grp = null;
+    [...ed.childNodes].forEach(n => {
+      if (n.nodeType === 1 && n.tagName === 'DIV') { grp = null; return; }
+      if (!grp) { grp = document.createElement('div'); ed.insertBefore(grp, n); }
+      grp.append(n);
+    });
+    ed.querySelectorAll(':scope>div').forEach(d => { if (!d.firstChild) d.append(document.createElement('br')); });
+    if (!ed.firstChild) { const d = document.createElement('div'); d.append(document.createElement('br')); ed.append(d); }
+  };
+  const topBlock = (node, off) => {
+    let n = node; if (n === ed) n = ed.childNodes[Math.min(off, ed.childNodes.length - 1)] || null;
+    while (n && n.parentNode !== ed) n = n.parentNode;
+    return n && n.nodeType === 1 ? n : null;
+  };
+  const blocksOfSel = () => {
+    const sel = getSelection(); let r = sel.rangeCount && ed.contains(sel.anchorNode) ? sel.getRangeAt(0) : saved;
+    if (!r) return [];
+    const a = topBlock(r.startContainer, r.startOffset), b = topBlock(r.endContainer, r.endOffset);
+    if (!a || !b) return [];
+    const k = [...ed.children], i = k.indexOf(a), j = k.indexOf(b);
+    return k.slice(Math.min(i, j), Math.max(i, j) + 1);
+  };
+  const tidy = b => { if (!b.getAttribute('class')) b.removeAttribute('class'); };
+  const paintFmt = () => {
+    if (!ed) return;
+    const bl = blocksOfSel();
+    [['b', 'bs-pts'], ['h', 'bs-sub']].forEach(([k, id]) => { const el = document.getElementById(id); if (el) el.setAttribute('aria-pressed', String(!!bl.length && bl.every(x => x.classList.contains(k)))); });
+    [['underline', 'bs-u'], ['italic', 'bs-i']].forEach(([cmd, id]) => { const el = document.getElementById(id); let on = false; try { on = document.queryCommandState(cmd); } catch (e) {} if (el) el.setAttribute('aria-pressed', String(!!on)); });
+  };
+  const update = () => {
+    normalise();
+    F.body = bsOut(ed);
+    ed.classList.toggle('emp', !ed.textContent && !ed.querySelector('.b,.h'));
+  };
+  const restore = () => { if (document.activeElement !== ed) { ed.focus({ preventScroll: true }); if (saved) { const sel = getSelection(); sel.removeAllRanges(); sel.addRange(saved); } } };
+  const fmtDo = f => {
+    if (!ed) return; restore();
+    if (f === 'u' || f === 'i') { try { document.execCommand(f === 'u' ? 'underline' : 'italic'); } catch (e) {} }
+    else { normalise(); const bl = blocksOfSel(), on = bl.length && bl.every(b => b.classList.contains(f)); bl.forEach(b => { b.classList.remove('b', 'h'); if (!on) b.classList.add(f); tidy(b); }); }
+    update(); paintFmt();
+  };
+  const hlDo = k => {
+    if (!ed) return; restore();
+    const sel = getSelection(); if (!sel.rangeCount) return;
+    const r = sel.getRangeAt(0);
+    if (r.collapsed || !ed.contains(r.commonAncestorContainer)) { flash('Select some words first.', 'err'); return; }
+    let sc = r.startContainer, so = r.startOffset, ec = r.endContainer, eo = r.endOffset;
+    if (ec.nodeType === 3 && eo < ec.length) ec.splitText(eo);
+    if (sc.nodeType === 3 && so > 0) { const mid = sc.splitText(so); if (ec === sc) ec = mid; sc = mid; }
+    const rr = document.createRange();
+    if (sc.nodeType === 3) rr.setStart(sc, 0); else rr.setStart(sc, so);
+    if (ec.nodeType === 3) rr.setEnd(ec, ec.length); else rr.setEnd(ec, eo);
+    const tw = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT), list = [];
+    while (tw.nextNode()) { const t = tw.currentNode; if (t.length && rr.comparePoint(t, 0) === 0 && rr.comparePoint(t, t.length) === 0) list.push(t); }
+    list.forEach(t => {
+      let m = t.parentNode.closest ? t.parentNode.closest('mark') : null;
+      if (m && t.parentNode === m) {
+        const after = []; for (let x = t.nextSibling; x; x = x.nextSibling) after.push(x);
+        if (after.length) { const c = m.cloneNode(false); after.forEach(x => c.append(x)); m.after(c); }
+        if (t.previousSibling) { const c2 = m.cloneNode(false); c2.append(t); m.after(c2); m = c2; }
+        if (k) m.className = 'hl-' + k; else m.replaceWith(t);
+      } else if (m) { if (k) m.className = 'hl-' + k; else m.replaceWith(...m.childNodes); }
+      else if (k) { const w = document.createElement('mark'); w.className = 'hl-' + k; t.replaceWith(w); w.append(t); }
+    });
+    if (list.length) { const a = document.createRange(); a.setStartBefore(list[0]); a.setEndAfter(list[list.length - 1]); sel.removeAllRanges(); sel.addRange(a); }
+    update(); paintFmt();
+  };
+  const wireEditor = t => {
+    let stripH = false;
+    const atStart = (blk, sel) => { const r = document.createRange(); r.selectNodeContents(blk); r.setEnd(sel.anchorNode, sel.anchorOffset); return r.toString() === ''; };
+    t.addEventListener('beforeinput', ev => {
+      const it = ev.inputType || '', sel = getSelection();
+      if (!sel.rangeCount || !sel.isCollapsed) return;
+      const blk = topBlock(sel.anchorNode, sel.anchorOffset); if (!blk) return;
+      if (it === 'insertParagraph') {
+        if (blk.classList.contains('b') && !blk.textContent) { ev.preventDefault(); blk.classList.remove('b'); tidy(blk); update(); paintFmt(); return; }
+        stripH = blk.classList.contains('h') && (!blk.textContent || !atStart(blk, sel));
+      } else if (it === 'deleteContentBackward' && (blk.classList.contains('b') || blk.classList.contains('h')) && atStart(blk, sel)) {
+        ev.preventDefault(); blk.classList.remove('b', 'h'); tidy(blk); update(); paintFmt();
+      }
+    });
+    t.addEventListener('input', ev => {
+      if (ev.inputType === 'insertParagraph' && stripH) { stripH = false; const sel = getSelection(); if (sel.rangeCount) { const b = topBlock(sel.anchorNode, sel.anchorOffset); if (b && b.classList.contains('h')) { b.classList.remove('h'); tidy(b); } } }
+      update(); paintFmt();
+    });
+    t.addEventListener('paste', ev => {
+      ev.preventDefault();
+      const x = ((ev.clipboardData || window.clipboardData).getData('text/plain') || '').replace(/\r/g, '');
+      if (x) document.execCommand('insertText', false, x);
+    });
+    t.addEventListener('twset', ev => { bsFill(t, ev.detail); update(); });
+  };
+  document.addEventListener('selectionchange', function sc(){
+    if (!document.getElementById('nbox')) { document.removeEventListener('selectionchange', sc); return; }
+    if (!ed || !ed.isConnected) return;
+    const sel = getSelection(); if (sel.rangeCount && ed.contains(sel.anchorNode)) { saved = sel.getRangeAt(0).cloneRange(); paintFmt(); }
+  });
+  const mkBtn = (txt, o) => h('button', { type: 'button', ...o }, txt);
+  const noFocusSteal = el => ['mousedown', 'pointerdown'].forEach(e => el.addEventListener(e, ev => ev.preventDefault()));
+  fmt.append(mkBtn('• Points', { id: 'bs-pts', 'data-f': 'b', 'aria-pressed': 'false', onclick: () => fmtDo('b') }), mkBtn('Subtitle', { id: 'bs-sub', 'data-f': 'h', 'aria-pressed': 'false', onclick: () => fmtDo('h') }),
+    mkBtn('U', { id: 'bs-u', 'aria-label': 'Underline', 'aria-pressed': 'false', style: 'text-decoration:underline', onclick: () => fmtDo('u') }), mkBtn('I', { id: 'bs-i', 'aria-label': 'Italic', 'aria-pressed': 'false', style: 'font-style:italic', onclick: () => fmtDo('i') }));
+  hlr.append(h('span', { class: 'hll' }, 'Highlight'), mkBtn('', { 'data-h': 'g', class: 'hg', 'aria-label': 'Green highlight', onclick: () => hlDo('g') }), mkBtn('', { 'data-h': 'p', class: 'hp', 'aria-label': 'Pink highlight', onclick: () => hlDo('p') }), mkBtn('', { 'data-h': 'b', class: 'hb', 'aria-label': 'Blue highlight', onclick: () => hlDo('b') }), mkBtn('Clear', { 'data-h': '', class: 'hx quiet', onclick: () => hlDo('') }));
+  noFocusSteal(fmt); noFocusSteal(hlr);
+  const syncList = () => { F.body = F.items.filter(x => x.t.trim()).map(x => (x.d ? '[x] ' : '[ ] ') + bsEsc(x.t.trim())).join('\n'); };
+  const drawBody = focusIx => {
+    if (!F.list) {
+      ed = h('div', { id: 'bs-b', class: 'ntx', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Note', 'data-ph': 'Take a note…', spellcheck: 'true' });
+      bsFill(ed, F.body); wireEditor(ed); ed.classList.toggle('emp', !ed.textContent && !ed.querySelector('.b,.h'));
+      bodyWrap.replaceChildren(ed); fmt.hidden = false; hlr.hidden = false;
+      if (focusIx === -1) ed.focus({ preventScroll: true });
+    } else {
+      ed = null; fmt.hidden = true; hlr.hidden = true;
+      const rows = F.items.map((it, ix) => {
+        const inp = h('input', { class: 'nrt', 'data-i': String(ix), type: 'text', maxlength: '300', placeholder: 'List item', autocomplete: 'off',
+          oninput: ev => { it.t = ev.target.value; syncList(); },
+          onkeydown: ev => {
+            if (ev.key === 'Enter') { ev.preventDefault(); F.items.splice(ix + 1, 0, { t: '', d: false }); drawBody(ix + 1); }
+            else if (ev.key === 'Backspace' && !inp.value && F.items.length > 1) { ev.preventDefault(); F.items.splice(ix, 1); syncList(); drawBody(Math.max(0, ix - 1)); }
+          } });
+        inp.value = it.t;
+        return h('div', { class: 'nri' + (it.d ? ' d' : '') },
+          h('button', { type: 'button', class: 'nrb', 'data-tick': String(ix), 'aria-label': it.d ? 'Untick' : 'Tick', 'aria-pressed': String(!!it.d), onclick: () => { it.d = !it.d; syncList(); drawBody(); } }, it.d ? '✓' : ''), inp);
+      });
+      bodyWrap.replaceChildren(...rows, h('button', { type: 'button', class: 'nadd', id: 'bs-addi', onclick: () => { F.items.push({ t: '', d: false }); drawBody(F.items.length - 1); } }, '+ List item'));
+      if (focusIx != null && focusIx >= 0) { const e = bodyWrap.querySelector('.nrt[data-i="' + focusIx + '"]'); if (e) { e.focus({ preventScroll: true }); } }
+    }
+    const lb = document.getElementById('bs-list'); if (lb) lb.setAttribute('aria-pressed', String(!!F.list));
+  };
+  const toggleList = () => {
+    if (!F.list) {
+      if (ed) update();
+      F.items = String(F.body || '').split('\n').filter(l => l.trim()).map(l => ({ t: bsPlain(bsKind(l)[1]), d: false }));
+      if (!F.items.length) F.items = [{ t: '', d: false }];
+      F.list = true; syncList();
+    } else {
+      F.body = F.items.filter(x => x.t.trim()).map(x => bsEsc(x.t.trim())).join('\n'); F.list = false; F.items = null;
+    }
+    drawBody(-1);
   };
   const stChips = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Status' });
   const paintSt = () => stChips.replaceChildren(...BS_STATUS.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (F.status === k ? ' on' : ''), role: 'radio', 'aria-checked': String(F.status === k), onclick: () => { F.status = k; paintSt(); } }, t)));
@@ -4501,32 +4928,35 @@ function bsSheet(c){
   const cost = h('input', { id: 'bs-c', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', oninput: ev => { F.cost = ev.target.value; } }); cost.value = F.cost;
   const pin = h('button', { type: 'button', id: 'bs-pin', 'aria-pressed': String(F.pin), class: 'quiet', onclick: ev => { F.pin = !F.pin; ev.currentTarget.setAttribute('aria-pressed', String(F.pin)); ev.currentTarget.textContent = F.pin ? 'Pinned' : 'Pin'; } }, F.pin ? 'Pinned' : 'Pin');
   const tints = h('span', { class: 'sw', role: 'radiogroup', 'aria-label': 'Note colour' });
-  const paintTn = () => tints.replaceChildren(...[['', 'No colour'], ['gold', 'Gold'], ['green', 'Green']].map(([k, t]) => h('button', { type: 'button', class: 'swb ' + (k || 'none'), 'aria-label': t, role: 'radio', 'aria-checked': String(F.tint === k), 'aria-pressed': String(F.tint === k), onclick: () => { F.tint = k; paintTn(); } })));
+  const paintTn = () => { nbox.className = 'nbox n-' + (F.tint || 'none'); tints.replaceChildren(...[['', 'No colour'], ['gold', 'Gold'], ['green', 'Green']].map(([k, t]) => h('button', { type: 'button', class: 'swb ' + (k || 'none'), 'aria-label': t, role: 'radio', 'aria-checked': String(F.tint === k), 'aria-pressed': String(F.tint === k), onclick: () => { F.tint = k; paintTn(); } }))); };
   paintTn();
+  const expSvg = () => { const sv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); sv.append(svgEl('path', { d: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return sv; };
   const can = c && canWrite(c);
   const ttl = F.id ? 'Note' : 'New note';
-  return h('div', { id: 'm-form', class: 'm-form sheeton' },
-    h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
-    h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
-      h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
-      h('form', { class: 'bs-ed', novalidate: true, onsubmit: ev => { ev.preventDefault(); bsSave(c, false); } },
-        title, body,
-        h('div', { class: 'bs-fmt' }, h('button', { type: 'button', id: 'bs-pts', onclick: lineFmt('• ') }, '• Points'), h('button', { type: 'button', id: 'bs-sub', onclick: lineFmt('## ') }, 'Subtitle')),
-        h('label', {}, 'Status'), stChips,
-        h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), amtBox(cost),
-        h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
-        can ? h('div', { class: 'bs-money' },
-          h('button', { type: 'button', id: 'bs-pot', onclick: () => bsTurn(c, 'pot') }, 'Turn into a pot'),
-          h('button', { type: 'button', id: 'bs-loan', onclick: () => bsTurn(c, 'loan') }, 'Turn into a loan')) : null,
-        h('div', { class: 'bs-tools' }, pin, tints, F.id ? h('button', { type: 'button', id: 'bs-del', class: 'quiet bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
-        h('div', { id: 'bs-msg', class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || ''),
-        h('button', { id: 'bs-save', type: 'submit', class: 'primary', style: 'width:100%;margin-top:10px' }, 'Save note'))));
+  const panel = h('div', { class: 'sheetpanel' + (F.full ? ' nfull' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl });
+  nbox.append(h('button', { type: 'button', id: 'bs-exp', class: 'nexp', 'aria-label': 'Expand note', 'aria-pressed': String(!!F.full), onclick: () => { F.full = !F.full; panel.classList.toggle('nfull', !!F.full); } }, expSvg()), title, bodyWrap);
+  drawBody();
+  panel.append(
+    h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
+    h('form', { class: 'bs-ed', novalidate: true, onsubmit: ev => { ev.preventDefault(); bsSave(c, false); } },
+      nbox, fmt, hlr,
+      h('div', { class: 'ntool' }, h('button', { type: 'button', id: 'bs-list', class: 'quiet', 'aria-pressed': String(!!F.list), onclick: toggleList }, h('i', { class: 'nbx' }), 'Checklist'), pin, tints, F.id ? h('button', { type: 'button', id: 'bs-del', class: 'quiet bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
+      h('label', {}, 'Status'), stChips,
+      h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), amtBox(cost),
+      h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
+      can ? h('div', { class: 'bs-money' },
+        h('button', { type: 'button', id: 'bs-pot', onclick: () => bsTurn(c, 'pot') }, 'Turn into a pot'),
+        h('button', { type: 'button', id: 'bs-loan', onclick: () => bsTurn(c, 'loan') }, 'Turn into a loan')) : null,
+      h('div', { id: 'bs-msg', class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || ''),
+      h('button', { id: 'bs-save', type: 'submit', class: 'primary', style: 'width:100%;margin-top:10px' }, 'Save note')));
+  return h('div', { id: 'm-form', class: 'm-form sheeton' }, h('div', { class: 'sheetbk', 'aria-hidden': 'true' }), panel);
 }
 async function bsSave(c, keep){
   const F = S.bform; if (!F || S.saving) return null;
   const fail = t => { F.msg = t; const m = document.getElementById('bs-msg'); if (m) { m.textContent = t; m.className = 'msg err'; } return null; };
-  const title = F.title.trim(), body = F.body.replace(/\s+$/, '');
-  if (!title && !body.trim()) return fail('Write something first.');
+  const title = F.title.trim(), body = String(F.body || '').replace(/\s+$/, '');
+  if (!title && !bsPlain(body)) return fail('Write something first.');
+  if (body.length > 4000) return fail('This note is too long. Shorten it a little, because formatting takes space too.');
   let cost = null;
   if (String(F.cost).trim() !== '') { cost = Math.round(numOf(F.cost) * 100) / 100; if (!(cost >= 0 && cost < 1e12)) return fail('Write the estimated cost as a number, or leave it empty.'); }
   S.saving = true;
@@ -4544,14 +4974,14 @@ async function bsSave(c, keep){
 }
 async function bsDelete(c){
   const F = S.bform; if (!F || !F.id) return;
-  if (!confirm('Delete this note? This cannot be undone.')) return;
+  if (!await askOk('Delete this note?', 'This cannot be undone.', 'Delete')) return;
   const r = await sb.from('brainstorm_notes').delete().eq('id', F.id);
   if (r.error) { F.msg = friendly(r.error); paintBS(); return; }
   S.bform = null; flash('Note deleted.'); await loadBS(c ? c.id : null, true);
 }
 async function bsTurn(c, kind){
   const saved = await bsSave(c, true); if (!saved) return;
-  const first = String(saved.body || '').split('\n')[0].replace(/^(• |## )/, '');
+  const first = bsPlain(String(saved.body || '').split('\n')[0]);
   const title = (saved.title || first || 'New idea').trim();
   const cost = (saved.cost != null && Number(saved.cost) > 0) ? String(Number(saved.cost)) : '';
   S.bform = null; S.view = null; S.il = null; S.aopen = null; S.aadd = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; S.pots = null; S.form = null;
@@ -4593,7 +5023,7 @@ function openCalc(target){
   const OPS = '+−×÷';
   const dx = h('div', { class: 'cx', id: 'calc-ex' }), dr = h('div', { class: 'cr', id: 'calc-res', 'aria-live': 'polite' }, '0');
   const live = () => { let s = ex; while (s && (OPS.includes(s.slice(-1)) || s.slice(-1) === '.')) s = s.slice(0, -1); return s ? calcEval(s) : null; };
-  const show = () => { dx.textContent = ex; const v = live(); dr.textContent = v == null ? '0' : fmtNum(v); };
+  const show = () => { dx.textContent = ex; const v = live(); dr.textContent = v == null ? '0' : fmtNum(v); dr.classList.toggle('sm', dr.textContent.length > 11); };
   const press = k => {
     if (k === 'C') ex = '';
     else if (k === '⌫') ex = ex.slice(0, -1);
@@ -4662,7 +5092,7 @@ function gGain(kind){
   if (G.base[kind] == null) { G.base[kind] = n; return false; }
   return n > G.base[kind];
 }
-const gSet = (id, v) => { const el = document.getElementById(id); if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+const gSet = (id, v) => { const el = document.getElementById(id); if (!el) return; if (el.isContentEditable) { el.dispatchEvent(new CustomEvent('twset', { detail: v })); return; } el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
 const gChip = (scope, txt) => { const b = scope && [...scope.querySelectorAll('button.tc')].find(x => gTxt(x) === txt); if (b) b.click(); };
 const gEmpty = id => { const el = document.getElementById(id); return !!el && !String(el.value || '').trim(); };
 function gSave(sel){ return gQ(sel + ' form button[type=submit]') || gQ(sel + ' button[type=submit]'); }
@@ -4779,7 +5209,7 @@ function gHide(){
   const m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
   if (m) m.hidden = true; if (b) b.hidden = true; if (v) v.hidden = true; if (vn) vn.style.display = 'none';
   document.body.classList.remove('gmodal', 'gsheetchip'); document.body.style.paddingBottom = '';
-  G.msig = ''; G.sig = ''; G.info = null; gUnglow();
+  G.msig = ''; G.sig = ''; G.info = null; G.vkey = ''; gUnglow();
 }
 function gEnsureNodes(){
   let m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
@@ -4811,19 +5241,19 @@ function gBez(t, p0, p1, p2, p3){
   const dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
   return { x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI };
 }
-function gVine(vn, A, B){
+function gVine(vn, A, B, anim){
   vn.replaceChildren();
   vn.setAttribute('width', innerWidth); vn.setAttribute('height', innerHeight);
   const dy = B[1] - A[1], amp = 24;
   const c1 = [A[0] + amp, A[1] + dy * 0.3], c2 = [B[0] - amp, A[1] + dy * 0.7];
   const col = '#2bb38c';
-  vn.append(svgEl('path', { d: 'M' + A[0] + ' ' + A[1] + ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + B[0] + ' ' + B[1], fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+  vn.append(svgEl('path', { d: 'M' + A[0] + ' ' + A[1] + ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + B[0] + ' ' + B[1], fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', pathLength: '1', class: anim ? 'gvg' : '' }));
   [[0.28, 1], [0.52, -1], [0.76, 1]].forEach(([t, side]) => {
     const q = gBez(t, A, c1, c2, B);
-    vn.append(svgEl('path', { d: 'M0 0 Q5 -8 13 -4 Q6 3 0 0Z', fill: col, transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (q.ang + side * 60).toFixed(0) + ') scale(1 ' + side + ')' }));
+    vn.append(svgEl('path', { d: 'M0 0 Q5 -8 13 -4 Q6 3 0 0Z', fill: col, class: anim ? 'gvl' : '', style: '--d:' + (0.15 + t * 1.1).toFixed(2), transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (q.ang + side * 60).toFixed(0) + ') scale(1 ' + side + ')' }));
   });
   const e = gBez(1, A, c1, c2, B);
-  vn.append(svgEl('path', { d: 'M-7 -5 L0 0 L-7 5', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + B[0] + ' ' + B[1] + ') rotate(' + e.ang.toFixed(0) + ')' }));
+  vn.append(svgEl('path', { d: 'M-7 -5 L0 0 L-7 5', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: anim ? 'gva' : '', transform: 'translate(' + B[0] + ' ' + B[1] + ') rotate(' + e.ang.toFixed(0) + ')' }));
   vn.style.display = '';
 }
 function gPlace(){
@@ -4840,6 +5270,7 @@ function gPlace(){
   if (sheet) top = 10;
   else if (focus && focus.top < TOP + bh + 40 && focus.bottom + 36 + bh < ih - 8) { top = Math.round(focus.bottom + 36); below = true; }
   b.style.top = top + 'px'; b.style.bottom = 'auto';
+  document.documentElement.style.setProperty('--gch', (sheet ? Math.round(b.offsetHeight) + 18 : 176) + 'px');
   v.hidden = false;
   if (hr && hr.width > 0 && hr.height > 0) {
     const p = 6, x1 = Math.max(0, hr.left - p), y1 = Math.max(0, hr.top - p), x2 = Math.min(iw, hr.right + p), y2 = Math.min(ih, hr.bottom + p);
@@ -4849,7 +5280,7 @@ function gPlace(){
   if (vt && vt.width && !(vt.top < nr.bottom && vt.bottom > nr.top)) {
     const ax = nr.left + 44, ay = below ? nr.top : nr.bottom;
     const bx = Math.min(Math.max(ax, vt.left + 14), Math.max(vt.left + 14, vt.right - 14)), by = below ? vt.bottom + 6 : vt.top - 6;
-    if (Math.abs(by - ay) > 18) gVine(vn, [Math.round(ax), Math.round(ay)], [Math.round(bx), Math.round(by)]); else vn.style.display = 'none';
+    if (Math.abs(by - ay) > 18) { const vk = String(info.k) + '|' + String(info.n) + '|' + (sheet ? 's' : ''); const anim = vk !== G.vkey; G.vkey = vk; gVine(vn, [Math.round(ax), Math.round(ay)], [Math.round(bx), Math.round(by)], anim); } else vn.style.display = 'none';
   } else vn.style.display = 'none';
 }
 function gShow(info){
@@ -4859,7 +5290,7 @@ function gShow(info){
     const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
     if (sig !== G.msig || m.hidden) {
       G.msig = sig;
-      const btns = info.welcome || info.card ? info.btns : [{ label: 'Show me', fn: () => { G.ack = info.k; G.msig = ''; G.scrolled = ''; gCheck(); } }];
+      const btns = info.welcome || info.card ? info.btns : [{ label: 'Show me', fn: () => { G.ack = info.k; G.msig = ''; G.scrolledK = ''; gCheck(); } }];
       m.replaceChildren(h('div', { class: 'gcard' },
         h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
         h('div', { class: 'gbody' },
@@ -4886,17 +5317,24 @@ function gShow(info){
         h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
         h('p', { class: 'gx' }, info.a || info.x),
         ...(info.btns || []).map(z => h('button', { type: 'button', class: 'gnext', onclick: z.fn }, z.label)),
-        h('button', { type: 'button', class: 'glink', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
-        h('button', { type: 'button', class: 'glink', onclick: gSkip }, 'Skip the guide')));
+        h('button', { type: 'button', class: 'glink ginst', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
+        h('button', { type: 'button', class: 'glink gskip', onclick: gSkip }, 'Skip the guide')));
   }
   b.hidden = false; G.info = info;
   const own = b.querySelector('.gnext');
   const real = info.el && info.el !== 'btn' ? info.el : null;
   const r = real ? gGlow(real) : (info.el === 'btn' && own ? gGlow(own) : (gUnglow(), null));
   document.body.classList.toggle('gsheetchip', !!gQ('#m-form.sheeton'));
-  if (r && real && sig !== G.scrolled && !real.closest('header.bar')) {
-    G.scrolled = sig;
-    if (r.top < 100 || r.bottom > innerHeight - 20) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
+  const skey = String(info.k) + '|' + String(info.n) + '|' + (real ? (real.id || real.tagName) : '');
+  if (r && real && skey !== G.scrolledK && !real.closest('header.bar')) {
+    const ae = document.activeElement, sp = gQ('#m-form.sheeton .sheetpanel');
+    const typing = !!ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable);
+    if (!typing) {
+      G.scrolledK = skey;
+      if (sp) {
+        if (sp.contains(real)) { const pr = sp.getBoundingClientRect(); if (r.top < pr.top + 8 || r.bottom > pr.bottom - 8) sp.scrollTop += (r.top - pr.top) - Math.max(16, (pr.height - r.height) / 3); }
+      } else if (r.top < 100 || r.bottom > innerHeight - 20) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    }
   }
   gPlace();
 }
@@ -4938,7 +5376,7 @@ function gStart(){
   render(); window.scrollTo(0, 0);
 }
 setInterval(() => { try { syncSheet(); gCheck(); } catch (e) {} }, 350);
-window.addEventListener('resize', () => { G.sig = ''; gSoon(); });
+window.addEventListener('resize', () => { kbSync(); gSoon(); });
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
