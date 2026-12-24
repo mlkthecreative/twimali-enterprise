@@ -170,7 +170,6 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .cocard .cc-name{font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:0}
 .cocard .cc-sub{font-size:14px;color:var(--muted)}
 .cocard .go{flex:0 0 auto}
-.cocard.prac{background:#261d14;box-shadow:0 0 0 1px #46392a}
 .cocard.addco{justify-content:center;margin-top:12px;min-height:64px;background:none;color:var(--ink);font-weight:600;border:1px dashed var(--line);box-shadow:none}
 .bnr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding:12px 16px;font-size:15px;line-height:1.55;border-radius:var(--rs);background:var(--ca);box-shadow:0 0 0 1px var(--line)}
 .bnr.bad{box-shadow:0 0 0 1px var(--danger)}
@@ -483,9 +482,6 @@ button:disabled{opacity:.45;cursor:default}
 
 
 /* ===== batch A (round 12): black and white, company colour, menu, hover, wide Entry ===== */
-body.warm{--bg:#1b140d;--ca:#261d14;--cb:#261d14;--rim:#46392a;--line:#46392a;--ink:#f6efe3;--muted:#b3a894;--accent:#f6efe3;--accent-soft:rgba(246,239,227,.1);--accent-ink:#f6efe3;--btn-ink:#1b140d;--tint:rgba(246,239,227,.06);--tint-line:rgba(246,239,227,.16)}
-html:has(body.warm){background:#1b140d}
-body.warm::before{background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(246,239,227,.0042) 7px 8px),#1b140d}
 .menu{--accent:#2bb38c;--accent-soft:#0f2b24;--accent-ink:#9fe1cb;--btn-ink:#fff}
 body.cm-light.cotint,body.cm-bold.cotint{--inc:var(--co)}
 body.cm-bold.cotint{--accent:var(--co);--accent-soft:rgba(var(--co-rgb),.18);--accent-ink:var(--co);--btn-ink:#0a0a0a}
@@ -494,7 +490,6 @@ body.cm-bold.cotint .bar:not(.pv){background:linear-gradient(rgba(var(--co-rgb),
 body.cm-bold.cotint .metric{box-shadow:0 0 0 1px rgba(var(--co-rgb),.45)}
 body.cm-bold.cotint .ent{border-left:3px solid var(--co);padding-left:14px}
 .inc{color:var(--inc,var(--ink))}
-.warmtag{display:block;text-align:center;font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-top:-2px}
 /* menu: Twimali's wordmark, vines, inset dividers, chevrons */
 .drhr{align-items:flex-start;margin:6px 12px 4px}
 .wm{display:block}
@@ -597,7 +592,7 @@ body.offline .bar{top:44px}
 .cc-desc{display:block;font-size:15px;line-height:1.55;color:var(--ink);margin:8px 0 12px}
 .cc-why{display:block;font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 16px}
 .cc-why b{color:var(--ink);font-weight:600}
-.cc-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#f6efe3;color:#1b140d;font-weight:700;font-size:15px}
+.cc-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:15px}
 .rvhead{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 22px;text-align:center}
 .rvhead .rvnote{margin:0;max-width:34em}
 .wpill{display:inline-grid;place-items:center;min-height:36px;padding:0 18px;border-radius:999px;background:#2bb38c;color:#fff;font-weight:700;font-size:16px;line-height:1}
@@ -686,6 +681,42 @@ body.offline .bar{top:44px}
 .pe .pe-ok{color:#6fcf97}
 .pe .pe-bad{color:#e0a05a}
 @media(min-width:900px){.pots .plist,.pots .pwhere,.pots .psum,.pots .pe{max-width:none}}
+/* ===== round 20: grey Practice, vine fix, small back arrow, Previous on PC, Step by Step guide ===== */
+.ptag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap;vertical-align:middle}
+.cmname .ptag{margin-left:8px;font-size:9px}
+.pbadge{display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:8px;border:1px dashed var(--line);color:var(--muted);text-align:center}
+.pbadge i{display:block;font-style:normal;font-size:7px;font-weight:700;letter-spacing:.1em;line-height:1.15}
+.brandrow .ptag{flex:0 0 auto}
+/* vines: leaf and pill have a gap, the pill ends where the divider ends, and the group divider matches the others */
+.menu .vine{margin:0;padding:0 0 6px 11px;background-position:8px 100%;background-size:calc(100% - 16px) 1px}
+.menu .vr .mpr span{margin:0 0 0 8px;width:calc(100% - 8px)}
+/* menu header: a small arrow at the top left, then the company name */
+.cmhead{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:2px 10px 4px}
+.cmhead .cmname{padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;font-size:22px}
+.cmarrow{flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center}
+.cmarrow .cmarr{display:grid;place-items:center;background:none;width:auto;height:auto}
+.cmarrow .cmarr svg{width:20px;height:20px;display:block}
+/* PC: Previous at the top of the page */
+.prevrow{padding-top:14px;padding-bottom:0}
+.prevbtn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:600}
+@media (max-width:899px){.prevrow{display:none}}
+/* Step by Step guide */
+#gdot{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#2bb38c;z-index:95;pointer-events:none;animation:gpulse 1.6s ease-out infinite;transition:transform .12s linear}
+#gdot[hidden],#gb[hidden]{display:none}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(43,179,140,.8)}70%{box-shadow:0 0 0 18px rgba(43,179,140,0)}100%{box-shadow:0 0 0 0 rgba(43,179,140,0)}}
+.gglow{outline:2px solid rgba(43,179,140,.75)!important;outline-offset:3px}
+#gb{position:fixed;z-index:96;left:50%;transform:translateX(-50%);bottom:12px;width:min(94vw,420px);box-sizing:border-box;background:#f2f1ec;color:#161614;border-radius:14px;padding:12px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-size:14px;line-height:1.45}
+#gb.gtop{bottom:auto;top:82px}
+#gb .gk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4d4b45;margin-bottom:2px}
+#gb .gt{display:block;font-size:16px;font-weight:700}
+#gb p{margin:4px 0 0;color:#161614}
+#gb .ga{font-weight:700}
+#gb .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#gb button{min-height:40px;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;border:1px solid #161614;background:none;color:#161614}
+#gb button.gnext{background:#161614;color:#f2f1ec}
+#gb button.glink{border:0;color:#5a5750;font-weight:500;margin-left:auto;text-decoration:underline;padding:0 4px}
+@media (prefers-reduced-motion:reduce){#gdot{animation:none;box-shadow:0 0 0 6px rgba(43,179,140,.35)}}
+
 </style>
 </head>
 <body>
@@ -753,8 +784,8 @@ const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pa
 const S = { cmode:'light', session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
   priv:null, aform:null, amap:{}, amonths:[], amsg:null, box:'glass', recovering:false, notice:null, view:null,
-  profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, tour:null, tourStep:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
-  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], mgrad:'co', printFrom:null, grpRep:false };
+  profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
+  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], _depth:0, mgrad:'co', printFrom:null, grpRep:false };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -815,6 +846,7 @@ function flash(text, kind){
 }
 function friendly(err){
   const m = (err && err.message) || String(err);
+  if (/give your official names \(at least 3/i.test(m)) return 'Please give your full name (at least 3 characters).';
   if (/(could not find the (function|table)|relation).*(save_draft|confirm_draft|delete_draft|drafts)/i.test(m) || /permission denied.*drafts/i.test(m)) return 'Entry needs one more setup step. Run setup-round6.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_entry_file|add_tax_rule|add_tax_payment|mark_exempt|entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m) || /permission denied.*(entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m)) return 'Extra information and Tax need one more setup step. Run setup-round7.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation|column).*(set_company_look|logo_display|logo_plate)/i.test(m)) return 'Logo and colour need one more setup step. Run setup-round8.sql in Supabase (SQL Editor), then reload this page.';
@@ -856,7 +888,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.tour = null; S.tourStep = null; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* parser:start */
 function readMessage(raw){
@@ -1299,7 +1331,6 @@ async function fetchEntries(force){
     } catch (e) { S.xp = {}; S.pmap = {}; }
   }
   paintLists();
-  if (c.is_practice) loadTour(c);
   if (c.myRole === 'owner') { await loadAsante(c); if (S.ek !== k) return; paintLists(); }
 }
 async function loadAsante(c, force){
@@ -1396,7 +1427,7 @@ function authView(){
   const form = h('form', { onsubmit: async ev => {
       ev.preventDefault(); S.email = email.value.trim();
       if (up) {
-        if (official.value.trim().length < 3) { flash('Please give your official names, as on your ID.', 'err'); return; }
+        if (official.value.trim().length < 3) { flash('Please give your full name.', 'err'); return; }
         if (!name.value.trim()) { flash('Please say what the app should call you.', 'err'); return; }
         const r = await run(() => sb.auth.signUp({ email: S.email, password: pw.value, options: { data: { name: name.value.trim(), official_name: official.value.trim() } } }));
         if (r && !r.data.session) { S.mode = 'in'; say('Account created. Check your email to confirm it, then sign in.'); render(); }
@@ -1405,8 +1436,8 @@ function authView(){
         if (r) say(null);
       }
     } },
-    up ? [h('label', { for: 'on' }, 'Official names (as on your ID)'), official, h('label', { for: 'nm' }, 'What should the app call you?'), name,
-      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your official names. The app uses the name you choose.')] : null,
+    up ? [h('label', { for: 'on' }, 'Your full name'), official, h('label', { for: 'nm' }, 'What should the app call you?'), name,
+      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your full name. The app uses the name you choose.')] : null,
     h('label', { for: 'em' }, 'Email'), email,
     h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
     msgBox(),
@@ -1489,7 +1520,7 @@ function namesView(first){
   return h('section', { class: 'detail', 'aria-label': 'Your names' },
     first ? null : backLink(),
     first ? h('h2', {}, 'Before you start') : null,
-    h('p', { class: 'note', style: 'margin-top:0' }, 'Prints and official statements use your official names, with the name you like to be called in quotes. The app itself uses the name you choose.'),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Prints and official statements use your full name, with the name you like to be called in quotes. The app itself uses the name you choose.'),
     h('form', { class: 'card', onsubmit: async ev => {
         ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
         const r = await sb.rpc('set_profile', { p_official: on.value, p_preferred: pn.value });
@@ -1498,7 +1529,7 @@ function namesView(first){
         try { sb.auth.updateUser({ data: { name: S.profile.preferred_name, official_name: S.profile.official_name } }).catch(() => {}); } catch (e) {}
         say('Names saved.'); await load();
       } },
-      h('label', { for: 'on2' }, 'Official names (as on your ID)'), on,
+      h('label', { for: 'on2' }, 'Your full name'), on,
       h('label', { for: 'pn2' }, 'What should the app call you?'), pn,
       h('p', { class: 'note', style: 'margin:22px 0 4px' }, 'On prints and official statements'), prev,
       fm, h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:22px' }, 'Save names')),
@@ -1511,83 +1542,11 @@ function sampleMessage(){
   const d = new Date(), p = n => String(n).padStart(2, '0');
   return SAMPLE_REF + ' Confirmed. Ksh400.00 sent to Marcus Sample on ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + p(d.getFullYear() % 100) + ' at 3:48 PM. Transaction cost, Ksh7.00.';
 }
-const TOUR_ALL = [
-  { t: 'Record money in', done: r => r.some(x => x.direction === 'in' && x.category !== 'Investment' && x.category !== 'Loan received'),
-    body: () => [h('p', {}, 'Press “+ Money in”. Choose Sale, enter 1,500, write “First sale” as the note, and save.')] },
-  { t: 'Record money out with a receipt', done: r => r.some(x => x.direction === 'out' && x.receipt_path && x.category !== 'Loan repayment'),
-    body: () => [h('p', {}, 'Press “+ Money out”. Choose Supplies, enter 650 and write “Paper” as the note. Under Receipt, take or choose any photo or PDF (a screenshot is fine). Save.')] },
-  { t: 'Read a pasted message', done: r => r.some(x => x.source_text),
-    body: () => [h('p', {}, 'Banks and M-Pesa send a text for every payment. Paste it and the app fills in the amount, who and when. Try this made-up one: copy it, press “Paste message”, paste it, press “Read message”, check it and save.'),
-      h('div', { class: 'sample' }, sampleMessage()),
-      h('button', { type: 'button', class: 'quiet', onclick: async () => { try { await navigator.clipboard.writeText(sampleMessage()); flash('Copied. Now press Paste message.'); } catch (e) { flash('Select the message above and copy it.', 'err'); } } }, 'Copy this message')] },
-  { t: 'Void a mistake, with a reason', done: r => r.some(x => x.voided_at),
-    body: () => [h('p', {}, 'Once you start for real, nothing in the books is ever deleted. Find an entry below, press “Void”, type a reason such as “Entered twice”, and confirm. It stays on the page, struck through, with who voided it and why.')] },
-  { t: 'Record an investment', done: r => r.some(x => x.category === 'Investment' && !x.voided_at),
-    body: () => [h('p', {}, 'Businesses get investors. Press “+ Money in” and choose Investment. Write “Marcus Sample Ltd” as the investor, 10 as the stake and 50,000 as the amount. If you like, attach any file as the agreement. Save. You will find it again under Investments in the menu.')] },
-  { t: 'Record a loan and a repayment', done: r => r.some(x => x.category === 'Loan received' && !x.voided_at) && r.some(x => x.category === 'Loan repayment' && !x.voided_at),
-    hint: r => r.some(x => x.category === 'Loan received' && !x.voided_at) ? 'Loan saved. Now record a repayment.' : 'Next unlocks when you save',
-    body: () => [h('p', {}, 'Open Loans in the menu and press “+ Add a loan”. Lender “Rhoda Example”, amount 20,000, interest 5 per year, received today, due in six months. The interest is always required: if there is none, write 0. Save.'),
-      h('p', {}, 'Then press “Record a repayment” on that loan, enter 5,000 and save. The loan now shows what is repaid and what is still owed.')] },
-  { t: 'Look at a print', done: () => printSeen(), hint: () => 'Finish unlocks when you open the preview',
-    body: () => [h('p', {}, 'Prints from the practice company carry a PRACTICE mark across the page, so nobody can mistake them for real books. Have a look:'),
-      h('ol', { class: 'tsteps' }, h('li', {}, 'Tap the three dots, top right.'), h('li', {}, 'Choose ', h('b', {}, 'Print…')), h('li', {}, 'Choose ', h('b', {}, 'Personal statement'), ', then ', h('b', {}, 'Preview'), '.'))] }
-];
-function TOURS(){ return S.r5 ? TOUR_ALL : TOUR_ALL.slice(0, 4).concat(TOUR_ALL.slice(6)); }
-function tourRows(c){ return (S.tour && S.tour.cid === c.id) ? S.tour.rows : []; }
-function tourIndex(c){
-  if (S.tourStep != null) return S.tourStep;
-  const r = tourRows(c); const i = TOURS().findIndex(st => !st.done(r));
-  return i < 0 ? TOURS().length : i;
-}
-async function loadTour(c){
-  const r = await sb.from('entries').select('direction,category,receipt_path,source_text,voided_at').eq('company_id', c.id).limit(500);
-  if (r.error) return;
-  S.tour = { cid: c.id, rows: r.data || [] };
-  paintTour();
-}
-function paintTour(){
-  const c = cur(); if (!c || !c.is_practice) return;
-  const a = document.getElementById('tour'); if (a) a.replaceWith(tourCard(c));
-  const b = document.getElementById('learn'); if (b) b.replaceWith(learnCard(c));
-}
-function tourCard(c){
-  const n = TOURS().length, i = tourIndex(c), rows = tourRows(c);
-  if (i >= n) return h('div', { id: 'tour', class: 'card tour' }, h('div', { class: 'step-k' }, 'ALL STEPS DONE'), h('h2', {}, 'Well done'),
-    h('p', {}, (S.r5 ? 'You have practised every step. Start again whenever you like.' : 'You have practised every step so far. More steps (investments and loans) arrive with those features. Start again whenever you like.')),
-    h('div', { class: 'tnav' }, h('button', { class: 'link', type: 'button', onclick: () => { S.tourStep = n - 1; paintTour(); } }, '‹ Back'),
-      h('button', { class: 'quiet', type: 'button', onclick: () => { S.view = 'learn'; S.tour = null; render(); } }, 'See all steps')));
-  const st = TOURS()[i], ok = st.done(rows);
-  return h('div', { id: 'tour', class: 'card tour' }, h('div', { class: 'step-k' }, 'STEP ' + (i + 1) + ' OF ' + n), h('h2', {}, st.t), ...st.body(),
-    h('div', { class: 'tnav' },
-      h('span', { class: 'state' + (ok ? ' ok' : '') }, ok ? '✓ Done' : (st.hint ? st.hint(rows) : 'Next unlocks when you save')),
-      i > 0 ? h('button', { class: 'link', type: 'button', onclick: () => { S.tourStep = i - 1; paintTour(); } }, '‹ Back') : h('button', { class: 'link', type: 'button', onclick: () => { S.view = 'learn'; S.tour = null; render(); } }, 'All steps'),
-      h('button', { class: 'primary', type: 'button', disabled: !ok, onclick: () => { S.tourStep = i + 1; paintTour(); } }, i === n - 1 ? 'Finish' : 'Next')));
-}
-function learnCard(c){
-  const n = TOURS().length, rows = tourRows(c);
-  const done = TOURS().map(st => st.done(rows)), cnt = done.filter(Boolean).length, now = done.indexOf(false);
-  return h('div', { id: 'learn', class: 'card' }, h('h2', {}, 'Learn Twimali Enterprise'),
-    h('p', { class: 'note', style: 'margin:0' }, 'Each step asks you to enter something real-looking and save it. Nothing here is an official record.'),
-    h('div', { class: 'prog', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(n), 'aria-valuenow': String(cnt) }, h('i', { style: 'width:' + Math.round(100 * cnt / n) + '%' })),
-    h('div', { class: 'note' }, cnt + ' of ' + n + ' done'),
-    h('ol', { class: 'steps' }, TOURS().map((st, i) => h('li', { class: done[i] ? 'done' : i === now ? 'now' : '' },
-      h('button', { type: 'button', onclick: () => { S.tourStep = i; S.view = null; render(); window.scrollTo(0, 0); } },
-        h('span', { class: 'ic', 'aria-hidden': 'true' }, done[i] ? '✓' : i === now ? '●' : '○'), h('span', {}, (i + 1) + '. ' + st.t, done[i] ? h('span', { class: 'sr' }, ' (done)') : null))))),
-    S.r5 ? null : h('p', { class: 'note', style: 'margin-top:16px' }, 'More steps (investments and loans) arrive with those features.'));
-}
-function learnView(){
-  const c = cur(); if (!c || !c.is_practice) return welcomeView();
-  return h('section', { class: 'detail', 'aria-label': 'Learn step by step' }, pracBanner(c), msgBox(), learnCard(c));
-}
-function pracBanner(c){
-  return h('div', { class: 'banner' }, h('b', {}, 'PRACTICE COMPANY. '), 'Nothing here is an official record. Only you can see it.',
-    h('div', {}, h('button', { class: 'quiet', type: 'button', onclick: () => resetPractice(c) }, 'Start practice again')));
-}
 async function resetPractice(c){
   if (!confirm('Clear everything in your practice company and start again?')) return;
-  const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. Start again from step 1.');
+  const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can run Step by Step again from the Practice menu.');
   if (!r) return;
-  clearPrintSeen(); S.tour = { cid: c.id, rows: [] }; S.il = null; S.tourStep = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null;
+  clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.exs = null;
   render();
 }
 function openClearBooks(c){
@@ -1849,7 +1808,7 @@ function paintForm(){
 function moneyForm(c){
   const f = S.form;
   if (!f) return h('div', { id: 'm-form', class: 'm-form' });
-  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule }, false));
+  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note }, false));
 }
 
 function pasteCard(c, f){
@@ -2157,7 +2116,6 @@ async function loadIL(c, force){
   const ents = {}; for (const x of e.data || []) ents[x.id] = x;
   S.il = { cid: c.id, inv: a.data || [], loans: b.data || [], reps: d.data || [], ents };
   paintIL();
-  if (c.is_practice) loadTour(c);
   return S.il;
 }
 function loanCalc(L, il, at){
@@ -2206,7 +2164,7 @@ function paintIL(){
   if (a) a.replaceWith(ilHead(c, t)); if (b) b.replaceWith(ilList(c, t));
 }
 function ilPanel(c, kind){
-  return h('div', { role: 'tabpanel' }, c.is_practice ? pracBanner(c) : null, c.is_practice ? tourCard(c) : null,
+  return h('div', { role: 'tabpanel' },
     h('div', { class: 'money' }, ilHead(c, kind), moneyForm(c), ilList(c, kind)));
 }
 function ilList(c, kind){
@@ -2355,8 +2313,6 @@ function loanForm(c){
 
 function moneyPanel(c){
   return h('div', { role: 'tabpanel' },
-    c.is_practice ? pracBanner(c) : null,
-    c.is_practice ? tourCard(c) : null,
     h('div', { class: 'money' }, moneyHead(c), moneyForm(c), moneyList(c)),
     c.myRole === 'owner' ? asanteCard(c) : null,
     c.myRole === 'owner' ? categoriesCard(c) : null);
@@ -2553,7 +2509,7 @@ function billBanner(){
 }
 function billingView(){
   const b = S.bill;
-  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: () => { goBack(); } }, '\u2039 Back');
+  const back = null;
   if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('p', { class: 'note' }, 'Loading\u2026'));
   const st = { exempt: ['Free account', 'Your own companies do not pay anything.'],
     free: ['Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
@@ -2615,13 +2571,13 @@ function badminView(){
 
 /* ----- menu and about ----- */
 function openMenu(){
-  document.body.classList.add('menu-open');
+  document.body.classList.add('menu-open'); setTimeout(() => { try { gCheck(); } catch (e) {} }, 0);
   const b = document.getElementById('burger'); if (b) b.setAttribute('aria-expanded', 'true');
   setTimeout(() => { const f = document.querySelector('#menu .mco,#menu .mrow'); if (f) f.focus(); }, 30);
 }
 function closeMenu(back){
   if (!document.body.classList.contains('menu-open')) return;
-  document.body.classList.remove('menu-open');
+  document.body.classList.remove('menu-open'); setTimeout(() => { try { gCheck(); } catch (e) {} }, 0);
   const b = document.getElementById('burger'); if (b) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); }
 }
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(true); });
@@ -2679,7 +2635,7 @@ function vineList(rows){
   return h('ul', { class: 'vine' }, rows.map((r, i) => h('li', { class: 'vr' }, vineSvg(i === rows.length - 1),
     h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), onclick: r.click }, h('span', {}, r.label), r.badge || null))));
 }
-const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'learn' || S.view === 'print'));
+const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'print'));
 function pageTitle(){
   const v = S.view;
   if (S.needNames) return 'Twimali Enterprise';
@@ -2705,7 +2661,6 @@ function leaveCompany(){
 }
 function menuColour(c){
   if (!c) return null;
-  if (c.is_practice) return '#c8a06a';
   return (S.r8 && S.cmode !== 'off') ? showColour(c.colour) : null;
 }
 function menuGrad(c){
@@ -2719,8 +2674,7 @@ function menuProps(c){
   if (mg) st.push('--mg:' + mg);
   if (c) {
     const col = menuColour(c);
-    if (c.is_practice) st.push('--accent:#c8a06a', '--accent-soft:rgba(200,160,106,.16)', '--accent-ink:#f0dcb8', '--vc:#c8a06a');
-    else if (col) st.push('--accent:' + col, '--accent-soft:color-mix(in srgb,' + col + ' 18%,transparent)', '--accent-ink:color-mix(in srgb,' + col + ' 55%,#fff)', '--vc:' + col);
+    if (col) st.push('--accent:' + col, '--accent-soft:color-mix(in srgb,' + col + ' 18%,transparent)', '--accent-ink:color-mix(in srgb,' + col + ' 55%,#fff)', '--vc:' + col);
     else st.push('--accent:#cfcfcb', '--accent-soft:rgba(255,255,255,.1)', '--accent-ink:#ffffff', '--vc:#9a9a96');
   }
   if (st.length) props.style = st.join(';');
@@ -2729,7 +2683,7 @@ function menuProps(c){
 function arrowCircle(){
   const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path');
   sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true');
-  pa.setAttribute('d', 'M19 12H5M11 6l-6 6 6 6'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', '#fff'); pa.setAttribute('stroke-width', '2.2'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round');
+  pa.setAttribute('d', 'M19 12H5M11 6l-6 6 6 6'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', '2.2'); pa.setAttribute('stroke-linecap', 'round'); pa.setAttribute('stroke-linejoin', 'round');
   sv.append(pa); return h('i', { class: 'cmarr' }, sv);
 }
 function companyMenu(c){
@@ -2737,8 +2691,8 @@ function companyMenu(c){
   const sect = [];
   const clear = () => { S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; if (S.tab === 'pots') S.pots = null; say(null); };
   const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
-  if (prac) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'learn'), onclick: () => { closeMenu(); S.view = 'learn'; S.tour = null; clear(); render(); window.scrollTo(0, 0); } }, h('span', {}, 'Learn step by step')));
   if (canSee(c)) sect.push(row('money', 'Money'));
+  if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r5 && canSee(c)) {
     sect.push(row('inv', 'Investments'));
@@ -2750,13 +2704,13 @@ function companyMenu(c){
     }
   }
   if (!prac) sect.push(row('people', 'People'));
+  if (prac && c.myRole === 'owner') sect.push(h('button', { id: 'g-reset', class: 'mrow', type: 'button', onclick: () => { closeMenu(); resetPractice(c); } }, h('span', {}, 'Start practice again')));
   if (S.r8 && c.myRole === 'owner') sect.push(row('brand', 'Logo and colour'));
   return h('aside', menuProps(c),
-    h('div', { class: 'drhr' }, h('div', { class: 'cmname' }, coLabel(c))),
+    h('div', { class: 'drhr cmhead' },
+      h('button', { id: 'backent', class: 'cmarrow', type: 'button', 'aria-label': 'Back to Enterprise', title: 'Back to Enterprise', onclick: leaveCompany }, arrowCircle()),
+      h('div', { class: 'cmname' }, coLabel(c), prac ? practiceTag() : null)),
     h('p', { class: 'mwho' }, whoName() + ' · ' + roleName(c.myRole)),
-    h('div', { class: 'cmnav' },
-      h('button', { id: 'backprev', class: 'cmprev', type: 'button', onclick: goBack }, '\u2039 Back'),
-      h('button', { id: 'backent', class: 'cmback', type: 'button', 'aria-label': 'Back to Enterprise', onclick: leaveCompany }, arrowCircle(), h('span', {}, 'Back to Enterprise'))),
     ...sect);
 }
 function menuView(){
@@ -2810,9 +2764,9 @@ function companiesView(){
   const card = x => h('button', { class: 'cocard', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
     h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
   const pcard = x => h('button', { class: 'cocard prac', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
-    h('span', { class: 'cc-name' }, 'Practice Page'),
+    h('span', { class: 'cc-name' }, 'Practice'),
     h('span', { class: 'cc-desc' }, 'A safe copy of the app with pretend money. Add, change and delete freely: nothing here is real and nothing counts in any books.'),
-    h('span', { class: 'cc-why' }, h('b', {}, 'Why it matters. '), 'Learn each step here (money in, tax, loans) before you touch a real company.'),
+    h('span', { class: 'cc-why' }, h('b', {}, 'Why it matters. '), 'Try each step here (money in and out, pots, loans, tax) before you touch a real company.'),
     h('span', { class: 'cc-pill' }, 'Open Practice'));
   const sec = (n, title, ...kids) => h('section', { class: 'cosec', 'aria-label': title }, h('h3', { class: 'cosh' }, h('span', { class: 'cosn' }, n), title), ...kids);
   return h('section', { class: 'detail', 'aria-label': 'Companies and Practice' },
@@ -2861,7 +2815,7 @@ function howtoView(){
       sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
       sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Pots split your money in by percentages you choose, for example running costs, reinvestment, savings and giving. They show what each part is for. They do not move any real money.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Changing the split changes how earlier months are shown. Entries already recorded keep their pot. Investments, loans and transfers in are not split.')),
-      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Learn step by step walks you through money in, tax and loans. Nothing there counts in any books.')),
+      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then loans and tax. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
       sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
       sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
@@ -2888,7 +2842,7 @@ function appearanceView(){
       h('div', { class: 'aprow' }, chips('cmrow', 'cm-l', 'Company colour', [['off', 'Off'], ['light', 'Light'], ['bold', 'Bold']], S.cmode, 'data-cm', setCmode),
         h('p', { class: 'note' }, 'Each company\u2019s logo colour, so you can tell them apart. Practice stays plain.')),
       h('div', { class: 'aprow' }, chips('mgrow', 'mg-l', 'Menu gradient', [['off', 'Off'], ['co', 'Company menus'], ['all', 'All menus']], S.mgrad, 'data-mg', setMgrad),
-        h('p', { class: 'note' }, 'A faint wash of colour at the top of the menu. Company menus use the company colour, and Practice uses brown.'))));
+        h('p', { class: 'note' }, 'A faint wash of colour at the top of the menu. Company menus use the company colour. Practice is grey until you give it a colour.'))));
 }
 function youView(){
   return h('div', {}, S.r4 ? namesView(false) : backLink(),
@@ -2915,7 +2869,6 @@ function mainView(){
   if (S.view === 'billing' && S.r11) return billingView();
   if (S.view === 'badmin' && S.r11) return badminView();
   if (S.view === 'names') return youView();
-  if (S.view === 'learn') return learnView();
   if (S.view === 'print') return printView();
   if (S.view === 'quick' && S.r6) return quickView();
   if (!S.view && !S.sel && S.r6 && !S.loading && keyCos().length) return quickView(true);
@@ -2955,11 +2908,14 @@ function dispOf(c){
   return d === 'name' ? 'logo' : d;
 }
 const logoPlate = (c, alt, big) => h('span', { class: 'lplate ' + plateOf(c) + (big ? ' big' : '') }, h('img', { src: c.logo, alt: alt || '' }));
+const practiceBadge = () => h('span', { class: 'pbadge', 'aria-hidden': 'true' }, h('i', {}, 'PRAC'), h('i', {}, 'TICE'));
+const practiceTag = () => h('span', { class: 'ptag' }, 'PRACTICE');
 function brandMid(c, disp){
-  const nm = c.name;
-  if (disp === 'logo') return [h('h1', { class: 'sr' }, nm), h('div', { class: 'brandrow solo' }, logoPlate(c, nm))];
-  if (disp === 'both') return [h('div', { class: 'brandrow' }, logoPlate(c, ''), h('h1', {}, nm))];
-  if (disp === 'none') return [h('h1', { class: 'sr' }, nm)];
+  const nm = c.name, pr = !!c.is_practice, tag = pr ? practiceTag() : null;
+  if (disp === 'logo') return [h('h1', { class: 'sr' }, nm), h('div', { class: 'brandrow solo' }, logoPlate(c, nm), tag)];
+  if (disp === 'both') return [h('div', { class: 'brandrow' }, logoPlate(c, ''), h('h1', {}, nm), tag)];
+  if (disp === 'none') return [h('h1', { class: 'sr' }, nm), tag ? h('div', { class: 'brandrow solo' }, tag) : null];
+  if (pr) return [h('div', { class: 'brandrow' }, c.logo ? null : practiceBadge(), h('h1', {}, nm), c.logo ? tag : null)];
   return [h('h1', {}, nm)];
 }
 const dotFor = () => null;
@@ -2973,11 +2929,11 @@ function coLabel(x){
   return h('b', { class: 'colab' }, ...kids);
 }
 function applyTint(){
-  const hc = (S.session && S.ready && !S.recovering && (!S.view || S.view === 'learn' || S.view === 'print') && S.sel) ? cur() : null;
-  const prac = !!(hc && hc.is_practice), b = document.body;
-  b.classList.toggle('warm', prac);
+  const hc = (S.session && S.ready && !S.recovering && (!S.view || S.view === 'print') && S.sel) ? cur() : null;
+  const b = document.body;
+  b.classList.remove('warm');
   CMODES.forEach(m => b.classList.toggle('cm-' + m, S.cmode === m));
-  const col = (hc && !prac && S.r8 && S.cmode !== 'off') ? showColour(hc.colour) : null;
+  const col = (hc && S.r8 && S.cmode !== 'off') ? showColour(hc.colour) : null;
   if (col) { const [r, g, bl] = hexRgb(col); b.style.setProperty('--co', col); b.style.setProperty('--co-rgb', r + ',' + g + ',' + bl); b.classList.add('cotint'); }
   else { b.classList.remove('cotint'); b.style.removeProperty('--co'); b.style.removeProperty('--co-rgb'); }
 }
@@ -3514,7 +3470,7 @@ function draftCard(d){
       S.saving = true; const b = ev.currentTarget; b.textContent = 'Confirming…';
       try {
         const r = await sb.rpc('confirm_draft', { p_id: d.id }); if (r.error) throw r.error;
-        S.drafts = (S.drafts || []).filter(x => x.id !== d.id); S.ek = null; S.il = null; S.tour = null;
+        S.drafts = (S.drafts || []).filter(x => x.id !== d.id); S.ek = null; S.il = null;
         S.dmsg = 'Confirmed. It is now in ' + (co.is_practice ? 'Practice' : co.name) + '’s books.'; render();
       } catch (e) { say2(friendly(e), true); b.textContent = 'Confirm'; }
       finally { S.saving = false; }
@@ -4249,21 +4205,22 @@ function addSheet(c){
 }
 
 function homeView(){
-  const hc = ((!S.view || S.view === 'learn' || S.view === 'print') && S.sel) ? cur() : null;
+  const hc = ((!S.view || S.view === 'print') && S.sel) ? cur() : null;
   const who = whoName();
   const fc = (!S.view && S.sel) ? cur() : null;
   const showFab = !!(fc && canWrite(fc) && ['money', 'inv', 'loans', 'tax'].includes(curTab(fc)));
   return h('div', { class: 'shell' }, menuView(),
     h('div', { class: 'scrim', onclick: () => closeMenu(true) }),
     h('div', { class: 'col' },
-      h('header', { class: 'bar' + ((hc && S.r8 && !hc.is_practice && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
+      h('header', { class: 'bar' + ((hc && S.r8 && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
-        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [(() => { const t = pageTitle(); return t.length > 20 ? h('h1', { class: 'long' }, t) : h('h1', {}, t); })()]), (hc && hc.is_practice) ? h('span', { class: 'warmtag' }, 'PRACTICE · NOT REAL MONEY') : null),
+        h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [(() => { const t = pageTitle(); return t.length > 20 ? h('h1', { class: 'long' }, t) : h('h1', {}, t); })()])),
         (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
           ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); toggleDots(ec); } }, h('i'))
           : h('div'); })())),
       S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
       billBanner(),
+      (wide() && canGoBack()) ? h('div', { class: 'wrap prevrow' }, h('button', { id: 'backprev', class: 'prevbtn', type: 'button', onclick: prevClick }, '\u2039 Previous')) : null,
       h('main', { class: 'wrap layout' + (S.sel ? ' has-sel' : '') + (showFab ? ' fabpad' : '') }, mainView()),
       showFab ? h('button', { id: 'fab', class: 'fab', type: 'button', 'aria-haspopup': 'dialog', onclick: () => addSheet(fc) }, '+ Add') : null));
 }
@@ -4273,7 +4230,7 @@ function trackNav(){
   const st = { sel: S.sel, view: S.view, tab: S.tab }, key = [st.sel, st.view, st.tab].join('|');
   if (S._navKey == null) { S._navKey = key; S._nav = st; S._goingBack = false; return; }
   if (key !== S._navKey) {
-    if (!S._goingBack && S._nav && S._nav.view !== 'print') { S.hist.push({ sel: S._nav.sel, view: S._nav.view, tab: S._nav.tab, key: S._navKey }); if (S.hist.length > 25) S.hist.shift(); }
+    if (!S._goingBack && S._nav && S._nav.view !== 'print') { S.hist.push({ sel: S._nav.sel, view: S._nav.view, tab: S._nav.tab, key: S._navKey }); if (S.hist.length > 25) S.hist.shift(); pushNav(); }
     S._navKey = key; S._nav = st;
   }
   S._goingBack = false;
@@ -4297,13 +4254,21 @@ function goBack(){
   if (S.view === 'review') fetchDrafts().then(render);
   render(); window.scrollTo(0, 0);
 }
-const backLink = () => h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBack }, '\u2039 Back');
+const backLink = () => null;
+const canGoBack = () => S.hist.length > 0 || !!S.sel;
+const prevClick = () => { if (S._depth > 0) { try { history.back(); return; } catch (e) {} } goBack(); };
+function pushNav(){ try { history.pushState({ tw: ++S._depth }, '', location.href); } catch (e) { S._depth = Math.max(0, S._depth - 1); } }
+window.addEventListener('popstate', ev => {
+  const d = (ev.state && ev.state.tw) || 0;
+  if (!(S.session && S.ready) || S.recovering) { S._depth = d; return; }
+  if (d < S._depth) { S._depth = d; goBack(); } else S._depth = d;
+});
 function render(){
   trackNav();
   if (S.view !== 'print') dropPrintLayer();
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
-  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); const lc = cur(); if (wl && lc && lc.is_practice && (!S.tour || S.tour.cid !== lc.id)) loadTour(lc); if (S.view === 'learn' && lc && lc.is_practice && (!S.tour || S.tour.cid !== lc.id)) loadTour(lc); });
+  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); gCheck(); });
 }
 let wasWide = wide();
 window.addEventListener('resize', () => {
@@ -4313,6 +4278,217 @@ window.addEventListener('resize', () => {
   if (w) document.body.classList.remove('menu-open');
   if (S.session && S.ready) render();
 });
+
+/* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
+const G = { uid: null, s: null, k: null, base: {}, f: {}, sig: '', tgt: null, node: null, timer: null };
+const gKey = () => 'twe-guide-' + (S.userId || 'x');
+function gGet(){ try { return JSON.parse(localStorage.getItem(gKey()) || 'null') || {}; } catch (e) { return {}; } }
+function gPut(o){ G.s = o.s || null; G.k = o.k || null; try { localStorage.setItem(gKey(), JSON.stringify({ s: G.s, k: G.k })); } catch (e) {} }
+const gQ = s => document.querySelector(s);
+const gPrac = () => (S.r4 && pracCo()) || null;
+const gMenuOpen = () => document.body.classList.contains('menu-open');
+const gInPrac = () => { const p = gPrac(); return !!(p && S.sel === p.id && !S.view); };
+const gTab = t => { const p = gPrac(); return gInPrac() && curTab(p) === t; };
+const gTxt = b => b.textContent.replace(/\s+/g, ' ').trim();
+const gMenuBtn = txt => [...document.querySelectorAll('#menu .mrow, #menu .mpr')].find(b => gTxt(b).indexOf(txt) === 0);
+const gBtnIn = (sel, txt) => [...document.querySelectorAll(sel + ' button')].find(b => gTxt(b).indexOf(txt) === 0);
+function gViaMenu(txt, say){
+  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
+  const b = gMenuBtn(txt); return b ? { el: b, x: say } : null;
+}
+function gToPrac(){
+  const p = gPrac(); if (!p || gInPrac()) return null;
+  if (S.view === 'companies' && !S.sel && !gMenuOpen()) { const c = gQ('.cocard.prac'); return c ? { el: c, x: 'Tap Practice. Nothing in it is real.' } : null; }
+  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
+  if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
+  return { el: gMenuBtn('Companies'), x: 'Tap Companies.' };
+}
+function gCount(kind){
+  const p = gPrac(); if (!p || S.sel !== p.id || S.eloading) return null;
+  if (kind === 'in' || kind === 'out') { if (S.ek !== wantKey()) return null; return S.rows.filter(x => x.direction === kind && !x.voided_at).length; }
+  if (kind === 'loan') return (S.il && S.il.cid === p.id) ? S.il.loans.length : null;
+  if (kind === 'rule') return (S.tax && S.tax.cid === p.id && !S.tax.loading && S.tax.rules) ? S.tax.rules.length : null;
+  return null;
+}
+function gGain(kind){
+  const n = gCount(kind); if (n == null) return false;
+  if (G.base[kind] == null) { G.base[kind] = n; return false; }
+  return n > G.base[kind];
+}
+const gSet = (id, v) => { const el = document.getElementById(id); if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+const gChip = (scope, txt) => { const b = scope && [...scope.querySelectorAll('button.tc')].find(x => gTxt(x) === txt); if (b) b.click(); };
+const gEmpty = id => { const el = document.getElementById(id); return !!el && !String(el.value || '').trim(); };
+function gSave(sel){ return gQ(sel + ' form button[type=submit]') || gQ(sel + ' button[type=submit]'); }
+function gMoney(dir){
+  const p = gPrac();
+  if (!gInPrac()) return gToPrac();
+  if (curTab(p) !== 'money') return gViaMenu('Money', 'Tap Money.');
+  if (!(S.form && S.form.mode === dir)) { const b = gBtnIn('#m-head .btnrow', dir === 'in' ? '+ Money in' : '+ Money out'); return b ? { el: b, x: dir === 'in' ? 'Tap + Money in.' : 'Tap + Money out.' } : null; }
+  const pre = { label: 'Use pretend values', fn: () => { S.form = dir === 'in' ? { mode: 'in', cat: 'Sale', amount: '1500', note: 'First sale' } : { mode: 'out', cat: 'Supplies', amount: '650', note: 'Paper' }; paintForm(); } };
+  if (gEmpty('ea')) return { el: 'btn', x: 'Fill in the amount yourself, or let the pretend values do it.', btn: pre };
+  return { el: gSave('#m-form'), x: 'Looks good. Tap Save.', btn: pre };
+}
+function gSteps(){
+  const p = gPrac(), own = !!(p && p.myRole === 'owner'), A = [];
+  A.push({ k: 'menu', t: 'Open the menu', x: 'The menu is how you get around. Tap the menu lines, top left.',
+    done: () => gMenuOpen(), tgt: () => ({ el: gQ('#burger') }) });
+  A.push({ k: 'cos', t: 'Open Companies', x: 'Your companies live here.',
+    done: () => (S.view === 'companies' && !S.sel) || gInPrac(), tgt: () => gToPrac() });
+  A.push({ k: 'prac', t: 'Open Practice', x: 'Practice is a safe copy of the app with pretend money. Tap it.',
+    done: () => gInPrac(), tgt: () => gToPrac() });
+  A.push({ k: 'inopen', t: 'Open the money in form', x: 'Money in is every sale or payment you receive. Tap + Money in to add one.',
+    done: () => (gTab('money') && !!S.form && S.form.mode === 'in') || gGain('in'),
+    tgt: () => { if (!gInPrac()) return gToPrac(); if (curTab(gPrac()) !== 'money') return gViaMenu('Money', 'Tap Money.'); const b = gBtnIn('#m-head .btnrow', '+ Money in'); return b ? { el: b } : null; } });
+  A.push({ k: 'in', t: 'Save your first money in', x: 'Enter an amount and save. Pretend values are ready if you want them.',
+    done: () => gGain('in'), tgt: () => gMoney('in') });
+  A.push({ k: 'out', t: 'Add money out', x: 'Money out is every cost. Tap + Money out, fill it in and save.',
+    done: () => gGain('out'), tgt: () => gMoney('out') });
+  A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
+    done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
+    tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', 'Tap Money.') : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
+  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: 'Pots split your money in into parts, such as running costs and savings, so you can see what each part is for.',
+    done: () => !!G.f.pots,
+    tgt: () => {
+      if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', 'Tap Pots.') : gToPrac();
+      if (S.potEdit) return { el: gQ('#pe-save'), x: 'These are sensible starting pots. Tap Save.' };
+      const b = gQ('#pots-setup'); if (b) return { el: b, x: 'Tap Set up pots.' };
+      if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', x: 'Your pots are set. Each shilling that comes in is shared between them.', btn: { label: 'Next', fn: () => { G.f.pots = true; gCheck(); } } };
+      return null;
+    } });
+  if (S.r8 && own) A.push({ k: 'brand', t: 'Logo and colour', x: 'Add a logo and pick a colour for a company here. Practice has no logo yet, so this badge stands in for one. Both are optional.',
+    done: () => !!G.f.brand,
+    tgt: () => {
+      if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', 'Tap Logo and colour.') : gToPrac();
+      return { el: 'btn', x: 'Pick a colour or add a logo to try it, or tap Next to skip. Practice stays grey until you choose.', btn: { label: 'Next', fn: () => { G.f.brand = true; gCheck(); } } };
+    } });
+  A.push({ k: 'home', t: 'Back to Enterprise', x: 'When you want to leave a company, tap the arrow at the top left of its menu.',
+    done: () => !S.sel,
+    tgt: () => {
+      if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
+      return { el: gQ('#backent'), x: 'Tap the arrow.' };
+    } });
+  if (S.r5) {
+    A.push({ k: 'ob', t: 'Obligations', ex: true, x: 'Obligations are money you owe or must set aside. They hold two things: Loans, which is money borrowed and paid back, and Tax, which is money set aside for the tax office.',
+      done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans'),
+      tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', 'Tap Obligations.'); return r; } });
+    A.push({ k: 'loans', t: 'Open Loans', ex: true, x: 'Loans are money you have borrowed. Tap Loans.',
+      done: () => gTab('loans'),
+      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', 'Tap Obligations.'); return gViaMenu('Loans', 'Tap Loans.'); } });
+    A.push({ k: 'loan', t: 'Add a loan', ex: true, x: 'Add a pretend loan: lender Marcus Sample, 20,000, no interest.',
+      done: () => gGain('loan'),
+      tgt: () => {
+        if (!gTab('loans')) return gInPrac() ? gViaMenu('Loans', 'Tap Loans.') : gToPrac();
+        if (!(S.form && S.form.mode === 'loan')) { const b = gBtnIn('#il-head', '+ Add a loan'); return b ? { el: b, x: 'Tap + Add a loan.' } : null; }
+        const due = new Date(); due.setMonth(due.getMonth() + 6);
+        const pre = { label: 'Use pretend values', fn: () => { gSet('ll', 'Marcus Sample'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); } };
+        if (gEmpty('ll')) return { el: 'btn', x: 'Fill the form in yourself, or let the pretend values do it.', btn: pre };
+        return { el: gSave('#m-form'), x: 'Looks good. Tap Save loan.', btn: pre };
+      } });
+  }
+  if (S.r5 && S.r7) {
+    A.push({ k: 'tax', t: 'Open Tax', ex: true, x: 'Tax is money you set aside for the tax office. Tap Tax.',
+      done: () => gTab('tax'),
+      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', 'Tap Obligations.'); return gViaMenu('Tax', 'Tap Tax.'); } });
+    A.push({ k: 'rule', t: 'Set a tax rule', ex: true, x: 'A rule tells the app which tax applies and how much, and the app does the sums. Give it a name, where it applies, what it is charged on, the rate, who it is paid to and how often. To change a rate later, add a new rule with the same name and a new start date. The old one stays.',
+      done: () => gGain('rule'),
+      tgt: () => {
+        if (!gTab('tax')) return gInPrac() ? gViaMenu('Tax', 'Tap Tax.') : gToPrac();
+        const form = gQ('#tax-panel form'); if (!form) return null;
+        const pre = { label: 'Use pretend values', fn: () => { gSet('tn', 'Example sales tax'); gSet('tg', 'Pretend land'); gChip(gQ('#tax-panel'), 'Sales'); gSet('tr', '10'); gSet('tp', 'Pretend Tax Office'); gChip(gQ('#tax-panel'), 'Monthly'); } };
+        if (gEmpty('tn')) return { el: 'btn', x: 'Use the pretend values to fill the form in. They are made up, not a real rate.', btn: pre };
+        return { el: gSave('#tax-panel'), x: 'Looks good. Tap Save tax rule.', btn: pre };
+      } });
+  }
+  return A;
+}
+function gActive(){
+  if (window.__noGuide) return false;
+  if (!(S.session && S.ready && !S.recovering && !S.needNames && S.userId)) return false;
+  if (S.view === 'print') return false;
+  return !!gPrac();
+}
+function gHide(){
+  const d = document.getElementById('gdot'), b = document.getElementById('gb');
+  if (d) d.hidden = true; if (b) b.hidden = true;
+  document.body.style.paddingBottom = '';
+  if (G.node) { G.node.classList.remove('gglow'); G.node = null; }
+}
+function gEnsureNodes(){
+  let d = document.getElementById('gdot'), b = document.getElementById('gb');
+  if (!d) { d = h('div', { id: 'gdot', 'aria-hidden': 'true', hidden: true }); document.body.append(d); }
+  if (!b) { b = h('div', { id: 'gb', role: 'status', 'aria-live': 'polite', hidden: true }); document.body.append(b); }
+  return [d, b];
+}
+function gPlace(d, el){
+  if (G.node && G.node !== el) G.node.classList.remove('gglow');
+  if (!el || !el.getBoundingClientRect) { d.hidden = true; return null; }
+  const r = el.getBoundingClientRect();
+  if (!r.width && !r.height) { d.hidden = true; return null; }
+  G.node = el; el.classList.add('gglow');
+  const small = r.width < 100 || r.height > 120;
+  const x = small ? r.right - 5 : r.right - 24, y = small ? r.top + 5 : r.top + r.height / 2;
+  d.hidden = false; d.style.transform = 'translate(' + Math.round(x - 8) + 'px,' + Math.round(y - 8) + 'px)';
+  return r;
+}
+function gSkip(){ gPut({ s: 'skipped', k: null }); gHide(); }
+function gShow(info){
+  const [d, b] = gEnsureNodes();
+  const sig = JSON.stringify([info.n, info.t, info.x, info.a, (info.btns || []).map(z => z.label), !!info.card]);
+  if (sig !== G.sig) {
+    G.sig = sig;
+    b.replaceChildren(...[
+      info.n ? h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')) : null,
+      h('b', { class: 'gt' }, info.t), h('p', { class: 'gx' }, info.x), info.a ? h('p', { class: 'ga' }, info.a) : null,
+      h('div', { class: 'grow' },
+        ...(info.btns || []).map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: z.fn }, z.label)),
+        info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gSkip }, info.skipLabel || 'Skip the guide'))].filter(Boolean));
+    b.hidden = false;
+  }
+  b.hidden = false;
+  let el = info.el;
+  if (el === 'btn') el = b.querySelector('.gnext');
+  const r = gPlace(d, el);
+  const top = !!(r && el !== b.querySelector('.gnext') && (r.top + r.height / 2) > innerHeight * 0.52);
+  b.classList.toggle('gtop', top);
+  document.body.style.paddingBottom = top ? '' : (Math.ceil(b.getBoundingClientRect().height) + 24) + 'px';
+  if (r && el && el !== b.querySelector('.gnext') && sig !== G.scrolled) {
+    G.scrolled = sig;
+    const bh = b.getBoundingClientRect().height + 24;
+    if (r.top < (top ? bh + 60 : 70) || r.bottom > innerHeight - (top ? 20 : bh)) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }
+  }
+}
+function gCheck(){
+  if (!gActive()) { gHide(); return; }
+  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.sig = ''; }
+  if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'run', k: 'menu' }); }
+  if (G.s === 'done' || G.s === 'skipped') { gHide(); return; }
+  const all = gSteps(), N = all.length;
+  if (G.s === 'basics') {
+    return gShow({ card: true, t: 'Basics done', x: 'You can add money in and out, open an entry, set pots and move around. Next is Obligations: Loans are money you borrow and pay back. Tax is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?',
+      btns: [{ label: 'Try it, 5 steps', fn: () => { S.grpOb = false; G.base = {}; gPut({ s: 'extras', k: 'ob' }); gCheck(); } }, { label: 'Not now', cls: 'gquiet', fn: () => { gPut({ s: 'fin', k: null }); gCheck(); } }], noskip: true });
+  }
+  if (G.s === 'fin') {
+    return gShow({ card: true, t: 'All done', x: 'The glowing dot will not appear again. To go through it once more, open Practice, then Step by Step.',
+      btns: [{ label: 'Done', fn: () => { gPut({ s: 'done', k: null }); gHide(); } }], noskip: true });
+  }
+  const phase = G.s === 'extras';
+  const list = all.filter(z => !!z.ex === phase);
+  let i = Math.max(0, list.findIndex(z => z.k === G.k));
+  for (let guard = 0; guard < 20 && i < list.length && list[i].done(); guard++) { i++; G.sig = ''; }
+  if (i >= list.length) { gPut(phase ? { s: 'fin', k: null } : { s: 'basics', k: null }); G.base = {}; return gCheck(); }
+  if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
+  const st = list[i], t = st.tgt ? st.tgt() : null;
+  const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
+  gShow({ n, N, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, btns: t && t.btn ? [t.btn] : [] });
+}
+function gStart(){
+  G.base = {}; G.f = {}; G.sig = ''; S.grpOb = false;
+  gPut({ s: 'run', k: 'menu' });
+  closeMenu(); S.sel = null; S.view = null; S.tab = null; S.il = null; S.form = null; S.open = null; say(null);
+  render(); window.scrollTo(0, 0);
+}
+setInterval(() => { try { gCheck(); } catch (e) {} }, 350);
+window.addEventListener('resize', () => { G.sig = ''; });
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
@@ -4327,7 +4503,7 @@ sb.auth.onAuthStateChange((event, session) => {
     const mg = session.user && session.user.user_metadata && session.user.user_metadata.mgrad;
     if (MGRADS.includes(mg) && mg !== S.mgrad) { applyMgrad(mg); queueMicrotask(render); }
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-  } else { S.userId = null; S.hist = []; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
+  } else { S.userId = null; S.hist = []; S._depth = 0; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
