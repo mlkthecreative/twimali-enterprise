@@ -693,18 +693,18 @@ body.offline .bar{top:44px}
 /* menu header: a small arrow at the top left, then the company name */
 .cmhead{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin:2px 10px 4px}
 .cmhead .cmname{padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;font-size:22px}
-.cmarrow{flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center}
+.cmarrow{flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:#2bb38c;display:grid;place-items:center}
 .cmarrow .cmarr{display:grid;place-items:center;background:none;width:auto;height:auto}
-.cmarrow .cmarr svg{width:20px;height:20px;display:block}
+.cmarrow .cmarr svg{width:26px;height:26px;display:block}
 /* PC: Previous at the top of the page */
 .prevrow{padding-top:14px;padding-bottom:0}
 .prevbtn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:600}
 @media (max-width:899px){.prevrow{display:none}}
 /* Step by Step guide */
-@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(43,179,140,.8)}70%{box-shadow:0 0 0 18px rgba(43,179,140,0)}100%{box-shadow:0 0 0 0 rgba(43,179,140,0)}}
-.gglow{outline:2px solid rgba(43,179,140,.85)!important;outline-offset:3px}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(93,255,143,.8)}70%{box-shadow:0 0 0 14px rgba(93,255,143,0)}100%{box-shadow:0 0 0 0 rgba(93,255,143,0)}}
+.gglow{outline:2px solid #5dff8f!important;outline-offset:3px}
 .gglow.gpos{position:relative}
-.gpin{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:#2bb38c;animation:gpulse 1.6s ease-out infinite;pointer-events:none;z-index:3}
+.gpin{display:block!important;position:absolute!important;top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;width:10px!important;height:10px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#5dff8f!important;transform:none!important;font-size:0!important;line-height:0!important;animation:gpulse 1.6s ease-out infinite;pointer-events:none;z-index:3}
 #gm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
 #gm .gcard{width:min(100%,400px);background:#fff;color:#161614;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .gstripe{display:flex;height:6px}.gstripe i{flex:1}.gstripe i:nth-child(1){background:#2bb38c}.gstripe i:nth-child(2){background:#d9a441}.gstripe i:nth-child(3){background:#8a5a3b}
@@ -717,16 +717,19 @@ body.offline .bar{top:44px}
 #gm button.gquiet{background:none;border:1px solid #161614;color:#161614}
 #gm button.glink{background:none;color:#4a4a47;font-weight:500;text-decoration:underline;min-height:36px}
 body.gmodal{overflow:hidden}
-#gb{position:fixed;z-index:190;left:50%;transform:translateX(-50%);bottom:12px;width:min(94vw,440px);box-sizing:border-box;background:#fff;color:#161614;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.4}
-#gb.gtop{bottom:auto;top:82px}
-#gb.gsheet{bottom:auto;top:10px}
+#gb{position:fixed;z-index:190;left:50%;transform:translateX(-50%);top:70px;bottom:auto;width:min(94vw,440px);box-sizing:border-box;background:#fff;color:#161614;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.4}
+#gb .gstripe{display:flex;height:5px}#gb .gstripe i{flex:1}#gb .gstripe i:nth-child(1){background:#2bb38c}#gb .gstripe i:nth-child(2){background:#d9a441}#gb .gstripe i:nth-child(3){background:#8a5a3b}
+#gv{position:fixed;inset:0;z-index:180;background:rgba(10,10,9,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#gvine{position:fixed;left:0;top:0;z-index:185;pointer-events:none;overflow:visible}
+
+
 #gb .gbody{padding:8px 12px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #gb .gk{font-size:11px;color:#6b6b68;width:100%}
 #gb .gx{flex:1;min-width:140px;margin:0}
 #gb button{min-height:36px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid #161614;background:none;color:#161614;position:relative}
 #gb button.gnext{background:#161614;color:#fff}
 #gb button.glink{border:0;text-decoration:underline;font-weight:500;color:#4a4a47;padding:0 4px}
-#gb .gpin{top:-4px;right:-4px}
+#gb .gpin{top:-4px!important;right:-4px!important}
 /* Round 21: money forms as a sheet, tappable totals */
 .m-form.sheeton{position:fixed;inset:0;z-index:70;display:block}
 .sheetbk{position:absolute;inset:0;background:rgba(0,0,0,.66)}
@@ -737,8 +740,8 @@ body.gmodal{overflow:hidden}
 .sheetx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px}
 @media (min-width:700px){.sheetpanel{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:88vh;border-radius:18px;padding:16px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
 body.sheet-open{overflow:hidden}
-body.gsheetchip .sheetpanel{top:156px}
-@media (min-width:700px){body.gsheetchip .sheetpanel{top:calc(50% + 70px);max-height:calc(100vh - 170px)}}
+body.gsheetchip .sheetpanel{top:176px}
+@media (min-width:700px){body.gsheetchip .sheetpanel{top:calc(50% + 90px);max-height:calc(100vh - 210px)}}
 #m-head .metrics{scroll-margin-top:76px}
 .metric.tap{cursor:pointer}
 .metric.sel{box-shadow:0 0 0 2px #2bb38c!important}
@@ -747,6 +750,54 @@ body.gsheetchip .sheetpanel{top:156px}
 .mfhead b{font-size:15px;font-weight:600}
 .mfhead button{white-space:nowrap;flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:14px}
 
+/* Round 22: Brainstorm, calculator */
+.bs{padding-bottom:30px}
+.bs-take{width:100%;text-align:left;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--muted);font-size:16px}
+.bs .guide{margin:14px 0 4px}
+.bs .guide summary{cursor:pointer;font-weight:500;padding:10px 0}
+.bs .guide ul{margin:4px 0 0;padding-left:20px;line-height:1.55;color:var(--muted)}
+.bs-sec{margin:18px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bs-grid{columns:2;column-gap:10px;margin-top:12px}
+@media (min-width:700px){.bs-grid{columns:3}}
+@media (min-width:1100px){.bs-grid{columns:4}}
+.bs-card{display:block;width:100%;break-inside:avoid;text-align:left;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background-color:var(--ca);color:var(--ink);font:inherit;cursor:pointer}
+.bs-card .bs-ti{font-weight:600;font-size:15px;margin-bottom:4px;overflow-wrap:anywhere}
+.bs-body{font-size:14px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.bs-body .bs-b{padding-left:14px;position:relative}
+.bs-body .bs-b::before{content:"\2022";position:absolute;left:2px}
+.bs-body .bs-h{font-weight:600;margin-top:4px}
+.bs-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bs-pill{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.bs-pill.trying{background:rgba(217,164,65,.2);color:#e9c46a}
+.bs-pill.done{background:rgba(43,179,140,.2);color:#5fd6b4}
+.bs-t-gold{background-image:linear-gradient(rgba(217,164,65,.13),rgba(217,164,65,.13))}
+.bs-t-green{background-image:linear-gradient(rgba(43,179,140,.14),rgba(43,179,140,.14))}
+.bs-ed label{display:block;margin:14px 0 6px}
+.bs-ed textarea{min-height:150px;max-height:40vh}
+.bs-fmt{display:flex;gap:8px;margin:8px 0 0}
+.bs-fmt button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink)}
+.bs-money{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bs-money button{border-radius:999px;border:1px solid #2bb38c;color:#2bb38c;background:none;min-height:42px;padding:0 16px}
+.bs-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+.bs-tools .sw{display:inline-flex;gap:8px;align-items:center}
+.bs-tools .swb{flex:none;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;border-radius:50%;border:1.5px solid var(--line);padding:0!important;background:none}
+.bs-tools .swb[aria-pressed=true]{box-shadow:0 0 0 2px #2bb38c}
+.bs-tools .swb.gold{background:rgba(217,164,65,.6)}
+.bs-tools .swb.green{background:rgba(43,179,140,.6)}
+.bs-del{margin-left:auto;color:#e07a6a}
+.amtrow{display:flex;gap:8px;align-items:center}
+.amtrow input{flex:1;min-width:0}
+.calcbtn{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center}
+.calcbtn svg{width:20px;height:20px;display:block}
+.calcov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px}
+.calc{width:min(100%,340px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);outline:0}
+.calc .cd{min-height:70px;text-align:right;overflow:hidden;margin-top:6px}
+.calc .cx{font-size:14px;color:var(--muted);min-height:20px;overflow-wrap:anywhere}
+.calc .cr{font-size:30px;font-weight:600}
+.calc .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.calc .ck button{min-height:50px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:var(--ink);font-size:18px}
+.calc .ck button.op{background:rgba(255,255,255,.15)}
+.calc .ck button.use{grid-column:span 2;background:#2bb38c;color:#06251c;font-weight:600}
 </style>
 </head>
 <body>
@@ -902,7 +953,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner');
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner');
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -1304,7 +1355,7 @@ async function load(){
       } else S.needNames = true;
     }
   }
-  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; }
+  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; const t13 = await sb.from('brainstorm_notes').select('id').limit(1); S.r13 = !t13.error; }
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
@@ -1576,6 +1627,8 @@ async function resetPractice(c){
   if (!confirm('Clear everything in your practice company and start again?')) return;
   const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can run Step by Step again from the Practice menu.');
   if (!r) return;
+  if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
+  S.bs = null; S.bform = null;
   clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.exs = null;
   render();
 }
@@ -2069,7 +2122,7 @@ function entryForm(c, dir0, pre, paste){
     paste ? [h('label', { for: 'edir' }, 'Money in or out'), dirSel] : null,
     h('div', { class: 'two' },
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
-      h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amt)),
+      h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amtBox(amt))),
     catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
     exWrap, taxWrap, recWrap, xWrap, asWrap, feeWrap, fm, saveBtn);
 }
@@ -2317,6 +2370,7 @@ function loanForm(c){
   const due = h('input', { id: 'ldu', type: 'date' });
   const note = h('input', { id: 'ln', type: 'text', maxlength: '300', placeholder: 'Optional' });
   const holder = { file: null };
+  { const pre = (S.form && S.form.pre) || null; if (pre) { if (pre.amount) amt.value = pre.amount; if (pre.note) note.value = pre.note; } }
   const bch = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'lb-l' });
   const bwrap = h('div', {}, h('label', { id: 'lb-l' }, 'The interest is charged'), bch);
   const bopts = [['year', 'Per year'], ['month', 'Per month'], ['once', 'One-off']];
@@ -2354,7 +2408,7 @@ function loanForm(c){
     h('h2', { style: 'margin-top:0' }, 'Add a loan'),
     h('p', { class: 'note', style: 'margin:0' }, 'Borrowed money only.'),
     h('label', { for: 'll' }, 'Lender (official name)'), lender,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'la' }, 'Amount (' + c.currency + ')'), amt), h('div', {}, h('label', { for: 'lr' }, 'Interest (%)'), rate)),
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'la' }, 'Amount (' + c.currency + ')'), amtBox(amt)), h('div', {}, h('label', { for: 'lr' }, 'Interest (%)'), rate)),
     bwrap,
     h('div', { class: 'two' }, h('div', {}, h('label', { for: 'lrd' }, 'Received on'), recd), h('div', {}, h('label', { for: 'ldu' }, 'Due on'), due)),
     h('label', { for: 'ln' }, 'Note'), note,
@@ -2377,7 +2431,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'brand' ? brandPanel(c) : peoplePanel(c));
+    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -2481,6 +2535,10 @@ function potsPanel(c, noLoad){
   if (!P && !noLoad) loadPots(c);
   const write = canWrite(c), cu = c.currency;
   const goM = k => { S.month = shiftMonth(S.month, k); S.potEdit = null; S.pots = null; paintPots(); loadPots(c); };
+  if (S.potPre && P && !P.loading && !P.err && write && !(S.potEdit && S.potEdit.cid === c.id)) {
+    const pt = S.potPre; S.potPre = null;
+    queueMicrotask(() => { openPotEditor(c, true); const E = S.potEdit, L = E && E.rows[E.rows.length - 1]; if (L && !L.name && !L.id) { L.name = pt; paintPots(); } flash('The title of your note is in a new pot. Give it a percentage, then save.'); });
+  }
   const body = [h('h2', { style: 'margin:0 0 4px' }, 'Pots'),
     h('div', { class: 'monthnav' },
       h('button', { type: 'button', class: 'quiet', 'aria-label': 'Previous month', onclick: () => goM(-1) }, '‹'),
@@ -2702,6 +2760,7 @@ function pageTitle(){
   if (v === 'appearance') return 'Appearance';
   if (v === 'howto') return 'How to use Twimali Enterprise';
   if (v === 'privacy') return 'Privacy Policy';
+  if (v === 'brain') return 'Brainstorm';
   if (!v && S.r6 && keyCos().length) return 'Entries';
   return 'Twimali Enterprise';
 }
@@ -2740,11 +2799,12 @@ function arrowCircle(){
 function companyMenu(c){
   const prac = !!c.is_practice, tab = curTab(c);
   const sect = [];
-  const clear = () => { S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; if (S.tab === 'pots') S.pots = null; say(null); };
+  const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; if (S.tab === 'pots') S.pots = null; say(null); };
   const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
   if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
+  if (S.r13 && c.myRole === 'owner') sect.push(row('brain', 'Brainstorm'));
   if (S.r5 && canSee(c)) {
     sect.push(row('inv', 'Investments'));
     sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
@@ -2781,6 +2841,7 @@ function menuView(){
     h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies')),
     h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show Reports and summaries', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
   if (coOpen) sect.push(vineList([{ cls: 'mpr', label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) }]));
+  if (S.r13 && realCos().some(x => x.myRole === 'owner')) sect.push(h('button', { id: 'g-brain', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'brain'), onclick: go(() => { S.sel = null; S.view = 'brain'; S.bs = null; S.bform = null; say(null); }) }, h('span', {}, 'Brainstorm')));
   if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
   const goSet = v => go(() => { S.sel = null; S.view = v; S.grpSet = true; say(null); });
   return h('aside', menuProps(null),
@@ -2838,7 +2899,7 @@ function aboutView(){
     h('p', { class: 'lead' }, 'What this tool is, what it does, and what stays your responsibility.'),
     h('div', { class: 'about-grid' },
       sec('What it is', h('p', {}, "A bookkeeping tool for small companies. It records the money you enter under 'Money in' and 'Money out' and keeps it organised."), h('p', {}, 'It is a record keeper. It is not a bank and not a legal entity.')),
-      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.')),
+      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.', "Keeps a private 'Brainstorm' notepad for the owner.")),
       sec('What it does not do', ul('Check that an amount, a receipt or a message is true.', 'Give legal, tax or accounting advice, or file returns.', 'Make a print into proof by itself. The certificate page is a template for you to complete.')),
       sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))),
     installBlock());
@@ -2866,7 +2927,9 @@ function howtoView(){
       sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
       sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Pots split your money in by percentages you choose, for example running costs, reinvestment, savings and giving. They show what each part is for. They do not move any real money.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Changing the split changes how earlier months are shown. Entries already recorded keep their pot. Investments, loans and transfers in are not split.')),
-      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then loans and tax. Nothing there counts in any books.')),
+      sec('Brainstorm', h('p', {}, 'A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.'), h('p', {}, "Each note has a status ('New', 'Trying' or 'Done'). 'Estimated cost' is for planning only and never reaches the books. 'Turn into a pot' and 'Turn into a loan' open the normal form with the title filled in, and you still check it and save. The questions at the top are there to help you think. They are not forms to fill in.")),
+      sec('Calculator', h('p', {}, "The three dots hold a 'Calculator'. A small calculator button sits beside the amount boxes. 'Use' puts the answer in the box.")),
+      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then Brainstorm, loans and tax. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
       sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
       sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
@@ -2910,6 +2973,7 @@ function addView(){
 function mainView(){
   if (S.needNames) return namesView(true);
   if (S.view === 'about') return aboutView();
+  if (S.view === 'brain' && S.r13) return brainEntView();
   if (S.view === 'privacy') return privacyView();
   if (S.view === 'howto') return howtoView();
   if (S.view === 'appearance') return appearanceView();
@@ -3038,7 +3102,8 @@ function guessPlate(cv){
 }
 async function logoFromFile(file){
   const svg = /svg/i.test(file.type || '') || /\.svg$/i.test(file.name || '');
-  if (!svg && !isImg(file)) throw new Error('Choose a picture: PNG, JPG, WebP or SVG.');
+  const lext = ((file.name || '').match(/\.([a-z0-9]+)$/i) || [])[1] || '';
+  if (!svg && !isImg(file) && !/^(avif|bmp|ico|tiff?)$/i.test(lext)) throw new Error((lext ? 'A .' + lext.toLowerCase() + ' file is not a picture. ' : '') + 'Choose a picture: PNG, JPG, WebP, GIF or SVG.');
   if (file.size > 12 * 1024 * 1024) throw new Error('That picture is over 12 MB. Choose a smaller one.');
   let src;
   if (svg) {
@@ -3049,6 +3114,7 @@ async function logoFromFile(file){
     const vb = tag.match(/viewBox\s*=\s*["']\s*(-?[\d.]+)[\s,]+(-?[\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)\s*["']/i);
     const hasW = /\swidth\s*=\s*["']\s*[\d.]+(px)?\s*["']/i.test(tag), hasH = /\sheight\s*=\s*["']\s*[\d.]+(px)?\s*["']/i.test(tag);
     if (!(hasW && hasH) && vb && +vb[3] > 0 && +vb[4] > 0) tag2 = tag.replace(/\s(width|height)\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/<svg/i, '<svg width="' + vb[3] + '" height="' + vb[4] + '"');
+    if (!(hasW && hasH) && !(vb && +vb[3] > 0 && +vb[4] > 0)) tag2 = tag.replace(/\s(width|height)\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/<svg/i, '<svg width="512" height="512"');
     if (!/\sxmlns\s*=/.test(tag2)) tag2 = tag2.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
     txt = txt.replace(tag, () => tag2);
     src = URL.createObjectURL(new Blob([txt], { type: 'image/svg+xml' }));
@@ -3057,7 +3123,7 @@ async function logoFromFile(file){
     src = URL.createObjectURL(file);
   }
   let img;
-  try { img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('That picture could not be opened.')); i.src = src; }); }
+  try { img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(svg ? 'That SVG could not be drawn. It may use fonts or pictures stored somewhere else. Save it as a PNG and try again.' : 'That picture could not be opened.')); i.src = src; }); }
   catch (e) { URL.revokeObjectURL(src); throw e; }
   const w = img.naturalWidth, hh = img.naturalHeight;
   if (!w || !hh) { URL.revokeObjectURL(src); throw new Error('That picture could not be read.'); }
@@ -3071,6 +3137,16 @@ async function logoFromFile(file){
       let url = cv.toDataURL('image/png');
       if (url.length > 120000) { const u2 = cv.toDataURL('image/webp', 0.88); if (/^data:image\/webp/.test(u2)) url = u2; }
       if (url.length <= 120000) { out = url; cv0 = cv; break; }
+    }
+    if (!out) {
+      for (const m of [256, 192, 128, 96]) {
+        const sc = svg ? m / Math.max(w, hh) : Math.min(1, m / Math.max(w, hh));
+        const cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(hh * sc));
+        const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.fillStyle = '#fff'; g2.fillRect(0, 0, cw, ch); g2.drawImage(img, 0, 0, cw, ch);
+        let url = cv.toDataURL('image/webp', 0.7); if (!/^data:image\/webp/.test(url)) url = cv.toDataURL('image/jpeg', 0.75);
+        if (url.length <= 120000) { out = url; cv0 = cv; break; }
+      }
     }
   } catch (e) { URL.revokeObjectURL(src); throw new Error('That picture could not be prepared. Try a PNG or JPG version of the logo.'); }
   URL.revokeObjectURL(src);
@@ -3465,7 +3541,7 @@ function quickView(home){
         finally { S.saving = false; save.textContent = 'Save to review'; }
       } },
       dirBox,
-      h('div', { class: 'two' }, h('div', {}, h('label', { for: 'qd' }, 'Date'), date), h('div', {}, h('label', { for: 'qa', id: 'qa-c' }, 'Amount'), amt), h('div', { class: 'qnote' }, h('label', { for: 'qn' }, 'Note'), note)),
+      h('div', { class: 'two' }, h('div', {}, h('label', { for: 'qd' }, 'Date'), date), h('div', {}, h('label', { for: 'qa', id: 'qa-c' }, 'Amount'), amtBox(amt)), h('div', { class: 'qnote' }, h('label', { for: 'qn' }, 'Note'), note)),
       h('label', { id: 'qco-l' }, 'Where does it belong?'), co,
       fm, save),
     (home && !S.loading && !real.length) ? h('div', { style: 'margin-top:26px' }, companyForm()) : null,
@@ -3682,7 +3758,7 @@ function draftEditor(d){
     h('label', { id: 'dco-l' }, 'Where does it belong?'), coBox,
     typeLab, typeBox,
     invWrap, lnWrap, repWrap,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'ded' }, 'Date'), date), h('div', {}, h('label', { for: 'dea' }, 'Amount'), amt)),
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'ded' }, 'Date'), date), h('div', {}, h('label', { for: 'dea' }, 'Amount'), amtBox(amt))),
     noteLab, note, h('label', { for: 'dref' }, 'Reference'), ref,
     exWrap, taxWrap, recWrap, xWrap, asWrap, fm,
     h('div', { class: 'dact', style: 'margin-top:14px' }, saveBtn, h('button', { class: 'link', type: 'button', onclick: () => { S.dedit = null; render(); } }, 'Cancel')));
@@ -4043,6 +4119,7 @@ function toggleDots(c){
   bar.append(h('div', { id: 'dmenu', class: 'dmenu', role: 'menu' },
     h('button', { type: 'button', role: 'menuitem', onclick: () => { closeDots(); openPrint(c); } }, 'Print…', h('small', {}, 'A statement for ' + c.name + ', on paper or as a PDF')),
     h('button', { type: 'button', role: 'menuitem', onclick: () => { closeDots(); openExport(c); } }, 'Export everything', h('small', {}, c.name + ': all entries, people' + (S.r5 ? ', investments, loans' : ''))),
+    h('button', { id: 'dcalc', type: 'button', role: 'menuitem', onclick: () => { closeDots(); openCalc(null); } }, 'Calculator', h('small', {}, 'Quick sums')),
     canClearBooks(c) ? h('button', { id: 'dclear', type: 'button', role: 'menuitem', onclick: () => { closeDots(); openClearBooks(c); } }, 'Clear the books…', h('small', {}, 'Once only. Clears setup entries, then you start for real')) : null));
   const first = document.querySelector('#dmenu button'); if (first) first.focus();
 }
@@ -4319,7 +4396,7 @@ function render(){
   if (S.view !== 'print') dropPrintLayer();
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
-  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); syncSheet(); gCheck(); });
+  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); const wb = wantBS(); if (wb && (!S.bs || S.bs.key !== wb.key)) loadBS(wb.cid); syncSheet(); gCheck(); });
 }
 let wasWide = wide();
 window.addEventListener('resize', () => {
@@ -4329,6 +4406,224 @@ window.addEventListener('resize', () => {
   if (w) document.body.classList.remove('menu-open');
   if (S.session && S.ready) render();
 });
+
+/* ===== round 22: Brainstorm and the calculator ===== */
+const BS_QS = [
+  'What is working well right now?',
+  'Where does most of the money go, and could any of it go further?',
+  'What could bring in more money, and what would it cost to try?',
+  'Which costs could come down without hurting the work?',
+  'Which loans are due for repayment, and can they be repaid sooner?',
+  'What tax is coming up, and is enough set aside to pay it?',
+  'What is worth reinvesting in?',
+  'What will you try this month?'];
+const BS_STATUS = [['new', 'New'], ['trying', 'Trying'], ['done', 'Done']];
+const bsCur = c => c ? c.currency : (((realCos()[0]) || {}).currency || 'KES');
+const wantBS = () => {
+  if (!S.r13) return null;
+  if (S.view === 'brain') return { cid: null, key: 'ent' };
+  const c = cur();
+  if (c && !S.view && curTab(c) === 'brain') return { cid: c.id, key: c.id };
+  return null;
+};
+async function loadBS(cid, force){
+  const key = cid || 'ent';
+  if (!force && S.bs && S.bs.key === key) return S.bs;
+  S.bs = { key, notes: [], loading: true }; paintBS();
+  let q = sb.from('brainstorm_notes').select('id,title,body,status,cost,pinned,tint,created_at,updated_at');
+  q = cid ? q.eq('company_id', cid) : q.is('company_id', null);
+  const r = await q.order('created_at', { ascending: false });
+  if (!S.bs || S.bs.key !== key) return null;
+  S.bs = r.error ? { key, notes: [], err: friendly(r.error) } : { key, notes: r.data || [] };
+  paintBS(); return S.bs;
+}
+function bsBody(text, cls){
+  const box = h('div', { class: cls });
+  String(text || '').split('\n').forEach(line => {
+    if (line.startsWith('• ')) box.append(h('div', { class: 'bs-b' }, line.slice(2)));
+    else if (line.startsWith('## ')) box.append(h('div', { class: 'bs-h' }, line.slice(3)));
+    else box.append(h('div', { class: 'bs-p' }, line || '\u00a0'));
+  });
+  return box;
+}
+function bsCard(c, n){
+  const meta = [h('span', { class: 'bs-pill ' + n.status }, (BS_STATUS.find(x => x[0] === n.status) || ['new', 'New'])[1])];
+  if (n.cost != null && Number(n.cost) > 0) meta.push(h('span', { class: 'bs-pill' }, fmt(Number(n.cost), bsCur(c))));
+  return h('button', { type: 'button', class: 'bs-card' + (n.tint ? ' bs-t-' + n.tint : ''), 'data-note': n.id, onclick: () => bsOpen(c, n) },
+    n.title ? h('div', { class: 'bs-ti' }, n.title) : null,
+    n.body ? bsBody(n.body, 'bs-body') : null,
+    h('div', { class: 'bs-meta' }, ...meta));
+}
+function bsOpen(c, n){
+  S.bform = n ? { id: n.id, title: n.title || '', body: n.body || '', status: n.status || 'new', cost: n.cost == null ? '' : String(Number(n.cost)), pin: !!n.pinned, tint: n.tint || '', msg: '' }
+    : { id: null, title: '', body: '', status: 'new', cost: '', pin: false, tint: '', msg: '' };
+  paintBS();
+}
+function paintBS(){
+  const el = document.getElementById('bs-panel'); if (!el) return;
+  el.replaceWith(brainPanel(S.view === 'brain' ? null : cur())); syncSheet();
+}
+function brainPanel(c){
+  const key = c ? c.id : 'ent', B = (S.bs && S.bs.key === key) ? S.bs : null;
+  let qopen = false; try { qopen = localStorage.getItem('twe-bs-q') === '1'; } catch (e) {}
+  const kids = [
+    h('button', { id: 'bs-add', type: 'button', class: 'bs-take', onclick: () => bsOpen(c, null) }, 'Take a note…'),
+    h('details', { class: 'guide', open: qopen, ontoggle: ev => { try { localStorage.setItem('twe-bs-q', ev.target.open ? '1' : '0'); } catch (e) {} } },
+      h('summary', {}, 'Questions to help structure your thoughts'), h('ul', {}, ...BS_QS.map(q => h('li', {}, q))))];
+  if (!B || B.loading) kids.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (B.err) kids.push(h('div', { class: 'msg err' }, B.err));
+  else if (!B.notes.length) kids.push(h('p', { class: 'note bs-empty' }, 'No notes yet. Write down an idea, a plan or a worry. Only you can see it.'));
+  else {
+    const pins = B.notes.filter(n => n.pinned), rest = B.notes.filter(n => !n.pinned);
+    if (pins.length) kids.push(h('div', { class: 'bs-sec' }, 'Pinned'), h('div', { class: 'bs-grid' }, ...pins.map(n => bsCard(c, n))));
+    if (rest.length) kids.push(pins.length ? h('div', { class: 'bs-sec' }, 'Notes') : null, h('div', { class: 'bs-grid' }, ...rest.map(n => bsCard(c, n))));
+  }
+  if (S.bform) kids.push(bsSheet(c));
+  return h('div', { id: 'bs-panel', class: 'bs', role: 'tabpanel' }, ...kids);
+}
+function brainEntView(){
+  return h('section', { class: 'detail', 'aria-label': 'Brainstorm' }, msgBox(), brainPanel(null));
+}
+function bsSheet(c){
+  const F = S.bform;
+  const title = h('input', { id: 'bs-t', type: 'text', maxlength: '120', placeholder: 'Title', autocomplete: 'off', oninput: ev => { F.title = ev.target.value; } }); title.value = F.title;
+  const body = h('textarea', { id: 'bs-b', rows: '7', maxlength: '4000', placeholder: 'Take a note…', oninput: ev => { F.body = ev.target.value; } }); body.value = F.body;
+  const lineFmt = prefix => () => {
+    const t = body.value, a = body.selectionStart, z = body.selectionEnd;
+    const s0 = a === 0 ? 0 : t.lastIndexOf('\n', a - 1) + 1; let e0 = t.indexOf('\n', z); if (e0 < 0) e0 = t.length;
+    const lines = t.slice(s0, e0).split('\n'), all = lines.every(l => l.startsWith(prefix));
+    const out = lines.map(l => all ? l.slice(prefix.length) : prefix + l.replace(/^(• |## )/, '')).join('\n');
+    body.value = t.slice(0, s0) + out + t.slice(e0); F.body = body.value; body.focus(); body.setSelectionRange(s0, s0 + out.length);
+  };
+  const stChips = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Status' });
+  const paintSt = () => stChips.replaceChildren(...BS_STATUS.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (F.status === k ? ' on' : ''), role: 'radio', 'aria-checked': String(F.status === k), onclick: () => { F.status = k; paintSt(); } }, t)));
+  paintSt();
+  const cost = h('input', { id: 'bs-c', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', oninput: ev => { F.cost = ev.target.value; } }); cost.value = F.cost;
+  const pin = h('button', { type: 'button', id: 'bs-pin', 'aria-pressed': String(F.pin), class: 'quiet', onclick: ev => { F.pin = !F.pin; ev.currentTarget.setAttribute('aria-pressed', String(F.pin)); ev.currentTarget.textContent = F.pin ? 'Pinned' : 'Pin'; } }, F.pin ? 'Pinned' : 'Pin');
+  const tints = h('span', { class: 'sw', role: 'radiogroup', 'aria-label': 'Note colour' });
+  const paintTn = () => tints.replaceChildren(...[['', 'No colour'], ['gold', 'Gold'], ['green', 'Green']].map(([k, t]) => h('button', { type: 'button', class: 'swb ' + (k || 'none'), 'aria-label': t, role: 'radio', 'aria-checked': String(F.tint === k), 'aria-pressed': String(F.tint === k), onclick: () => { F.tint = k; paintTn(); } })));
+  paintTn();
+  const can = c && canWrite(c);
+  const ttl = F.id ? 'Note' : 'New note';
+  return h('div', { id: 'm-form', class: 'm-form sheeton' },
+    h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
+    h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
+      h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
+      h('form', { class: 'bs-ed', novalidate: true, onsubmit: ev => { ev.preventDefault(); bsSave(c, false); } },
+        title, body,
+        h('div', { class: 'bs-fmt' }, h('button', { type: 'button', id: 'bs-pts', onclick: lineFmt('• ') }, '• Points'), h('button', { type: 'button', id: 'bs-sub', onclick: lineFmt('## ') }, 'Subtitle')),
+        h('label', {}, 'Status'), stChips,
+        h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), amtBox(cost),
+        h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
+        can ? h('div', { class: 'bs-money' },
+          h('button', { type: 'button', id: 'bs-pot', onclick: () => bsTurn(c, 'pot') }, 'Turn into a pot'),
+          h('button', { type: 'button', id: 'bs-loan', onclick: () => bsTurn(c, 'loan') }, 'Turn into a loan')) : null,
+        h('div', { class: 'bs-tools' }, pin, tints, F.id ? h('button', { type: 'button', id: 'bs-del', class: 'quiet bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
+        h('div', { id: 'bs-msg', class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || ''),
+        h('button', { id: 'bs-save', type: 'submit', class: 'primary', style: 'width:100%;margin-top:10px' }, 'Save note'))));
+}
+async function bsSave(c, keep){
+  const F = S.bform; if (!F || S.saving) return null;
+  const fail = t => { F.msg = t; const m = document.getElementById('bs-msg'); if (m) { m.textContent = t; m.className = 'msg err'; } return null; };
+  const title = F.title.trim(), body = F.body.replace(/\s+$/, '');
+  if (!title && !body.trim()) return fail('Write something first.');
+  let cost = null;
+  if (String(F.cost).trim() !== '') { cost = Math.round(numOf(F.cost) * 100) / 100; if (!(cost >= 0 && cost < 1e12)) return fail('Write the estimated cost as a number, or leave it empty.'); }
+  S.saving = true;
+  const row = { title, body, status: F.status, cost, pinned: !!F.pin, tint: F.tint || null };
+  let r;
+  try {
+    r = F.id ? await sb.from('brainstorm_notes').update({ ...row, updated_at: new Date().toISOString() }).eq('id', F.id).select().single()
+      : await sb.from('brainstorm_notes').insert({ ...row, company_id: c ? c.id : null }).select().single();
+  } catch (e) { S.saving = false; return fail(friendly(e)); }
+  S.saving = false;
+  if (r.error) return fail(friendly(r.error));
+  if (!keep) { S.bform = null; flash('Note saved.'); }
+  await loadBS(c ? c.id : null, true);
+  return r.data;
+}
+async function bsDelete(c){
+  const F = S.bform; if (!F || !F.id) return;
+  if (!confirm('Delete this note? This cannot be undone.')) return;
+  const r = await sb.from('brainstorm_notes').delete().eq('id', F.id);
+  if (r.error) { F.msg = friendly(r.error); paintBS(); return; }
+  S.bform = null; flash('Note deleted.'); await loadBS(c ? c.id : null, true);
+}
+async function bsTurn(c, kind){
+  const saved = await bsSave(c, true); if (!saved) return;
+  const first = String(saved.body || '').split('\n')[0].replace(/^(• |## )/, '');
+  const title = (saved.title || first || 'New idea').trim();
+  const cost = (saved.cost != null && Number(saved.cost) > 0) ? String(Number(saved.cost)) : '';
+  S.bform = null; S.view = null; S.il = null; S.aopen = null; S.aadd = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; S.pots = null; S.form = null;
+  if (kind === 'pot') { S.tab = 'pots'; S.potPre = title.slice(0, 30); }
+  else { S.tab = 'loans'; S.grpOb = true; S.form = { mode: 'loan', pre: { amount: cost, note: title.slice(0, 300) } }; }
+  say(null); render(); window.scrollTo(0, 0);
+}
+
+/* calculator: no eval, plain sums with the usual order */
+function calcEval(src){
+  const t = String(src).replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s/g, '');
+  const toks = t.match(/\d+\.?\d*|\.\d+|[+\-*\/]/g);
+  if (!toks || toks.join('') !== t) return null;
+  let i = 0;
+  const num = () => { let sg = 1; while (toks[i] === '-' || toks[i] === '+') { if (toks[i] === '-') sg = -sg; i++; } const v = parseFloat(toks[i++]); return isFinite(v) ? sg * v : NaN; };
+  const term = () => { let v = num(); while (toks[i] === '*' || toks[i] === '/') { const op = toks[i++], r = num(); v = op === '*' ? v * r : v / r; } return v; };
+  const expr = () => { let v = term(); while (toks[i] === '+' || toks[i] === '-') { const op = toks[i++], r = term(); v = op === '+' ? v + r : v - r; } return v; };
+  const v = expr();
+  if (i < toks.length || !isFinite(v)) return null;
+  return Math.round(v * 100) / 100;
+}
+function closeCalc(){ const o = document.getElementById('calc'); if (o) o.remove(); }
+function calcIcon(){
+  const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg');
+  sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true');
+  const add = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); sv.append(e); };
+  add('rect', { x: '5', y: '3', width: '14', height: '18', rx: '2', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8' });
+  add('rect', { x: '8', y: '6', width: '8', height: '4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' });
+  [[9, 14], [12, 14], [15, 14], [9, 17.5], [12, 17.5], [15, 17.5]].forEach(p => add('circle', { cx: String(p[0]), cy: String(p[1]), r: '1', fill: 'currentColor' }));
+  return sv;
+}
+function amtBox(input){
+  return h('div', { class: 'amtrow' }, input,
+    h('button', { type: 'button', class: 'calcbtn', 'aria-label': 'Calculator', title: 'Calculator', onclick: () => openCalc(input) }, calcIcon()));
+}
+function openCalc(target){
+  closeCalc();
+  let ex = '';
+  const OPS = '+−×÷';
+  const dx = h('div', { class: 'cx', id: 'calc-ex' }), dr = h('div', { class: 'cr', id: 'calc-res', 'aria-live': 'polite' }, '0');
+  const live = () => { let s = ex; while (s && (OPS.includes(s.slice(-1)) || s.slice(-1) === '.')) s = s.slice(0, -1); return s ? calcEval(s) : null; };
+  const show = () => { dx.textContent = ex; const v = live(); dr.textContent = v == null ? '0' : fmtNum(v); };
+  const press = k => {
+    if (k === 'C') ex = '';
+    else if (k === '⌫') ex = ex.slice(0, -1);
+    else if (k === '=') { const v = live(); if (v != null) ex = String(v).replace('-', '−'); }
+    else if (OPS.includes(k)) { if (!ex) { if (k === '−') ex = '−'; } else if (OPS.includes(ex.slice(-1))) ex = ex.slice(0, -1) + k; else ex += k; }
+    else if (k === '.') { const seg = ex.split(/[+−×÷]/).pop(); if (!seg.includes('.')) ex += seg === '' ? '0.' : '.'; }
+    else ex += k;
+    show();
+  };
+  const use = () => {
+    const v = live(); if (v == null) return;
+    if (target) { target.value = String(v); target.dispatchEvent(new Event('input', { bubbles: true })); target.dispatchEvent(new Event('change', { bubbles: true })); }
+    closeCalc(); if (target) { try { target.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  const key = (k, cls) => h('button', { type: 'button', class: cls || '', 'data-k': k, onclick: () => press(k) }, k);
+  const rows = [['C', 'op'], ['⌫', 'op'], ['÷', 'op'], ['×', 'op'], ['7'], ['8'], ['9'], ['−', 'op'], ['4'], ['5'], ['6'], ['+', 'op'], ['1'], ['2'], ['3'], ['=', 'op'], ['0'], ['.']];
+  const ov = h('div', { id: 'calc', class: 'calcov', onclick: ev => { if (ev.target === ev.currentTarget) closeCalc(); }, onkeydown: ev => {
+    if (ev.key === 'Escape') { ev.preventDefault(); closeCalc(); return; }
+    const m = { '*': '×', '/': '÷', '-': '−', 'Enter': '=', 'Backspace': '⌫', 'c': 'C', 'C': 'C' }[ev.key] || ev.key;
+    if (/^[0-9.+−×÷=C⌫]$/.test(m)) { ev.preventDefault(); press(m); }
+  } },
+    h('div', { class: 'calc', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Calculator', tabindex: '-1' },
+      h('div', { class: 'sheethd' }, h('b', {}, 'Calculator'), h('button', { type: 'button', class: 'sheetx', id: 'calcx', 'aria-label': 'Close', onclick: closeCalc }, '✕')),
+      h('div', { class: 'cd' }, dx, dr),
+      h('div', { class: 'ck' }, ...rows.map(r => key(r[0], r[1])),
+        h('button', { type: 'button', class: 'use', id: 'calc-use', onclick: target ? use : closeCalc }, target ? 'Use' : 'Close'))));
+  document.body.append(ov);
+  try { ov.querySelector('.calc').focus({ preventScroll: true }); } catch (e) {}
+  show();
+}
 
 /* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
 const G = { uid: null, s: null, k: null, base: {}, f: {}, sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
@@ -4349,15 +4644,16 @@ function gViaMenu(txt, say){
 }
 function gToPrac(){
   const p = gPrac(); if (!p || gInPrac()) return null;
-  if (S.view === 'companies' && !S.sel && !gMenuOpen()) { const c = gQ('.cocard.prac'); return c ? { el: c, x: 'Tap Practice. Nothing in it is real.' } : null; }
+  if (S.view === 'companies' && !S.sel && !gMenuOpen()) { const c = gQ('.cocard.prac'); return c ? { el: c, x: "Tap 'Practice'. Nothing in it is real." } : null; }
   if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
   if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
-  return { el: gMenuBtn('Companies'), x: 'Tap Companies.' };
+  return { el: gMenuBtn('Companies'), x: "Tap 'Companies'." };
 }
 function gCount(kind){
   const p = gPrac(); if (!p || S.sel !== p.id || S.eloading) return null;
   if (kind === 'in' || kind === 'out') { if (S.ek !== wantKey()) return null; return S.rows.filter(x => x.direction === kind && !x.voided_at).length; }
   if (kind === 'loan') return (S.il && S.il.cid === p.id) ? S.il.loans.length : null;
+  if (kind === 'note') return (S.bs && S.bs.key === p.id && !S.bs.loading && !S.bs.err) ? S.bs.notes.length : null;
   if (kind === 'rule') return (S.tax && S.tax.cid === p.id && !S.tax.loading && S.tax.rules) ? S.tax.rules.length : null;
   return null;
 }
@@ -4373,44 +4669,44 @@ function gSave(sel){ return gQ(sel + ' form button[type=submit]') || gQ(sel + ' 
 function gMoney(dir){
   const p = gPrac();
   if (!gInPrac()) return gToPrac();
-  if (curTab(p) !== 'money') return gViaMenu('Money', 'Tap Money.');
-  if (!(S.form && S.form.mode === dir)) { const b = gBtnIn('#m-head .btnrow', dir === 'in' ? '+ Money in' : '+ Money out'); return b ? { el: b, x: dir === 'in' ? 'Tap + Money in.' : 'Tap + Money out.' } : null; }
+  if (curTab(p) !== 'money') return gViaMenu('Money', "Tap 'Money'.");
+  if (!(S.form && S.form.mode === dir)) { const b = gBtnIn('#m-head .btnrow', dir === 'in' ? '+ Money in' : '+ Money out'); return b ? { el: b, x: dir === 'in' ? "Tap '+ Money in'." : "Tap '+ Money out'." } : null; }
   const pre = { label: 'Use pretend values', fn: () => { S.form = dir === 'in' ? { mode: 'in', cat: 'Sale', amount: '1500', note: 'First sale' } : { mode: 'out', cat: 'Supplies', amount: '650', note: 'Paper' }; paintForm(); } };
-  if (gEmpty('ea')) return { el: 'btn', x: 'Fill in the amount yourself, or let the pretend values do it.', btn: pre };
-  return { el: gSave('#m-form'), x: 'Looks good. Tap Save.', btn: pre };
+  if (gEmpty('ea')) return { el: 'btn', x: "Fill in the amount yourself, or let 'Use pretend values' do it.", btn: pre };
+  return { el: gSave('#m-form'), x: "Looks good. Tap '" + (dir === 'in' ? 'Save money in' : 'Save') + "'.", btn: pre };
 }
 function gSteps(){
   const p = gPrac(), own = !!(p && p.myRole === 'owner'), A = [];
   A.push({ k: 'menu', t: 'Open the menu', x: 'The menu is how you get around. Tap the menu lines, top left.',
     done: () => gMenuOpen(), tgt: () => ({ el: gQ('#burger') }) });
-  A.push({ k: 'cos', t: 'Open Companies', x: 'Your companies live here.',
+  A.push({ k: 'cos', t: "Open 'Companies'", x: 'Your companies live here.',
     done: () => (S.view === 'companies' && !S.sel) || gInPrac(), tgt: () => gToPrac() });
-  A.push({ k: 'prac', t: 'Open Practice', x: 'Practice is a safe copy of the app with pretend money. Tap it.',
+  A.push({ k: 'prac', t: "Open 'Practice'", x: "'Practice' is a safe copy of the app with pretend money. Tap it.",
     done: () => gInPrac(), tgt: () => gToPrac() });
-  A.push({ k: 'inopen', t: 'Open the money in form', x: 'Money in is every sale or payment you receive. Tap + Money in to add one.',
+  A.push({ k: 'inopen', t: 'Open the money in form', x: "'Money in' is every sale or payment you receive. Tap '+ Money in' to add one.",
     done: () => (gTab('money') && !!S.form && S.form.mode === 'in') || gGain('in'),
-    tgt: () => { if (!gInPrac()) return gToPrac(); if (curTab(gPrac()) !== 'money') return gViaMenu('Money', 'Tap Money.'); const b = gBtnIn('#m-head .btnrow', '+ Money in'); return b ? { el: b } : null; } });
-  A.push({ k: 'in', t: 'Save your first money in', x: 'Enter an amount and save. Pretend values are ready if you want them.',
+    tgt: () => { if (!gInPrac()) return gToPrac(); if (curTab(gPrac()) !== 'money') return gViaMenu('Money', "Tap 'Money'."); const b = gBtnIn('#m-head .btnrow', '+ Money in'); return b ? { el: b } : null; } });
+  A.push({ k: 'in', t: 'Save your first money in', x: "Enter an amount and save. 'Use pretend values' fills it in for you.",
     done: () => gGain('in'), tgt: () => gMoney('in') });
-  A.push({ k: 'out', t: 'Add money out', x: 'Money out is every cost. Tap + Money out, fill it in and save.',
+  A.push({ k: 'out', t: 'Add money out', x: "'Money out' is every cost. Tap '+ Money out', fill it in and save.",
     done: () => gGain('out'), tgt: () => gMoney('out') });
   A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
     done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
-    tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', 'Tap Money.') : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
-  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: 'Pots split your money in into parts, such as running costs and savings, so you can see what each part is for.',
+    tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', "Tap 'Money'.") : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
+  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: "'Pots' split your money in into parts, such as running costs and savings, so you can see what each part is for.",
     done: () => !!G.f.pots,
     tgt: () => {
-      if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', 'Tap Pots.') : gToPrac();
-      if (S.potEdit) return { el: gQ('#pe-save'), x: 'These are sensible starting pots. Tap Save.' };
-      const b = gQ('#pots-setup'); if (b) return { el: b, x: 'Tap Set up pots.' };
+      if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', "Tap 'Pots'.") : gToPrac();
+      if (S.potEdit) return { el: gQ('#pe-save'), x: "These are sensible starting pots. Tap 'Save pots'." };
+      const b = gQ('#pots-setup'); if (b) return { el: b, x: "Tap 'Set up pots'." };
       if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', x: 'Your pots are set. Each shilling that comes in is shared between them.', btn: { label: 'Next', fn: () => { G.f.pots = true; gCheck(); } } };
       return null;
     } });
-  if (S.r8 && own) A.push({ k: 'brand', t: 'Logo and colour', x: 'Add a logo and pick a colour for a company here. Practice has no logo yet, so this badge stands in for one. Both are optional.',
+  if (S.r8 && own) A.push({ k: 'brand', t: "'Logo and colour'", x: "Add a logo and pick a colour for a company here. 'Practice' has no logo yet, so this badge stands in for one. Both are optional.",
     done: () => !!G.f.brand,
     tgt: () => {
-      if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', 'Tap Logo and colour.') : gToPrac();
-      return { el: 'btn', x: 'Pick a colour or add a logo to try it, or tap Next to skip. Practice stays grey until you choose.', btn: { label: 'Next', fn: () => { G.f.brand = true; gCheck(); } } };
+      if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', "Tap 'Logo and colour'.") : gToPrac();
+      return { el: 'btn', x: "Pick a colour or add a logo to try it, or tap Next to skip. 'Practice' stays grey until you choose.", btn: { label: 'Next', fn: () => { G.f.brand = true; gCheck(); } } };
     } });
   A.push({ k: 'home', t: 'Back to Enterprise', x: 'When you want to leave a company, tap the arrow at the top left of its menu.',
     done: () => !S.sel,
@@ -4418,36 +4714,50 @@ function gSteps(){
       if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
       return { el: gQ('#backent'), x: 'Tap the arrow.' };
     } });
+  if (S.r13 && gPrac() && gPrac().myRole === 'owner') {
+    A.push({ k: 'bs', t: "Open 'Brainstorm'", ex: true, x: "'Brainstorm' is a private notepad for ideas. Only you, as owner, can see it.",
+      done: () => gTab('brain'),
+      tgt: () => { if (!gInPrac()) return gToPrac(); return gViaMenu('Brainstorm', "Tap 'Brainstorm'."); } });
+    A.push({ k: 'note', t: 'Take a note', ex: true, x: "Add a pretend idea. A note has a status, an optional 'Estimated cost' for planning only, and the buttons 'Turn into a pot' and 'Turn into a loan'.",
+      done: () => gGain('note'),
+      tgt: () => {
+        if (!gTab('brain')) return gInPrac() ? gViaMenu('Brainstorm', "Tap 'Brainstorm'.") : gToPrac();
+        if (!S.bform) { const b = gQ('#bs-add'); return b ? { el: b, x: "Tap 'Take a note…'." } : null; }
+        const pre = { label: 'Use pretend values', fn: () => { gSet('bs-t', 'Try a market stall'); gSet('bs-b', '\u2022 Stall hire\n\u2022 Frames'); gSet('bs-c', '5000'); gChip(gQ('#m-form'), 'Trying'); } };
+        if (gEmpty('bs-t')) return { el: 'btn', x: "Write a title and a few lines yourself, or let 'Use pretend values' do it.", btn: pre };
+        return { el: gQ('#bs-save'), x: "Looks good. Tap 'Save note'.", btn: pre };
+      } });
+  }
   if (S.r5) {
-    A.push({ k: 'ob', t: 'Obligations', ex: true, x: 'Obligations are money you owe or must set aside. They hold two things: Loans, which is money borrowed and paid back, and Tax, which is money set aside for the tax office.',
+    A.push({ k: 'ob', t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold two things: 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
       done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', 'Tap Obligations.'); return r; } });
-    A.push({ k: 'loans', t: 'Open Loans', ex: true, x: 'Loans are money you have borrowed. Tap Loans.',
+      tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', "Tap 'Obligations'."); return r; } });
+    A.push({ k: 'loans', t: "Open 'Loans'", ex: true, x: "'Loans' are money you have borrowed. Tap 'Loans'.",
       done: () => gTab('loans'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', 'Tap Obligations.'); return gViaMenu('Loans', 'Tap Loans.'); } });
-    A.push({ k: 'loan', t: 'Add a loan', ex: true, x: 'Add a pretend loan: lender Marcus Sample, 20,000, no interest.',
+      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Loans', "Tap 'Loans'."); } });
+    A.push({ k: 'loan', t: 'Add a loan', ex: true, x: "Add a pretend loan: lender 'Twimali Ltd', 20,000, no interest.",
       done: () => gGain('loan'),
       tgt: () => {
-        if (!gTab('loans')) return gInPrac() ? gViaMenu('Loans', 'Tap Loans.') : gToPrac();
-        if (!(S.form && S.form.mode === 'loan')) { const b = gBtnIn('#il-head', '+ Add a loan'); return b ? { el: b, x: 'Tap + Add a loan.' } : null; }
+        if (!gTab('loans')) return gInPrac() ? gViaMenu('Loans', "Tap 'Loans'.") : gToPrac();
+        if (!(S.form && S.form.mode === 'loan')) { const b = gBtnIn('#il-head', '+ Add a loan'); return b ? { el: b, x: "Tap '+ Add a loan'." } : null; }
         const due = new Date(); due.setMonth(due.getMonth() + 6);
-        const pre = { label: 'Use pretend values', fn: () => { gSet('ll', 'Marcus Sample'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); } };
-        if (gEmpty('ll')) return { el: 'btn', x: 'Fill the form in yourself, or let the pretend values do it.', btn: pre };
-        return { el: gSave('#m-form'), x: 'Looks good. Tap Save loan.', btn: pre };
+        const pre = { label: 'Use pretend values', fn: () => { gSet('ll', 'Twimali Ltd'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); } };
+        if (gEmpty('ll')) return { el: 'btn', x: "Fill the form in yourself, or let 'Use pretend values' do it.", btn: pre };
+        return { el: gSave('#m-form'), x: "Looks good. Tap 'Save loan'.", btn: pre };
       } });
   }
   if (S.r5 && S.r7) {
-    A.push({ k: 'tax', t: 'Open Tax', ex: true, x: 'Tax is money you set aside for the tax office. Tap Tax.',
+    A.push({ k: 'tax', t: "Open 'Tax'", ex: true, x: "'Tax' is money you set aside for the tax office. Tap 'Tax'.",
       done: () => gTab('tax'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', 'Tap Obligations.'); return gViaMenu('Tax', 'Tap Tax.'); } });
+      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Tax', "Tap 'Tax'."); } });
     A.push({ k: 'rule', t: 'Set a tax rule', ex: true, x: 'A rule tells the app which tax applies and how much, and the app does the sums. Give it a name, where it applies, what it is charged on, the rate, who it is paid to and how often. To change a rate later, add a new rule with the same name and a new start date. The old one stays.',
       done: () => gGain('rule'),
       tgt: () => {
-        if (!gTab('tax')) return gInPrac() ? gViaMenu('Tax', 'Tap Tax.') : gToPrac();
+        if (!gTab('tax')) return gInPrac() ? gViaMenu('Tax', "Tap 'Tax'.") : gToPrac();
         const form = gQ('#tax-panel form'); if (!form) return null;
         const pre = { label: 'Use pretend values', fn: () => { gSet('tn', 'Example sales tax'); gSet('tg', 'Pretend land'); gChip(gQ('#tax-panel'), 'Sales'); gSet('tr', '10'); gSet('tp', 'Pretend Tax Office'); gChip(gQ('#tax-panel'), 'Monthly'); } };
-        if (gEmpty('tn')) return { el: 'btn', x: 'Use the pretend values to fill the form in. They are made up, not a real rate.', btn: pre };
-        return { el: gSave('#tax-panel'), x: 'Looks good. Tap Save tax rule.', btn: pre };
+        if (gEmpty('tn')) return { el: 'btn', x: "'Use pretend values' fills the form in. They are made up, not a real rate.", btn: pre };
+        return { el: gSave('#tax-panel'), x: "Looks good. Tap 'Save tax rule'.", btn: pre };
       } });
   }
   return A;
@@ -4458,35 +4768,94 @@ function gActive(){
   if (S.view === 'print') return false;
   return !!gPrac();
 }
-const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'];
+const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
 const gId = i => document.getElementById(i);
+const NSV = 'http://www.w3.org/2000/svg';
+const svgEl = (t, a) => { const e = document.createElementNS(NSV, t); for (const k in (a || {})) e.setAttribute(k, a[k]); return e; };
 function gUnglow(){
-  if (G.node) { G.node.classList.remove('gglow', 'gpos'); const p = G.node.querySelector(':scope > .gpin'); if (p) p.remove(); G.node = null; }
+  if (G.node) { G.node.classList.remove('gglow', 'gpos'); G.node.querySelectorAll(':scope > .gpin').forEach(p => p.remove()); G.node = null; }
 }
 function gHide(){
-  const m = gId('gm'), b = gId('gb');
-  if (m) m.hidden = true; if (b) b.hidden = true;
+  const m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
+  if (m) m.hidden = true; if (b) b.hidden = true; if (v) v.hidden = true; if (vn) vn.style.display = 'none';
   document.body.classList.remove('gmodal', 'gsheetchip'); document.body.style.paddingBottom = '';
-  G.msig = ''; G.sig = ''; gUnglow();
+  G.msig = ''; G.sig = ''; G.info = null; gUnglow();
 }
 function gEnsureNodes(){
-  let m = gId('gm'), b = gId('gb');
+  let m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
   if (!m) { m = h('div', { id: 'gm', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Step by Step guide', hidden: true }); document.body.append(m); }
   if (!b) { b = h('div', { id: 'gb', role: 'status', 'aria-live': 'polite', hidden: true }); document.body.append(b); }
-  return [m, b];
+  if (!v) { v = h('div', { id: 'gv', 'aria-hidden': 'true', hidden: true, onclick: ev => { ev.preventDefault(); ev.stopPropagation(); } }); document.body.append(v); }
+  if (!vn) { vn = svgEl('svg', { id: 'gvine', 'aria-hidden': 'true' }); vn.style.display = 'none'; document.body.append(vn); }
+  return [m, b, v, vn];
 }
 function gGlow(el){
   if (!el || !el.classList || !el.isConnected) { gUnglow(); return null; }
   if (G.node !== el) { gUnglow(); G.node = el; el.classList.add('gglow'); if (getComputedStyle(el).position === 'static') el.classList.add('gpos'); }
-  if (!el.querySelector(':scope > .gpin')) el.append(h('span', { class: 'gpin', 'aria-hidden': 'true' }));
+  if (!el.querySelector(':scope > .gpin')) el.append(h('tw-dot', { class: 'gpin', 'aria-hidden': 'true' }));
   const r = el.getBoundingClientRect();
   return (r.width || r.height) ? r : null;
 }
 function gSkip(){ gPut({ s: 'skipped', k: null }); gHide(); }
+/* what stays sharp: the open form, or the one thing to tap */
+function gHoleEl(info){
+  const sh = gQ('#m-form.sheeton .sheetpanel'); if (sh) return sh;
+  if (info.k === 'rule' && gQ('#tax-panel form')) return gQ('#tax-panel');
+  if (info.k === 'brand' && gQ('#look-card')) return gQ('main.layout');
+  return info.el && info.el !== 'btn' && info.el.isConnected ? info.el : null;
+}
+function gBez(t, p0, p1, p2, p3){
+  const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+  const x = a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], y = a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1];
+  const dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
+  const dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
+  return { x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI };
+}
+function gVine(vn, A, B){
+  vn.replaceChildren();
+  vn.setAttribute('width', innerWidth); vn.setAttribute('height', innerHeight);
+  const dy = B[1] - A[1], amp = 24;
+  const c1 = [A[0] + amp, A[1] + dy * 0.3], c2 = [B[0] - amp, A[1] + dy * 0.7];
+  const col = '#2bb38c';
+  vn.append(svgEl('path', { d: 'M' + A[0] + ' ' + A[1] + ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + B[0] + ' ' + B[1], fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+  [[0.28, 1], [0.52, -1], [0.76, 1]].forEach(([t, side]) => {
+    const q = gBez(t, A, c1, c2, B);
+    vn.append(svgEl('path', { d: 'M0 0 Q5 -8 13 -4 Q6 3 0 0Z', fill: col, transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (q.ang + side * 60).toFixed(0) + ') scale(1 ' + side + ')' }));
+  });
+  const e = gBez(1, A, c1, c2, B);
+  vn.append(svgEl('path', { d: 'M-7 -5 L0 0 L-7 5', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + B[0] + ' ' + B[1] + ') rotate(' + e.ang.toFixed(0) + ')' }));
+  vn.style.display = '';
+}
+function gPlace(){
+  const info = G.info, b = gId('gb'), v = gId('gv'), vn = gId('gvine');
+  if (!info || !b || !v || !vn || b.hidden) { if (v) v.hidden = true; if (vn) vn.style.display = 'none'; return; }
+  const hole = gHoleEl(info), hr = hole ? hole.getBoundingClientRect() : null;
+  const real = info.el && info.el !== 'btn' && info.el.isConnected ? info.el : null;
+  const sheet = !!gQ('#m-form.sheeton .sheetpanel');
+  const tr = real ? real.getBoundingClientRect() : null;
+  const bar = gQ('header.bar'), TOP = Math.max(10, bar ? Math.round(bar.getBoundingClientRect().bottom) + 10 : 70);
+  const bh = b.offsetHeight, ih = innerHeight, iw = innerWidth;
+  const focus = (sheet && hr) ? hr : tr;
+  let top = TOP, below = false;
+  if (sheet) top = 10;
+  else if (focus && focus.top < TOP + bh + 40 && focus.bottom + 36 + bh < ih - 8) { top = Math.round(focus.bottom + 36); below = true; }
+  b.style.top = top + 'px'; b.style.bottom = 'auto';
+  v.hidden = false;
+  if (hr && hr.width > 0 && hr.height > 0) {
+    const p = 6, x1 = Math.max(0, hr.left - p), y1 = Math.max(0, hr.top - p), x2 = Math.min(iw, hr.right + p), y2 = Math.min(ih, hr.bottom + p);
+    v.style.clipPath = 'polygon(evenodd, 0 0, ' + iw + 'px 0, ' + iw + 'px ' + ih + 'px, 0 ' + ih + 'px, 0 0, ' + x1 + 'px ' + y1 + 'px, ' + x1 + 'px ' + y2 + 'px, ' + x2 + 'px ' + y2 + 'px, ' + x2 + 'px ' + y1 + 'px, ' + x1 + 'px ' + y1 + 'px)';
+  } else v.style.clipPath = 'none';
+  const vt = (sheet && hr) ? hr : tr, nr = b.getBoundingClientRect();
+  if (vt && vt.width && !(vt.top < nr.bottom && vt.bottom > nr.top)) {
+    const ax = nr.left + 44, ay = below ? nr.top : nr.bottom;
+    const bx = Math.min(Math.max(ax, vt.left + 14), Math.max(vt.left + 14, vt.right - 14)), by = below ? vt.bottom + 6 : vt.top - 6;
+    if (Math.abs(by - ay) > 18) gVine(vn, [Math.round(ax), Math.round(ay)], [Math.round(bx), Math.round(by)]); else vn.style.display = 'none';
+  } else vn.style.display = 'none';
+}
 function gShow(info){
-  const [m, b] = gEnsureNodes();
+  const [m, b, v, vn] = gEnsureNodes();
   if (info.welcome || info.card || G.ack !== info.k) {
-    b.hidden = true; gUnglow(); document.body.style.paddingBottom = ''; document.body.classList.remove('gsheetchip'); G.sig = '';
+    b.hidden = true; v.hidden = true; vn.style.display = 'none'; gUnglow(); document.body.classList.remove('gsheetchip'); G.sig = ''; G.info = null;
     const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
     if (sig !== G.msig || m.hidden) {
       G.msig = sig;
@@ -4511,27 +4880,29 @@ function gShow(info){
   const sig = JSON.stringify([info.n, info.k, info.a, (info.btns || []).map(z => z.label)]);
   if (sig !== G.sig) {
     G.sig = sig;
-    b.replaceChildren(h('div', { class: 'gbody' },
-      h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
-      h('p', { class: 'gx' }, info.a || info.x),
-      ...(info.btns || []).map(z => h('button', { type: 'button', class: 'gnext', onclick: z.fn }, z.label)),
-      h('button', { type: 'button', class: 'glink', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions')));
+    b.replaceChildren(
+      h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+      h('div', { class: 'gbody' },
+        h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
+        h('p', { class: 'gx' }, info.a || info.x),
+        ...(info.btns || []).map(z => h('button', { type: 'button', class: 'gnext', onclick: z.fn }, z.label)),
+        h('button', { type: 'button', class: 'glink', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
+        h('button', { type: 'button', class: 'glink', onclick: gSkip }, 'Skip the guide')));
   }
-  b.hidden = false;
+  b.hidden = false; G.info = info;
   const own = b.querySelector('.gnext');
   const real = info.el && info.el !== 'btn' ? info.el : null;
   const r = real ? gGlow(real) : (info.el === 'btn' && own ? gGlow(own) : (gUnglow(), null));
-  const sheet = !!document.querySelector('#m-form.sheeton');
-  const top = !sheet && !!(r && real && (r.top + r.height / 2) > innerHeight * 0.52);
-  b.classList.toggle('gtop', top); b.classList.toggle('gsheet', sheet); document.body.classList.toggle('gsheetchip', sheet);
-  document.body.style.paddingBottom = (top || sheet) ? '' : (Math.ceil(b.getBoundingClientRect().height) + 24) + 'px';
-  if (r && real && sig !== G.scrolled) {
+  document.body.classList.toggle('gsheetchip', !!gQ('#m-form.sheeton'));
+  if (r && real && sig !== G.scrolled && !real.closest('header.bar')) {
     G.scrolled = sig;
-    const bh = b.getBoundingClientRect().height + 24;
-    const lo = top ? bh + 90 : (sheet ? bh + 20 : 70), hi = innerHeight - ((top || sheet) ? 20 : bh);
-    if (r.top < lo || r.bottom > hi) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    if (r.top < 100 || r.bottom > innerHeight - 20) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
   }
+  gPlace();
 }
+let gRaf = 0;
+const gSoon = () => { if (gRaf) return; gRaf = requestAnimationFrame(() => { gRaf = 0; try { gPlace(); } catch (e) {} }); };
+window.addEventListener('scroll', gSoon, true);
 function gCheck(){
   if (!gActive()) { gHide(); return; }
   if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.sig = ''; }
@@ -4543,11 +4914,11 @@ function gCheck(){
   if (G.s === 'done' || G.s === 'skipped') { gHide(); return; }
   const all = gSteps(), N = all.length;
   if (G.s === 'basics') {
-    return gShow({ card: true, k: 'basics', t: 'Basics done', x: 'You can add money in and out, open an entry, set pots and move around. Next is Obligations: Loans are money you borrow and pay back. Tax is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?',
-      btns: [{ label: 'Try it, 5 steps', fn: () => { S.grpOb = false; G.base = {}; gPut({ s: 'extras', k: 'ob' }); gCheck(); } }, { label: 'Not now', cls: 'gquiet', fn: () => { gPut({ s: 'fin', k: null }); gCheck(); } }], noskip: true });
+    return gShow({ card: true, k: 'basics', t: 'Basics done', x: (S.r13 ? "You can add money in and out, open an entry, set pots and move around. Next are 'Brainstorm', a private notepad for ideas, and 'Obligations': 'Loans' are money you borrow and pay back, and 'Tax' is money you set aside for the tax office, from rules you set. Want to try them, with pretend values?" : "You can add money in and out, open an entry, set pots and move around. Next is 'Obligations': 'Loans' are money you borrow and pay back, and 'Tax' is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?"),
+      btns: [{ label: 'Try it, ' + all.filter(z => z.ex).length + ' steps', fn: () => { S.grpOb = false; G.base = {}; gPut({ s: 'extras', k: (S.r13 && gPrac() && gPrac().myRole === 'owner') ? 'bs' : 'ob' }); gCheck(); } }, { label: 'Not now', cls: 'gquiet', fn: () => { gPut({ s: 'fin', k: null }); gCheck(); } }], noskip: true });
   }
   if (G.s === 'fin') {
-    return gShow({ card: true, k: 'fin', t: 'All done', x: 'The guide will not appear again. To go through it once more, open Practice, then Step by Step.',
+    return gShow({ card: true, k: 'fin', t: 'All done', x: "The guide will not appear again. To go through it once more, open 'Practice', then 'Step by Step'.",
       btns: [{ label: 'Done', fn: () => { gPut({ s: 'done', k: null }); gHide(); } }], noskip: true });
   }
   const phase = G.s === 'extras';
@@ -4567,7 +4938,7 @@ function gStart(){
   render(); window.scrollTo(0, 0);
 }
 setInterval(() => { try { syncSheet(); gCheck(); } catch (e) {} }, 350);
-window.addEventListener('resize', () => { G.sig = ''; });
+window.addEventListener('resize', () => { G.sig = ''; gSoon(); });
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
