@@ -701,21 +701,51 @@ body.offline .bar{top:44px}
 .prevbtn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:15px;font-weight:600}
 @media (max-width:899px){.prevrow{display:none}}
 /* Step by Step guide */
-#gdot{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#2bb38c;z-index:95;pointer-events:none;animation:gpulse 1.6s ease-out infinite;transition:transform .12s linear}
-#gdot[hidden],#gb[hidden]{display:none}
 @keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(43,179,140,.8)}70%{box-shadow:0 0 0 18px rgba(43,179,140,0)}100%{box-shadow:0 0 0 0 rgba(43,179,140,0)}}
-.gglow{outline:2px solid rgba(43,179,140,.75)!important;outline-offset:3px}
-#gb{position:fixed;z-index:96;left:50%;transform:translateX(-50%);bottom:12px;width:min(94vw,420px);box-sizing:border-box;background:#f2f1ec;color:#161614;border-radius:14px;padding:12px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-size:14px;line-height:1.45}
+.gglow{outline:2px solid rgba(43,179,140,.85)!important;outline-offset:3px}
+.gglow.gpos{position:relative}
+.gpin{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:#2bb38c;animation:gpulse 1.6s ease-out infinite;pointer-events:none;z-index:3}
+#gm{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#gm .gcard{width:min(100%,400px);background:#fff;color:#161614;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.gstripe{display:flex;height:6px}.gstripe i{flex:1}.gstripe i:nth-child(1){background:#2bb38c}.gstripe i:nth-child(2){background:#d9a441}.gstripe i:nth-child(3){background:#8a5a3b}
+#gm .gbody{padding:18px 18px 16px}
+#gm .gk{font-size:12px;color:#6b6b68;margin-bottom:2px}
+#gm .gt{display:block;font-size:19px;font-weight:600;line-height:1.3}
+#gm p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#3b3b38}
+#gm .grow{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+#gm button{min-height:46px;border-radius:999px;font-size:15px;font-weight:600;border:0;background:#161614;color:#fff;padding:0 16px}
+#gm button.gquiet{background:none;border:1px solid #161614;color:#161614}
+#gm button.glink{background:none;color:#4a4a47;font-weight:500;text-decoration:underline;min-height:36px}
+body.gmodal{overflow:hidden}
+#gb{position:fixed;z-index:190;left:50%;transform:translateX(-50%);bottom:12px;width:min(94vw,440px);box-sizing:border-box;background:#fff;color:#161614;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.4}
 #gb.gtop{bottom:auto;top:82px}
-#gb .gk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4d4b45;margin-bottom:2px}
-#gb .gt{display:block;font-size:16px;font-weight:700}
-#gb p{margin:4px 0 0;color:#161614}
-#gb .ga{font-weight:700}
-#gb .grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-#gb button{min-height:40px;border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;border:1px solid #161614;background:none;color:#161614}
-#gb button.gnext{background:#161614;color:#f2f1ec}
-#gb button.glink{border:0;color:#5a5750;font-weight:500;margin-left:auto;text-decoration:underline;padding:0 4px}
-@media (prefers-reduced-motion:reduce){#gdot{animation:none;box-shadow:0 0 0 6px rgba(43,179,140,.35)}}
+#gb.gsheet{bottom:auto;top:10px}
+#gb .gbody{padding:8px 12px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#gb .gk{font-size:11px;color:#6b6b68;width:100%}
+#gb .gx{flex:1;min-width:140px;margin:0}
+#gb button{min-height:36px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid #161614;background:none;color:#161614;position:relative}
+#gb button.gnext{background:#161614;color:#fff}
+#gb button.glink{border:0;text-decoration:underline;font-weight:500;color:#4a4a47;padding:0 4px}
+#gb .gpin{top:-4px;right:-4px}
+/* Round 21: money forms as a sheet, tappable totals */
+.m-form.sheeton{position:fixed;inset:0;z-index:70;display:block}
+.sheetbk{position:absolute;inset:0;background:rgba(0,0,0,.66)}
+.sheetpanel{position:absolute;left:0;right:0;bottom:0;top:124px;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:18px 18px 0 0;padding:12px 16px 36px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheetpanel>.card,.sheetpanel>form,.sheetpanel>.blk{box-shadow:none;background:none;padding-left:0;padding-right:0}
+.sheethd{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px}
+.sheethd b{font-size:18px;font-weight:600}
+.sheetx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px}
+@media (min-width:700px){.sheetpanel{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:88vh;border-radius:18px;padding:16px 24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}}
+body.sheet-open{overflow:hidden}
+body.gsheetchip .sheetpanel{top:156px}
+@media (min-width:700px){body.gsheetchip .sheetpanel{top:calc(50% + 70px);max-height:calc(100vh - 170px)}}
+#m-head .metrics{scroll-margin-top:76px}
+.metric.tap{cursor:pointer}
+.metric.sel{box-shadow:0 0 0 2px #2bb38c!important}
+.metrics.filt .metric:not(.sel){opacity:.55}
+.mfhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.mfhead b{font-size:15px;font-weight:600}
+.mfhead button{white-space:nowrap;flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:14px}
 
 </style>
 </head>
@@ -1497,7 +1527,7 @@ function companyForm(){
     h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
 }
 
-function pickCompany(id){ S.view = null; S.openBooks = false; S.grpCo = false; const pc = S.companies.find(x => x.id === id); if (pc && pc.is_practice) S.grpPr = true; closeMenu(); S.sel = id; S.tab = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
+function pickCompany(id){ S.mf = null; S.view = null; S.openBooks = false; S.grpCo = false; const pc = S.companies.find(x => x.id === id); if (pc && pc.is_practice) S.grpPr = true; closeMenu(); S.sel = id; S.tab = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
 
 function welcomeView(){
   const real = realCos();
@@ -1642,6 +1672,11 @@ function totals(){
   return { i: i / 100, o: o / 100 };
 }
 
+function metricBtn(dir, label, val){
+  const tog = () => { S.mf = S.mf === dir ? null : dir; S.open = null; S.voiding = null; S.adding = null; paintLists(); if (S.mf) { const l = document.querySelector('#m-head .metrics'); if (l && l.scrollIntoView) { try { l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} } } };
+  return h('div', { class: 'metric tap' + (S.mf === dir ? ' sel' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(S.mf === dir), 'aria-label': label + ': show only these entries', onclick: tog,
+    onkeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(); } } }, h('small', {}, label), val);
+}
 function moneyHead(c){
   const t = totals();
   const write = canWrite(c);
@@ -1652,9 +1687,9 @@ function moneyHead(c){
       h('button', { type: 'button', class: 'quiet', 'aria-label': 'Previous month', onclick: () => gotoMonth(shiftMonth(S.month, -1)) }, '‹'),
       h('b', { 'aria-live': 'polite' }, monthLabel(S.month)),
       h('button', { type: 'button', class: 'quiet', 'aria-label': 'Next month', onclick: () => gotoMonth(shiftMonth(S.month, 1)) }, '›')),
-    h('div', { class: 'metrics' },
-      h('div', { class: 'metric' }, h('small', {}, 'Money in'), h('b', { class: 'inc' }, fmt(t.i, c.currency))),
-      h('div', { class: 'metric' }, h('small', {}, 'Money out'), h('b', {}, fmt(t.o, c.currency)))),
+    h('div', { class: 'metrics' + (S.mf ? ' filt' : '') },
+      metricBtn('in', 'Money in', h('b', { class: 'inc' }, fmt(t.i, c.currency))),
+      metricBtn('out', 'Money out', h('b', {}, fmt(t.o, c.currency)))),
     write ? h('div', { class: 'btnrow' }, openBtn('in', '+ Money in', true), openBtn('out', '+ Money out'), openBtn('paste', 'Paste message')) :
       h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
 }
@@ -1737,7 +1772,7 @@ function addReceiptForm(c, e){
 
 function dayBlocks(c){
   const order = [], by = {};
-  for (const e of S.rows) { if (!by[e.entry_date]) { by[e.entry_date] = []; order.push(e.entry_date); } by[e.entry_date].push(e); }
+  for (const e of S.rows) { if (S.mf && e.direction !== S.mf) continue; if (!by[e.entry_date]) { by[e.entry_date] = []; order.push(e.entry_date); } by[e.entry_date].push(e); }
   return h('div', {}, order.map(d => {
     let cents = 0;
     for (const e of by[d]) { if (e.voided_at) continue; const k = Math.round(Number(e.amount) * 100); cents += e.direction === 'in' ? k : -k; }
@@ -1748,10 +1783,14 @@ function dayBlocks(c){
   }));
 }
 function moneyList(c){
+  const sh = S.mf ? S.rows.filter(e => e.direction === S.mf) : S.rows;
+  const nlive = sh.filter(e => !e.voided_at).length, nm = S.mf === 'in' ? 'Money in' : 'Money out';
   return h('div', { id: 'm-list', class: 'm-list' },
+    S.mf && !S.eloading ? h('div', { class: 'mfhead', id: 'mfhead' }, h('b', {}, nm + ', ' + monthLabel(S.month) + ' · ' + nlive + (nlive === 1 ? ' entry' : ' entries')),
+      h('button', { type: 'button', id: 'mfall', onclick: () => { S.mf = null; paintLists(); } }, 'Show all')) : null,
     S.eloading ? h('p', { class: 'note' }, 'Loading…') :
-      S.rows.length ? dayBlocks(c) :
-        h('p', { class: 'note' }, 'Nothing recorded in ' + monthLabel(S.month) + ' yet.'));
+      sh.length ? dayBlocks(c) :
+        h('p', { class: 'note' }, S.mf ? 'No ' + nm.toLowerCase() + ' recorded in ' + monthLabel(S.month) + '.' : 'Nothing recorded in ' + monthLabel(S.month) + ' yet.'));
 }
 
 async function toggleOpen(e, kind){
@@ -1803,12 +1842,24 @@ function paintForm(){
   slot.replaceWith(moneyForm(c));
   const hd = document.getElementById('m-head'); if (hd) hd.replaceWith(moneyHead(c));
   const ih = document.getElementById('il-head'); if (ih) ih.replaceWith(ilHead(c, curTab(c)));
+  syncSheet();
 }
 
 function moneyForm(c){
   const f = S.form;
   if (!f) return h('div', { id: 'm-form', class: 'm-form' });
-  return h('div', { id: 'm-form', class: 'm-form' }, f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note }, false));
+  const ttl = f.mode === 'paste' ? 'Paste a message' : f.mode === 'loan' ? 'Add a loan' : f.mode === 'in' ? 'Money in' : 'Money out';
+  return h('div', { id: 'm-form', class: 'm-form sheeton' },
+    h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
+    h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
+      h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.form = null; paintForm(); } }, '✕')),
+      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note }, false)));
+}
+function syncSheet(){
+  const el = document.querySelector('#m-form.sheeton'), on = !!el;
+  document.body.classList.toggle('sheet-open', on);
+  if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && document.activeElement !== i) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+  if (!on) S._sheet = false;
 }
 
 function pasteCard(c, f){
@@ -2008,7 +2059,7 @@ function entryForm(c, dir0, pre, paste){
         }
         S.form = null; S.month = date.value.slice(0, 7); S.open = null;
         flash('Saved.' + extra);
-        const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c));
+        const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c)); syncSheet();
         S.il = null;
         if (curTab(c) === 'money') { S.ek = null; await fetchEntries(true); } else await loadIL(c, true);
       } catch (e) { fail(friendly(e)); }
@@ -2295,7 +2346,7 @@ function loanForm(c){
         p_due: due.value, p_note: note.value.trim(), p_agreement_path: ag, p_receipt_path: null });
       if (r.error) throw r.error;
       S.form = null; S.il = null; flash('Loan saved. The money received is on your Money page too.');
-      const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c));
+      const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c)); syncSheet();
       await loadIL(c, true);
     } catch (e) { fail(friendly(e)); }
     finally { S.saving = false; saveBtn.textContent = 'Save loan'; }
@@ -4268,7 +4319,7 @@ function render(){
   if (S.view !== 'print') dropPrintLayer();
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
-  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); gCheck(); });
+  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); syncSheet(); gCheck(); });
 }
 let wasWide = wide();
 window.addEventListener('resize', () => {
@@ -4280,7 +4331,7 @@ window.addEventListener('resize', () => {
 });
 
 /* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
-const G = { uid: null, s: null, k: null, base: {}, f: {}, sig: '', tgt: null, node: null, timer: null };
+const G = { uid: null, s: null, k: null, base: {}, f: {}, sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
 const gKey = () => 'twe-guide-' + (S.userId || 'x');
 function gGet(){ try { return JSON.parse(localStorage.getItem(gKey()) || 'null') || {}; } catch (e) { return {}; } }
 function gPut(o){ G.s = o.s || null; G.k = o.k || null; try { localStorage.setItem(gKey(), JSON.stringify({ s: G.s, k: G.k })); } catch (e) {} }
@@ -4407,68 +4458,96 @@ function gActive(){
   if (S.view === 'print') return false;
   return !!gPrac();
 }
+const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'];
+const gId = i => document.getElementById(i);
+function gUnglow(){
+  if (G.node) { G.node.classList.remove('gglow', 'gpos'); const p = G.node.querySelector(':scope > .gpin'); if (p) p.remove(); G.node = null; }
+}
 function gHide(){
-  const d = document.getElementById('gdot'), b = document.getElementById('gb');
-  if (d) d.hidden = true; if (b) b.hidden = true;
-  document.body.style.paddingBottom = '';
-  if (G.node) { G.node.classList.remove('gglow'); G.node = null; }
+  const m = gId('gm'), b = gId('gb');
+  if (m) m.hidden = true; if (b) b.hidden = true;
+  document.body.classList.remove('gmodal', 'gsheetchip'); document.body.style.paddingBottom = '';
+  G.msig = ''; G.sig = ''; gUnglow();
 }
 function gEnsureNodes(){
-  let d = document.getElementById('gdot'), b = document.getElementById('gb');
-  if (!d) { d = h('div', { id: 'gdot', 'aria-hidden': 'true', hidden: true }); document.body.append(d); }
+  let m = gId('gm'), b = gId('gb');
+  if (!m) { m = h('div', { id: 'gm', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Step by Step guide', hidden: true }); document.body.append(m); }
   if (!b) { b = h('div', { id: 'gb', role: 'status', 'aria-live': 'polite', hidden: true }); document.body.append(b); }
-  return [d, b];
+  return [m, b];
 }
-function gPlace(d, el){
-  if (G.node && G.node !== el) G.node.classList.remove('gglow');
-  if (!el || !el.getBoundingClientRect) { d.hidden = true; return null; }
+function gGlow(el){
+  if (!el || !el.classList || !el.isConnected) { gUnglow(); return null; }
+  if (G.node !== el) { gUnglow(); G.node = el; el.classList.add('gglow'); if (getComputedStyle(el).position === 'static') el.classList.add('gpos'); }
+  if (!el.querySelector(':scope > .gpin')) el.append(h('span', { class: 'gpin', 'aria-hidden': 'true' }));
   const r = el.getBoundingClientRect();
-  if (!r.width && !r.height) { d.hidden = true; return null; }
-  G.node = el; el.classList.add('gglow');
-  const small = r.width < 100 || r.height > 120;
-  const x = small ? r.right - 5 : r.right - 24, y = small ? r.top + 5 : r.top + r.height / 2;
-  d.hidden = false; d.style.transform = 'translate(' + Math.round(x - 8) + 'px,' + Math.round(y - 8) + 'px)';
-  return r;
+  return (r.width || r.height) ? r : null;
 }
 function gSkip(){ gPut({ s: 'skipped', k: null }); gHide(); }
 function gShow(info){
-  const [d, b] = gEnsureNodes();
-  const sig = JSON.stringify([info.n, info.t, info.x, info.a, (info.btns || []).map(z => z.label), !!info.card]);
+  const [m, b] = gEnsureNodes();
+  if (info.welcome || info.card || G.ack !== info.k) {
+    b.hidden = true; gUnglow(); document.body.style.paddingBottom = ''; document.body.classList.remove('gsheetchip'); G.sig = '';
+    const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
+    if (sig !== G.msig || m.hidden) {
+      G.msig = sig;
+      const btns = info.welcome || info.card ? info.btns : [{ label: 'Show me', fn: () => { G.ack = info.k; G.msig = ''; G.scrolled = ''; gCheck(); } }];
+      m.replaceChildren(h('div', { class: 'gcard' },
+        h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+        h('div', { class: 'gbody' },
+          info.n ? h('div', { class: 'gk' }, info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')) : null,
+          h('b', { class: 'gt' }, info.n ? 'Step ' + GW[info.n - 1] + ': ' + info.t : info.t),
+          h('p', {}, info.x),
+          h('div', { class: 'grow' },
+            ...btns.map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: z.fn }, z.label)),
+            info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gSkip }, 'Skip the guide')))));
+      m.hidden = false;
+      document.body.classList.add('gmodal');
+      try { m.querySelector('.gnext').focus({ preventScroll: true }); } catch (e) {}
+    }
+    m.hidden = false; document.body.classList.add('gmodal');
+    return;
+  }
+  m.hidden = true; G.msig = ''; document.body.classList.remove('gmodal');
+  const sig = JSON.stringify([info.n, info.k, info.a, (info.btns || []).map(z => z.label)]);
   if (sig !== G.sig) {
     G.sig = sig;
-    b.replaceChildren(...[
-      info.n ? h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')) : null,
-      h('b', { class: 'gt' }, info.t), h('p', { class: 'gx' }, info.x), info.a ? h('p', { class: 'ga' }, info.a) : null,
-      h('div', { class: 'grow' },
-        ...(info.btns || []).map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: z.fn }, z.label)),
-        info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gSkip }, info.skipLabel || 'Skip the guide'))].filter(Boolean));
-    b.hidden = false;
+    b.replaceChildren(h('div', { class: 'gbody' },
+      h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
+      h('p', { class: 'gx' }, info.a || info.x),
+      ...(info.btns || []).map(z => h('button', { type: 'button', class: 'gnext', onclick: z.fn }, z.label)),
+      h('button', { type: 'button', class: 'glink', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions')));
   }
   b.hidden = false;
-  let el = info.el;
-  if (el === 'btn') el = b.querySelector('.gnext');
-  const r = gPlace(d, el);
-  const top = !!(r && el !== b.querySelector('.gnext') && (r.top + r.height / 2) > innerHeight * 0.52);
-  b.classList.toggle('gtop', top);
-  document.body.style.paddingBottom = top ? '' : (Math.ceil(b.getBoundingClientRect().height) + 24) + 'px';
-  if (r && el && el !== b.querySelector('.gnext') && sig !== G.scrolled) {
+  const own = b.querySelector('.gnext');
+  const real = info.el && info.el !== 'btn' ? info.el : null;
+  const r = real ? gGlow(real) : (info.el === 'btn' && own ? gGlow(own) : (gUnglow(), null));
+  const sheet = !!document.querySelector('#m-form.sheeton');
+  const top = !sheet && !!(r && real && (r.top + r.height / 2) > innerHeight * 0.52);
+  b.classList.toggle('gtop', top); b.classList.toggle('gsheet', sheet); document.body.classList.toggle('gsheetchip', sheet);
+  document.body.style.paddingBottom = (top || sheet) ? '' : (Math.ceil(b.getBoundingClientRect().height) + 24) + 'px';
+  if (r && real && sig !== G.scrolled) {
     G.scrolled = sig;
     const bh = b.getBoundingClientRect().height + 24;
-    if (r.top < (top ? bh + 60 : 70) || r.bottom > innerHeight - (top ? 20 : bh)) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    const lo = top ? bh + 90 : (sheet ? bh + 20 : 70), hi = innerHeight - ((top || sheet) ? 20 : bh);
+    if (r.top < lo || r.bottom > hi) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
   }
 }
 function gCheck(){
   if (!gActive()) { gHide(); return; }
   if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.sig = ''; }
-  if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'run', k: 'menu' }); }
+  if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'welcome', k: null }); }
+  if (G.s === 'welcome') {
+    return gShow({ welcome: true, k: 'welcome', t: 'Welcome to Twimali Enterprise', x: 'Here is a guide on how to find your way around the app.',
+      btns: [{ label: 'Begin', fn: () => { G.ack = null; G.sig = ''; gPut({ s: 'run', k: 'menu' }); gCheck(); } }] });
+  }
   if (G.s === 'done' || G.s === 'skipped') { gHide(); return; }
   const all = gSteps(), N = all.length;
   if (G.s === 'basics') {
-    return gShow({ card: true, t: 'Basics done', x: 'You can add money in and out, open an entry, set pots and move around. Next is Obligations: Loans are money you borrow and pay back. Tax is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?',
+    return gShow({ card: true, k: 'basics', t: 'Basics done', x: 'You can add money in and out, open an entry, set pots and move around. Next is Obligations: Loans are money you borrow and pay back. Tax is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?',
       btns: [{ label: 'Try it, 5 steps', fn: () => { S.grpOb = false; G.base = {}; gPut({ s: 'extras', k: 'ob' }); gCheck(); } }, { label: 'Not now', cls: 'gquiet', fn: () => { gPut({ s: 'fin', k: null }); gCheck(); } }], noskip: true });
   }
   if (G.s === 'fin') {
-    return gShow({ card: true, t: 'All done', x: 'The glowing dot will not appear again. To go through it once more, open Practice, then Step by Step.',
+    return gShow({ card: true, k: 'fin', t: 'All done', x: 'The guide will not appear again. To go through it once more, open Practice, then Step by Step.',
       btns: [{ label: 'Done', fn: () => { gPut({ s: 'done', k: null }); gHide(); } }], noskip: true });
   }
   const phase = G.s === 'extras';
@@ -4479,15 +4558,15 @@ function gCheck(){
   if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
   const st = list[i], t = st.tgt ? st.tgt() : null;
   const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
-  gShow({ n, N, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, btns: t && t.btn ? [t.btn] : [] });
+  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, btns: t && t.btn ? [t.btn] : [] });
 }
 function gStart(){
-  G.base = {}; G.f = {}; G.sig = ''; S.grpOb = false;
-  gPut({ s: 'run', k: 'menu' });
+  G.base = {}; G.f = {}; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
+  gPut({ s: 'welcome', k: null });
   closeMenu(); S.sel = null; S.view = null; S.tab = null; S.il = null; S.form = null; S.open = null; say(null);
   render(); window.scrollTo(0, 0);
 }
-setInterval(() => { try { gCheck(); } catch (e) {} }, 350);
+setInterval(() => { try { syncSheet(); gCheck(); } catch (e) {} }, 350);
 window.addEventListener('resize', () => { G.sig = ''; });
 
 sb.auth.onAuthStateChange((event, session) => {
