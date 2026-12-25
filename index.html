@@ -5733,9 +5733,11 @@ function gSteps(){
     done: () => gGain('out'), tgt: () => gMoney('out'),
     hold: () => "Saved. Your 'Money out' is in the list. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head') });
   A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
+    holdIf: () => !!gQ('#m-list .ent-head[aria-expanded="true"]'),
+    hold: () => "Here are the details of your entry: date, category, pot and receipt. Scroll and have a look. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head[aria-expanded="true"]'),
     done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
     tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', "Tap 'Money'.") : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
-  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: "Set up 'Pots'", x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
+  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', keepx: true, t: "Set up 'Pots'", x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
     done: () => !!G.f.pots,
     tgt: () => {
       if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', "Tap 'Pots'.") : gToPrac();
@@ -5747,7 +5749,7 @@ function gSteps(){
       if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', nodim: true, x: "Saved. This is your 'Pots' page. Scroll down to see each pot and what it holds. To change the pots later, tap 'Edit split' (names, percentages, the reinvestment pot, the owner's share) or '+ Pot' to add one. Tap 'Next' when you are ready.", btn: nxt('pots') };
       return null;
     } });
-  if (S.r8 && own) A.push({ k: 'brand', t: "'Logo and colour'", x: "Add a logo and pick a colour for a company here. 'Practice' has no logo yet, so this badge stands in for one. Both are optional.",
+  if (S.r8 && own) A.push({ k: 'brand', keepx: true, t: "'Logo and colour'", x: "Add a logo and pick a colour for a company here. 'Practice' has no logo yet, so this badge stands in for one. Both are optional.",
     done: () => !!G.f.brand,
     tgt: () => {
       if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', "Tap 'Logo and colour'.") : gToPrac();
@@ -5771,7 +5773,7 @@ function gSteps(){
     A.push({ k: 'bs', t: "Open 'Brainstorm'", ex: true, x: "'Brainstorm' is a private notepad for ideas. Only you, as owner, can see it.",
       done: () => gTab('brain'),
       tgt: () => { if (!gInPrac()) return gToPrac(); return gViaMenu('Brainstorm', "Tap 'Brainstorm'."); } });
-    A.push({ k: 'note', t: 'Take a note', ex: true, x: "Add a pretend idea. A note has a status, an optional 'Estimated cost' for planning only, and the buttons 'Turn into a pot' and 'Turn into a loan'.",
+    A.push({ k: 'note', keepx: true, t: 'Take a note', ex: true, x: "Add a pretend idea. A note has a status, an optional 'Estimated cost' for planning only, and the buttons 'Turn into a pot' and 'Turn into a loan'.",
       done: () => gGain('note'),
       hold: () => "Saved. Here is your note. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('.bs-card'),
       tgt: () => {
@@ -5785,7 +5787,7 @@ function gSteps(){
       } });
   }
   if (S.r5) {
-    A.push({ k: 'ob', t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold three things: 'Investors', which is money other people put into the company, 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
+    A.push({ k: 'ob', keepx: true, t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold three things: 'Investors', which is money other people put into the company, 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
       done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans') || gTab('inv'),
       tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', "Tap 'Obligations'."); return r; } });
     A.push({ k: 'loans', t: "Open 'Loans'", ex: true, x: "'Loans' are money you have borrowed. Tap 'Loans'.",
@@ -5809,7 +5811,7 @@ function gSteps(){
     A.push({ k: 'tax', t: "Open 'Tax'", ex: true, x: "'Tax' is money you set aside for the tax office. Tap 'Tax'.",
       done: () => gTab('tax'),
       tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Tax', "Tap 'Tax'."); } });
-    A.push({ k: 'rule', t: 'Set a tax rule', ex: true, x: "A rule tells the app which tax applies and how much, and the app does the sums. Give it a 'Name', say where it applies ('Country or region'), what it is 'Charged on', the 'Rate', who it is 'Paid to' and 'How often it is paid'. To change a rate when the law changes, tap 'New rate from a date' on the rule. The old figures stay. To fix a mistake, tap 'Edit'.",
+    A.push({ k: 'rule', keepx: true, t: 'Set a tax rule', ex: true, x: "A rule tells the app which tax applies and how much, and the app does the sums. Give it a 'Name', say where it applies ('Country or region'), what it is 'Charged on', the 'Rate', who it is 'Paid to' and 'How often it is paid'. To change a rate when the law changes, tap 'New rate from a date' on the rule. The old figures stay. To fix a mistake, tap 'Edit'.",
       done: () => gGain('rule'),
       hold: () => "Saved. Here is the rule and the sums the app does from it. They stay at 0 until there are sales. 'Edit' fixes a mistake, and 'New rate from a date' is for when the law changes. Tap 'Next' when you are ready.", look: () => gQ('#tax-panel .tx-card'),
       tgt: () => {
@@ -5896,7 +5898,7 @@ function gVine(vn, A, B, anim){
   vn.replaceChildren();
   vn.setAttribute('width', innerWidth); vn.setAttribute('height', innerHeight);
   const dy = B[1] - A[1], amp = 24;
-  const c1 = [A[0] + amp, A[1] + dy * 0.3], c2 = [B[0] - amp, A[1] + dy * 0.7];
+  const c1 = [A[0] + (B[0] - A[0]) * 0.25, A[1] + dy * 0.35], c2 = [B[0], B[1] - (Math.abs(dy) < 40 ? Math.sign(dy || 1) * 14 : dy * 0.3)];
   const col = '#2bb38c';
   vn.append(svgEl('path', { d: 'M' + A[0] + ' ' + A[1] + ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + B[0] + ' ' + B[1], fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', pathLength: '1', class: anim ? 'gvg' : '' }));
   [[0.28, 1], [0.52, -1], [0.76, 1]].forEach(([t, side]) => {
@@ -6040,7 +6042,7 @@ function gCheck(){
   let i = Math.max(0, list.findIndex(z => z.k === G.k));
   let held = null;
   for (let guard = 0; guard < 20 && i < list.length && list[i].done(); guard++) {
-    if (list[i].hold && !G.seen[list[i].k]) { held = list[i]; break; }
+    if (list[i].hold && !G.seen[list[i].k] && (!list[i].holdIf || list[i].holdIf())) { held = list[i]; break; }
     i++; G.sig = '';
   }
   if (held) {
@@ -6054,7 +6056,7 @@ function gCheck(){
   if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
   const st = list[i], t = st.tgt ? st.tgt() : null;
   const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
-  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
+  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? (st.keepx && t.el !== 'btn' ? st.x + ' ' + t.x : t.x) : null, el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
 }
 function gStart(){
   G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.holdK = ''; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
