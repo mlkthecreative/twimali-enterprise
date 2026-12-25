@@ -228,8 +228,6 @@ button.primary:disabled{background:var(--ca);border-color:var(--line);color:var(
 .chip button{min-height:40px;min-width:40px;border:0;background:none;padding:0;font-size:15px;color:#ff5a5a}
 .chk{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:16px;margin:16px 0;font-weight:400}
 .chk input{width:22px;min-height:22px;margin-top:4px}
-.amonths{list-style:none;margin:16px 0 0;padding:0}
-.amonths li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--tint-line);padding:12px 0;font-size:16px}
 img.rcpt{display:block;max-width:100%;max-height:420px;border:1px solid var(--tint-line);border-radius:var(--rs);margin-top:12px}
 a.pdflink{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin-top:12px;border:1px solid var(--accent);border-radius:var(--rs);color:var(--ink);text-decoration:none;font-weight:600}
 .rp{margin-top:22px}
@@ -559,14 +557,13 @@ body.offline .bar{top:44px}
 .bar.tinted,.bar.pv.tinted{border-bottom:1px solid var(--co)}
 .ents>.ent{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
 .bar h1.long{font-size:16px;line-height:1.25}
-.dcard,#a-card{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease,background .3s ease}
+.dcard{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease,background .3s ease}
 @media (hover:hover) and (pointer:fine){
-  main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover),[role="tabpanel"]:has(#a-card:hover)>.card:not(#a-card){opacity:.4;transform:scale(.97)}
+  main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover){opacity:.4;transform:scale(.97)}
   .ent:hover{border-radius:12px;box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
   .dcard:hover{box-shadow:0 0 0 1px var(--muted),0 6px 14px rgba(0,0,0,.35);transform:translateY(-1px)}
-  #a-card:hover{box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
 }
-@media (prefers-reduced-motion:reduce){.dcard,#a-card{transition:none}main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover),[role="tabpanel"]:has(#a-card:hover)>.card:not(#a-card){transform:none}}
+@media (prefers-reduced-motion:reduce){.dcard{transition:none}main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover){transform:none}}
 .menu.mgrad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--mg) 13%,var(--bg)) 0,var(--bg) 62%)}
 .menu .mrow,.menu .grp,.menu .mco,.menu .mpr{min-height:66px}
 .menu .mrow span,.menu .mco span,.menu .mpr span{padding:21px 14px}
@@ -919,6 +916,42 @@ mark.hl-g{background:#2e6b53}mark.hl-p{background:#7a3a52}mark.hl-b{background:#
 .people .ctl{flex-wrap:wrap;justify-content:flex-end;max-width:100%;min-width:0}
 .people .ctl select{width:auto;flex:1 1 140px;min-width:0}
 .people .ctl button{flex:none}
+
+/* ===== batch 2: pots ===== */
+.pots .pexp{padding:16px 20px}
+.pots .pexp p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.55}
+.pots .pexp p:last-child{margin:0}
+.pots .pbar i.phid{background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 4px,rgba(255,255,255,.05) 4px 8px)}
+.pot-row .pamt{white-space:nowrap}
+.pot-row .ph b{min-width:0;overflow-wrap:anywhere}
+.pot-hid .ph{color:var(--muted)}
+.pcarry{color:var(--accent-ink,#9fd8c6)}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.pk-btn{min-height:44px;padding:0 16px}
+.pk-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:15px;font-size:13px;border:1px solid var(--tint-line);color:var(--muted)}
+.pk-pill.all{border-color:var(--accent);color:var(--accent-ink,#9fd8c6)}
+.pk-pill.partly{border-color:#c9953f;color:#e0a05a}
+.pk-pill.not_yet{border-color:#8a8a84;color:var(--muted)}
+.pk-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:6px 0 12px}
+.pk-top span{color:var(--muted);font-size:14px}
+.pk-fig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}
+.pk-fig>div{border:1px solid var(--tint-line);border-radius:10px;padding:10px 12px;min-width:0}
+.pk-fig small{display:block;color:var(--muted);font-size:12px}
+.pk-fig b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.pk-h{margin:18px 0 6px;font-size:15px;font-weight:600}
+.pk-list{list-style:none;margin:0;padding:0}
+.pk-ent{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.pk-ent:first-child{border-top:0}
+.pk-l{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pk-l span,.pk-l small{color:var(--muted);overflow-wrap:anywhere}
+.pk-a{white-space:nowrap;font-weight:600;font-size:14px}
+.pk-none{color:var(--muted);font-size:14px;padding:6px 0}
+.pe-own{margin-top:8px}
+.pe-own small,#pk-sheet .chk small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pmode{padding:16px 20px}
+.pmode-now{margin:0;font-weight:600}
+#pk-sheet .tchips{margin:8px 0 4px}
+
 </style>
 </head>
 <body>
@@ -985,7 +1018,7 @@ const pad2 = n => String(n).padStart(2, '0');
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const S = { cmode:'light', session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
-  priv:null, aform:null, amap:{}, amonths:[], amsg:null, box:'glass', recovering:false, notice:null, view:null,
+  box:'glass', recovering:false, notice:null, view:null,
   profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
   r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], _depth:0, mgrad:'co', printFrom:null, grpRep:false };
 
@@ -1476,7 +1509,7 @@ async function load(){
       } else S.needNames = true;
     }
   }
-  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; const t13 = await sb.from('brainstorm_notes').select('id').limit(1); S.r13 = !t13.error; }
+  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; const t13 = await sb.from('brainstorm_notes').select('id').limit(1); S.r13 = !t13.error; const t14 = await sb.from('pot_settings').select('company_id').limit(1); S.r14 = !t14.error; }
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
@@ -1533,25 +1566,6 @@ async function fetchEntries(force){
     } catch (e) { S.xp = {}; S.pmap = {}; }
   }
   paintLists();
-  if (c.myRole === 'owner') { await loadAsante(c); if (S.ek !== k) return; paintLists(); }
-}
-async function loadAsante(c, force){
-  if (c.myRole !== 'owner') return;
-  if (force || !S.priv || S.priv.cid !== c.id) {
-    const p = await sb.rpc('get_private', { p_company: c.id });
-    if (p.error) { S.priv = { cid: c.id, err: friendly(p.error) }; S.amap = {}; S.amonths = []; return; }
-    const raw = p.data || {}, a = raw.asante || null;
-    S.priv = { cid: c.id, raw, asante: a };
-    S.aform = a ? { on: a.on ? 'on' : 'off', ratio: String(a.ratio), mode: a.mode } : { on: 'off', ratio: '5', mode: 'cut' };
-    S.amsg = null;
-  }
-  if (S.priv.err) return;
-  const ids = S.rows.map(e => e.id);
-  const [m, r] = await Promise.all([
-    ids.length ? sb.from('entry_asante').select('entry_id,amount').in('entry_id', ids) : Promise.resolve({ data: [] }),
-    sb.rpc('asante_by_month', { p_company: c.id })]);
-  S.amap = {}; for (const x of (m.data || [])) S.amap[x.entry_id] = Number(x.amount);
-  S.amonths = r.error ? [] : (r.data || []).map(x => ({ month: String(x.month).slice(0, 7), total: Number(x.total) }));
 }
 async function findRef(cid, ref){
   const r = await sb.from('entries').select('entry_date,amount').eq('company_id', cid).eq('reference', ref).is('voided_at', null).limit(1);
@@ -1750,7 +1764,7 @@ async function resetPractice(c){
   if (!r) return;
   if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
   S.bs = null; S.bform = null;
-  clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.exs = null;
+  clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.exs = null;
   render();
 }
 function openClearBooks(c){
@@ -1904,7 +1918,6 @@ function entryRow(c, e){
     kvRow('Category', e.category),
     (S.xp && S.xp[e.id] && S.pmap && S.pmap[S.xp[e.id].pot_id]) ? kvRow('Pot', potLabel(S.xp[e.id])) : null,
     e.reference ? kvRow('Reference', e.reference) : null,
-    (!v && S.amap[e.id]) ? kvRow('Asante', fmt(S.amap[e.id], c.currency)) : null,
     kvRow('Receipt', e.receipt_added_at ? 'Added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member') : (e.receipt_path ? 'Attached' : 'None yet')),
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
@@ -2008,7 +2021,6 @@ function paintLists(){
   const c = cur(), a = document.getElementById('m-head'), b = document.getElementById('m-list');
   if (!c || !a || !b) { if (c && curTab(c) === 'money') render(); return; }
   a.replaceWith(moneyHead(c)); b.replaceWith(moneyList(c));
-  const ac = document.getElementById('a-card'); if (ac && c.myRole === 'owner') ac.replaceWith(asanteCard(c));
 }
 function paintForm(){
   const c = cur(), slot = document.getElementById('m-form');
@@ -2031,7 +2043,7 @@ function moneyForm(c){
 }
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
-  document.body.classList.toggle('sheet-open', on);
+  document.body.classList.toggle('sheet-open', on || !!document.getElementById('pk-sheet'));
   if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && !gActive() && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-form .sheetpanel'))) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
   if (!on) S._sheet = false;
 }
@@ -2123,19 +2135,6 @@ function entryForm(c, dir0, pre, paste){
   const feeWrap = h('label', { class: 'chk', for: 'ef' }, feeChk, h('span', {}, 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry'));
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
-  const st = (c.myRole === 'owner' && S.priv && S.priv.cid === c.id && S.priv.asante && S.priv.asante.on) ? S.priv.asante : null;
-  const asIn = h('input', { id: 'eas', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-describedby': 'eas-note' });
-  const asNote = h('p', { id: 'eas-note', class: 'note', style: 'margin:4px 0 0' });
-  const asWrap = h('div', {}, h('label', { for: 'eas' }, 'Asante (' + c.currency + ')'), asIn, asNote);
-  let asTouched = false;
-  function asCalc(){
-    if (!st) return;
-    const a = numOf(amt.value);
-    if (!asTouched) asIn.value = a > 0 ? String(Math.round(a * st.ratio) / 100) : '';
-    const v = numOf(asIn.value) || 0;
-    asNote.textContent = (st.mode === 'top' && a > 0 ? 'Customer pays ' + fmt(Math.round((a + v) * 100) / 100, c.currency) + ' in all. ' : st.mode === 'cut' ? 'Taken from this amount. ' : '') + 'Kept apart. Only you see this.';
-  }
-  if (st) { asIn.addEventListener('input', () => { asTouched = true; asCalc(); }); amt.addEventListener('input', asCalc); }
   const dirSel = paste ? h('select', { id: 'edir', required: true, onchange: () => { dir = dirSel.value; fill(); sync(); } },
     h('option', { value: '' }, 'Choose…'), h('option', { value: 'out' }, 'Money out'), h('option', { value: 'in' }, 'Money in')) : null;
   if (dirSel) dirSel.value = dir0 || '';
@@ -2172,7 +2171,7 @@ function entryForm(c, dir0, pre, paste){
     paintChips();
   }
   function sync(){
-    feeWrap.hidden = !(dir === 'out' && pre.fee > 0); asWrap.hidden = !(st && dir === 'in' && !isInv()); asCalc();
+    feeWrap.hidden = !(dir === 'out' && pre.fee > 0);
     invWrap.hidden = !isInv(); loanWrap.hidden = !isRep();
     exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
@@ -2209,13 +2208,6 @@ function entryForm(c, dir0, pre, paste){
       if (isRep() && !loanId) return fail('Choose which loan this repays.');
       if (isTaxPay() && !taxId) return fail('Choose which tax this pays.');
       { const ps = dir === 'out' ? potSel() : null; if (ps && ps.is_reinvest && potTo === undefined) return fail('Choose which company receives the reinvestment, or "Stays in this company".'); }
-      let asArg = null;
-      if (st && dir === 'in' && !isInv()) {
-        const v = asIn.value.trim() === '' ? 0 : numOf(asIn.value);
-        if (!(v >= 0)) return fail('Enter the asante as a number, or leave it at 0.');
-        if (v > a) return fail('The asante cannot be more than the amount.');
-        asArg = Math.round(v * 100) / 100;
-      }
       S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
         if (pre.reference) { const d = await findRef(c.id, pre.reference); if (d) throw new Error('That reference is already saved (' + dayLabel(d.entry_date) + ', ' + fmt(d.amount, c.currency) + ').'); }
@@ -2223,7 +2215,6 @@ function entryForm(c, dir0, pre, paste){
         if (holder.file) path = await uploadReceipt(c.id, holder.file);
         const args = { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
           p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path };
-        if (asArg !== null) args.p_asante = asArg;
         let r;
         if (isInv()) {
           let ag = null; if (holderA.file) ag = await uploadReceipt(c.id, holderA.file, 'agreements');
@@ -2261,7 +2252,7 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
       h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amtBox(amt))),
     catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
-    exWrap, taxWrap, recWrap, xWrap, asWrap, feeWrap, fm, saveBtn);
+    exWrap, taxWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
 }
 
 function categoriesCard(c){
@@ -2290,48 +2281,6 @@ function categoriesCard(c){
     h('p', { class: 'note', style: 'margin-bottom:0' }, 'Removing or adding a category never changes entries already saved.'));
   return d;
 }
-
-function asanteCard(c){
-  const p = (S.priv && S.priv.cid === c.id) ? S.priv : null;
-  const box = (...kids) => h('div', { id: 'a-card', class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Asante for ' + c.name), ...kids);
-  if (!p) return box(h('p', { class: 'note' }, 'Loading…'));
-  if (p.err) return box(h('p', { class: 'note' }, p.err));
-  const f = S.aform || (S.aform = { on: 'off', ratio: '5', mode: 'cut' });
-  const sel = h('select', { id: 'as-on', 'aria-label': 'Asante on or off', onchange: ev => { f.on = ev.target.value; } },
-    h('option', { value: 'off' }, 'Off'), h('option', { value: 'on' }, 'On'));
-  sel.value = f.on;
-  const ratio = h('input', { id: 'as-ratio', type: 'text', inputmode: 'decimal', autocomplete: 'off', oninput: ev => { f.ratio = ev.target.value; } });
-  ratio.value = f.ratio;
-  const mode = h('select', { id: 'as-mode', 'aria-label': 'How the asante works', onchange: ev => { f.mode = ev.target.value; } },
-    h('option', { value: 'cut' }, 'My cut, from money in'), h('option', { value: 'top' }, 'Fee, customer pays on top'));
-  mode.value = f.mode;
-  const m = S.amsg ? h('div', { class: 'msg' + (S.amsg.kind === 'err' ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, S.amsg.text) : h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
-  const say2 = (t, k) => { S.amsg = { text: t, kind: k || 'ok' }; const old = document.getElementById('a-card'); if (old) old.replaceWith(asanteCard(c)); };
-  const save = h('button', { type: 'button', class: 'primary', style: 'width:100%;margin-top:12px', onclick: async () => {
-      const r = numOf(f.ratio);
-      if (!(r >= 0 && r <= 50)) return say2('Enter a ratio from 0 to 50.', 'err');
-      const val = { on: f.on === 'on', ratio: Math.round(r * 100) / 100, mode: f.mode };
-      const cur0 = await sb.rpc('get_private', { p_company: c.id });
-      if (cur0.error) return say2(friendly(cur0.error), 'err');
-      const raw = Object.assign({}, cur0.data || {}, { asante: val });
-      const w = await sb.rpc('save_private', { p_company: c.id, p_d: raw });
-      if (w.error) return say2(friendly(w.error), 'err');
-      S.priv = { cid: c.id, raw, asante: val }; S.aform = { on: val.on ? 'on' : 'off', ratio: String(val.ratio), mode: val.mode };
-      say2('Saved. It applies to money in recorded from now on. Entries already saved keep their asante.');
-    } }, 'Save asante settings');
-  const nowM = todayISO().slice(0, 7);
-  const thisM = (S.amonths.find(x => x.month === nowM) || { total: 0 }).total;
-  const all = S.amonths.reduce((t, x) => t + Math.round(x.total * 100), 0) / 100;
-  return box(
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'as-on' }, 'Asante'), sel), h('div', {}, h('label', { for: 'as-ratio' }, 'Ratio (%)'), ratio)),
-    h('label', { for: 'as-mode' }, 'How it works'), mode, m, save,
-    h('div', { class: 'metrics', style: 'margin-top:16px' },
-      h('div', { class: 'metric' }, h('small', {}, 'This month'), h('b', {}, fmt(thisM, c.currency))),
-      h('div', { class: 'metric' }, h('small', {}, 'All time'), h('b', {}, fmt(all, c.currency)))),
-    S.amonths.length ? h('ul', { class: 'amonths', 'aria-label': 'Asante by month' }, S.amonths.slice(0, 24).map(x => h('li', {}, h('span', {}, monthLabel(x.month)), h('span', {}, fmt(x.total, c.currency))))) : h('p', { class: 'note' }, 'No asante recorded yet.'),
-    h('p', { class: 'note', style: 'margin-bottom:0' }, 'Only you can see this. Managers and accountants never see the ratio or these amounts. Voided entries are left out.'));
-}
-
 
 /* ---------- investments and loans (round 5) ---------- */
 const IL_CATS = ['Investment', 'Loan received', 'Loan repayment'];
@@ -2556,7 +2505,6 @@ function loanForm(c){
 function moneyPanel(c){
   return h('div', { role: 'tabpanel' },
     h('div', { class: 'money' }, moneyHead(c), moneyForm(c), moneyList(c)),
-    c.myRole === 'owner' ? asanteCard(c) : null,
     c.myRole === 'owner' ? categoriesCard(c) : null);
 }
 
@@ -2581,7 +2529,24 @@ const coNameOf = id => { const x = S.companies.find(y => y.id === id); return x 
 function potLabel(l){ const p = S.pmap && S.pmap[l.pot_id]; return (p ? p.name : 'A pot') + (l.to_company ? ' · into ' + coNameOf(l.to_company) : ''); }
 async function loadPotList(c){
   const rows = await fetchAll('pots', q => q.select('*').eq('company_id', c.id).eq('archived', false).order('sort', { ascending: true }).order('id', { ascending: true }));
-  S.potList = { cid: c.id, pots: rows }; return S.potList;
+  let mode = 'month', hasOwner = false;
+  if (S.r14) {
+    const r = await sb.from('pot_settings').select('split_mode,has_owner_share').eq('company_id', c.id).limit(1);
+    if (!r.error && r.data && r.data[0]) { mode = r.data[0].split_mode === 'entry' ? 'entry' : 'month'; hasOwner = !!r.data[0].has_owner_share; }
+  }
+  const mine = rows.some(p => p.is_owner_share);
+  S.potList = { cid: c.id, pots: rows, mode, hasOwner: hasOwner || mine, hidden: hasOwner && !mine }; return S.potList;
+}
+const monthStart = m => m + '-01';
+async function loadShares(c, ents){
+  const ids = ents.filter(e => e.direction === 'in').map(e => e.id), out = {};
+  if (!S.r14 || !ids.length) return out;
+  for (let i = 0; i < ids.length; i += 150) {
+    const r = await sb.from('entry_pot_shares').select('entry_id,pot_id,amount').in('entry_id', ids.slice(i, i + 150));
+    if (r.error) throw r.error;
+    for (const x of (r.data || [])) (out[x.entry_id] = out[x.entry_id] || []).push(x);
+  }
+  return out;
 }
 async function loadPots(c, force){
   if (!S.r12) return;
@@ -2591,37 +2556,57 @@ async function loadPots(c, force){
   S.pots = { key, cid: c.id, loading: true }; paintPots();
   try {
     const pl = await loadPotList(c);
-    const start = S.month + '-01', next = shiftMonth(S.month, 1) + '-01';
-    const ents = await fetchAll('entries', q => q.select('id,direction,amount,category,entry_date,voided_at').eq('company_id', c.id).gte('entry_date', start).lt('entry_date', next).order('id', { ascending: true }));
+    const start = monthStart(S.month), next = monthStart(shiftMonth(S.month, 1));
+    const cols = 'id,direction,amount,category,entry_date,voided_at,note,reference';
+    const ents = await fetchAll('entries', q => q.select(cols).eq('company_id', c.id).gte('entry_date', start).lt('entry_date', next).order('id', { ascending: true }));
     const links = await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }));
+    const shares = pl.mode === 'entry' ? await loadShares(c, ents) : {};
+    let checks = {}, prev = null;
+    if (S.r14) {
+      const pm = monthStart(shiftMonth(S.month, -1));
+      const cr = await sb.from('pot_checks').select('*').eq('company_id', c.id).in('month', [start, pm]);
+      if (!cr.error) for (const k of (cr.data || [])) checks[k.pot_id + '|' + String(k.month).slice(0, 7)] = k;
+      const carried = Object.values(checks).filter(k => String(k.month).slice(0, 7) === shiftMonth(S.month, -1) && k.carry);
+      if (carried.length) {
+        const pend = await fetchAll('entries', q => q.select(cols).eq('company_id', c.id).gte('entry_date', pm).lt('entry_date', start).order('id', { ascending: true }));
+        prev = { ents: pend, shares: pl.mode === 'entry' ? await loadShares(c, pend) : {} };
+      }
+    }
     if (my !== S.potSeq) return;
     const lm = {}; for (const l of links) lm[l.entry_id] = l;
-    S.pots = { key, cid: c.id, pots: pl.pots, ents, lm };
+    S.pots = { key, cid: c.id, pots: pl.pots, ents, lm, shares, mode: pl.mode, hasOwner: pl.hasOwner, hidden: pl.hidden, checks, prev };
   } catch (e) { if (my !== S.potSeq) return; S.pots = { key, cid: c.id, err: friendly(e) }; }
   paintPots();
 }
 function potFigures(P){
   const lc = e => String(e.category || '').toLowerCase(), ids = new Set(P.pots.map(p => p.id));
-  let inc = 0, excl = 0, outNo = 0, outRet = 0; const spent = {}, sentTo = {};
+  const sh = P.shares || {}, entryMode = P.mode === 'entry';
+  let inc = 0, excl = 0, outNo = 0, outRet = 0, liveN = 0; const spent = {}, sentTo = {}, got = {};
   for (const e of P.ents) {
     if (e.voided_at) continue;
     const a = potCents(e.amount);
-    if (e.direction === 'in') { if (SPLIT_EXCL.includes(lc(e))) excl += a; else inc += a; continue; }
+    if (e.direction === 'in') {
+      if (SPLIT_EXCL.includes(lc(e))) { excl += a; continue; }
+      inc += a;
+      if (entryMode && sh[e.id] && sh[e.id].length) { for (const x of sh[e.id]) got[x.pot_id] = (got[x.pot_id] || 0) + potCents(x.amount); }
+      else { if (entryMode) liveN++; for (const p of P.pots) got[p.id] = (got[p.id] || 0) + Math.round(a * Number(p.percent) / 100); }
+      continue;
+    }
     const l = P.lm[e.id];
     if (!l) outNo += a; else if (!ids.has(l.pot_id)) outRet += a;
     else { spent[l.pot_id] = (spent[l.pot_id] || 0) + a; if (l.to_company) sentTo[l.to_company] = (sentTo[l.to_company] || 0) + a; }
   }
-  const rows = P.pots.map(p => { const al = Math.round(inc * Number(p.percent) / 100), sp = spent[p.id] || 0; return { p, alloc: al / 100, spent: sp / 100, left: (al - sp) / 100, sentTotal: 0 }; });
+  const rows = P.pots.map(p => { const al = got[p.id] || 0, sp = spent[p.id] || 0; return { p, alloc: al / 100, spent: sp / 100, left: (al - sp) / 100, sentTotal: 0 }; });
   const rein = rows.find(r => r.p.is_reinvest) || null;
   if (rein) rein.sentTotal = Object.values(sentTo).reduce((a, b) => a + b, 0) / 100;
-  return { inc: inc / 100, excl: excl / 100, outNo: outNo / 100, outRet: outRet / 100, rows, rein, sentTo };
+  return { inc: inc / 100, excl: excl / 100, outNo: outNo / 100, outRet: outRet / 100, rows, rein, sentTo, liveN };
 }
 function paintPots(){ const el = document.getElementById('pots-panel'), c = cur(); if (!el || !c) return; el.replaceWith(potsPanel(c, true)); }
 function openPotEditor(c, addBlank){
   const P = S.pots, has = P && P.pots && P.pots.length;
-  const rows = has ? P.pots.map(p => ({ id: p.id, name: p.name, percent: String(Number(p.percent)), reinvest: !!p.is_reinvest }))
-    : DEFAULT_POTS.map(p => ({ name: p.name, percent: String(p.percent), reinvest: !!p.reinvest }));
-  if (addBlank && rows.length < 8) rows.push({ name: '', percent: '0', reinvest: false });
+  const rows = has ? P.pots.map(p => ({ id: p.id, name: p.name, percent: String(Number(p.percent)), reinvest: !!p.is_reinvest, owner: !!p.is_owner_share }))
+    : DEFAULT_POTS.map(p => ({ name: p.name, percent: String(p.percent), reinvest: !!p.reinvest, owner: false }));
+  if (addBlank && rows.length < 8) rows.push({ name: '', percent: '0', reinvest: false, owner: false });
   S.potEdit = { cid: c.id, rows, msg: '' }; paintPots();
   const f = document.querySelector('#pots-panel .pe-name:last-of-type'); if (f && addBlank) { const all = document.querySelectorAll('#pots-panel .pe-name'); all[all.length - 1].focus(); }
 }
@@ -2633,12 +2618,13 @@ async function savePots(c){
     const nm = r.name.trim(), pc = numOf(r.percent);
     if (!nm) return fail('Give every pot a name.');
     if (!(pc >= 0 && pc <= 100)) return fail('Each percentage must be a number from 0 to 100.');
-    arr.push({ ...(r.id ? { id: r.id } : {}), name: nm, percent: pc, reinvest: !!r.reinvest });
+    arr.push({ ...(r.id ? { id: r.id } : {}), name: nm, percent: pc, reinvest: !!r.reinvest, ...(r.owner ? { owner_share: true } : {}) });
   }
   if (new Set(arr.map(a => a.name.toLowerCase())).size !== arr.length) return fail('Two pots have the same name.');
   const tot = arr.reduce((a, b) => a + potCents(b.percent), 0);
   if (tot !== 10000) return fail('The percentages add up to ' + fmtNum(tot / 100) + ' but must add up to 100.');
   if (arr.filter(a => a.reinvest).length > 1) return fail('Only one pot can be the reinvestment pot.');
+  if (arr.some(a => a.reinvest && a.owner_share)) return fail('The owner’s share cannot also be the reinvestment pot.');
   const btn = document.getElementById('pe-save'); if (btn) { btn.textContent = 'Saving…'; btn.disabled = true; }
   const r = await sb.rpc('save_pots', { p_company: c.id, p_pots: arr });
   if (r.error) return fail(friendly(r.error));
@@ -2646,7 +2632,7 @@ async function savePots(c){
   say('Pots saved.'); paintPots(); await loadPots(c, true); flash('Pots saved.');
 }
 function potEditor(c){
-  const E = S.potEdit;
+  const E = S.potEdit, isO = c.myRole === 'owner' && S.r14;
   const total = () => E.rows.reduce((a, r) => a + (numOf(r.percent) > 0 ? potCents(numOf(r.percent)) : 0), 0) / 100;
   const tot = h('b', { id: 'pe-total' });
   const paintTot = () => { const t = total(); tot.textContent = fmtNum(t) + '%'; tot.className = t === 100 ? 'pe-ok' : 'pe-bad'; };
@@ -2656,23 +2642,96 @@ function potEditor(c){
       h('input', { class: 'pe-pct', type: 'text', inputmode: 'decimal', 'aria-label': 'Percent for pot ' + (i + 1), value: r.percent, autocomplete: 'off', oninput: ev => { r.percent = ev.target.value; paintTot(); } }),
       h('span', { class: 'pe-sign' }, '%'),
       h('button', { type: 'button', class: 'pe-del', 'aria-label': 'Remove pot ' + (i + 1), onclick: () => { E.rows.splice(i, 1); paintPots(); } }, '✕')),
-    h('label', { class: 'chk pe-rein' }, h('input', { type: 'checkbox', checked: !!r.reinvest, onchange: ev => { for (const x of E.rows) x.reinvest = false; r.reinvest = ev.target.checked; paintPots(); } }), h('span', {}, 'This is the reinvestment pot'))));
+    h('label', { class: 'chk pe-rein' }, h('input', { type: 'checkbox', checked: !!r.reinvest, onchange: ev => { for (const x of E.rows) x.reinvest = false; r.reinvest = ev.target.checked; if (r.reinvest) r.owner = false; paintPots(); } }), h('span', {}, 'This is the reinvestment pot')),
+    isO ? h('label', { class: 'chk pe-own' }, h('input', { type: 'checkbox', checked: !!r.owner, onchange: ev => { for (const x of E.rows) x.owner = false; r.owner = ev.target.checked; if (r.owner) r.reinvest = false; paintPots(); } }), h('span', {}, 'This is the owner’s share', h('small', {}, 'Your own pay from the company. Only owners can see this pot.'))) : null));
   paintTot();
   return h('form', { class: 'card pe', novalidate: true, onsubmit: ev => { ev.preventDefault(); savePots(c); } },
     h('h3', { style: 'margin:0 0 4px' }, 'Edit split'),
-    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'The percentages split your money in, and must add up to 100. This also changes how earlier months are shown. Entries already recorded keep their pot.'),
+    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Each pot gets a percentage of your money in. The percentages must add up to 100. Entries already recorded keep their pot.' + (S.pots && S.pots.mode === 'entry' ? ' Entries already saved keep the shares they were given.' : ' Because the split is worked out for the whole month, changing it also changes how earlier months look.')),
     ...rows,
     h('div', { class: 'pe-totrow' }, h('span', {}, 'Total'), tot),
-    E.rows.length < 8 ? h('button', { id: 'pe-add', type: 'button', class: 'quiet', onclick: () => { E.rows.push({ name: '', percent: '0', reinvest: false }); paintPots(); const all = document.querySelectorAll('#pots-panel .pe-name'); if (all.length) all[all.length - 1].focus(); } }, '+ Add a pot') : null,
+    E.rows.length < 8 ? h('button', { id: 'pe-add', type: 'button', class: 'quiet', onclick: () => { E.rows.push({ name: '', percent: '0', reinvest: false, owner: false }); paintPots(); const all = document.querySelectorAll('#pots-panel .pe-name'); if (all.length) all[all.length - 1].focus(); } }, '+ Add a pot') : null,
     h('div', { class: 'msg' + (E.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, E.msg || ''),
     h('div', { class: 'btnrow' }, h('button', { id: 'pe-save', type: 'submit', class: 'primary' }, 'Save pots'), h('button', { id: 'pe-cancel', type: 'button', onclick: () => { S.potEdit = null; paintPots(); } }, 'Cancel')));
+}
+const CHK_SHORT = { all: 'All of it', partly: 'Partly', not_yet: 'Not yet' };
+const CHK_PILL = { all: 'Used as planned', partly: 'Partly used', not_yet: 'Not used yet' };
+function checkOf(P, potId, month){ return (P.checks || {})[potId + '|' + month] || null; }
+function carryOf(P, p){
+  const k = checkOf(P, p.id, shiftMonth(S.month, -1)); if (!k || !k.carry || !P.prev) return null;
+  const F = potFigures({ pots: P.pots, ents: P.prev.ents, lm: P.lm, shares: P.prev.shares, mode: P.mode });
+  const r = F.rows.find(x => x.p.id === p.id); return r && r.left > 0 ? { month: shiftMonth(S.month, -1), left: r.left } : null;
+}
+function potEntries(P, potId){ return P.ents.filter(e => !e.voided_at && e.direction === 'out' && P.lm[e.id] && P.lm[e.id].pot_id === potId); }
+function closePotCheck(){ const o = document.getElementById('pk-sheet'); if (o) o.remove(); if (!document.querySelector('#m-form.sheeton')) document.body.classList.remove('sheet-open'); S.pk = null; }
+function openPotCheck(c, pot){
+  const P = S.pots; if (!P || P.loading || P.err) return;
+  const old = checkOf(P, pot.id, S.month), write = canWrite(c);
+  S.pk = { cid: c.id, potId: pot.id, month: S.month, status: old ? old.status : '', note: old ? (old.note || '') : '', carry: old ? !!old.carry : false, msg: '', busy: false, had: !!old };
+  paintPotCheck(c, pot, write);
+}
+function paintPotCheck(c, pot, write){
+  const P = S.pots, K = S.pk; if (!K || !P) return;
+  const F = potFigures(P), R = F.rows.find(r => r.p.id === pot.id) || { alloc: 0, spent: 0, left: 0 }, cu = c.currency;
+  const list = potEntries(P, pot.id);
+  const old = document.getElementById('pk-sheet'); const keepScroll = old && old.querySelector('.sheetpanel') ? old.querySelector('.sheetpanel').scrollTop : 0;
+  const note = h('textarea', { id: 'pk-note', rows: '3', maxlength: '500', placeholder: 'Where did it go? Anything left over or different from the plan?', 'aria-label': 'Note for this check', disabled: !write, oninput: ev => { K.note = ev.target.value; } });
+  note.value = K.note;
+  const fail = t => { K.msg = t; paintPotCheck(c, pot, write); };
+  const save = async () => {
+    if (K.busy) return; if (!K.status) return fail('Choose all of it, partly or not yet.');
+    K.busy = true; paintPotCheck(c, pot, write);
+    const r = await sb.rpc('save_pot_check', { p_pot: pot.id, p_month: monthStart(K.month), p_status: K.status, p_note: K.note.trim(), p_carry: K.status !== 'all' && K.carry });
+    if (r.error) { K.busy = false; return fail(friendly(r.error)); }
+    closePotCheck(); await loadPots(c, true); flash('Check saved.');
+  };
+  const clear = async () => {
+    if (!(await askOk('Clear this check?', 'The pot goes back to “not checked” for ' + monthLabel(K.month) + '.', 'Clear it', true))) return;
+    const r = await sb.rpc('clear_pot_check', { p_pot: pot.id, p_month: monthStart(K.month) });
+    if (r.error) return fail(friendly(r.error));
+    closePotCheck(); await loadPots(c, true); flash('Check cleared.');
+  };
+  const ents = list.length ? list.map(e => h('li', { class: 'pk-ent' },
+    h('div', { class: 'pk-l' }, h('b', {}, dayLabel(e.entry_date)), h('span', {}, e.category + (e.note ? ' · ' + e.note : '')), e.reference ? h('small', {}, 'Ref ' + e.reference) : null),
+    h('b', { class: 'pk-a' }, fmt(e.amount, cu)))) : [h('li', { class: 'pk-none' }, 'No money out was put in this pot this month.')];
+  const el = h('div', { id: 'pk-sheet', class: 'm-form sheeton', onkeydown: ev => { if (ev.key === 'Escape') closePotCheck(); } },
+    h('div', { class: 'sheetbk', 'aria-hidden': 'true', onclick: closePotCheck }),
+    h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Used as planned? ' + pot.name },
+      h('div', { class: 'sheethd' }, h('b', {}, 'Used as planned?'), h('button', { type: 'button', class: 'sheetx', id: 'pk-x', 'aria-label': 'Close', onclick: closePotCheck }, '✕')),
+      h('div', { class: 'pk-top' }, h('b', {}, pot.name + (pot.is_owner_share ? ' (owner’s share)' : '')), h('span', {}, monthLabel(K.month))),
+      h('div', { class: 'pk-fig' },
+        h('div', {}, h('small', {}, 'Set aside'), h('b', {}, fmt(R.alloc, cu))),
+        h('div', {}, h('small', {}, 'Spent'), h('b', {}, fmt(R.spent, cu))),
+        h('div', {}, h('small', {}, R.left < 0 ? 'Over by' : 'Left'), h('b', {}, fmt(Math.abs(R.left), cu)))),
+      h('h4', { class: 'pk-h' }, 'Money out from this pot'),
+      h('ul', { class: 'pk-list', 'aria-label': 'Money out from this pot' }, ...ents),
+      h('h4', { class: 'pk-h', id: 'pk-q' }, 'Was it used as planned?'),
+      h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pk-q' }, ['all', 'partly', 'not_yet'].map(v => h('button', { type: 'button', id: 'pk-' + v, class: 'tc' + (K.status === v ? ' on' : ''), role: 'radio', 'aria-checked': String(K.status === v), disabled: !write,
+        onclick: () => { K.status = v; if (v === 'all') K.carry = false; paintPotCheck(c, pot, write); } }, CHK_SHORT[v]))),
+      !write && !K.had ? h('p', { class: 'note' }, 'Nobody has checked this pot for this month yet.') : null,
+      h('label', { for: 'pk-note', style: 'margin-top:14px' }, 'Note'), note,
+      K.status && K.status !== 'all' ? h('label', { class: 'chk', for: 'pk-carry' }, h('input', { id: 'pk-carry', type: 'checkbox', checked: K.carry, disabled: !write, onchange: ev => { K.carry = ev.target.checked; } }), h('span', {}, 'Carry what is left to next month', h('small', {}, 'It is shown on next month’s pot as a reminder. The figures stay as they are.'))) : null,
+      h('div', { class: 'msg' + (K.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, K.msg || ''),
+      write ? h('div', { class: 'btnrow' }, h('button', { id: 'pk-save', type: 'button', class: 'primary', disabled: K.busy, onclick: save }, K.busy ? 'Saving…' : 'Save check'), K.had ? h('button', { id: 'pk-clear', type: 'button', onclick: clear }, 'Clear check') : null)
+        : h('p', { class: 'note' }, 'You can see this check, but only an owner or a manager can change it.')));
+  if (old) old.replaceWith(el); else document.body.append(el);
+  document.body.classList.add('sheet-open');
+  const sp = el.querySelector('.sheetpanel'); if (sp && keepScroll) sp.scrollTop = keepScroll;
+  if (!old) { const f = el.querySelector('#pk-x'); try { f.focus({ preventScroll: true }); } catch (e) {} }
+}
+async function setSplitMode(c, mode){
+  const r = await sb.rpc('set_split_mode', { p_company: c.id, p_mode: mode });
+  if (r.error) { say(friendly(r.error), 'err'); paintPots(); return; }
+  S.potList = null; S.pots = null; await loadPots(c, true); flash(mode === 'entry' ? 'Each money in entry is now split when it is saved.' : 'The split is now worked out for the whole month.');
 }
 function potsPanel(c, noLoad){
   const P = S.pots && S.pots.key === c.id + '|' + S.month ? S.pots : null;
   if (!P && !noLoad) loadPots(c);
-  const write = canWrite(c), cu = c.currency;
+  const write = canWrite(c), cu = c.currency, isO = c.myRole === 'owner';
   const goM = k => { S.month = shiftMonth(S.month, k); S.potEdit = null; S.pots = null; paintPots(); loadPots(c); };
-  if (S.potPre && P && !P.loading && !P.err && write && !(S.potEdit && S.potEdit.cid === c.id)) {
+  const lockedOut = !!(P && P.hidden && !isO);
+  const nowM = todayISO().slice(0, 7);
+  if (S.potPre && P && !P.loading && !P.err && write && !lockedOut && !(S.potEdit && S.potEdit.cid === c.id)) {
     const pt = S.potPre; S.potPre = null;
     queueMicrotask(() => { openPotEditor(c, true); const E = S.potEdit, L = E && E.rows[E.rows.length - 1]; if (L && !L.name && !L.id) { L.name = pt; paintPots(); } flash('The title of your note is in a new pot. Give it a percentage, then save.'); });
   }
@@ -2687,27 +2746,43 @@ function potsPanel(c, noLoad){
   else if (S.potEdit && S.potEdit.cid === c.id) body.push(potEditor(c));
   else if (!P.pots.length) {
     body.push(h('div', { class: 'card' },
-      h('p', { class: 'note', style: 'margin:0 0 10px' }, 'No pots yet. Pots split your money in into parts, for example running costs, reinvestment, savings and giving, so you can see what each part is for. They do not move any real money.'),
+      h('p', { class: 'note', style: 'margin:0 0 10px' }, 'No pots yet. A pot is a percentage of the money you receive, kept for one purpose, such as running costs, reinvestment, savings or giving. Pots only show you how your money in is shared out. No real money moves between them.'),
       write ? h('button', { id: 'pots-setup', type: 'button', class: 'primary', onclick: () => openPotEditor(c) }, 'Set up pots')
         : h('p', { class: 'note', style: 'margin:0' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : 'Ask an owner or a manager to set them up.')));
   } else {
     const F = potFigures(P), tot = P.pots.reduce((a, p) => a + Number(p.percent), 0);
+    const hidTxt = !!(P.hidden && !isO);
+    body.push(h('div', { class: 'card pexp' },
+      h('p', {}, 'Each pot gets a percentage of the money you receive. It is only a way to see what each part is for. No real money moves.'),
+      h('p', {}, 'Money out is tagged to a pot when you record it, so each pot shows what is left. Investments, loans and transfers in are not split.'),
+      h('p', { id: 'pots-how' }, P.mode === 'entry'
+        ? 'The split is worked out on each money in entry when it is saved, and kept with that entry. Changing the percentages later only affects new entries.'
+        : 'The split is worked out for the whole month, from the percentages you have now. If you change them, earlier months change too.')));
     body.push(h('div', { class: 'card psum' },
       h('small', {}, 'Money in this month'),
       h('div', { class: 'big inc' }, (F.inc > 0 ? '+ ' : '') + fmt(F.inc, cu)),
-      F.inc > 0 ? h('div', { class: 'pbar', role: 'img', 'aria-label': 'Split of money in: ' + P.pots.map(p => p.name + ' ' + fmtNum(Number(p.percent)) + '%').join(', ') },
-        ...P.pots.filter(p => Number(p.percent) > 0).map(p => h('i', { style: 'width:' + (Number(p.percent) / tot * 100) + '%;background:' + POT_COLS[P.pots.indexOf(p) % POT_COLS.length] }))) : null,
-      h('small', {}, F.inc > 0 ? 'Split of money in: ' + P.pots.map(p => fmtNum(Number(p.percent))).join(' / ') + ' %' : 'No money in this month, so there is nothing to split yet.'),
-      F.excl > 0 ? h('small', { class: 'pexcl' }, fmt(F.excl, cu) + ' of investments, loans and transfers in is not split.') : null));
+      F.inc > 0 ? h('div', { class: 'pbar', role: 'img', 'aria-label': 'Split of money in: ' + P.pots.map(p => p.name + ' ' + fmtNum(Number(p.percent)) + '%').join(', ') + (hidTxt ? ', and a part not shown to you' : '') },
+        ...P.pots.filter(p => Number(p.percent) > 0).map(p => h('i', { style: 'width:' + (Number(p.percent) / (hidTxt ? 100 : tot) * 100) + '%;background:' + POT_COLS[P.pots.indexOf(p) % POT_COLS.length] })),
+        hidTxt ? h('i', { class: 'phid', style: 'flex:1 1 0' }) : null) : null,
+      h('small', {}, F.inc > 0 ? 'Split of money in: ' + P.pots.map(p => fmtNum(Number(p.percent))).join(' / ') + ' %' + (hidTxt ? ' and a part not shown to you' : '') : 'No money in this month, so there is nothing to split yet.'),
+      F.excl > 0 ? h('small', { class: 'pexcl' }, fmt(F.excl, cu) + ' of investments, loans and transfers in is not split.') : null,
+      P.mode === 'entry' && F.liveN > 0 ? h('small', { class: 'pexcl' }, F.liveN + (F.liveN === 1 ? ' entry was' : ' entries were') + ' saved before the split was worked out on each entry, so today’s percentages are used for ' + (F.liveN === 1 ? 'it' : 'them') + '.') : null));
     const list = h('div', { class: 'card plist' });
     F.rows.forEach((r, i) => {
-      const rein = !!r.p.is_reinvest;
-      const sub = fmtNum(Number(r.p.percent)) + '% · ' + (rein && r.spent === 0 ? 'set aside to put back in' : 'spent ' + fmtNum(r.spent) + ' · ' + (r.left < 0 ? '' : 'left ') + (r.left < 0 ? 'over by ' + fmtNum(-r.left) : fmtNum(r.left)));
-      list.append(h('div', { class: 'pot-row', 'data-pot': r.p.name },
-        h('div', { class: 'ph' }, h('b', {}, h('span', { class: 'pdot', style: 'background:' + POT_COLS[i % POT_COLS.length] }), r.p.name), h('span', {}, fmt(r.alloc, cu))),
-        h('div', { class: 'ps' + (r.left < 0 ? ' over' : '') }, sub)));
+      const rein = !!r.p.is_reinvest, own = !!r.p.is_owner_share;
+      const sub = (own ? 'Owner’s share · ' : '') + fmtNum(Number(r.p.percent)) + '% · ' + (rein && r.spent === 0 ? 'set aside to put back in' : 'spent ' + fmtNum(r.spent) + ' · ' + (r.left < 0 ? '' : 'left ') + (r.left < 0 ? 'over by ' + fmtNum(-r.left) : fmtNum(r.left)));
+      const k = S.r14 ? checkOf(P, r.p.id, S.month) : null, cry = S.r14 ? carryOf(P, r.p) : null;
+      const kids = [
+        h('div', { class: 'ph' }, h('b', {}, h('span', { class: 'pdot', style: 'background:' + POT_COLS[i % POT_COLS.length] }), r.p.name), h('span', { class: 'pamt' }, fmt(r.alloc, cu))),
+        h('div', { class: 'ps' + (r.left < 0 ? ' over' : '') }, sub)];
+      if (cry) kids.push(h('div', { class: 'ps pcarry' }, 'Carried from ' + monthLabel(cry.month) + ': ' + fmt(cry.left, cu) + ' still to use'));
+      if (S.r14 && S.month <= nowM && (write || k)) kids.push(h('div', { class: 'pk-row' },
+        k ? h('span', { class: 'pk-pill ' + k.status }, CHK_PILL[k.status]) : null,
+        h('button', { type: 'button', class: 'quiet pk-btn', 'data-pk': r.p.name, onclick: () => openPotCheck(c, r.p) }, write ? (k ? 'Review check' : 'Used as planned?') : 'See check')));
+      list.append(h('div', { class: 'pot-row', 'data-pot': r.p.name }, ...kids));
     });
-    if (F.outNo > 0) list.append(h('div', { class: 'pot-row pot-none' }, h('div', { class: 'ph' }, h('span', {}, 'Money out not in a pot'), h('span', {}, fmt(F.outNo, cu))), h('div', { class: 'ps' }, 'Choose a pot when you record money out.')));
+    if (hidTxt) list.append(h('div', { class: 'pot-row pot-hid', id: 'pot-hidden' }, h('div', { class: 'ph' }, h('span', {}, 'A pot that is not shown to you'), h('span', {}, '—')), h('div', { class: 'ps' }, 'Only an owner can see this one.')));
+    if (F.outNo > 0) list.append(h('div', { class: 'pot-row pot-none' }, h('div', { class: 'ph' }, h('span', {}, 'Money out not in a pot'), h('span', {}, fmt(F.outNo, cu))), h('div', { class: 'ps' }, hidTxt ? 'Choose a pot when you record money out. This can include money from the pot not shown to you.' : 'Choose a pot when you record money out.')));
     if (F.outRet > 0) list.append(h('div', { class: 'pot-row pot-none' }, h('div', { class: 'ph' }, h('span', {}, 'Money out from retired pots'), h('span', {}, fmt(F.outRet, cu)))));
     body.push(list);
     if (F.rein) {
@@ -2718,7 +2793,20 @@ function potsPanel(c, noLoad){
       lines.push(h('div', { class: 'pw-line' }, h('span', {}, R.left < 0 ? 'Over by' : 'Still waiting'), h('b', {}, fmt(Math.abs(R.left), cu))));
       body.push(h('div', { class: 'card pwhere', id: 'pwhere' }, h('h3', { style: 'margin:0 0 8px' }, 'Reinvestment: where it went'), ...lines));
     } else body.push(h('p', { class: 'note' }, 'None of your pots is marked as the reinvestment pot. Use Edit split to choose one.'));
-    body.push(write ? h('div', { class: 'btnrow' }, h('button', { id: 'pots-edit', type: 'button', onclick: () => openPotEditor(c) }, 'Edit split'), h('button', { id: 'pots-add', type: 'button', onclick: () => openPotEditor(c, true) }, '+ Pot'))
+    if (S.r14) {
+      const md = P.mode;
+      body.push(h('div', { class: 'card pmode', id: 'pmode' },
+        h('h3', { style: 'margin:0 0 6px' }, 'How the split works'),
+        isO ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'How the split works' }, [['month', 'Whole month'], ['entry', 'Each entry']].map(([v, t]) => h('button', { type: 'button', id: 'mode-' + v, class: 'tc' + (md === v ? ' on' : ''), role: 'radio', 'aria-checked': String(md === v),
+          onclick: () => { if (md !== v) setSplitMode(c, v); } }, t))) : h('p', { class: 'pmode-now' }, md === 'entry' ? 'Each entry' : 'Whole month'),
+        h('p', { class: 'note', style: 'margin:8px 0 0' }, md === 'entry'
+          ? 'Each money in entry is split when it is saved, and the shares are kept with it. A later change to the percentages only affects new entries.'
+          : 'The money in for the month is added up, then split by the percentages you have now.'),
+        isO ? null : h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Only an owner can change this.')));
+    }
+    const locked = !!(P.hidden && !isO);
+    body.push(write ? (locked ? h('p', { class: 'note', id: 'pots-locked' }, 'An owner’s share is set, so only an owner can change the split. Ask an owner.')
+        : h('div', { class: 'btnrow' }, h('button', { id: 'pots-edit', type: 'button', onclick: () => openPotEditor(c) }, 'Edit split'), h('button', { id: 'pots-add', type: 'button', onclick: () => openPotEditor(c, true) }, '+ Pot')))
       : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
   }
   return h('div', { id: 'pots-panel', class: 'pots', role: 'tabpanel' }, ...body);
@@ -2936,7 +3024,7 @@ function arrowCircle(){
 function companyMenu(c){
   const prac = !!c.is_practice, tab = curTab(c);
   const sect = [];
-  const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; if (S.tab === 'pots') S.pots = null; say(null); };
+  const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; closePotCheck(); if (S.tab === 'pots') S.pots = null; say(null); };
   const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
   if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
@@ -3037,7 +3125,7 @@ function aboutView(){
     h('p', { class: 'lead' }, 'What this tool is, what it does, and what stays your responsibility.'),
     h('div', { class: 'about-grid' },
       sec('What it is', h('p', {}, "A bookkeeping tool for small companies. It records the money you enter under 'Money in' and 'Money out' and keeps it organised."), h('p', {}, 'It is a record keeper. It is not a bank and not a legal entity.')),
-      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Keeps the asante for the owner only.', "Keeps a private 'Brainstorm' notepad for the owner.")),
+      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', "Keeps a private 'Brainstorm' notepad for the owner.")),
       sec('What it does not do', ul('Check that an amount, a receipt or a message is true.', 'Give legal, tax or accounting advice, or file returns.', 'Make a print into proof by itself. The certificate page is a template for you to complete.')),
       sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))),
     installBlock());
@@ -3049,7 +3137,7 @@ function privacyView(){
     h('p', { class: 'lead' }, 'What is kept, who can see it, and where it lives.'),
     h('div', { class: 'about-grid' },
       sec('What is kept', ul('Your email, your names, and the companies you belong to.', 'The entries, receipts, loans, investments and tax details you key in.', 'Who recorded what, and when.')),
-      sec('Who can see it', h('p', {}, 'Only people you have added to a company, and only what their role allows. The asante is for the owner only.')),
+      sec('Who can see it', h('p', {}, 'Only people you have added to a company, and only what their role allows.')),
       sec('Where your data lives', h('p', {}, 'In a private database (Supabase). Access depends on role. Online does not mean public.'), h('p', {}, 'The site is hosted on GitHub Pages and sign-in emails are sent by Supabase. We cannot control either of them, or your own device.')),
       sec('Your side', ul('What you enter is your responsibility.', 'Keep the original receipts and statements.', 'Print and keep your own copies.', 'Keep your sign-in safe.')),
       sec('Questions', h('p', {}, 'Write to ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com'), '.'))));
@@ -3064,12 +3152,11 @@ function howtoView(){
       sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
       sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
-      sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Pots split your money in by percentages you choose, for example running costs, reinvestment, savings and giving. They show what each part is for. They do not move any real money.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Changing the split changes how earlier months are shown. Entries already recorded keep their pot. Investments, loans and transfers in are not split.')),
+      sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Each pot is a percentage of the money you receive, kept for one purpose, for example running costs, reinvestment, savings, giving or the owner’s share. Pots only show how your money in is shared out. No real money moves.'), h('p', {}, 'Each pot has a “Used as planned?” check for every month. An owner or a manager ticks whether the money was used as planned: all of it, partly or not yet, with a note and, if some is left, a tick to carry it to next month. It lists the money out tagged to that pot, so you can see where it went. Accountants can read the checks but not change them. The owner’s share is a pot only owners can see, with its own check.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Investments, loans and transfers in are not split. An owner chooses how the split works: worked out for the whole month (the default, so changing the percentages also changes earlier months), or worked out on each money in entry when it is saved.')),
       sec('Brainstorm', h('p', {}, 'A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.'), h('p', {}, "Each note has a status ('New', 'Trying' or 'Done'). 'Estimated cost' is for planning only and never reaches the books. 'Turn into a pot' and 'Turn into a loan' open the normal form with the title filled in, and you still check it and save. The questions at the top are there to help you think. They are not forms to fill in.")),
       sec('Calculator', h('p', {}, "The three dots hold a 'Calculator'. A small calculator button sits beside the amount boxes. 'Use' puts the answer in the box.")),
       sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then Brainstorm, loans and tax. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
-      sec('The asante', h('p', {}, 'The asante is for the owner only. It is never printed, never shown to managers, and left out of the normal export.')),
       sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
       sec('Plan and billing', h('p', {}, 'Shows your plan, what is due and when. Practice is always free.'))));
 }
@@ -3780,7 +3867,6 @@ function draftEditor(d){
   const lend = h('input', { id: 'del', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of the lender' }); lend.value = x.lender || '';
   const intr = h('input', { id: 'dep', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if none' }); intr.value = x.interest != null ? String(x.interest) : '';
   const due = dateInput({ id: 'dedu', clear: true }); due.value = x.due || '';
-  const asIn = h('input', { id: 'deas', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Leave empty to use your usual ratio' }); asIn.value = x.asante != null ? String(x.asante) : '';
   const holder = { file: null };
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
@@ -3792,13 +3878,12 @@ function draftEditor(d){
   const invWrap = h('div', {}, h('label', { for: 'dei' }, 'Investor (official name)'), inv, h('label', { for: 'des' }, 'Stake in % (optional)'), stake);
   const lnWrap = h('div', {}, h('label', { for: 'del' }, 'Lender (official name)'), lend, h('label', { for: 'dep' }, 'Interest % (always required)'), intr, basisBox, h('label', { for: 'dedu' }, 'Due date'), due);
   const repWrap = h('div', {}, h('label', { id: 'dlo-l' }, 'Which loan is this repaying?'), loanBox);
-  const asWrap = h('div', {}, h('label', { for: 'deas' }, 'Asante (optional)'), asIn, h('p', { class: 'note', style: 'margin:4px 0 0' }, 'Kept apart. Only you see this.'));
   const recWrap = h('div', {});
   const xWrap = h('div', {}), exWrap = h('div', {}), taxWrap = h('div', {});
   const noteLab = h('label', { for: 'den' }, 'Note');
   const co0 = () => coById(st.co);
   const isIn = () => st.dir === 'in', cl = () => String(st.cat || '').trim().toLowerCase();
-  const coBox = coChips('dco-l', st.co, v => { const was = st.co; st.co = v; if (v !== was) { if (st.cat && !typeList().includes(st.cat)) st.cat = ''; st.loan = null; if (v && S.priv && S.priv.cid !== v) {} sync(); } }, true);
+  const coBox = coChips('dco-l', st.co, v => { const was = st.co; st.co = v; if (v !== was) { if (st.cat && !typeList().includes(st.cat)) st.cat = ''; st.loan = null; sync(); } }, true);
   function typeList(){
     const c = co0();
     const l = isIn() ? inTypes().slice() : outTypes(c || { categories: (keyCos()[0] || {}).categories || DEF_CATS });
@@ -3856,8 +3941,6 @@ function draftEditor(d){
     invWrap.hidden = !(isIn() && cl() === 'investment');
     lnWrap.hidden = !(isIn() && cl() === 'loan received');
     repWrap.hidden = !(!isIn() && cl() === 'loan repayment');
-    const asOn = !!(c && c.myRole === 'owner' && isIn() && cl() !== 'investment' && cl() !== 'loan received');
-    asWrap.hidden = !asOn;
     basisBox.hidden = !(numOf(intr.value) > 0);
     noteLab.textContent = cl() === 'other' ? 'Reason (required)' : 'Note';
     if (!repWrap.hidden) { if (c && (!S.il || S.il.cid !== c.id)) loadIL(c).then(paintLoans); paintLoans(); }
@@ -3885,7 +3968,6 @@ function draftEditor(d){
       if (!isIn() && cl() === 'loan repayment' && st.loan) ex.loan_id = st.loan;
       if (S.r7 && isSaleD() && st.exempt && !exWrap.hidden) ex.exempt = true;
       if (S.r7 && st.dir === 'out' && cl() === 'tax payment' && st.tax) ex.tax_rule = st.tax;
-      if (!asWrap.hidden && asIn.value.trim() !== '') { const av = numOf(asIn.value); if (!(av >= 0)) return fail('Enter the asante as a number, or leave it empty.'); if (av > a) return fail('The asante cannot be more than the amount.'); ex.asante = av; }
       S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
         let path = (d.receipt_path && st.co === d.company_id && !st.dropRec) ? d.receipt_path : null;
@@ -3909,7 +3991,7 @@ function draftEditor(d){
     invWrap, lnWrap, repWrap,
     h('div', { class: 'two' }, h('div', {}, h('label', { for: 'ded' }, 'Date'), date), h('div', {}, h('label', { for: 'dea' }, 'Amount'), amtBox(amt))),
     noteLab, note, h('label', { for: 'dref' }, 'Reference'), ref,
-    exWrap, taxWrap, recWrap, xWrap, asWrap, fm,
+    exWrap, taxWrap, recWrap, xWrap, fm,
     h('div', { class: 'dact', style: 'margin-top:14px' }, saveBtn, h('button', { class: 'link', type: 'button', onclick: () => { S.dedit = null; render(); } }, 'Cancel')));
 }
 
@@ -3983,7 +4065,7 @@ function printView(){
     h('div', { class: 'pr-btns' },
       h('button', { class: 'primary', type: 'button', id: 'pr-go', disabled: !!P.busy, onclick: () => runPrint(c, P, false) }, P.busy ? 'Preparing…' : 'Preview'),
       h('button', { class: 'quiet', type: 'button', id: 'pr-pdf', disabled: !!P.busy, onclick: () => runPrint(c, P, true) }, 'Print / PDF')),
-    h('p', { class: 'note' }, 'Black and white on A4. ' + (c.myRole === 'owner' ? 'The asante is never printed. ' : '') + 'Owners, managers and accountants can print.')));
+    h('p', { class: 'note' }, 'Black and white on A4. ' + 'Owners, managers and accountants can print.')));
   return h('section', { id: 'print-view', class: 'detail', 'aria-label': 'Print' }, kids);
 }
 function layoutPreview(){
@@ -4299,7 +4381,7 @@ async function fetchAll(table, build){
 const plainRole = r => String(r || '').charAt(0).toUpperCase() + String(r || '').slice(1);
 const extOf = p => { const m = /\.([A-Za-z0-9]{2,5})$/.exec(p || ''); return m ? m[1].toLowerCase() : 'bin'; };
 
-async function buildExport(c, withFiles, withAsante, say){
+async function buildExport(c, withFiles, say){
   if (typeof JSZip === 'undefined') throw new Error('The zip tool did not load. Reload the page and try again.');
   const names = {}; for (const p of (S.members[c.id] || [])) names[p.user_id] = p.display_name;
   const who = id => id ? (names[id] || 'Former member') : '';
@@ -4334,8 +4416,6 @@ async function buildExport(c, withFiles, withAsante, say){
   }
   const potBy = {}; for (const p of potRows) potBy[p.id] = p;
   const coNm = id => { const x = S.companies.find(y => y.id === id); return x ? x.name : (id ? 'Another company' : ''); };
-  let asRows = [];
-  if (withAsante && c.myRole === 'owner') { say('Collecting the asante…'); asRows = await fetchAll('entry_asante', q => q.select('entry_id,amount').eq('company_id', c.id).order('entry_id', { ascending: true })); }
 
   const paths = []; // {path, zipPath}
   const fileFor = (path, zipPath) => { if (!withFiles || !path) return ''; paths.push({ path, zipPath }); return zipPath; };
@@ -4382,12 +4462,7 @@ async function buildExport(c, withFiles, withAsante, say){
       ['Reference number', r => r.reference_no], ['Rule ID', r => r.id]], trules));
   }
   if (S.r12 && canSee(c)) {
-    zip.file('pots.csv', toCsv([['Pot', r => r.name], ['Share of money in %', r => Number(r.percent)], ['Reinvestment pot', r => r.is_reinvest ? 'Yes' : ''], ['In use', r => r.archived ? 'No (retired)' : 'Yes']], potRows));
-  }
-  if (withAsante && c.myRole === 'owner') {
-    zip.file('asante-PRIVATE.csv', toCsv([
-      ['Date', r => r.e.entry_date], ['Category', r => r.e.category], ['Entry amount', r => Number(r.e.amount)], ['Asante', r => Number(r.a.amount)],
-      ['Reference', r => r.e.reference], ['Status', r => live(r.e)]], asRows.map(a => ({ a, e: byId[a.entry_id] })).filter(r => r.e)));
+    zip.file('pots.csv', toCsv([['Pot', r => r.name], ['Share of money in %', r => Number(r.percent)], ['Reinvestment pot', r => r.is_reinvest ? 'Yes' : ''], ['Owner’s share', r => r.is_owner_share ? 'Yes' : ''], ['In use', r => r.archived ? 'No (retired)' : 'Yes']], potRows));
   }
   const skipped = [];
   for (let i = 0; i < paths.length; i++) {
@@ -4403,7 +4478,6 @@ async function buildExport(c, withFiles, withAsante, say){
     .concat(S.r5 ? ['investments.csv, loans.csv, loan-repayments.csv: the investments and loans, with what has been repaid so far (interest is not worked out in this file).'] : [])
     .concat(S.r7 ? ['tax-rules.csv: the tax rules you typed in. entries.csv shows each sale\'s tax status, tax payments and extra files.'] : [])
     .concat(withFiles ? ['files/: the receipts, extra files and agreements, named in the "Receipt file", "Extra file names" and "Agreement file" columns.'] : ['Receipt and agreement files are not included in this export; the columns only say Yes or No.'])
-    .concat(withAsante && c.myRole === 'owner' ? ['asante-PRIVATE.csv: your private asante. Take this file out before sharing the export with anyone.'] : [])
     .concat(['', 'Voided entries are kept and marked Voided, with who voided them, when and why. Nothing is ever deleted.'])
     .concat(skipped.length ? ['', 'These files could not be added:'].concat(skipped) : []);
   zip.file('README.txt', readme.join('\r\n') + '\r\n');
@@ -4417,7 +4491,6 @@ function openExport(c){
   if (document.getElementById('xscrim')) return;
   const owner = c.myRole === 'owner';
   const files = h('input', { type: 'checkbox', id: 'xf' });
-  const asante = owner ? h('input', { type: 'checkbox', id: 'xa', checked: true }) : null;
   const st = h('p', { id: 'xst', class: 'note', role: 'status', 'aria-live': 'polite', style: 'margin:16px 0 0' });
   const err = h('div', { class: 'msg err', role: 'alert', style: 'display:none;margin-top:14px' });
   let busy = false;
@@ -4428,7 +4501,7 @@ function openExport(c){
   go.addEventListener('click', async () => {
     if (busy) return; busy = true; go.disabled = true; cancel.disabled = true; err.style.display = 'none'; st.textContent = 'Starting…';
     try {
-      const r = await buildExport(c, files.checked, !!(asante && asante.checked), t => { st.textContent = t; });
+      const r = await buildExport(c, files.checked, t => { st.textContent = t; });
       const url = URL.createObjectURL(r.blob);
       const a = h('a', { href: url, download: r.name, style: 'display:none' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000);
       st.textContent = 'Done. ' + r.name + ' has ' + r.entries + (r.entries === 1 ? ' entry' : ' entries') + (r.files ? ' and ' + (r.files - r.skipped) + ' of ' + r.files + ' files' : '') + '. Check your downloads.';
@@ -4443,7 +4516,6 @@ function openExport(c){
       h('h2', { id: 'xt' }, 'Export everything'),
       h('p', { class: 'note', style: 'margin:0' }, c.name + '. A zip file of spreadsheet files (CSV) with all the entries, the people' + (S.r5 ? ', investments and loans' : '') + '. Voided entries are kept and marked.'),
       h('label', { class: 'xchk', for: 'xf' }, files, h('span', {}, 'Also include receipt and agreement files', h('small', {}, 'This can make the zip large.'))),
-      owner ? h('label', { class: 'xchk', for: 'xa' }, asante, h('span', {}, 'Include asante (private)', h('small', {}, 'Goes in its own file, asante-PRIVATE.csv. Take it out before sharing the export.'))) : null,
       st, err,
       h('div', { class: 'xbtns' }, go, cancel)));
   document.body.append(scrim); document.addEventListener('keydown', onKey); go.focus();
@@ -5123,7 +5195,7 @@ function gSteps(){
   A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
     done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
     tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', "Tap 'Money'.") : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
-  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: "'Pots' split your money in into parts, such as running costs and savings, so you can see what each part is for.",
+  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
     done: () => !!G.f.pots,
     tgt: () => {
       if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', "Tap 'Pots'.") : gToPrac();
@@ -5289,7 +5361,8 @@ function gShow(info){
     b.hidden = true; v.hidden = true; vn.style.display = 'none'; gUnglow(); document.body.classList.remove('gsheetchip'); G.sig = ''; G.info = null;
     const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
     if (sig !== G.msig || m.hidden) {
-      G.msig = sig;
+      G.msig = sig; G.mAt = Date.now();
+      const gate = fn => ev => { if (Date.now() - (G.mAt || 0) < 400) return; fn(ev); };
       const btns = info.welcome || info.card ? info.btns : [{ label: 'Show me', fn: () => { G.ack = info.k; G.msig = ''; G.scrolledK = ''; gCheck(); } }];
       m.replaceChildren(h('div', { class: 'gcard' },
         h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
@@ -5298,8 +5371,8 @@ function gShow(info){
           h('b', { class: 'gt' }, info.n ? 'Step ' + GW[info.n - 1] + ': ' + info.t : info.t),
           h('p', {}, info.x),
           h('div', { class: 'grow' },
-            ...btns.map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: z.fn }, z.label)),
-            info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gSkip }, 'Skip the guide')))));
+            ...btns.map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: gate(z.fn) }, z.label)),
+            info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gate(gSkip) }, 'Skip the guide')))));
       m.hidden = false;
       document.body.classList.add('gmodal');
       try { m.querySelector('.gnext').focus({ preventScroll: true }); } catch (e) {}
@@ -5391,7 +5464,7 @@ sb.auth.onAuthStateChange((event, session) => {
     const mg = session.user && session.user.user_metadata && session.user.user_metadata.mgrad;
     if (MGRADS.includes(mg) && mg !== S.mgrad) { applyMgrad(mg); queueMicrotask(render); }
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
-  } else { S.userId = null; S.hist = []; S._depth = 0; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.priv = null; S.aform = null; S.amap = {}; S.amonths = []; S.amsg = null; S.month = todayISO().slice(0,7); render(); }
+  } else { closePotCheck(); S.userId = null; S.hist = []; S._depth = 0; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.month = todayISO().slice(0,7); render(); }
 });
 render();
 </script>
