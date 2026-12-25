@@ -712,11 +712,11 @@ body.offline .bar{top:44px}
 #gm .grow{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 #gm button{min-height:46px;border-radius:999px;font-size:15px;font-weight:600;border:0;background:#161614;color:#fff;padding:0 16px}
 #gm button.gquiet{background:none;border:1px solid #161614;color:#161614}
-#gm button.glink{background:none;color:#4a4a47;font-weight:500;text-decoration:underline;min-height:36px}
+#gm button.glink{background:none;color:#8a8a86;font-weight:400;font-size:13px;text-decoration:underline;min-height:32px}
 body.gmodal{overflow:hidden}
 #gb{position:fixed;z-index:190;left:50%;transform:translateX(-50%);top:70px;bottom:auto;width:min(94vw,440px);box-sizing:border-box;background:#fff;color:#161614;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.4}
 #gb .gstripe{display:flex;height:5px}#gb .gstripe i{flex:1}#gb .gstripe i:nth-child(1){background:#2bb38c}#gb .gstripe i:nth-child(2){background:#d9a441}#gb .gstripe i:nth-child(3){background:#8a5a3b}
-#gv{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.26)}
+#gv{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.42)}
 #gvine{position:fixed;left:0;top:0;z-index:185;pointer-events:none;overflow:visible}
 
 
@@ -817,7 +817,6 @@ body.sheet-open #gv{pointer-events:none}
 @keyframes gvgrow{to{stroke-dashoffset:0}}
 @keyframes gvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#gvine .gvg{animation:none;stroke-dashoffset:0}#gvine .gvl,#gvine .gva{animation:none;opacity:1}}
-body.kbopen #gb .gk,body.kbopen #gb .gnext,body.kbopen #gb .ginst{display:none}
 /* ===== batch 1: date picker and pop-ups ===== */
 .dateinp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5' fill='none' stroke='%232bb38c' stroke-width='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4' fill='none' stroke='%232bb38c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:46px;cursor:pointer}
 .calov,.askov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.66)}
@@ -952,6 +951,70 @@ mark.hl-g{background:#2e6b53}mark.hl-p{background:#7a3a52}mark.hl-b{background:#
 .pmode-now{margin:0;font-weight:600}
 #pk-sheet .tchips{margin:8px 0 4px}
 
+
+.perf .pf-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.perf .pf-two small,.pf-diff small{display:block;color:var(--muted);font-size:13px}
+.pf-big{display:block;font-size:22px;font-weight:600;margin:2px 0 4px;word-break:break-word}
+.pf-ch{display:block;font-size:13px;color:var(--muted)}
+.pf-good{color:#5fcfae}.pf-bad{color:var(--danger)}
+.pf-diff{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pf-diff b{display:block;font-size:18px;font-weight:600;margin:2px 0 4px}
+.pf-cur+.pf-cur{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.pf-curh{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.pf-bars{display:flex;align-items:flex-end;gap:8px;height:140px;margin:10px 0 8px}
+.pf-col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.pf-pair{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;flex:1 1 auto}
+.pf-pair i{display:block;width:40%;max-width:24px;border-radius:4px 4px 0 0}
+.pf-bi{background:#1D9E75}.pf-bo{background:#BA7517}
+.pf-col span{font-size:12px;color:var(--muted);margin-top:6px}
+.pf-col.cur span{color:var(--ink);font-weight:600}
+.pf-leg{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.pf-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.pf-trow{padding:14px 0;border-top:1px solid var(--line)}
+.pf-trow:first-of-type{border-top:0}
+.pf-st{font-size:14px;font-weight:600}
+.pf-track{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+.pf-track i{display:block;height:100%;background:#BA7517}
+.pf-track.ok i{background:#1D9E75}.pf-track.bad i{background:var(--danger)}
+.pf-sum{margin:6px 0 10px;font-weight:600}
+.pk-pill.gap{border-color:#c9953f;color:#e0a05a}
+.pk-pill.own{border-color:var(--tint-line);color:var(--muted)}
+.pf-why{margin-top:6px}.pf-why small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pf-none{margin-top:6px;color:var(--muted)}
+.pf-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+.pf-line span{flex:1 1 150px}.pf-line b{font-size:18px}.pf-line small{flex:1 1 100%;color:var(--muted);font-size:13px}
+.pf-card .cc-main{align-items:flex-start;min-width:0}
+.pf-card .pf-l{font-size:14px;color:var(--muted)}
+.pf-card .pk-pill{min-height:26px;font-size:12px}
+.pf-rco{margin-top:12px}
+.perf .monthnav button:disabled{opacity:.3}
+.pf-trow .ph{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.pf-trow .ph b{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pf-st{white-space:nowrap}
+.pf-diff+.pexcl{margin-top:12px}
+.perf .cogrid{margin:14px 0}
+.pf-tot .pexcl{margin-top:10px}
+
+.pf-trow .pk-pill,.pot-row .ph .pk-pill{white-space:nowrap;flex:none}
+.tx-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tx-acts .quiet{margin:0}
+#mi-panel .metrics{margin:0 0 8px}
+/* ===== batch 4: guide box ===== */
+#gb .gbody{display:block;padding:8px 14px 8px}
+#gb .gk{width:auto;margin:0 0 2px}
+#gb .gx{margin:0 0 8px;font-size:15px;line-height:1.45;min-width:0}
+#gb .gact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#gb .gact button{min-height:42px;padding:0 18px;font-size:14px}
+#gb .glinks{display:flex;gap:18px;margin-top:6px}
+#gb button.glink{min-height:26px;padding:0;font-size:11px;font-weight:400;color:#8a8a86;text-decoration:underline;border:0;background:none}
+#gb button.gused{background:#dcdcd8;color:#74746f;border:1px solid #dcdcd8;cursor:default}
+.garr{display:inline-flex;color:#0f9d58;animation:garr .9s ease-in-out infinite}
+.garr svg{width:34px;height:24px;display:block}
+@keyframes garr{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes gbl{0%,100%{box-shadow:0 0 0 2px rgba(93,255,143,1),0 0 12px 3px rgba(93,255,143,.65)}50%{box-shadow:0 0 0 2px rgba(93,255,143,.2),0 0 2px 0 rgba(93,255,143,.05)}}
+.gblink{animation:gbl 1s ease-in-out infinite;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.gblink{animation:none;box-shadow:0 0 0 2px #5dff8f}.garr{animation:none}}
+#gv{overflow:hidden}
+#gh{position:absolute;display:none;border-radius:12px;box-shadow:0 0 0 3000px rgba(0,0,0,.42);pointer-events:none}
 </style>
 </head>
 <body>
@@ -1089,6 +1152,7 @@ function friendly(err){
   if (/(could not find the (function|table)|relation).*(save_pots|set_entry_pot|entry_pots|pots)/i.test(m) || /permission denied.*pots/i.test(m)) return 'Pots need one more setup step. Run setup-round12.sql in Supabase (SQL Editor), then reload this page.';
   if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_investment|add_loan|attach_agreement|loans|investments|loan_repayments)/i.test(m)) return 'Investments and loans need one more setup step. Run setup-round5.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(my_investments|save_my_investment|edit_tax_rule|tax_rule_edits)/i.test(m)) return 'This needs one more setup step. Run setup-round16.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
   if (/mime type/i.test(m)) return 'PDF receipts need one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), or use a photo or screenshot instead.';
   if ((err && (err.code === 'PGRST205' || err.code === '42P01' || err.code === '42703' || err.code === 'PGRST202')) || /schema cache|does not exist|could not find the function/i.test(m))
@@ -1107,7 +1171,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner');
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c));
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -1123,7 +1187,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.r16 = false; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* parser:start */
 function readMessage(raw){
@@ -1509,7 +1573,7 @@ async function load(){
       } else S.needNames = true;
     }
   }
-  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; const t13 = await sb.from('brainstorm_notes').select('id').limit(1); S.r13 = !t13.error; const t14 = await sb.from('pot_settings').select('company_id').limit(1); S.r14 = !t14.error; }
+  if (!mine.error) { const t5 = await sb.from('loans').select('id').limit(1); S.r5 = !t5.error; const t6 = await sb.from('drafts').select('id').limit(1); S.r6 = !t6.error; const t7 = await sb.from('tax_rules').select('id').limit(1); S.r7 = !t7.error; const t12 = await sb.from('pots').select('id').limit(1); S.r12 = !t12.error; const t13 = await sb.from('brainstorm_notes').select('id').limit(1); S.r13 = !t13.error; const t14 = await sb.from('pot_settings').select('company_id').limit(1); S.r14 = !t14.error; const t15 = await sb.from('targets').select('id').limit(1); S.r15 = !t15.error && S.r14; const t16 = await sb.from('my_investments').select('id').limit(1); S.r16 = !t16.error; }
   const all = await sb.from('company_members').select('company_id,user_id,role,display_name').order('created_at');
   S.loading = false;
   if (mine.error || all.error) { say(friendly(mine.error || all.error), 'err'); render(); return; }
@@ -1759,11 +1823,13 @@ function sampleMessage(){
   return SAMPLE_REF + ' Confirmed. Ksh400.00 sent to Marcus Sample on ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + p(d.getFullYear() % 100) + ' at 3:48 PM. Transaction cost, Ksh7.00.';
 }
 async function resetPractice(c){
-  if (!await askOk('Clear everything in your practice company?', 'It starts again from empty. Nothing real is affected.', 'Clear it')) return;
+  if (!await askOk('Clear everything in your practice company?', 'This removes everything you keyed in: money, tax rules, pots, targets, notes, loans and investments. It starts again from empty. Nothing real is affected.', 'Clear it')) return;
   const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can run Step by Step again from the Practice menu.');
   if (!r) return;
   if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
   S.bs = null; S.bform = null;
+  closePotCheck(); S.trules = null; S.tax = null; S.taxF = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.perfD = null; S.xs = null; S.mi = null; S.drafts = null; S.look = null;
+  try { G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.holdK = ''; G.sig = ''; } catch (e) {}
   clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.exs = null;
   render();
 }
@@ -2043,7 +2109,7 @@ function moneyForm(c){
 }
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
-  document.body.classList.toggle('sheet-open', on || !!document.getElementById('pk-sheet'));
+  document.body.classList.toggle('sheet-open', on || !!document.getElementById('pk-sheet') || !!document.getElementById('xs-sheet'));
   if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && !gActive() && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-form .sheetpanel'))) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
   if (!on) S._sheet = false;
 }
@@ -2055,7 +2121,8 @@ function kbSync(){
   kbMax = Math.max(kbMax, innerHeight);
   if (vv) { top = Math.max(0, Math.round(vv.offsetTop)); kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); }
   const coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
-  const open = kb > 80 || (coarse && innerHeight < kbMax - 120);
+  const kbStable = vv ? Math.max(0, Math.round(innerHeight - vv.height)) : 0;
+  const open = kbStable > 120 || (coarse && innerHeight < kbMax - 120);
   const r = document.documentElement.style;
   r.setProperty('--kb', kb + 'px'); r.setProperty('--vvt', top + 'px');
   document.body.classList.toggle('kbopen', open);
@@ -2331,7 +2398,7 @@ function ilHead(c, kind){
   if (kind === 'inv') {
     const live = il ? il.inv.filter(v => il.ents[v.entry_id] && !il.ents[v.entry_id].voided_at) : [];
     m1 = ['Invested', il ? fmt(r2(live.reduce((t, v) => t + Number(il.ents[v.entry_id].amount), 0)), cu) : '…'];
-    m2 = ['Investments', il ? String(live.length) : '…'];
+    m2 = ['Investors', il ? String(live.length) : '…'];
   } else {
     const ks = il ? il.loans.map(L => loanCalc(L, il)).filter(k => !k.void_) : [];
     m1 = ['Still owed (about)', il ? fmt(r2(ks.reduce((t, k) => t + k.owed, 0)), cu) : '…'];
@@ -2340,12 +2407,12 @@ function ilHead(c, kind){
   const mode = kind === 'inv' ? 'in' : 'loan';
   const on = !!(S.form && S.form.mode === mode && (kind !== 'inv' || S.form.cat === 'Investment'));
   return h('div', { id: 'il-head', class: 'm-head' },
-    h('h2', { class: 'il-h' }, kind === 'inv' ? 'Investments' : 'Loans'),
+    h('h2', { class: 'il-h' }, kind === 'inv' ? 'Investors' : 'Loans'),
     h('div', { class: 'metrics' },
       h('div', { class: 'metric' }, h('small', {}, m1[0]), h('b', {}, m1[1])),
       h('div', { class: 'metric' }, h('small', {}, m2[0]), h('b', {}, m2[1]))),
     write ? h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'primary', 'aria-pressed': String(on),
-      onclick: () => { S.form = on ? null : (kind === 'inv' ? { mode: 'in', cat: 'Investment' } : { mode: 'loan' }); paintForm(); } }, kind === 'inv' ? '+ Record an investment' : '+ Add a loan'))
+      onclick: () => { S.form = on ? null : (kind === 'inv' ? { mode: 'in', cat: 'Investment' } : { mode: 'loan' }); paintForm(); } }, kind === 'inv' ? '+ Record money from an investor' : '+ Add a loan'))
       : h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
 }
 function paintIL(){
@@ -2402,7 +2469,7 @@ const kvRow = (a, b, cls) => h('div', { class: 'kv' + (cls ? ' ' + cls : '') }, 
 function invList(c, il){
   const rows = il.inv.map(v => ({ v, e: il.ents[v.entry_id] })).filter(x => x.e)
     .sort((a, b) => (a.e.entry_date < b.e.entry_date ? 1 : a.e.entry_date > b.e.entry_date ? -1 : 0));
-  if (!rows.length) return h('p', { class: 'note' }, 'No investments recorded yet.');
+  if (!rows.length) return h('p', { class: 'note' }, 'No investors recorded yet. This is money other people put into the company. Money you put into things is under My investments.');
   const stakes = r2(rows.filter(x => !x.e.voided_at && x.v.stake_pct != null).reduce((t, x) => t + Number(x.v.stake_pct), 0));
   return h('div', {},
     stakes > 0 ? h('p', { class: 'ilnote', style: stakes > 100 ? 'color:var(--err,#f0c46a)' : '' }, 'Stakes recorded add up to ' + fmtNum(stakes) + '%.' + (stakes > 100 ? ' That is more than 100%. Check them.' : '')) : null,
@@ -2516,7 +2583,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
+    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -2663,7 +2730,7 @@ function carryOf(P, p){
   const r = F.rows.find(x => x.p.id === p.id); return r && r.left > 0 ? { month: shiftMonth(S.month, -1), left: r.left } : null;
 }
 function potEntries(P, potId){ return P.ents.filter(e => !e.voided_at && e.direction === 'out' && P.lm[e.id] && P.lm[e.id].pot_id === potId); }
-function closePotCheck(){ const o = document.getElementById('pk-sheet'); if (o) o.remove(); if (!document.querySelector('#m-form.sheeton')) document.body.classList.remove('sheet-open'); S.pk = null; }
+function closePotCheck(){ for (const id of ['pk-sheet', 'xs-sheet']) { const o = document.getElementById(id); if (o) o.remove(); } if (!document.querySelector('#m-form.sheeton')) document.body.classList.remove('sheet-open'); S.pk = null; S.xs = null; }
 function openPotCheck(c, pot){
   const P = S.pots; if (!P || P.loading || P.err) return;
   const old = checkOf(P, pot.id, S.month), write = canWrite(c);
@@ -2671,7 +2738,7 @@ function openPotCheck(c, pot){
   paintPotCheck(c, pot, write);
 }
 function paintPotCheck(c, pot, write){
-  const P = S.pots, K = S.pk; if (!K || !P) return;
+  const K = S.pk, P = K && K.P ? K.P : S.pots; if (!K || !P) return;
   const F = potFigures(P), R = F.rows.find(r => r.p.id === pot.id) || { alloc: 0, spent: 0, left: 0 }, cu = c.currency;
   const list = potEntries(P, pot.id);
   const old = document.getElementById('pk-sheet'); const keepScroll = old && old.querySelector('.sheetpanel') ? old.querySelector('.sheetpanel').scrollTop : 0;
@@ -2683,13 +2750,13 @@ function paintPotCheck(c, pot, write){
     K.busy = true; paintPotCheck(c, pot, write);
     const r = await sb.rpc('save_pot_check', { p_pot: pot.id, p_month: monthStart(K.month), p_status: K.status, p_note: K.note.trim(), p_carry: K.status !== 'all' && K.carry });
     if (r.error) { K.busy = false; return fail(friendly(r.error)); }
-    closePotCheck(); await loadPots(c, true); flash('Check saved.');
+    closePotCheck(); await (K.after ? K.after() : loadPots(c, true)); flash('Check saved.');
   };
   const clear = async () => {
     if (!(await askOk('Clear this check?', 'The pot goes back to “not checked” for ' + monthLabel(K.month) + '.', 'Clear it', true))) return;
     const r = await sb.rpc('clear_pot_check', { p_pot: pot.id, p_month: monthStart(K.month) });
     if (r.error) return fail(friendly(r.error));
-    closePotCheck(); await loadPots(c, true); flash('Check cleared.');
+    closePotCheck(); await (K.after ? K.after() : loadPots(c, true)); flash('Check cleared.');
   };
   const ents = list.length ? list.map(e => h('li', { class: 'pk-ent' },
     h('div', { class: 'pk-l' }, h('b', {}, dayLabel(e.entry_date)), h('span', {}, e.category + (e.note ? ' · ' + e.note : '')), e.reference ? h('small', {}, 'Ref ' + e.reference) : null),
@@ -2719,6 +2786,344 @@ function paintPotCheck(c, pot, write){
   const sp = el.querySelector('.sheetpanel'); if (sp && keepScroll) sp.scrollTop = keepScroll;
   if (!old) { const f = el.querySelector('#pk-x'); try { f.focus({ preventScroll: true }); } catch (e) {} }
 }
+
+/* ---------- performance, targets and reasons for gaps (round 15) ---------- */
+const nowMonth = () => todayISO().slice(0, 7);
+const shortM = m => MONTHS[Number(m.slice(5, 7)) - 1];
+const GAP_WHY = { money_not_received: 'Money not received yet', waiting_receipt: 'Waiting for a receipt', forgot: 'Forgot', not_needed: 'Not needed this month', other: 'Other' };
+const TG_KINDS = [['money_in_min', 'Money in at least'], ['money_out_max', 'Money out no more than'], ['pot_set_aside_min', 'Pot: set aside at least'], ['pot_used', 'Pot: used as planned']];
+function pctChange(cur, prev){ return prev ? Math.round((cur - prev) / Math.abs(prev) * 100) : null; }
+function arrowEl(cur, prev, goodUp, pm){
+  const p = pctChange(cur, prev);
+  if (p === null) return h('span', { class: 'pf-ch' }, cur || prev ? 'No figure for ' + pm : 'Nothing in ' + pm);
+  if (p === 0) return h('span', { class: 'pf-ch' }, '— same as ' + pm);
+  const up = p > 0;
+  return h('span', { class: 'pf-ch ' + (up === goodUp ? 'pf-good' : 'pf-bad') }, (up ? '▲ ' : '▼ ') + Math.abs(p) + '% on ' + pm);
+}
+async function loadPerfData(c, month, back){
+  const pl = await loadPotList(c);
+  const start = monthStart(shiftMonth(month, -back)), next = monthStart(shiftMonth(month, 1));
+  const cols = 'id,direction,amount,category,entry_date,voided_at,note,reference';
+  const ents = await fetchAll('entries', q => q.select(cols).eq('company_id', c.id).gte('entry_date', start).lt('entry_date', next).order('id', { ascending: true }));
+  const links = await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }));
+  const shares = pl.mode === 'entry' ? await loadShares(c, ents) : {};
+  const months = []; for (let i = back; i >= 0; i--) months.push(shiftMonth(month, -i));
+  const ms = months.map(monthStart);
+  const cr = await sb.from('pot_checks').select('*').eq('company_id', c.id).in('month', ms);
+  if (cr.error) throw cr.error;
+  const tr = await sb.from('targets').select('*').eq('company_id', c.id).order('created_at', { ascending: true });
+  if (tr.error) throw tr.error;
+  const gr = await sb.from('gap_reasons').select('*').eq('company_id', c.id).in('month', ms);
+  if (gr.error) throw gr.error;
+  const checks = {}, reasons = {}, lm = {};
+  for (const k of (cr.data || [])) checks[k.pot_id + '|' + String(k.month).slice(0, 7)] = k;
+  for (const k of (gr.data || [])) reasons[k.pot_id + '|' + String(k.month).slice(0, 7)] = k;
+  for (const l of links) lm[l.entry_id] = l;
+  return { cid: c.id, month, months, pots: pl.pots, mode: pl.mode, hasOwner: pl.hasOwner, hidden: pl.hidden, ents, lm, shares, checks, reasons, targets: tr.data || [] };
+}
+async function perfLoad(c, force){
+  S.perfD = S.perfD || {};
+  const key = c.id + '|' + S.month, old = S.perfD[c.id];
+  if (!force && old && old.key === key) return;
+  S.perfD[c.id] = { key, loading: true };
+  try {
+    const D = await loadPerfData(c, S.month, 5);
+    if (!S.perfD[c.id] || S.perfD[c.id].key !== key) return;
+    S.perfD[c.id] = { key, D };
+  } catch (e) { if (!S.perfD[c.id] || S.perfD[c.id].key !== key) return; S.perfD[c.id] = { key, err: friendly(e) }; }
+  paintPerf();
+}
+const perfOf = c => { const E = S.perfD && S.perfD[c.id]; return E && E.key === c.id + '|' + S.month ? E : null; };
+function monthP(D, m){ return { pots: D.pots, ents: D.ents.filter(e => String(e.entry_date).slice(0, 7) === m), lm: D.lm, shares: D.shares, mode: D.mode, checks: D.checks }; }
+function perfMonth(D, m){
+  const F = potFigures(monthP(D, m));
+  const out = r2(F.outNo + F.outRet + F.rows.reduce((a, r) => a + r.spent, 0));
+  const rows = F.rows.map(r => ({ ...r, chk: D.checks[r.p.id + '|' + m] || null, rs: D.reasons[r.p.id + '|' + m] || null, active: r.alloc > 0 || r.spent > 0 }));
+  const tg = [];
+  if (m <= nowMonth()) for (const t of D.targets) {
+    if (String(t.from_month).slice(0, 7) > m) continue;
+    if (t.ended_month && m >= String(t.ended_month).slice(0, 7)) continue;
+    let row = null;
+    if (t.pot_id) { row = rows.find(r => r.p.id === t.pot_id); if (!row) continue; }
+    const amt = t.amount == null ? null : Number(t.amount);
+    let actual = null, met = false;
+    if (t.kind === 'money_in_min') { actual = F.inc; met = F.inc >= amt; }
+    else if (t.kind === 'money_out_max') { actual = out; met = out <= amt; }
+    else if (t.kind === 'pot_set_aside_min') { actual = row.alloc; met = row.alloc >= amt; }
+    else met = !!(row.chk && row.chk.status === 'all');
+    tg.push({ t, row, actual, amt, met, ratio: amt ? actual / amt : null });
+  }
+  const act = rows.filter(r => r.active);
+  return { m, inc: F.inc, out, rows, tg, met: tg.filter(x => x.met).length, used: act.filter(r => r.chk && r.chk.status === 'all').length, usedOf: act.length, checked: act.filter(r => r.chk).length };
+}
+function gapsOf(D){
+  const out = [], now = nowMonth();
+  for (const m of D.months.slice().reverse()) { if (m > now) continue; for (const r of perfMonth(D, m).rows) if (r.active && !r.chk) out.push({ p: r.p, m, rs: r.rs }); }
+  return out;
+}
+function tgLabel(t, pots){
+  const p = t.pot_id ? (pots.find(x => x.id === t.pot_id) || { name: 'A pot' }) : null;
+  if (t.kind === 'money_in_min') return 'Money in at least';
+  if (t.kind === 'money_out_max') return 'Money out no more than';
+  return p.name + (t.kind === 'pot_set_aside_min' ? ': set aside at least' : ': used as planned');
+}
+function whoWrote(cid, uid){
+  if (uid && uid === S.userId) return 'You';
+  const m = ((S.members || {})[cid] || []).find(x => x.user_id === uid);
+  return (m && m.display_name) || 'A team member';
+}
+function reasonLine(cid, rs){
+  return rs ? h('div', { class: 'ps pf-why' }, h('b', {}, GAP_WHY[rs.reason] || rs.reason), rs.note ? ' · ' + rs.note : '', h('small', {}, whoWrote(cid, rs.written_by) + ' · ' + dayLabel(String(rs.written_at).slice(0, 10)))) : null;
+}
+function paintPerf(){
+  const c = cur(), a = document.getElementById('perf-panel'), b = document.getElementById('perf-ent'), t = document.getElementById('tg-panel');
+  if (a && c) a.replaceWith(perfPanel(c, true)); else if (b) b.replaceWith(perfEntPanel(true)); else if (t && c) t.replaceWith(targetsPanel(c, true));
+}
+function openPerfCheck(c, pot, m){
+  const E = perfOf(c); if (!E || !E.D) return;
+  const P = monthP(E.D, m);
+  S.pk = { cid: c.id, potId: pot.id, month: m, status: '', note: '', carry: false, msg: '', busy: false, had: false, P, after: async () => { S.pots = null; await perfLoad(c, true); } };
+  paintPotCheck(c, pot, canWrite(c));
+}
+function openGapReason(c, pot, m){
+  const E = perfOf(c); if (!E || !E.D) return;
+  const rs = E.D.reasons[pot.id + '|' + m] || null;
+  S.xs = { type: 'gap', cid: c.id, potId: pot.id, potName: pot.name, month: m, reason: rs ? rs.reason : '', note: rs ? (rs.note || '') : '', msg: '', busy: false, had: !!rs };
+  paintXS(c);
+}
+function openTargetSheet(c, t){
+  S.xs = { type: 'target', cid: c.id, id: t ? t.id : null, kind: t ? t.kind : 'money_in_min', potId: t && t.pot_id ? t.pot_id : '', amount: t && t.amount != null ? String(Number(t.amount)) : '', next: false, from: t ? String(t.from_month).slice(0, 7) : '', msg: '', busy: false };
+  paintXS(c);
+}
+function paintXS(c){
+  const X = S.xs; if (!X) return;
+  const E = perfOf(c), D = E && E.D, write = canWrite(c);
+  const old = document.getElementById('xs-sheet'), keep = old && old.querySelector('.sheetpanel') ? old.querySelector('.sheetpanel').scrollTop : 0;
+  const fail = t => { X.msg = t; paintXS(c); };
+  const redo = () => paintXS(c);
+  let kids;
+  if (X.type === 'gap') {
+    const note = h('textarea', { id: 'xs-note', rows: '3', maxlength: '500', placeholder: X.reason === 'other' ? 'Type the reason' : 'Anything to add? (optional)', 'aria-label': X.reason === 'other' ? 'The reason' : 'Note', disabled: !write, oninput: ev => { X.note = ev.target.value; } });
+    note.value = X.note;
+    const save = async () => {
+      if (X.busy) return; if (!X.reason) return fail('Choose a reason.');
+      if (X.reason === 'other' && !X.note.trim()) return fail('Type the reason when you choose Other.');
+      X.busy = true; redo();
+      const r = await sb.rpc('save_gap_reason', { p_pot: X.potId, p_month: monthStart(X.month), p_reason: X.reason, p_note: X.note.trim() });
+      if (r.error) { X.busy = false; return fail(friendly(r.error)); }
+      closePotCheck(); await perfLoad(c, true); flash('Reason saved.');
+    };
+    const clr = async () => {
+      if (!(await askOk('Remove this reason?', 'The gap stays, with no reason given.', 'Remove it', true))) return;
+      const r = await sb.rpc('clear_gap_reason', { p_pot: X.potId, p_month: monthStart(X.month) });
+      if (r.error) return fail(friendly(r.error));
+      closePotCheck(); await perfLoad(c, true); flash('Reason removed.');
+    };
+    kids = [
+      h('div', { class: 'sheethd' }, h('b', {}, 'Why was it not checked?'), h('button', { type: 'button', class: 'sheetx', id: 'xs-x', 'aria-label': 'Close', onclick: closePotCheck }, '✕')),
+      h('div', { class: 'pk-top' }, h('b', {}, X.potName), h('span', {}, monthLabel(X.month))),
+      h('p', { class: 'note', style: 'margin:0 0 8px' }, 'A reason explains the gap. The pot still counts as not checked until someone uses “Used as planned?”.'),
+      h('div', { class: 'tchips', id: 'xs-why', role: 'radiogroup', 'aria-label': 'Reason' }, Object.keys(GAP_WHY).map(v => h('button', { type: 'button', id: 'xs-r-' + v, class: 'tc' + (X.reason === v ? ' on' : ''), role: 'radio', 'aria-checked': String(X.reason === v), disabled: !write, onclick: () => { X.reason = v; redo(); } }, GAP_WHY[v]))),
+      h('label', { for: 'xs-note', style: 'margin-top:14px' }, X.reason === 'other' ? 'Reason' : 'Note'), note,
+      h('div', { class: 'msg' + (X.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, X.msg || ''),
+      write ? h('div', { class: 'btnrow' }, h('button', { id: 'xs-save', type: 'button', class: 'primary', disabled: X.busy, onclick: save }, X.busy ? 'Saving…' : 'Save reason'), X.had ? h('button', { id: 'xs-clear', type: 'button', onclick: clr }, 'Remove reason') : null)
+        : h('p', { class: 'note' }, 'You can see this, but only an owner or a manager can change it.')];
+  } else {
+    const isPot = X.kind === 'pot_set_aside_min' || X.kind === 'pot_used', hasAmt = X.kind !== 'pot_used', pots = D ? D.pots : [];
+    const amt = h('input', { id: 'xs-amt', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Amount', value: X.amount, oninput: ev => { X.amount = ev.target.value; } });
+    const save = async () => {
+      if (X.busy) return;
+      let a = null;
+      if (hasAmt) { a = numOf(X.amount); if (!(a >= 0)) return fail('Give the target an amount of 0 or more.'); }
+      if (isPot && !X.potId) return fail('Choose a pot.');
+      X.busy = true; redo();
+      const now = nowMonth();
+      const from = X.id ? (X.from >= now ? X.from : now) : (X.next ? shiftMonth(now, 1) : now);
+      const r = await sb.rpc('save_target', { p_company: c.id, p_id: X.id, p_kind: X.kind, p_pot: isPot ? X.potId : null, p_amount: a, p_from: monthStart(from) });
+      if (r.error) { X.busy = false; return fail(friendly(r.error)); }
+      closePotCheck(); await perfLoad(c, true); flash('Target saved.');
+    };
+    kids = [
+      h('div', { class: 'sheethd' }, h('b', {}, X.id ? 'Change target' : 'New target'), h('button', { type: 'button', class: 'sheetx', id: 'xs-x', 'aria-label': 'Close', onclick: closePotCheck }, '✕')),
+      h('h4', { class: 'pk-h', id: 'xs-kl' }, 'What kind of target?'),
+      X.id ? h('p', { class: 'note', style: 'margin:0 0 6px' }, (TG_KINDS.find(k => k[0] === X.kind) || ['', ''])[1] + (isPot && D ? ' · ' + ((D.pots.find(p => p.id === X.potId) || { name: 'A pot' }).name) : ''))
+        : h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'xs-kl' }, TG_KINDS.map(([v, t]) => h('button', { type: 'button', id: 'xs-k-' + v, class: 'tc' + (X.kind === v ? ' on' : ''), role: 'radio', 'aria-checked': String(X.kind === v), onclick: () => { X.kind = v; if (v === 'money_in_min' || v === 'money_out_max') X.potId = ''; redo(); } }, t))),
+      isPot && !X.id ? h('h4', { class: 'pk-h', id: 'xs-pl' }, 'Which pot?') : null,
+      isPot && !X.id ? (pots.length ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'xs-pl' }, pots.map(p => h('button', { type: 'button', class: 'tc' + (X.potId === p.id ? ' on' : ''), role: 'radio', 'aria-checked': String(X.potId === p.id), 'data-xpot': p.name, onclick: () => { X.potId = p.id; redo(); } }, p.name + (p.is_owner_share ? ' (owner’s share)' : ''))))
+        : h('p', { class: 'note' }, 'This company has no pots yet. Set them up first on the Pots page.')) : null,
+      hasAmt ? h('label', { for: 'xs-amt', style: 'margin-top:14px' }, 'Amount (' + c.currency + ')') : null,
+      hasAmt ? amt : null,
+      !hasAmt ? h('p', { class: 'note', style: 'margin-top:10px' }, 'Met in a month when the pot has been checked and marked “All of it”. A pot that is not checked yet counts as not met.') : null,
+      !X.id ? h('h4', { class: 'pk-h', id: 'xs-sl' }, 'Starts') : null,
+      !X.id ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'xs-sl' }, [[false, 'This month'], [true, 'Next month']].map(([v, t]) => h('button', { type: 'button', id: 'xs-s-' + (v ? 'next' : 'now'), class: 'tc' + (X.next === v ? ' on' : ''), role: 'radio', 'aria-checked': String(X.next === v), onclick: () => { X.next = v; redo(); } }, t))) : null,
+      h('p', { class: 'note', style: 'margin-top:12px' }, 'A target repeats every month. If you change an older target, the new figure starts this month and earlier months keep the old one.'),
+      h('div', { class: 'msg' + (X.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, X.msg || ''),
+      h('div', { class: 'btnrow' }, h('button', { id: 'xs-save', type: 'button', class: 'primary', disabled: X.busy, onclick: save }, X.busy ? 'Saving…' : 'Save target'))];
+  }
+  const el = h('div', { id: 'xs-sheet', class: 'm-form sheeton', onkeydown: ev => { if (ev.key === 'Escape') closePotCheck(); } },
+    h('div', { class: 'sheetbk', 'aria-hidden': 'true', onclick: closePotCheck }),
+    h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': X.type === 'gap' ? 'Why was it not checked?' : 'Target' }, ...kids));
+  if (old) old.replaceWith(el); else document.body.append(el);
+  document.body.classList.add('sheet-open');
+  const sp = el.querySelector('.sheetpanel'); if (sp && keep) sp.scrollTop = keep;
+  if (!old) { const f = el.querySelector('#xs-x'); try { f.focus({ preventScroll: true }); } catch (e) {} }
+}
+function monthNav(goM, canNext){
+  return h('div', { class: 'monthnav' },
+    h('button', { type: 'button', class: 'quiet', 'aria-label': 'Previous month', onclick: () => goM(-1) }, '‹'),
+    h('b', { 'aria-live': 'polite' }, monthLabel(S.month)),
+    h('button', { type: 'button', class: 'quiet', 'aria-label': 'Next month', disabled: !canNext, onclick: () => goM(1) }, '›'));
+}
+function perfPanel(c, noLoad){
+  const E = perfOf(c);
+  if (!E && !noLoad) perfLoad(c);
+  const goM = k => { if (k > 0 && S.month >= nowMonth()) return; S.month = shiftMonth(S.month, k); paintPerf(); perfLoad(c); };
+  const body = [h('h2', { style: 'margin:0 0 4px' }, 'Performance'), monthNav(goM, S.month < nowMonth()), msgBox()];
+  if (!E || E.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (E.err) body.push(h('div', { class: 'msg err' }, E.err));
+  else {
+    const D = E.D, cu = c.currency, write = canWrite(c), isO = c.myRole === 'owner', pmo = shiftMonth(S.month, -1), pn = shortM(pmo);
+    const cm = perfMonth(D, S.month), pm = perfMonth(D, pmo), all = D.months.map(m => perfMonth(D, m));
+    body.push(h('div', { class: 'card pf-money', id: 'pf-money' },
+      h('div', { class: 'pf-two' },
+        h('div', {}, h('small', {}, 'Money in'), h('b', { class: 'pf-big', id: 'pf-in' }, fmt(cm.inc, cu)), arrowEl(cm.inc, pm.inc, true, pn)),
+        h('div', {}, h('small', {}, 'Money out'), h('b', { class: 'pf-big', id: 'pf-out' }, fmt(cm.out, cu)), arrowEl(cm.out, pm.out, false, pn))),
+      h('div', { class: 'pf-diff' }, h('small', {}, 'Difference'), h('b', { id: 'pf-dif' }, fmt(r2(cm.inc - cm.out), cu)), arrowEl(r2(cm.inc - cm.out), r2(pm.inc - pm.out), true, pn)),
+      h('small', { class: 'pexcl' }, 'Money in leaves out investments, loans received and transfers in. Money out counts everything.')));
+    const mx = Math.max(1, ...all.map(x => Math.max(x.inc, x.out))), ht = v => v > 0 ? Math.max(3, Math.round(v / mx * 100)) + '%' : '0';
+    body.push(h('div', { class: 'card', id: 'pf-six' },
+      h('h3', { style: 'margin:0 0 4px' }, 'Last six months'),
+      h('div', { class: 'pf-bars', role: 'img', 'aria-label': 'Money in and money out, ' + all.map(x => shortM(x.m) + ' in ' + fmtNum(x.inc) + ', out ' + fmtNum(x.out)).join('; ') },
+        ...all.map(x => h('div', { class: 'pf-col' + (x.m === S.month ? ' cur' : '') }, h('div', { class: 'pf-pair' }, h('i', { class: 'pf-bi', style: 'height:' + ht(x.inc) }), h('i', { class: 'pf-bo', style: 'height:' + ht(x.out) })), h('span', {}, shortM(x.m))))),
+      h('div', { class: 'pf-leg' }, h('span', {}, h('i', { class: 'pf-bi' }), 'Money in'), h('span', {}, h('i', { class: 'pf-bo' }), 'Money out'))));
+    const plist = h('div', { class: 'card plist', id: 'pf-pots' }, h('h3', { style: 'margin:0 0 6px' }, 'Pots'));
+    if (!D.pots.length) plist.append(h('p', { class: 'note', style: 'margin:0' }, 'No pots yet. Set them up on the Pots page.'));
+    cm.rows.forEach((r, i) => plist.append(h('div', { class: 'pot-row', 'data-pfpot': r.p.name },
+      h('div', { class: 'ph' }, h('b', {}, h('span', { class: 'pdot', style: 'background:' + POT_COLS[i % POT_COLS.length] }), r.p.name), h('span', { class: 'pamt' }, fmt(r.alloc, cu))),
+      h('div', { class: 'pk-row', style: 'margin-top:8px' },
+        r.chk ? h('span', { class: 'pk-pill ' + r.chk.status }, CHK_PILL[r.chk.status]) : r.active ? h('span', { class: 'pk-pill gap' }, 'Not checked yet') : h('span', { class: 'pk-pill' }, 'No money this month'),
+        r.p.is_owner_share ? h('span', { class: 'pk-pill own' }, 'Owner only') : null))));
+    if (D.hidden && !isO) plist.append(h('div', { class: 'pot-row pot-hid' }, h('div', { class: 'ph' }, h('span', {}, 'A pot that is not shown to you'), h('span', {}, '—'))));
+    body.push(plist);
+    const tcard = h('div', { class: 'card', id: 'pf-targets' }, h('h3', { style: 'margin:0 0 6px' }, 'Targets'));
+    if (!cm.tg.length) tcard.append(h('p', { class: 'note', style: 'margin:0 0 10px' }, S.month > nowMonth() ? 'This month has not started yet.' : 'No targets for this month.'));
+    for (const x of cm.tg) {
+      const t = x.t, lbl = tgLabel(t, D.pots), over = t.kind === 'money_out_max' && !x.met;
+      const right = t.kind === 'pot_used' ? (x.row.chk ? CHK_PILL[x.row.chk.status] : 'Not checked yet') : fmtNum(x.actual) + ' of ' + fmtNum(x.amt);
+      tcard.append(h('div', { class: 'pf-trow', 'data-tg': lbl },
+        h('div', { class: 'ph' }, h('b', {}, lbl), h('span', { class: 'pf-st ' + (x.met ? 'pf-good' : 'pf-bad') }, x.met ? 'Met' : 'Not met')),
+        t.kind === 'pot_used' ? h('div', { class: 'ps' }, right) : h('div', { class: 'pf-track ' + (x.met ? (t.kind === 'money_out_max' ? 'ok' : 'ok') : (over ? 'bad' : '')), role: 'img', 'aria-label': right }, h('i', { style: 'width:' + Math.min(100, Math.round((x.ratio || 0) * 100)) + '%' })),
+        t.kind === 'pot_used' ? null : h('div', { class: 'ps' }, fmt(x.amt, cu) + ' target · ' + fmt(x.actual, cu) + (x.ratio != null ? ' · ' + Math.round(x.ratio * 100) + '%' : ''))));
+    }
+    if (cm.tg.length) tcard.append(h('div', { class: 'ps pf-sum', id: 'pf-tsum' }, cm.met + ' of ' + cm.tg.length + ' targets met'));
+    if (write) tcard.append(h('button', { type: 'button', id: 'pf-settg', class: 'quiet', onclick: () => { S.tab = 'targets'; say(null); render(); window.scrollTo(0, 0); } }, cm.tg.length ? 'Change targets' : 'Set a target'));
+    body.push(tcard);
+    const gaps = gapsOf(D), gcard = h('div', { class: 'card', id: 'pf-gaps' }, h('h3', { style: 'margin:0 0 4px' }, 'Gaps to fill'));
+    gcard.append(h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Pots with money in or out that nobody has checked yet. A reason explains a gap, but the pot still counts as not met.'));
+    if (!gaps.length) gcard.append(h('p', { class: 'note', id: 'pf-nogap', style: 'margin:0' }, 'Nothing to fill in. Every pot with money in or out has been checked.'));
+    for (const g of gaps) gcard.append(h('div', { class: 'pot-row pf-gap', 'data-gap': g.p.name + '|' + g.m },
+      h('div', { class: 'ph' }, h('b', {}, g.p.name + (g.p.is_owner_share ? ' (owner’s share)' : '')), h('span', { class: 'pamt' }, monthLabel(g.m))),
+      reasonLine(c.id, g.rs),
+      write ? h('div', { class: 'pk-row' },
+        h('button', { type: 'button', class: 'quiet pk-btn', 'data-check': g.p.name, onclick: () => openPerfCheck(c, g.p, g.m) }, 'Check it'),
+        h('button', { type: 'button', class: 'quiet pk-btn', 'data-why': g.p.name, onclick: () => openGapReason(c, g.p, g.m) }, g.rs ? 'Change reason' : 'Give a reason')) : null));
+    if (!write && gaps.length) gcard.append(h('p', { class: 'note', style: 'margin:10px 0 0' }, 'You can see these, but only an owner or a manager can fill them in.'));
+    body.push(gcard);
+  }
+  return h('div', { id: 'perf-panel', class: 'pots perf' }, ...body);
+}
+function targetsPanel(c, noLoad){
+  const E = perfOf(c);
+  if (!E && !noLoad) perfLoad(c);
+  const write = canWrite(c), body = [h('h2', { style: 'margin:0 0 4px' }, 'Targets'), msgBox()];
+  if (!E || E.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (E.err) body.push(h('div', { class: 'msg err' }, E.err));
+  else {
+    const D = E.D, cu = c.currency, now = nowMonth();
+    const list = D.targets.filter(t => !t.ended_month || String(t.ended_month).slice(0, 7) > now);
+    body.push(h('div', { class: 'card pexp' },
+      h('p', {}, 'A target is a figure to aim for. It repeats every month until you end it, and each month shows whether it was met.'),
+      h('p', {}, 'A pot that has not been checked yet counts as not met. ' + (write ? '' : 'You can read the targets here. Only an owner or a manager can change them.'))));
+    const card = h('div', { class: 'card plist', id: 'tg-list' });
+    if (!list.length) card.append(h('p', { class: 'note', style: 'margin:0' }, 'No targets yet.'));
+    for (const t of list) {
+      const lbl = tgLabel(t, D.pots), sub = (t.amount != null ? fmt(t.amount, cu) + ' · ' : '') + (String(t.from_month).slice(0, 7) > now ? 'starts ' : 'from ') + monthLabel(String(t.from_month).slice(0, 7));
+      card.append(h('div', { class: 'pot-row', 'data-tgrow': lbl },
+        h('div', { class: 'ph' }, h('b', {}, lbl), t.personal_income ? h('span', { class: 'pk-pill own' }, 'Owner only') : null),
+        h('div', { class: 'ps' }, sub),
+        write ? h('div', { class: 'pk-row' },
+          t.kind !== 'pot_used' ? h('button', { type: 'button', class: 'quiet pk-btn', 'data-edit': lbl, onclick: () => openTargetSheet(c, t) }, 'Change') : null,
+          h('button', { type: 'button', class: 'quiet pk-btn', 'data-end': lbl, onclick: async () => {
+            if (!(await askOk('End this target?', 'It stops counting from this month. Earlier months keep it.', 'End it', true))) return;
+            const r = await sb.rpc('end_target', { p_target: t.id });
+            if (r.error) { say(friendly(r.error), 'err'); paintPerf(); return; }
+            await perfLoad(c, true); flash('Target ended.');
+          } }, 'End it')) : null));
+    }
+    body.push(card);
+    if (write) body.push(h('button', { id: 'tg-add', type: 'button', class: 'primary', onclick: () => openTargetSheet(c, null) }, '+ Add a target'));
+  }
+  return h('div', { id: 'tg-panel', class: 'pots perf' }, ...body);
+}
+function perfEntPanel(noLoad){
+  const list = realCos().filter(x => canSee(x)), key = c => c.id + '|' + S.month;
+  if (!noLoad) for (const c of list) { const e = S.perfD && S.perfD[c.id]; if (!e || e.key !== key(c)) perfLoad(c); }
+  const goM = k => { if (k > 0 && S.month >= nowMonth()) return; S.month = shiftMonth(S.month, k); paintPerf(); for (const c of list) perfLoad(c); };
+  const body = [h('h2', { style: 'margin:0 0 4px' }, 'Performance'), monthNav(goM, S.month < nowMonth()), msgBox()];
+  if (!list.length) return h('div', { id: 'perf-ent', class: 'pots perf' }, ...body, h('p', { class: 'note' }, 'No companies yet. Add one under Companies and Practice.'));
+  const rec = list.map(c => { const e = perfOf(c); return { c, e }; });
+  if (rec.some(r => !r.e || r.e.loading)) return h('div', { id: 'perf-ent', class: 'pots perf' }, ...body, h('p', { class: 'note' }, 'Loading…'));
+  const pmo = shiftMonth(S.month, -1), pn = shortM(pmo), ok = rec.filter(r => r.e.D);
+  const calc = ok.map(r => ({ c: r.c, D: r.e.D, cm: perfMonth(r.e.D, S.month), pm: perfMonth(r.e.D, pmo) }));
+  const cur0 = {}; let tg = 0, tgm = 0, ptg = 0, ptgm = 0, us = 0, uo = 0, pus = 0, puo = 0;
+  for (const x of calc) {
+    const k = x.c.currency, a = cur0[k] || (cur0[k] = { inc: 0, out: 0, pinc: 0, pout: 0 });
+    a.inc += x.cm.inc; a.out += x.cm.out; a.pinc += x.pm.inc; a.pout += x.pm.out;
+    tg += x.cm.tg.length; tgm += x.cm.met; ptg += x.pm.tg.length; ptgm += x.pm.met; us += x.cm.used; uo += x.cm.usedOf; pus += x.pm.used; puo += x.pm.usedOf;
+  }
+  const ks = Object.keys(cur0), tot = h('div', { class: 'card pf-tot', id: 'pf-tot' }, h('h3', { style: 'margin:0 0 8px' }, 'All companies · ' + monthLabel(S.month)));
+  for (const k of ks) {
+    const a = cur0[k];
+    tot.append(h('div', { class: 'pf-cur', 'data-cur': k },
+      ks.length > 1 ? h('small', { class: 'pf-curh' }, 'In ' + k) : null,
+      h('div', { class: 'pf-two' },
+        h('div', {}, h('small', {}, 'Money in'), h('b', { class: 'pf-big' }, fmt(r2(a.inc), k)), arrowEl(a.inc, a.pinc, true, pn)),
+        h('div', {}, h('small', {}, 'Money out'), h('b', { class: 'pf-big' }, fmt(r2(a.out), k)), arrowEl(a.out, a.pout, false, pn))),
+      h('div', { class: 'pf-diff' }, h('small', {}, 'Difference'), h('b', {}, fmt(r2(a.inc - a.out), k)), arrowEl(r2(a.inc - a.out), r2(a.pinc - a.pout), true, pn))));
+  }
+  tot.append(h('div', { class: 'pf-line', id: 'pf-tot-tg' }, h('span', {}, 'Targets met'), h('b', {}, tg ? tgm + ' of ' + tg : 'None set'), h('small', {}, ptg ? 'Last month ' + ptgm + ' of ' + ptg : 'Last month: none')));
+  tot.append(h('div', { class: 'pf-line', id: 'pf-tot-used' }, h('span', {}, 'Pots used as planned'), h('b', {}, uo ? us + ' of ' + uo : 'None yet'), h('small', {}, puo ? 'Last month ' + pus + ' of ' + puo : 'Last month: none')));
+  if (ks.length > 1) tot.append(h('small', { class: 'pexcl' }, 'Your companies use different currencies, so each currency has its own totals.'));
+  tot.append(h('small', { class: 'pexcl' }, 'Practice is not counted.'));
+  body.push(tot);
+  const errs = rec.filter(r => r.e.err);
+  for (const r of errs) body.push(h('div', { class: 'msg err' }, coLabel(r.c) + ': ' + r.e.err));
+  body.push(h('div', { class: 'cogrid' }, ...calc.map(x => {
+    const m = x.cm, cu = x.c.currency;
+    return h('button', { class: 'cocard pf-card', type: 'button', 'data-pfco': x.c.name, style: coTint(x.c), onclick: () => { pickCompany(x.c.id); S.tab = 'perf'; render(); window.scrollTo(0, 0); } },
+      h('span', { class: 'cc-main' },
+        h('span', { class: 'cc-name' }, coLabel(x.c)),
+        h('span', { class: 'pf-l' }, m.tg.length ? h('span', { class: 'pk-pill ' + (m.met === m.tg.length ? 'all' : 'partly') }, m.met + ' of ' + m.tg.length + ' targets met') : h('span', { class: 'pk-pill' }, 'No targets')),
+        h('span', { class: 'pf-l' }, 'Money in ' + fmt(m.inc, cu)),
+        h('span', { class: 'pf-l' }, 'Money out ' + fmt(m.out, cu)),
+        h('span', { class: 'pf-l' }, m.checked ? 'Pots used as planned: ' + m.used + ' of ' + m.usedOf : 'Pots used as planned: none checked yet')),
+      goSvg());
+  })));
+  const rc = h('div', { class: 'card pf-rsn', id: 'pf-rsn' }, h('h3', { style: 'margin:0 0 4px' }, 'Reasons for gaps · ' + monthLabel(S.month)),
+    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Pots with money in or out that have not been checked. The reasons are written inside each company. A gap with a reason still counts as not met.'));
+  let any = false;
+  for (const x of calc) {
+    const gs = x.cm.rows.filter(r => r.active && !r.chk);
+    if (!gs.length) continue; any = true;
+    rc.append(h('div', { class: 'pf-rco', 'data-rco': x.c.name }, h('h4', { class: 'pk-h' }, coLabel(x.c)),
+      ...gs.map(r => h('div', { class: 'pot-row' }, h('div', { class: 'ph' }, h('b', {}, r.p.name + (r.p.is_owner_share ? ' (owner’s share)' : '')), h('span', {}, '')),
+        r.rs ? reasonLine(x.c.id, r.rs) : h('div', { class: 'ps pf-none' }, 'No reason given yet (still counts as not met)')))));
+  }
+  if (!any) rc.append(h('p', { class: 'note', id: 'pf-nogaps', style: 'margin:0' }, 'No gaps this month.'));
+  body.push(rc);
+  return h('div', { id: 'perf-ent', class: 'pots perf' }, ...body);
+}
+function perfEntView(){ return h('section', { class: 'detail', 'aria-label': 'Performance' }, backLink(), perfEntPanel()); }
 async function setSplitMode(c, mode){
   const r = await sb.rpc('set_split_mode', { p_company: c.id, p_mode: mode });
   if (r.error) { say(friendly(r.error), 'err'); paintPots(); return; }
@@ -2986,6 +3391,7 @@ function pageTitle(){
   if (v === 'howto') return 'How to use Twimali Enterprise';
   if (v === 'privacy') return 'Privacy Policy';
   if (v === 'brain') return 'Brainstorm';
+  if (v === 'perf') return 'Performance';
   if (!v && S.r6 && keyCos().length) return 'Entries';
   return 'Twimali Enterprise';
 }
@@ -3024,19 +3430,20 @@ function arrowCircle(){
 function companyMenu(c){
   const prac = !!c.is_practice, tab = curTab(c);
   const sect = [];
-  const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; closePotCheck(); if (S.tab === 'pots') S.pots = null; say(null); };
-  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+  const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; closePotCheck(); S.perfD = null; if (S.tab === 'pots') S.pots = null; say(null); };
+  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax' || id === 'inv') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
   if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
+  if (S.r15 && canSee(c)) { sect.push(row('perf', 'Performance')); sect.push(row('targets', 'Targets')); }
   if (S.r13 && c.myRole === 'owner') sect.push(row('brain', 'Brainstorm'));
   if (S.r5 && canSee(c)) {
-    sect.push(row('inv', 'Investments'));
+    if (S.r16) sect.push(row('myinv', 'My investments'));
     sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
       h('span', { class: 'sp' }, 'Obligations', chevSvg(S.grpOb))));
     if (S.grpOb) {
       const go2 = id => () => { closeMenu(); S.view = null; S.tab = id; clear(); S.grpOb = true; render(); window.scrollTo(0, 0); };
-      sect.push(vineList([{ cls: 'mpr', label: 'Loans', cur: !S.view && tab === 'loans', click: go2('loans') }, ...(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: !S.view && tab === 'tax', click: go2('tax') }] : [])]));
+      sect.push(vineList([{ cls: 'mpr', label: 'Investors', cur: !S.view && tab === 'inv', click: go2('inv') }, { cls: 'mpr', label: 'Loans', cur: !S.view && tab === 'loans', click: go2('loans') }, ...(S.r7 ? [{ cls: 'mpr', label: 'Tax', cur: !S.view && tab === 'tax', click: go2('tax') }] : [])]));
     }
   }
   if (!prac) sect.push(row('people', 'People'));
@@ -3066,6 +3473,7 @@ function menuView(){
     h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies')),
     h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show Reports and summaries', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
   if (coOpen) sect.push(vineList([{ cls: 'mpr', label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) }]));
+  if (S.r15 && realCos().some(x => canSee(x))) sect.push(h('button', { id: 'g-perf', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'perf'), onclick: go(() => { S.sel = null; S.view = 'perf'; S.perfD = null; say(null); }) }, h('span', {}, 'Performance')));
   if (S.r13 && realCos().some(x => x.myRole === 'owner')) sect.push(h('button', { id: 'g-brain', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'brain'), onclick: go(() => { S.sel = null; S.view = 'brain'; S.bs = null; S.bform = null; say(null); }) }, h('span', {}, 'Brainstorm')));
   if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
   const goSet = v => go(() => { S.sel = null; S.view = v; S.grpSet = true; say(null); });
@@ -3125,7 +3533,7 @@ function aboutView(){
     h('p', { class: 'lead' }, 'What this tool is, what it does, and what stays your responsibility.'),
     h('div', { class: 'about-grid' },
       sec('What it is', h('p', {}, "A bookkeeping tool for small companies. It records the money you enter under 'Money in' and 'Money out' and keeps it organised."), h('p', {}, 'It is a record keeper. It is not a bank and not a legal entity.')),
-      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', "Keeps a private 'Brainstorm' notepad for the owner.")),
+      sec('What it does', ul('Once you start for real, never edits or deletes an entry. A mistake is voided with a reason and stays visible.', 'Shows who recorded what, and when.', 'Keeps people to their roles.', 'Shows how each company is doing against targets you set, and asks you to explain any gap.', "Keeps a private 'Brainstorm' notepad for the owner.")),
       sec('What it does not do', ul('Check that an amount, a receipt or a message is true.', 'Give legal, tax or accounting advice, or file returns.', 'Make a print into proof by itself. The certificate page is a template for you to complete.')),
       sec('Made by', h('p', {}, 'An independent developer in Kenya. We are not responsible for loss of data keyed in, so back up with prints.'), h('p', {}, 'Contact: ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com')))),
     installBlock());
@@ -3150,9 +3558,10 @@ function howtoView(){
     h('div', { class: 'about-grid' },
       sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'Once you start for real, an entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
       sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
-      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Investments, Obligations (Loans and Tax), People, and Logo and colour.')),
+      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Investors, Loans and Tax), People, and Logo and colour.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
       sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Each pot is a percentage of the money you receive, kept for one purpose, for example running costs, reinvestment, savings, giving or the owner’s share. Pots only show how your money in is shared out. No real money moves.'), h('p', {}, 'Each pot has a “Used as planned?” check for every month. An owner or a manager ticks whether the money was used as planned: all of it, partly or not yet, with a note and, if some is left, a tick to carry it to next month. It lists the money out tagged to that pot, so you can see where it went. Accountants can read the checks but not change them. The owner’s share is a pot only owners can see, with its own check.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Investments, loans and transfers in are not split. An owner chooses how the split works: worked out for the whole month (the default, so changing the percentages also changes earlier months), or worked out on each money in entry when it is saved.')),
+      sec('Performance and targets', h('p', {}, 'Each company has a Performance page for any month: money in and money out against the month before, the last six months, how each pot was used, and your targets. Money in leaves out investments, loans received and transfers in.'), h('p', {}, 'A target is a figure to aim for: money in at least an amount, money out no more than an amount, a pot set aside at least an amount, or a pot used as planned. It repeats every month until you end it. Owners and managers set targets. Accountants can read them. A pot that has not been checked yet counts as not met.'), h('p', {}, 'Gaps to fill lists every pot with money in or out that nobody has checked yet, for this month and the five before. Tap Check it to fill the gap, or Give a reason to explain it: money not received yet, waiting for a receipt, forgot, not needed this month, or your own words. A reason shows who wrote it and when, but the pot still counts as not met until it is checked.'), h('p', {}, 'In the Enterprise menu, Performance shows the totals for all your companies (Practice is not counted), a card for each company, and the reasons given for gaps. Companies that use different currencies each get their own totals, never mixed. The owner’s share is counted for owners only.')),
       sec('Brainstorm', h('p', {}, 'A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.'), h('p', {}, "Each note has a status ('New', 'Trying' or 'Done'). 'Estimated cost' is for planning only and never reaches the books. 'Turn into a pot' and 'Turn into a loan' open the normal form with the title filled in, and you still check it and save. The questions at the top are there to help you think. They are not forms to fill in.")),
       sec('Calculator', h('p', {}, "The three dots hold a 'Calculator'. A small calculator button sits beside the amount boxes. 'Use' puts the answer in the box.")),
       sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then Brainstorm, loans and tax. Nothing there counts in any books.')),
@@ -3199,6 +3608,7 @@ function mainView(){
   if (S.needNames) return namesView(true);
   if (S.view === 'about') return aboutView();
   if (S.view === 'brain' && S.r13) return brainEntView();
+  if (S.view === 'perf' && S.r15) return perfEntView();
   if (S.view === 'privacy') return privacyView();
   if (S.view === 'howto') return howtoView();
   if (S.view === 'appearance') return appearanceView();
@@ -3433,8 +3843,10 @@ function lookCard(c){
     repaintLook();
   });
   const removeLogo = () => { L.logo = null; L.change = true; L.sw = null; L.swFor = null; if (L.display === 'logo' || L.display === 'both') L.display = 'name'; L.msg = null; repaintLook(); };
+  const lprev = L.logo ? h('div', { class: 'lprev' }, logoPlate({ logo: L.logo, logo_plate: L.plate }, c.name + ' logo', true)) : null;
+  const paintLp = () => { if (lprev) lprev.replaceChildren(logoPlate({ logo: L.logo, logo_plate: L.plate }, c.name + ' logo', true)); };
   const logoBlock = L.logo
-    ? h('div', {}, h('div', { class: 'lprev' }, logoPlate({ logo: L.logo, logo_plate: L.plate }, c.name + ' logo', true)),
+    ? h('div', {}, lprev,
         h('div', { class: 'row2' }, h('button', { class: 'quiet', type: 'button', onclick: () => file.click() }, 'Replace logo'), h('button', { class: 'link', type: 'button', onclick: removeLogo }, 'Remove logo')))
     : h('div', {}, h('p', { class: 'note', style: 'margin:0 0 10px' }, 'No logo yet. A PNG, JPG, WebP or SVG works. It is shrunk to fit.'),
         h('button', { class: 'quiet', type: 'button', onclick: () => file.click() }, 'Choose logo'));
@@ -3445,8 +3857,8 @@ function lookCard(c){
   const plateBox = h('div', {}), dispBox = h('div', {});
   const paintChips = () => {
     plateBox.replaceChildren(...[h('label', { id: 'lp-l' }, 'Logo background'),
-      chips('lp-l', [['light', 'Light'], ['dark', 'Dark'], ['none', 'None']], L.plate, k => { L.plate = k; L.msg = null; paintChips(); paintPv(); }),
-      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'What sits behind the logo, so it never disappears into the dark bar.')]);
+      chips('lp-l', [['light', 'Light'], ['dark', 'Dark'], ['none', 'None']], L.plate, k => { L.plate = k; L.msg = null; paintChips(); paintPv(); paintLp(); }),
+      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'A small panel behind your logo in the top bar and the menu. Light suits dark logos. Dark suits light or white logos. None shows the logo as it is. The logo above changes as you choose.')]);
     plateBox.hidden = !L.logo;
     dispBox.replaceChildren(chips('ld-l', (L.logo ? [['logo', 'Logo'], ['both', 'Logo and name'], ['none', 'None']] : [['name', 'Name'], ['none', 'None']]), L.display,
       k => { if ((k === 'logo' || k === 'both') && !L.logo) return setMsg('Add a logo first.', true); L.display = k; setMsg(null); paintChips(); paintPv(); },
@@ -3568,7 +3980,7 @@ async function saveExtras(c, entryId, holder){
 
 /* ---------- tax (round 7) ---------- */
 const BASIS_NAME = { sales: 'Sales', profit: 'Profit', wages: 'Wages paid', other: 'Other' };
-const FREQ_NAME = { monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly' };
+const FREQ_NAME = { monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly', each_sale: 'on each sale', each_transaction: 'on each transaction' };
 const taxRules = c => (S.trules && S.trules.cid === c.id) ? S.trules.rules : [];
 async function loadTaxRules(c, force){
   if (!S.r7) return [];
@@ -3625,6 +4037,8 @@ function taxPanel(c, noLoad){
   if (!T || T.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
   else if (T.err) body.push(h('div', { class: 'msg err' }, T.err));
   else {
+    if (S.taxF && S.taxF.cid !== c.id) S.taxF = null;
+    if (S.taxF && c.myRole === 'owner') body.push(taxRuleForm(c, S.taxF));
     const rules = T.rules, pm = {}; for (const p of T.pays) pm[p.entry_id] = p.rule_id; const TT = { ents: T.ents, pays: pm, ex: T.ex };
     if (!rules.length) body.push(h('div', { class: 'card' }, h('p', { class: 'note', style: 'margin:0' }, 'No tax rules yet. Tax depends on your country or region, so you type the rules in yourself. Once they are set, the sums are done for you.'),
       c.myRole !== 'owner' ? h('p', { class: 'note' }, 'Ask an owner to add them.') : null));
@@ -3656,37 +4070,46 @@ function taxPanel(c, noLoad){
             cell('Paid so far', fmt(f.paid, c.currency)),
             f.owed == null ? cell('Still owed', '–') : f.owed >= 0 ? cell('Still owed', fmt(f.owed, c.currency), 'tx-owed') : cell('Overpaid by', fmt(-f.owed, c.currency))) : h('p', { class: 'note', style: 'margin:0 0 8px' }, 'A newer rule with the same start date replaced this one.'),
           f && r.basis === 'other' ? h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Charged on “' + r.basis_reason + '”. Work the tax out yourself and record what you pay.') : null,
-          (f && canWrite(c)) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.tab = 'money'; S.form = { mode: 'out', cat: 'Tax payment', taxRule: r.id }; S.tax = null; render(); window.scrollTo(0, 0); } }, 'Record a payment') : null));
+          h('div', { class: 'tx-acts' },
+            (f && canWrite(c)) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.tab = 'money'; S.form = { mode: 'out', cat: 'Tax payment', taxRule: r.id }; S.tax = null; render(); window.scrollTo(0, 0); } }, 'Record a payment') : null,
+            (c.myRole === 'owner' && S.r16) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.taxF = { cid: c.id, mode: 'edit', rule: r }; paintTax(); window.scrollTo(0, 0); } }, 'Edit') : null,
+            c.myRole === 'owner' ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.taxF = { cid: c.id, mode: 'copy', rule: r }; paintTax(); window.scrollTo(0, 0); } }, 'New rate from a date') : null)));
       }
       body.push(h('p', { class: 'note' }, 'Worked out from live entries only; voided ones and sales marked exempt are left out. Profit means money in (not investments, loans or transfers) less money out (not loan repayments or tax payments). Use these figures to plan, and check them with your accountant.'));
     }
-    if (c.myRole === 'owner') body.push(taxRuleForm(c));
+    if (c.myRole === 'owner' && !S.taxF) body.push(taxRuleForm(c, null));
   }
   return h('div', { id: 'tax-panel' }, body);
 }
-function taxRuleForm(c){
-  let basis = null, freq = null, inc = false;
+function taxRuleForm(c, F){
+  const R = F && F.rule || null, editing = !!(F && F.mode === 'edit');
+  let basis = R ? R.basis : null, freq = R ? R.frequency : null, inc = R ? !!R.includes_tax : false;
   const name = h('input', { id: 'tn', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example VAT' });
   const region = h('input', { id: 'tg', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'Country or region' });
   const reason = h('input', { id: 'tbr', type: 'text', maxlength: '200', autocomplete: 'off', placeholder: 'What is it charged on?' });
   const rate = h('input', { id: 'tr', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0 if there is none' });
-  const start = dateInput({ id: 'ts' }); start.value = todayISO();
+  const start = dateInput({ id: 'ts' }); start.value = (R && editing) ? R.starts_on : todayISO();
   const to = h('input', { id: 'tp', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'Official name of who it is paid to' });
   const ref = h('input', { id: 'tf', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'Optional' });
-  const incChk = h('input', { id: 'ti', type: 'checkbox' }); incChk.addEventListener('change', () => { inc = incChk.checked; });
+  if (R) { name.value = R.name; region.value = R.region; reason.value = R.basis_reason || ''; rate.value = (F.mode === 'copy') ? '' : fmtNum(Number(R.rate)); to.value = R.paid_to; ref.value = R.reference_no || ''; }
+  const incChk = h('input', { id: 'ti', type: 'checkbox' }); incChk.checked = inc; incChk.addEventListener('change', () => { inc = incChk.checked; });
   const incWrap = h('label', { class: 'chk', for: 'ti' }, incChk, h('span', {}, 'The amounts I record already include this tax'));
   const bch = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'tb-l' }), fch = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'tfq-l' });
+  const FQ = [['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['yearly', 'Yearly']].concat(S.r16 ? [['each_sale', 'Each sale'], ['each_transaction', 'Each transaction']] : []);
   const rwrap = h('div', {}, h('label', { for: 'tbr' }, 'Charged on (say what)'), reason);
   function paint(){
     bch.replaceChildren(...[['sales', 'Sales'], ['profit', 'Profit'], ['wages', 'Wages paid'], ['other', 'Other']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (basis === k ? ' on' : ''), role: 'radio', 'aria-checked': String(basis === k), onclick: () => { basis = k; paint(); } }, t)));
-    fch.replaceChildren(...[['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['yearly', 'Yearly']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (freq === k ? ' on' : ''), role: 'radio', 'aria-checked': String(freq === k), onclick: () => { freq = k; paint(); } }, t)));
+    fch.replaceChildren(...FQ.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (freq === k ? ' on' : ''), role: 'radio', 'aria-checked': String(freq === k), onclick: () => { freq = k; paint(); } }, t)));
     rwrap.hidden = basis !== 'other'; incWrap.hidden = basis !== 'sales';
   }
   paint();
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
-  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, 'Save tax rule');
-  return h('form', { novalidate: true, class: 'card formcard', onsubmit: async ev => {
+  const label = editing ? 'Save changes' : (F ? 'Save the new rate' : 'Save tax rule');
+  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, label);
+  const paysN = editing && S.tax && S.tax.pays ? S.tax.pays.filter(p => p.rule_id === R.id).length : 0;
+  const cancel = F ? h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.taxF = null; paintTax(); } }, 'Cancel') : null;
+  return h('form', { novalidate: true, class: 'card formcard ' + (F ? 'txedit' : 'txadd'), onsubmit: async ev => {
       ev.preventDefault(); if (S.saving) return;
       if (name.value.trim().length < 2) return fail('Give the tax a name.');
       if (region.value.trim().length < 2) return fail('Say which country or region this applies to.');
@@ -3697,17 +4120,25 @@ function taxRuleForm(c){
       if (!isoDate(start.value)) return fail('Choose the date it starts from.');
       if (to.value.trim().length < 3) return fail('Give the official name of who it is paid to.');
       if (!freq) return fail('Choose how often it is paid.');
+      if (editing) {
+        const big = Number(R.rate) !== rt || R.starts_on !== start.value || R.basis !== basis || R.frequency !== freq || (basis === 'other' && (R.basis_reason || '') !== reason.value.trim()) || (basis === 'sales' && !!R.includes_tax !== inc);
+        if (big && !await askOk('Change this rule?', 'This changes the tax already worked out for past months' + (paysN ? ', and ' + paysN + (paysN === 1 ? ' payment is' : ' payments are') + ' recorded against it' : '') + '. If the law changed, a new rate from a date keeps the old figures. The change is recorded.', 'Save the change', true)) return;
+      }
       S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
-        const r = await sb.rpc('add_tax_rule', { p_company: c.id, p_name: name.value.trim(), p_region: region.value.trim(), p_basis: basis, p_basis_reason: basis === 'other' ? reason.value.trim() : null,
-          p_rate: rt, p_starts: start.value, p_includes: basis === 'sales' && inc, p_paid_to: to.value.trim(), p_frequency: freq, p_reference: ref.value.trim() || null });
+        const args = { p_name: name.value.trim(), p_region: region.value.trim(), p_basis: basis, p_basis_reason: basis === 'other' ? reason.value.trim() : null,
+          p_rate: rt, p_starts: start.value, p_includes: basis === 'sales' && inc, p_paid_to: to.value.trim(), p_frequency: freq, p_reference: ref.value.trim() || null };
+        const r = editing ? await sb.rpc('edit_tax_rule', Object.assign({ p_rule: R.id }, args)) : await sb.rpc('add_tax_rule', Object.assign({ p_company: c.id }, args));
         if (r.error) throw r.error;
-        S.trules = null; S.tax = null; S.msg = null; flash('Tax rule saved.'); loadTax(c, true);
+        S.taxF = null; S.trules = null; S.tax = null; S.msg = null; flash(editing ? 'Tax rule changed.' : 'Tax rule saved.'); loadTax(c, true);
       } catch (e) { fail(friendly(e)); }
-      finally { S.saving = false; save.textContent = 'Save tax rule'; }
+      finally { S.saving = false; save.textContent = label; }
     } },
-    h('h3', { style: 'margin-top:0' }, 'Add a tax rule'),
-    h('p', { class: 'note', style: 'margin:0' }, 'Type in what applies to you. To change a rate later, add a new rule with the same name and a new start date. The old one stays.'),
+    h('h3', { style: 'margin-top:0' }, editing ? 'Edit tax rule' : F ? 'New rate from a date' : 'Add a tax rule'),
+    h('p', { class: 'note', style: 'margin:0' }, editing
+      ? 'Use this to correct a mistake or a name. Changing the rate, the start date, what it is charged on or how often it is paid also changes figures already worked out' + (paysN ? ', and ' + paysN + (paysN === 1 ? ' payment is' : ' payments are') + ' recorded against this rule' : '') + '. If the law has changed, tap Cancel and use \u2018New rate from a date\u2019 on the rule instead. Every change is recorded.'
+      : F ? 'Keep the same name and type the new rate and the date it starts. The old rule stays, with its figures up to that date.'
+      : 'Type in what applies to you. To change a rate later, add a new rule with the same name and a new start date. The old one stays. To fix a mistake, use Edit on the rule.'),
     h('label', { for: 'tn' }, 'Name'), name, h('label', { for: 'tg' }, 'Country or region'), region,
     h('label', { id: 'tb-l' }, 'Charged on'), bch, rwrap,
     h('div', { class: 'two' }, h('div', {}, h('label', { for: 'tr' }, 'Rate (%)'), rate), h('div', {}, h('label', { for: 'ts' }, 'Starts on'), start)),
@@ -3715,7 +4146,91 @@ function taxRuleForm(c){
     h('label', { for: 'tp' }, 'Paid to (official name)'), to,
     h('label', { id: 'tfq-l' }, 'How often it is paid'), fch,
     h('label', { for: 'tf' }, 'Reference number'), ref,
-    fm, save);
+    fm, save, cancel);
+}
+
+/* ===== batch 4: My investments (money you put into things) ===== */
+function paintMI(){ const el = document.getElementById('mi-panel'), c = cur(); if (!el || !c) return; el.replaceWith(myInvPanel(c, true)); }
+async function loadMI(c, force){
+  if (!S.r16) return;
+  if (!force && S.mi && S.mi.cid === c.id) return;
+  const my = ++S.miSeq || (S.miSeq = 1);
+  S.mi = { cid: c.id, loading: true, rows: [], f: null }; paintMI();
+  const r = await sb.from('my_investments').select('*').eq('company_id', c.id).order('put_in_on', { ascending: false }).order('created_at', { ascending: false });
+  if (my !== S.miSeq) return;
+  S.mi = { cid: c.id, rows: r.data || [], err: r.error ? friendly(r.error) : null, f: null };
+  paintMI();
+}
+function myInvForm(c, row){
+  const name = h('input', { id: 'mi-n', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Market stall' });
+  const amt = h('input', { id: 'mi-a', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Amount you put in' });
+  const when = dateInput({ id: 'mi-d' }); when.value = row ? row.put_in_on : todayISO();
+  const val = h('input', { id: 'mi-v', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional' });
+  const note = h('textarea', { id: 'mi-t', rows: '2', maxlength: '300', placeholder: 'Optional' });
+  if (row) { name.value = row.name; amt.value = fmtNum(Number(row.amount)); val.value = row.value_now == null ? '' : fmtNum(Number(row.value_now)); note.value = row.note || ''; }
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, row ? 'Save changes' : 'Save investment');
+  return h('form', { id: 'mi-form', novalidate: true, class: 'card formcard', onsubmit: async ev => {
+      ev.preventDefault(); if (S.saving) return;
+      if (name.value.trim().length < 2) return fail('Say what you invested in.');
+      const a = numOf(amt.value); if (!(a > 0)) return fail('Enter the amount you put in.');
+      if (!isoDate(when.value)) return fail('Choose the date you put it in.');
+      if (when.value > todayISO()) return fail('That date is in the future.');
+      let v = null; if (val.value.trim() !== '') { v = numOf(val.value); if (!(v >= 0)) return fail('The value now must be a number, or leave it empty.'); }
+      S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
+      try {
+        const r = await sb.rpc('save_my_investment', { p_company: c.id, p_id: row ? row.id : null, p_name: name.value.trim(), p_amount: a, p_put_in_on: when.value, p_value_now: v, p_note: note.value.trim(), p_status: row ? row.status : 'open' });
+        if (r.error) throw r.error;
+        flash(row ? 'Investment changed.' : 'Investment saved.'); loadMI(c, true);
+      } catch (e) { fail(friendly(e)); }
+      finally { S.saving = false; save.textContent = row ? 'Save changes' : 'Save investment'; }
+    } },
+    h('h3', { style: 'margin-top:0' }, row ? 'Edit investment' : 'Add an investment'),
+    h('p', { class: 'note', style: 'margin:0' }, 'Money you put into something, such as a stall, shares or a savings plan. It is a record only. It does not add Money in or Money out.'),
+    h('label', { for: 'mi-n' }, 'What you invested in'), name,
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'mi-a' }, 'Amount put in'), amt), h('div', {}, h('label', { for: 'mi-d' }, 'Date'), when)),
+    h('label', { for: 'mi-v' }, 'Worth now'), val,
+    h('label', { for: 'mi-t' }, 'Note'), note,
+    fm, save,
+    h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.mi.f = null; paintMI(); } }, 'Cancel'));
+}
+function myInvPanel(c, noLoad){
+  const M = (S.mi && S.mi.cid === c.id) ? S.mi : null;
+  if (!M && !noLoad) loadMI(c);
+  const write = canWrite(c), cu = c.currency, body = [];
+  if (!M || M.loading) return h('div', { id: 'mi-panel', role: 'tabpanel' }, h('h2', { class: 'il-h' }, 'My investments'), h('p', { class: 'note' }, 'Loading…'));
+  if (M.err) return h('div', { id: 'mi-panel', role: 'tabpanel' }, h('h2', { class: 'il-h' }, 'My investments'), h('div', { class: 'msg err' }, M.err));
+  const open = M.rows.filter(x => x.status === 'open'), put = r2(open.reduce((t, x) => t + Number(x.amount), 0));
+  const valued = open.filter(x => x.value_now != null), worth = r2(valued.reduce((t, x) => t + Number(x.value_now), 0)), putV = r2(valued.reduce((t, x) => t + Number(x.amount), 0));
+  body.push(h('h2', { class: 'il-h' }, 'My investments'));
+  body.push(h('div', { class: 'metrics' },
+    h('div', { class: 'metric' }, h('small', {}, 'Put in (open)'), h('b', {}, fmt(put, cu))),
+    h('div', { class: 'metric' }, h('small', {}, valued.length ? 'Worth now (' + valued.length + ' valued)' : 'Worth now'), h('b', {}, valued.length ? fmt(worth, cu) : 'Not entered'))));
+  if (valued.length) { const d = r2(worth - putV); body.push(h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Of those valued: ' + (d >= 0 ? 'up ' : 'down ') + fmt(Math.abs(d), cu) + ' on what you put in.')); }
+  if (write && !M.f) body.push(h('div', { class: 'btnrow' }, h('button', { type: 'button', id: 'mi-add', class: 'primary', onclick: () => { S.mi.f = { id: null }; paintMI(); } }, '+ Add an investment')));
+  else if (!write) body.push(h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
+  if (M.f) body.push(myInvForm(c, M.f.id ? M.rows.find(x => x.id === M.f.id) : null));
+  if (!M.rows.length) body.push(h('p', { class: 'note' }, 'Nothing here yet. This is money you put into things. Money other people put into the company is under Obligations, then Investors.'));
+  for (const x of M.rows) {
+    const diff = x.value_now == null ? null : r2(Number(x.value_now) - Number(x.amount));
+    body.push(h('section', { class: 'card ilc' + (x.status === 'closed' ? ' void' : ''), 'aria-label': x.name },
+      h('div', { class: 'il-top' }, h('div', { class: 'il-name' }, x.name), h('span', { class: 'tag' + (x.status === 'closed' ? ' warn' : '') }, x.status === 'closed' ? 'Closed' : 'Open')),
+      kvRow('Put in', fmt(x.amount, cu) + ' on ' + dateLabel(x.put_in_on)),
+      kvRow('Worth now', x.value_now == null ? 'Not entered' : fmt(x.value_now, cu)),
+      diff == null ? null : kvRow(diff >= 0 ? 'Up' : 'Down', fmt(Math.abs(diff), cu)),
+      x.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, x.note) : null,
+      write ? h('div', { class: 'tx-acts' },
+        h('button', { class: 'quiet', type: 'button', onclick: () => { S.mi.f = { id: x.id }; paintMI(); window.scrollTo(0, 0); } }, 'Edit'),
+        h('button', { class: 'quiet', type: 'button', onclick: async () => {
+          const r = await sb.rpc('save_my_investment', { p_company: c.id, p_id: x.id, p_name: x.name, p_amount: x.amount, p_put_in_on: x.put_in_on, p_value_now: x.value_now, p_note: x.note, p_status: x.status === 'open' ? 'closed' : 'open' });
+          if (r.error) { flash(friendly(r.error), 'err'); return; } loadMI(c, true); } }, x.status === 'open' ? 'Mark closed' : 'Reopen'),
+        h('button', { class: 'quiet', type: 'button', onclick: async () => {
+          if (!await askOk('Delete this investment?', 'It is only a record, so no Money in or out changes. This cannot be undone.', 'Delete')) return;
+          const r = await sb.rpc('delete_my_investment', { p_id: x.id });
+          if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Deleted.'); loadMI(c, true); } }, 'Delete')) : null));
+  }
+  return h('div', { id: 'mi-panel', role: 'tabpanel' }, h('div', { class: 'money' }, ...body));
 }
 
 /* ----- quick entry and review (round 6) ----- */
@@ -4045,7 +4560,7 @@ function printView(){
   const chk = (id, label, sub, on, set, fixed) => h('label', { class: 'xchk', for: id },
     h('input', { type: 'checkbox', id, checked: !!on, disabled: !!fixed, onchange: ev => set(ev.target.checked) }), h('span', {}, label, sub ? h('small', {}, sub) : null));
   const inc = [chk('pr-i0', 'Money', 'always', true, () => {}, true)];
-  if (S.r5) { inc.push(chk('pr-i1', 'Investments', '', P.inc.inv, v => { P.inc.inv = v; })); inc.push(chk('pr-i2', 'Loans', '', P.inc.loans, v => { P.inc.loans = v; })); }
+  if (S.r5) { inc.push(chk('pr-i1', 'Investors', '', P.inc.inv, v => { P.inc.inv = v; })); inc.push(chk('pr-i2', 'Loans', '', P.inc.loans, v => { P.inc.loans = v; })); }
   if (S.r7) inc.push(chk('pr-i3', 'Tax', '', P.inc.tax, v => { P.inc.tax = v; }));
   kids.push(h('div', { class: 'card formcard pr-card' },
     h('label', { id: 'pr-mo' }, 'Month'),
@@ -4138,7 +4653,7 @@ function prBalances(c, P, D, asAt){
   if (P.inc.inv && S.r5) {
     const rows = D.inv.map(v => ({ v, e: ents[v.entry_id] })).filter(x => x.e && !x.e.voided_at && x.e.entry_date <= asAt).map(x => ({ d: x.e.entry_date,
       l: 'Investment by ' + x.v.investor_official + ' (' + nb(ddmy(x.e.entry_date)) + ')', parts: [fmtNum(x.e.amount) + (x.v.stake_pct != null ? ' for ' + fmtNum(Number(x.v.stake_pct)) + '%' : '')], bold: '' })).sort(byDate);
-    out.push({ key: 'inv', rows: rows.length ? rows : [{ l: 'Investments: none recorded', parts: [], bold: '' }] });
+    out.push({ key: 'inv', rows: rows.length ? rows : [{ l: 'Investors: none recorded', parts: [], bold: '' }] });
   }
   if (P.inc.loans && S.r5) {
     const il = { ents, reps: D.reps };
@@ -5056,7 +5571,7 @@ async function bsTurn(c, kind){
   const first = bsPlain(String(saved.body || '').split('\n')[0]);
   const title = (saved.title || first || 'New idea').trim();
   const cost = (saved.cost != null && Number(saved.cost) > 0) ? String(Number(saved.cost)) : '';
-  S.bform = null; S.view = null; S.il = null; S.aopen = null; S.aadd = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.look = null; S.potEdit = null; S.pots = null; S.form = null;
+  S.bform = null; S.view = null; S.il = null; S.aopen = null; S.aadd = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; S.pots = null; S.form = null;
   if (kind === 'pot') { S.tab = 'pots'; S.potPre = title.slice(0, 30); }
   else { S.tab = 'loans'; S.grpOb = true; S.form = { mode: 'loan', pre: { amount: cost, note: title.slice(0, 300) } }; }
   say(null); render(); window.scrollTo(0, 0);
@@ -5128,7 +5643,7 @@ function openCalc(target){
 }
 
 /* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
-const G = { uid: null, s: null, k: null, base: {}, f: {}, sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
+const G = { uid: null, s: null, k: null, base: {}, f: {}, used: {}, seen: {}, holdK: '', sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
 const gKey = () => 'twe-guide-' + (S.userId || 'x');
 function gGet(){ try { return JSON.parse(localStorage.getItem(gKey()) || 'null') || {}; } catch (e) { return {}; } }
 function gPut(o){ G.s = o.s || null; G.k = o.k || null; try { localStorage.setItem(gKey(), JSON.stringify({ s: G.s, k: G.k })); } catch (e) {} }
@@ -5168,49 +5683,85 @@ const gSet = (id, v) => { const el = document.getElementById(id); if (!el) retur
 const gChip = (scope, txt) => { const b = scope && [...scope.querySelectorAll('button.tc')].find(x => gTxt(x) === txt); if (b) b.click(); };
 const gEmpty = id => { const el = document.getElementById(id); return !!el && !String(el.value || '').trim(); };
 function gSave(sel){ return gQ(sel + ' form button[type=submit]') || gQ(sel + ' button[type=submit]'); }
+/* ===== batch 4: guide helpers ===== */
+const gVal = el => el ? String(el.isContentEditable ? el.textContent : (el.value || '')).trim() : '';
+function gMissing(ids, groups){
+  const out = [];
+  (ids || []).forEach(i => { const el = gId(i); if (el && !gVal(el)) out.push(el); });
+  (groups || []).forEach(s => { const g = gQ(s); if (g && !g.querySelector('.tc.on')) out.push(g); });
+  return out;
+}
+/* one pretend-values form step: the pill glows with an arrow; once used it goes grey; if she fills it herself it disappears */
+function gForm(k, o){
+  const first = gId(o.ids[0]);
+  if (G.used[k] && first && !gVal(first)) G.used[k] = false;
+  const req = gMissing(o.ids, o.groups);
+  const pre = { label: 'Use pretend values', fn: () => { G.used[k] = true; o.fill(); setTimeout(gCheck, 60); } };
+  if (!G.used[k] && first && !gVal(first)) return { el: 'btn', x: o.fillMsg, btn: pre, req };
+  const sv = gSave(o.save);
+  if (G.used[k]) return { el: sv, x: o.readMsg, btn: { label: 'Pretend values used', grey: true }, still: true, req };
+  return { el: sv, x: o.saveMsg, still: true, req };
+}
 function gMoney(dir){
   const p = gPrac();
   if (!gInPrac()) return gToPrac();
   if (curTab(p) !== 'money') return gViaMenu('Money', "Tap 'Money'.");
   if (!(S.form && S.form.mode === dir)) { const b = gBtnIn('#m-head .btnrow', dir === 'in' ? '+ Money in' : '+ Money out'); return b ? { el: b, x: dir === 'in' ? "Tap '+ Money in'." : "Tap '+ Money out'." } : null; }
-  const pre = { label: 'Use pretend values', fn: () => { S.form = dir === 'in' ? { mode: 'in', cat: 'Sale', amount: '1500', note: 'First sale' } : { mode: 'out', cat: 'Supplies', amount: '650', note: 'Paper' }; paintForm(); } };
-  if (gEmpty('ea')) return { el: 'btn', x: "Fill in the amount yourself, or let 'Use pretend values' do it.", btn: pre };
-  return { el: gSave('#m-form'), x: "Looks good. Tap '" + (dir === 'in' ? 'Save money in' : 'Save') + "'.", btn: pre };
+  const lab = dir === 'in' ? 'Save money in' : 'Save';
+  return gForm(dir, { ids: ['ea'], save: '#m-form',
+    fill: () => { S.form = dir === 'in' ? { mode: 'in', cat: 'Sale', amount: '1500', note: 'First sale' } : { mode: 'out', cat: 'Supplies', amount: '650', note: 'Paper' }; paintForm(); },
+    fillMsg: "Fill in the amount yourself, or let 'Use pretend values' do it.",
+    readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap '" + lab + "'.",
+    saveMsg: "Looks good. When you are ready, scroll down and tap '" + lab + "'." });
 }
 function gSteps(){
   const p = gPrac(), own = !!(p && p.myRole === 'owner'), A = [];
+  const nxt = (key, label) => ({ label: label || 'Next', fn: () => { G.f[key] = true; G.sig = ''; gCheck(); } });
   A.push({ k: 'menu', t: 'Open the menu', x: 'The menu is how you get around. Tap the menu lines, top left.',
     done: () => gMenuOpen(), tgt: () => ({ el: gQ('#burger') }) });
-  A.push({ k: 'cos', t: "Open 'Companies'", x: 'Your companies live here.',
+  A.push({ k: 'cos', t: "Open 'Companies'", x: "Your companies live in 'Companies'.",
     done: () => (S.view === 'companies' && !S.sel) || gInPrac(), tgt: () => gToPrac() });
   A.push({ k: 'prac', t: "Open 'Practice'", x: "'Practice' is a safe copy of the app with pretend money. Tap it.",
     done: () => gInPrac(), tgt: () => gToPrac() });
-  A.push({ k: 'inopen', t: 'Open the money in form', x: "'Money in' is every sale or payment you receive. Tap '+ Money in' to add one.",
+  A.push({ k: 'inopen', t: "Open the 'Money in' form", x: "'Money in' is every sale or payment you receive. Tap '+ Money in' to add one.",
     done: () => (gTab('money') && !!S.form && S.form.mode === 'in') || gGain('in'),
     tgt: () => { if (!gInPrac()) return gToPrac(); if (curTab(gPrac()) !== 'money') return gViaMenu('Money', "Tap 'Money'."); const b = gBtnIn('#m-head .btnrow', '+ Money in'); return b ? { el: b } : null; } });
-  A.push({ k: 'in', t: 'Save your first money in', x: "Enter an amount and save. 'Use pretend values' fills it in for you.",
-    done: () => gGain('in'), tgt: () => gMoney('in') });
-  A.push({ k: 'out', t: 'Add money out', x: "'Money out' is every cost. Tap '+ Money out', fill it in and save.",
-    done: () => gGain('out'), tgt: () => gMoney('out') });
+  A.push({ k: 'in', t: "Save your first 'Money in'", x: "Enter an amount and save. 'Use pretend values' fills it in for you.",
+    done: () => gGain('in'), tgt: () => gMoney('in'),
+    hold: () => "Saved. Your first 'Money in' is at the top of the list. Scroll, tap it, have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head') });
+  A.push({ k: 'out', t: "Add 'Money out'", x: "'Money out' is every cost. Tap '+ Money out', fill it in and save.",
+    done: () => gGain('out'), tgt: () => gMoney('out'),
+    hold: () => "Saved. Your 'Money out' is in the list. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head') });
   A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
     done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
     tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', "Tap 'Money'.") : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
-  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: 'Set up pots', x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
+  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', t: "Set up 'Pots'", x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
     done: () => !!G.f.pots,
     tgt: () => {
       if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', "Tap 'Pots'.") : gToPrac();
-      if (S.potEdit) return { el: gQ('#pe-save'), x: "These are sensible starting pots. Tap 'Save pots'." };
+      if (S.potEdit) {
+        if (!G.f.potsRead) return { el: 'btn', nodim: true, x: "These are starter pots. Read them. You can rename a pot, change its percentage (they must add up to 100), tick the reinvestment pot, add your own with '+ Add a pot' or remove one with the red cross. Change anything you like, then tap 'Next'.", btn: nxt('potsRead') };
+        return { el: gQ('#pe-save'), x: "Tap 'Save pots'." };
+      }
       const b = gQ('#pots-setup'); if (b) return { el: b, x: "Tap 'Set up pots'." };
-      if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', x: 'Your pots are set. Each shilling that comes in is shared between them.', btn: { label: 'Next', fn: () => { G.f.pots = true; gCheck(); } } };
+      if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', nodim: true, x: "Saved. This is your 'Pots' page. Scroll down to see each pot and what it holds. To change the pots later, tap 'Edit split' (names, percentages, the reinvestment pot, the owner's share) or '+ Pot' to add one. Tap 'Next' when you are ready.", btn: nxt('pots') };
       return null;
     } });
   if (S.r8 && own) A.push({ k: 'brand', t: "'Logo and colour'", x: "Add a logo and pick a colour for a company here. 'Practice' has no logo yet, so this badge stands in for one. Both are optional.",
     done: () => !!G.f.brand,
     tgt: () => {
       if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', "Tap 'Logo and colour'.") : gToPrac();
-      return { el: 'btn', x: "Pick a colour or add a logo to try it, or tap Next to skip. 'Practice' stays grey until you choose.", btn: { label: 'Next', fn: () => { G.f.brand = true; gCheck(); } } };
+      const c = gPrac(), L = lookState(c), skip = { label: 'Skip this step', cls: 'gquiet', fn: () => { G.f.brand = true; G.sig = ''; gCheck(); } };
+      if (L.msg && /^Saved/.test(L.msg.t) && !L.change) return { el: 'btn', nodim: true, x: "Saved. Look at the top bar and the menu: they use your logo and colour now. Tap 'Next' when you are ready.", btn: nxt('brand') };
+      const touched = !!(L.logo || L.colour || L.change);
+      if (G.used.brand && !touched) G.used.brand = false;
+      const pre = { label: 'Use pretend values', fn: () => { G.used.brand = true; gPretendLogo(); } };
+      if (!touched) return { el: 'btn', nodim: true, x: "Add a logo and pick a colour yourself, or let 'Use pretend values' do it. Both are optional.", btns: [pre, skip] };
+      return { el: gQ('#look-card button[type=submit]'), nodim: true, still: true,
+        x: (G.used.brand ? 'The pretend logo and colour are in. ' : '') + "Try 'Logo background': Light, Dark or None. The logo changes as you choose. When you are ready, scroll down and tap 'Save'.",
+        btns: (G.used.brand ? [{ label: 'Pretend values used', grey: true }] : []).concat([skip]) };
     } });
-  A.push({ k: 'home', t: 'Back to Enterprise', x: 'When you want to leave a company, tap the arrow at the top left of its menu.',
+  A.push({ k: 'home', t: "Back to 'Enterprise'", x: 'When you want to leave a company, tap the arrow at the top left of its menu.',
     done: () => !S.sel,
     tgt: () => {
       if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
@@ -5222,47 +5773,74 @@ function gSteps(){
       tgt: () => { if (!gInPrac()) return gToPrac(); return gViaMenu('Brainstorm', "Tap 'Brainstorm'."); } });
     A.push({ k: 'note', t: 'Take a note', ex: true, x: "Add a pretend idea. A note has a status, an optional 'Estimated cost' for planning only, and the buttons 'Turn into a pot' and 'Turn into a loan'.",
       done: () => gGain('note'),
+      hold: () => "Saved. Here is your note. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('.bs-card'),
       tgt: () => {
         if (!gTab('brain')) return gInPrac() ? gViaMenu('Brainstorm', "Tap 'Brainstorm'.") : gToPrac();
         if (!S.bform) { const b = gQ('#bs-add'); return b ? { el: b, x: "Tap 'Take a note…'." } : null; }
-        const pre = { label: 'Use pretend values', fn: () => { gSet('bs-t', 'Try a market stall'); gSet('bs-b', '\u2022 Stall hire\n\u2022 Frames'); gSet('bs-c', '5000'); gChip(gQ('#m-form'), 'Trying'); } };
-        if (gEmpty('bs-t')) return { el: 'btn', x: "Write a title and a few lines yourself, or let 'Use pretend values' do it.", btn: pre };
-        return { el: gQ('#bs-save'), x: "Looks good. Tap 'Save note'.", btn: pre };
+        return gForm('note', { ids: ['bs-t'], save: '#m-form',
+          fill: () => { gSet('bs-t', 'Try a market stall'); gSet('bs-b', '\u2022 Stall hire\n\u2022 Frames'); gSet('bs-c', '5000'); gChip(gQ('#m-form'), 'Trying'); },
+          fillMsg: "Write a title and a few lines yourself, or let 'Use pretend values' do it.",
+          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save note'.",
+          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save note'." });
       } });
   }
   if (S.r5) {
-    A.push({ k: 'ob', t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold two things: 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
-      done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans'),
+    A.push({ k: 'ob', t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold three things: 'Investors', which is money other people put into the company, 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
+      done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans') || gTab('inv'),
       tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', "Tap 'Obligations'."); return r; } });
     A.push({ k: 'loans', t: "Open 'Loans'", ex: true, x: "'Loans' are money you have borrowed. Tap 'Loans'.",
       done: () => gTab('loans'),
       tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Loans', "Tap 'Loans'."); } });
     A.push({ k: 'loan', t: 'Add a loan', ex: true, x: "Add a pretend loan: lender 'Twimali Ltd', 20,000, no interest.",
       done: () => gGain('loan'),
+      hold: () => "Saved. Here is your loan with what is still owed. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#il-list .card'),
       tgt: () => {
         if (!gTab('loans')) return gInPrac() ? gViaMenu('Loans', "Tap 'Loans'.") : gToPrac();
         if (!(S.form && S.form.mode === 'loan')) { const b = gBtnIn('#il-head', '+ Add a loan'); return b ? { el: b, x: "Tap '+ Add a loan'." } : null; }
         const due = new Date(); due.setMonth(due.getMonth() + 6);
-        const pre = { label: 'Use pretend values', fn: () => { gSet('ll', 'Twimali Ltd'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); } };
-        if (gEmpty('ll')) return { el: 'btn', x: "Fill the form in yourself, or let 'Use pretend values' do it.", btn: pre };
-        return { el: gSave('#m-form'), x: "Looks good. Tap 'Save loan'.", btn: pre };
+        return gForm('loan', { ids: ['ll', 'la', 'lr', 'ldu'], save: '#m-form',
+          fill: () => { gSet('ll', 'Twimali Ltd'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); },
+          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
+          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save loan'.",
+          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save loan'." });
       } });
   }
   if (S.r5 && S.r7) {
     A.push({ k: 'tax', t: "Open 'Tax'", ex: true, x: "'Tax' is money you set aside for the tax office. Tap 'Tax'.",
       done: () => gTab('tax'),
       tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Tax', "Tap 'Tax'."); } });
-    A.push({ k: 'rule', t: 'Set a tax rule', ex: true, x: 'A rule tells the app which tax applies and how much, and the app does the sums. Give it a name, where it applies, what it is charged on, the rate, who it is paid to and how often. To change a rate later, add a new rule with the same name and a new start date. The old one stays.',
+    A.push({ k: 'rule', t: 'Set a tax rule', ex: true, x: "A rule tells the app which tax applies and how much, and the app does the sums. Give it a 'Name', say where it applies ('Country or region'), what it is 'Charged on', the 'Rate', who it is 'Paid to' and 'How often it is paid'. To change a rate when the law changes, tap 'New rate from a date' on the rule. The old figures stay. To fix a mistake, tap 'Edit'.",
       done: () => gGain('rule'),
+      hold: () => "Saved. Here is the rule and the sums the app does from it. They stay at 0 until there are sales. 'Edit' fixes a mistake, and 'New rate from a date' is for when the law changes. Tap 'Next' when you are ready.", look: () => gQ('#tax-panel .tx-card'),
       tgt: () => {
         if (!gTab('tax')) return gInPrac() ? gViaMenu('Tax', "Tap 'Tax'.") : gToPrac();
-        const form = gQ('#tax-panel form'); if (!form) return null;
-        const pre = { label: 'Use pretend values', fn: () => { gSet('tn', 'Example sales tax'); gSet('tg', 'Pretend land'); gChip(gQ('#tax-panel'), 'Sales'); gSet('tr', '10'); gSet('tp', 'Pretend Tax Office'); gChip(gQ('#tax-panel'), 'Monthly'); } };
-        if (gEmpty('tn')) return { el: 'btn', x: "'Use pretend values' fills the form in. They are made up, not a real rate.", btn: pre };
-        return { el: gSave('#tax-panel'), x: "Looks good. Tap 'Save tax rule'.", btn: pre };
+        const form = gQ('#tax-panel form.txadd'); if (!form) return null;
+        return gForm('rule', { ids: ['tn', 'tg', 'tr', 'tp'], groups: ['#tax-panel .tchips[aria-labelledby="tb-l"]', '#tax-panel .tchips[aria-labelledby="tfq-l"]'], save: '#tax-panel',
+          fill: () => { gSet('tn', 'Example sales tax'); gSet('tg', 'Pretend land'); gChip(gQ('#tax-panel'), 'Sales'); gSet('tr', '10'); gSet('tp', 'Pretend Tax Office'); gChip(gQ('#tax-panel'), 'Monthly'); },
+          fillMsg: "'Use pretend values' fills the form in. They are made up, not a real rate.",
+          readMsg: "The pretend values are in. They are made up, not a real rate. Read them, change anything you like, then scroll down and tap 'Save tax rule'.",
+          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save tax rule'." });
       } });
   }
   return A;
+}
+async function gPretendLogo(){
+  const c = gPrac(); if (!c) return;
+  const L = lookState(c);
+  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 120;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#2bb38c'; x.beginPath(); x.arc(60, 60, 44, 0, 7); x.fill();
+  x.fillStyle = '#ffffff'; x.font = '600 52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P', 60, 64);
+  x.fillStyle = '#d9a441'; x.textAlign = 'left'; x.font = '600 40px sans-serif'; x.fillText('Practice', 122, 62);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  try {
+    const r = await logoFromFile(new File([blob], 'pretend-logo.png', { type: 'image/png' }));
+    L.logo = r.url; L.change = true; L.sw = r.sw; L.swFor = r.url; L.plate = r.plate; if (L.display === 'name') L.display = 'logo';
+    L.colour = (r.sw && r.sw[0]) || '#2bb38c';
+    L.msg = { t: 'Pretend logo and colour added. Nothing is saved until you tap Save.' };
+    repaintLook();
+  } catch (e) { G.used.brand = false; }
+  setTimeout(gCheck, 60);
 }
 function gActive(){
   if (window.__noGuide) return false;
@@ -5281,13 +5859,13 @@ function gHide(){
   const m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
   if (m) m.hidden = true; if (b) b.hidden = true; if (v) v.hidden = true; if (vn) vn.style.display = 'none';
   document.body.classList.remove('gmodal', 'gsheetchip'); document.body.style.paddingBottom = '';
-  G.msig = ''; G.sig = ''; G.info = null; G.vkey = ''; gUnglow();
+  G.msig = ''; G.sig = ''; G.info = null; G.vkey = ''; gUnglow(); gBlinkClear();
 }
 function gEnsureNodes(){
   let m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
   if (!m) { m = h('div', { id: 'gm', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Step by Step guide', hidden: true }); document.body.append(m); }
   if (!b) { b = h('div', { id: 'gb', role: 'status', 'aria-live': 'polite', hidden: true }); document.body.append(b); }
-  if (!v) { v = h('div', { id: 'gv', 'aria-hidden': 'true', hidden: true, onclick: ev => { ev.preventDefault(); ev.stopPropagation(); } }); document.body.append(v); }
+  if (!v) { v = h('div', { id: 'gv', 'aria-hidden': 'true', hidden: true, onclick: ev => { ev.preventDefault(); ev.stopPropagation(); } }, h('i', { id: 'gh' })); document.body.append(v); }
   if (!vn) { vn = svgEl('svg', { id: 'gvine', 'aria-hidden': 'true' }); vn.style.display = 'none'; document.body.append(vn); }
   return [m, b, v, vn];
 }
@@ -5301,8 +5879,9 @@ function gGlow(el){
 function gSkip(){ gPut({ s: 'skipped', k: null }); gHide(); }
 /* what stays sharp: the open form, or the one thing to tap */
 function gHoleEl(info){
+  if (info.nodim) return null;
   const sh = gQ('#m-form.sheeton .sheetpanel'); if (sh) return sh;
-  if (info.k === 'rule' && gQ('#tax-panel form')) return gQ('#tax-panel');
+  if (info.k === 'rule' && gQ('#tax-panel form.txadd')) return gQ('#tax-panel');
   if (info.k === 'brand' && gQ('#look-card')) return gQ('main.layout');
   return info.el && info.el !== 'btn' && info.el.isConnected ? info.el : null;
 }
@@ -5328,6 +5907,16 @@ function gVine(vn, A, B, anim){
   vn.append(svgEl('path', { d: 'M-7 -5 L0 0 L-7 5', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: anim ? 'gva' : '', transform: 'translate(' + B[0] + ' ' + B[1] + ') rotate(' + e.ang.toFixed(0) + ')' }));
   vn.style.display = '';
 }
+function gBlinkClear(){ document.querySelectorAll('.gblink').forEach(e => e.classList.remove('gblink')); }
+function gBlink(list){
+  const want = new Set((list || []).filter(e => e && e.isConnected));
+  document.querySelectorAll('.gblink').forEach(e => { if (!want.has(e)) e.classList.remove('gblink'); });
+  want.forEach(e => e.classList.add('gblink'));
+}
+function gTyping(){
+  const ae = document.activeElement;
+  return !!ae && ae !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable) && !ae.closest('#gb, #gm');
+}
 function gPlace(){
   const info = G.info, b = gId('gb'), v = gId('gv'), vn = gId('gvine');
   if (!info || !b || !v || !vn || b.hidden) { if (v) v.hidden = true; if (vn) vn.style.display = 'none'; return; }
@@ -5343,13 +5932,17 @@ function gPlace(){
   else if (focus && focus.top < TOP + bh + 40 && focus.bottom + 36 + bh < ih - 8) { top = Math.round(focus.bottom + 36); below = true; }
   b.style.top = top + 'px'; b.style.bottom = 'auto';
   document.documentElement.style.setProperty('--gch', (sheet ? Math.round(b.offsetHeight) + 18 : 176) + 'px');
-  v.hidden = false;
+  v.hidden = !!info.nodim || gTyping();
+  const gh = gId('gh');
+  v.style.clipPath = 'none';
   if (hr && hr.width > 0 && hr.height > 0) {
-    const p = 6, x1 = Math.max(0, hr.left - p), y1 = Math.max(0, hr.top - p), x2 = Math.min(iw, hr.right + p), y2 = Math.min(ih, hr.bottom + p);
-    v.style.clipPath = 'polygon(evenodd, 0 0, ' + iw + 'px 0, ' + iw + 'px ' + ih + 'px, 0 ' + ih + 'px, 0 0, ' + x1 + 'px ' + y1 + 'px, ' + x1 + 'px ' + y2 + 'px, ' + x2 + 'px ' + y2 + 'px, ' + x2 + 'px ' + y1 + 'px, ' + x1 + 'px ' + y1 + 'px)';
-  } else v.style.clipPath = 'none';
+    const p = 6, x1 = Math.round(Math.max(0, hr.left - p)), y1 = Math.round(Math.max(0, hr.top - p)), x2 = Math.round(Math.min(iw, hr.right + p)), y2 = Math.round(Math.min(ih, hr.bottom + p));
+    v.style.background = 'transparent';
+    const q = 1; v.style.clipPath = 'polygon(evenodd, 0 0, ' + iw + 'px 0, ' + iw + 'px ' + ih + 'px, 0 ' + ih + 'px, 0 0, ' + (x1 + q) + 'px ' + (y1 + q) + 'px, ' + (x1 + q) + 'px ' + (y2 - q) + 'px, ' + (x2 - q) + 'px ' + (y2 - q) + 'px, ' + (x2 - q) + 'px ' + (y1 + q) + 'px, ' + (x1 + q) + 'px ' + (y1 + q) + 'px)';
+    if (gh) gh.style.cssText = 'display:block;left:' + x1 + 'px;top:' + y1 + 'px;width:' + Math.max(0, x2 - x1) + 'px;height:' + Math.max(0, y2 - y1) + 'px';
+  } else { v.style.background = ''; if (gh) gh.style.display = 'none'; }
   const vt = (sheet && hr) ? hr : tr, nr = b.getBoundingClientRect();
-  if (vt && vt.width && !(vt.top < nr.bottom && vt.bottom > nr.top)) {
+  if (!info.nodim && !gTyping() && vt && vt.width && !(vt.top < nr.bottom && vt.bottom > nr.top)) {
     const ax = nr.left + 44, ay = below ? nr.top : nr.bottom;
     const bx = Math.min(Math.max(ax, vt.left + 14), Math.max(vt.left + 14, vt.right - 14)), by = below ? vt.bottom + 6 : vt.top - 6;
     if (Math.abs(by - ay) > 18) { const vk = String(info.k) + '|' + String(info.n) + '|' + (sheet ? 's' : ''); const anim = vk !== G.vkey; G.vkey = vk; gVine(vn, [Math.round(ax), Math.round(ay)], [Math.round(bx), Math.round(by)], anim); } else vn.style.display = 'none';
@@ -5358,7 +5951,7 @@ function gPlace(){
 function gShow(info){
   const [m, b, v, vn] = gEnsureNodes();
   if (info.welcome || info.card || G.ack !== info.k) {
-    b.hidden = true; v.hidden = true; vn.style.display = 'none'; gUnglow(); document.body.classList.remove('gsheetchip'); G.sig = ''; G.info = null;
+    b.hidden = true; v.hidden = true; vn.style.display = 'none'; gUnglow(); gBlinkClear(); document.body.classList.remove('gsheetchip'); G.sig = ''; G.info = null;
     const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
     if (sig !== G.msig || m.hidden) {
       G.msig = sig; G.mAt = Date.now();
@@ -5381,24 +5974,34 @@ function gShow(info){
     return;
   }
   m.hidden = true; G.msig = ''; document.body.classList.remove('gmodal');
-  const sig = JSON.stringify([info.n, info.k, info.a, (info.btns || []).map(z => z.label)]);
+  const sig = JSON.stringify([info.n, info.k, info.a || info.x, info.el === 'btn', (info.btns || []).map(z => z.label + (z.grey ? '!' : ''))]);
   if (sig !== G.sig) {
     G.sig = sig;
+    const arrow = () => { const sv = svgEl('svg', { viewBox: '0 0 34 24', 'aria-hidden': 'true' }); sv.append(svgEl('path', { d: 'M2 12h26M20 4l9 8-9 8', fill: 'none', stroke: 'currentColor', 'stroke-width': '4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return h('span', { class: 'garr', 'aria-hidden': 'true' }, sv); };
+    const pillTarget = info.el === 'btn'; let arrowed = false;
+    const btnEls = (info.btns || []).map(z => {
+      if (z.grey) return h('button', { type: 'button', class: 'gused', 'aria-disabled': 'true', onclick: ev => ev.preventDefault() }, z.label);
+      const bt = h('button', { type: 'button', class: z.cls || 'gnext', onclick: z.fn }, z.label);
+      if (pillTarget && !z.cls && !arrowed) { arrowed = true; return [arrow(), bt]; }
+      return bt;
+    });
     b.replaceChildren(
       h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
       h('div', { class: 'gbody' },
         h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
         h('p', { class: 'gx' }, info.a || info.x),
-        ...(info.btns || []).map(z => h('button', { type: 'button', class: 'gnext', onclick: z.fn }, z.label)),
-        h('button', { type: 'button', class: 'glink ginst', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
-        h('button', { type: 'button', class: 'glink gskip', onclick: gSkip }, 'Skip the guide')));
+        btnEls.length ? h('div', { class: 'gact' }, ...btnEls) : null,
+        h('div', { class: 'glinks' },
+          h('button', { type: 'button', class: 'glink ginst', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
+          h('button', { type: 'button', class: 'glink gskip', onclick: gSkip }, 'Skip the guide'))));
   }
-  b.hidden = false; G.info = info;
+  b.hidden = false; G.info = info; gBlink(info.req);
   const own = b.querySelector('.gnext');
   const real = info.el && info.el !== 'btn' ? info.el : null;
   const r = real ? gGlow(real) : (info.el === 'btn' && own ? gGlow(own) : (gUnglow(), null));
   document.body.classList.toggle('gsheetchip', !!gQ('#m-form.sheeton'));
   const skey = String(info.k) + '|' + String(info.n) + '|' + (real ? (real.id || real.tagName) : '');
+  if (info.still) G.scrolledK = skey;
   if (r && real && skey !== G.scrolledK && !real.closest('header.bar')) {
     const ae = document.activeElement, sp = gQ('#m-form.sheeton .sheetpanel');
     const typing = !!ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable);
@@ -5416,7 +6019,7 @@ const gSoon = () => { if (gRaf) return; gRaf = requestAnimationFrame(() => { gRa
 window.addEventListener('scroll', gSoon, true);
 function gCheck(){
   if (!gActive()) { gHide(); return; }
-  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.sig = ''; }
+  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.sig = ''; }
   if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'welcome', k: null }); }
   if (G.s === 'welcome') {
     return gShow({ welcome: true, k: 'welcome', t: 'Welcome to Twimali Enterprise', x: 'Here is a guide on how to find your way around the app.',
@@ -5435,15 +6038,26 @@ function gCheck(){
   const phase = G.s === 'extras';
   const list = all.filter(z => !!z.ex === phase);
   let i = Math.max(0, list.findIndex(z => z.k === G.k));
-  for (let guard = 0; guard < 20 && i < list.length && list[i].done(); guard++) { i++; G.sig = ''; }
+  let held = null;
+  for (let guard = 0; guard < 20 && i < list.length && list[i].done(); guard++) {
+    if (list[i].hold && !G.seen[list[i].k]) { held = list[i]; break; }
+    i++; G.sig = '';
+  }
+  if (held) {
+    if (held.k !== G.k) gPut({ s: G.s, k: held.k });
+    const hn = (phase ? all.filter(z => !z.ex).length : 0) + list.indexOf(held) + 1, ht = held.hold();
+    if (G.holdK !== held.k) { G.holdK = held.k; setTimeout(() => { try { const e = held.look && held.look(); if (e) e.scrollIntoView({ block: 'center' }); } catch (x) {} }, 300); }
+    return gShow({ n: hn, N, k: held.k, ex: phase, t: held.t, x: ht, a: ht, el: 'btn', nodim: true, req: [],
+      btns: [{ label: 'Next', fn: () => { G.seen[held.k] = true; G.sig = ''; gCheck(); } }] });
+  }
   if (i >= list.length) { gPut(phase ? { s: 'fin', k: null } : { s: 'basics', k: null }); G.base = {}; return gCheck(); }
   if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
   const st = list[i], t = st.tgt ? st.tgt() : null;
   const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
-  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, btns: t && t.btn ? [t.btn] : [] });
+  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? t.x : null, el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
 }
 function gStart(){
-  G.base = {}; G.f = {}; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
+  G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.holdK = ''; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
   gPut({ s: 'welcome', k: null });
   closeMenu(); S.sel = null; S.view = null; S.tab = null; S.il = null; S.form = null; S.open = null; say(null);
   render(); window.scrollTo(0, 0);
