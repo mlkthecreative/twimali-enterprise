@@ -1017,6 +1017,55 @@ mark.hl-g{background:#2e6b53}mark.hl-p{background:#7a3a52}mark.hl-b{background:#
 #gh{position:absolute;display:none;border-radius:12px;box-shadow:0 0 0 3000px rgba(0,0,0,.42);pointer-events:none}
 .menu .vr .mpr span.cnt{flex:0 0 auto;width:auto;min-width:26px;height:26px;padding:0 8px;margin:0 6px 0 8px;border-radius:13px;display:inline-grid;place-items:center;line-height:1;font-size:14px;font-weight:700;background:#2bb38c;color:#fff;box-shadow:none}
 .menu .vr .mpr span:first-child{flex:1 1 auto;width:auto}
+
+/* ---- batch 5: icon buttons ---- */
+button.ib{display:inline-grid;place-items:center;flex:0 0 auto;width:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--tint-line);border-radius:12px;background:none;color:var(--ink);text-decoration:none}
+button.ib i,.binico{display:block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+button.ib.edit i{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L18.5 9.5a2.828 2.828 0 1 0-4-4L4 16v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E")}
+button.ib.del i,.binico{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3Cpath d='M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12'/%3E%3Cpath d='M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3'/%3E%3C/svg%3E")}
+button.ib.del{color:#ff6b6b;border-color:rgba(255,107,107,.5)}
+button.ib.del:hover{background:rgba(255,107,107,.12)}
+.askbtns button.danger{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.binico{width:18px;height:18px;flex:0 0 auto}
+.xrow button.ib{min-height:44px}
+.bs-del.ib{margin-left:auto}
+/* ---- batch 5: laptop pages fill the width ---- */
+@media (min-width:900px){.wrap{max-width:2000px}}
+
+.cpaste{margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.cpaste textarea{width:100%;box-sizing:border-box}
+
+/* ---- batch 5: bell ---- */
+.bar-in{grid-template-columns:48px minmax(0,1fr) 92px}
+.bar-r{display:flex;align-items:center;justify-content:flex-end;gap:0;min-width:0}
+.bell{position:relative;min-width:44px;width:44px;min-height:44px;padding:0;border:0;background:none;border-radius:8px;display:grid;place-items:center;color:var(--ink)}
+.bell i{display:block;width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:50% 12%}
+.bell[aria-expanded="true"]{color:var(--accent)}
+.bell .bn{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;line-height:1;background:#2bb38c;color:#fff}
+.bell.ring i{animation:bellring 1.2s ease-in-out 1}
+@keyframes bellring{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}25%{transform:rotate(-16deg)}40%{transform:rotate(12deg)}55%{transform:rotate(-9deg)}70%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.bell.ring i{animation:none}}
+.bellpanel{min-width:280px;max-width:min(380px,calc(100vw - 24px))}
+.bph{padding:8px 14px 6px;font-weight:700;font-size:15px;color:var(--muted)}
+.bplist{display:flex;flex-direction:column;gap:2px}
+.bplist .bpi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:12px 14px;min-height:48px;border-radius:8px;color:var(--ink);font-size:16px;line-height:1.4}
+.bplist .bpi:hover,.bplist .bpi:focus-visible{background:var(--tint)}
+.bpgo{flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg)}
+.nfcard{margin:0 0 14px}
+.nfcard .bplist .bpi{border:1px solid var(--line);margin-top:6px}
+
+.bnrb{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bnr .bnrb button.primary{min-height:42px;padding:0 16px}
+.cogroup{display:grid;gap:8px;align-content:start;min-width:0}
+.cosubs{display:grid;gap:8px;margin-left:18px;padding-left:12px;border-left:1px solid var(--line)}
+.cocard.sub{min-height:0}
+.link.addsub{justify-self:start;min-height:44px;padding:0 4px;font-weight:600}
+.pf-gr{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--line)}
+@media (min-width:700px){.pf-gr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}}
+.pf-grn{font-weight:600;text-align:left;justify-self:start}
+.pf-gv{color:var(--muted)}
+.pf-gt{display:grid;gap:2px;padding:10px 0 0;border-top:1px solid var(--line);margin-top:2px}
+@media (min-width:700px){.pf-gt{display:flex;justify-content:space-between;gap:10px}}
 </style>
 </head>
 <body>
@@ -1085,7 +1134,7 @@ const S = { cmode:'light', session:null, ready:false, userId:null, loading:false
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
   box:'glass', recovering:false, notice:null, view:null,
   profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
-  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], _depth:0, mgrad:'co', printFrom:null, grpRep:false };
+  r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], _depth:0, mgrad:'co', printFrom:null, grpRep:false, r19:true, addParent:null };
 
 function h(tag, props, ...kids){
   const e = document.createElement(tag);
@@ -1098,6 +1147,12 @@ function h(tag, props, ...kids){
   }
   for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
   return e;
+}
+/* icon buttons: a pencil for Edit and a red bin for Delete or Remove. The word stays for screen readers and as a tooltip. */
+function ib(kind, props, label){
+  const p = Object.assign({}, props || {}, { type: 'button', title: label });
+  p.class = 'ib ' + kind + (props && props.class ? ' ' + props.class : '');
+  return h('button', p, h('i', { 'aria-hidden': 'true' }), h('span', { class: 'sr' }, label));
 }
 function applyFont(f){
   if (!FONTS.includes(f)) f = 'sans';
@@ -1181,6 +1236,9 @@ const curTab = c => {
   return il ? t : 'money';
 };
 const realCos = () => S.companies.filter(c => !c.is_practice);
+const subsOf = c => S.companies.filter(x => x.parent_id === c.id);
+const parentOf = c => (c && c.parent_id) ? (S.companies.find(x => x.id === c.parent_id) || null) : null;
+const subColour = par => { const used = new Set(S.companies.map(x => String(x.colour || '').toLowerCase()).filter(Boolean)); const order = [6, 3, 9, 5, 8, 2, 0, 4, 7, 10, 1, 11].map(i => PALETTE[i]); const fresh = order.find(p => !used.has(p.toLowerCase())); return fresh || order[subsOf(par).length % order.length]; };
 const pracCo = () => S.companies.find(c => c.is_practice) || null;
 const whoName = () => (S.profile && S.profile.preferred_name) || (S.session && S.session.user.user_metadata && S.session.user.user_metadata.name) || (S.session ? S.session.user.email : '');
 function officialQuoted(official, pref){
@@ -1190,7 +1248,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1202,6 +1260,12 @@ try {
     const rest = q.toString();
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
+} catch (e) {}
+
+try {
+  const q = new URLSearchParams(location.search), rf = q.get('reference') || q.get('trxref');
+  if (rf && /^ENT-[A-Z0-9]{8,}$/.test(rf)) S.payRef = rf;
+  if (q.has('reference') || q.has('trxref')) { q.delete('reference'); q.delete('trxref'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
 } catch (e) {}
 
 /* parser:start */
@@ -1546,7 +1610,7 @@ function receiptPicker(holder, id, title, reader){
       h('div', { class: 'nm' }, f.name || 'File', h('small', {}, sizeText(f.size) + ' · Ready to attach')),
       h('div', { class: 'acts' },
         h('button', { class: 'quiet', type: 'button', onclick: () => viewFile(f) }, isPdf(f) ? 'Open PDF' : 'View'),
-        h('button', { class: 'link', type: 'button', onclick: () => { holder.file = null; note.hidden = true; paint(); } }, 'Remove'))));
+        ib('del', { onclick: () => { holder.file = null; note.hidden = true; paint(); } }, 'Remove'))));
     if (reader && !isPdf(f)) idle(); else rd.replaceChildren();
   }
   async function take(input){
@@ -1580,7 +1644,8 @@ const CO_OLD = 'id,name,currency,colour,categories';
 const CO_R8 = ',logo,logo_plate,logo_display';
 async function fetchMine(){
   const q = cols => sb.from('company_members').select('role, companies(' + cols + ')').eq('user_id', S.userId);
-  let r = await q((S.r4 ? CO_NEW : CO_OLD) + (S.r4 && S.r8 ? CO_R8 : ''));
+  let r = await q((S.r4 ? CO_NEW : CO_OLD) + (S.r4 && S.r8 ? CO_R8 : '') + (S.r19 ? ',parent_id' : ''));
+  if (r.error && S.r19 && /parent_id|column|schema/i.test(r.error.message || '')) { S.r19 = false; r = await q((S.r4 ? CO_NEW : CO_OLD) + (S.r4 && S.r8 ? CO_R8 : '')); }
   if (r.error && S.r8 && /logo/i.test(r.error.message || '')) { S.r8 = false; r = await q(S.r4 ? CO_NEW : CO_OLD); }
   if (r.error && S.r4 && /is_practice|books_|column|schema/i.test(r.error.message || '')) { S.r4 = false; S.r8 = false; r = await q(CO_OLD); }
   return r;
@@ -1800,8 +1865,11 @@ function authView(){
 }
 
 function companyForm(){
-  const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: 'Company One' });
+  const par = (S.addParent && S.companies.find(x => x.id === S.addParent && x.myRole === 'owner' && !x.parent_id && !x.is_practice)) || null;
+  const payFee = payOn() && S.r11 && S.bill && !S.bill.exempt;
+  const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: par ? 'Sub-company One' : 'Company One' });
   const curr = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
+  if (par && CURRENCIES.includes(par.currency)) curr.value = par.currency;
   const file = h('input', { id: 'nlf', type: 'file', accept: 'image/png,image/jpeg,image/webp,image/svg+xml,.svg', hidden: true, 'aria-label': 'Choose a logo' });
   const box = h('div', {});
   const msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -1821,26 +1889,31 @@ function companyForm(){
   paint();
   return h('form', { class: 'card', onsubmit: async ev => {
       ev.preventDefault();
-      const r = await run(() => sb.rpc('create_company', { p_name: name.value, p_currency: curr.value }), 'Company added.');
+      const autoCol = par ? subColour(par) : null;
+      const r = await run(() => par ? sb.rpc('create_sub_company', { p_parent: par.id, p_name: name.value, p_currency: curr.value }) : sb.rpc('create_company', { p_name: name.value, p_currency: curr.value }), par ? 'Sub-company added.' : 'Company added.');
       if (r) {
         if (S.r8 && S.nlogo) {
           try {
-            const lr = await sb.rpc('set_company_look', { p_company: r.data.id, p_change_logo: true, p_logo: S.nlogo.url, p_plate: S.nlogo.plate, p_display: 'logo', p_colour: S.nlogo.colour || null });
+            const lr = await sb.rpc('set_company_look', { p_company: r.data.id, p_change_logo: true, p_logo: S.nlogo.url, p_plate: S.nlogo.plate, p_display: 'logo', p_colour: S.nlogo.colour || autoCol });
             if (lr.error) throw lr.error;
             say('Company added, with its logo.');
           } catch (e) { say('Company added, but the logo did not save. You can add it under Logo and colour.'); }
         }
-        S.nlogo = null; S.grpCo = false; S.view = null; S.sel = r.data.id; S.form = null; S.open = null; await load();
+        if (par && S.r8 && !S.nlogo) { try { await sb.rpc('set_company_look', { p_company: r.data.id, p_change_logo: false, p_logo: null, p_plate: 'light', p_display: 'name', p_colour: autoCol }); } catch (e) {} }
+        S.addParent = null; S.nlogo = null; S.grpCo = false; S.view = null; S.sel = r.data.id; S.form = null; S.open = null; await load();
+        if (payFee) payStart('fee', r.data.id);
       }
     } },
-    h('h3', { style: 'margin-top:0' }, 'Add a company'),
-    h('label', { for: 'cn' }, 'Company name'), name,
+    h('h3', { style: 'margin-top:0' }, par ? 'Add a sub-company' : 'Add a company'),
+    par ? h('p', { class: 'note', id: 'subnote', style: 'margin:0 0 10px' }, 'Part of ' + par.name + '. It keeps its own books, people, colour and sign-up fee. Everyone who owns ' + par.name + ' owns it too.') : null,
+    h('label', { for: 'cn' }, par ? 'Sub-company name' : 'Company name'), name,
     h('label', { for: 'cc' }, 'Currency'), curr,
     S.r8 ? [h('label', { id: 'nl-l' }, 'Logo (optional)'),
       h('p', { class: 'note', style: 'margin:0 0 8px' }, 'It shows at the top of the company\u2019s pages. You can add or change it later under Logo and colour.'),
       box, msg, file] : null,
     (S.r11 && S.bill && !S.bill.exempt) ? h('p', { id: 'feenote', class: 'note', style: 'margin:14px 0 0' }, 'Each company has a one-off sign-up fee of KES ' + fmtNum(S.bill.fee) + '. The company is read-only until it is paid.') : null,
-    h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit' }, 'Add company')));
+    h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit', id: 'addgo' }, payFee ? 'Pay KES ' + fmtNum(S.bill.fee) + (par ? ' and add sub-company' : ' and add company') : (par ? 'Add sub-company' : 'Add company'))),
+    payFee && S.pay.test ? h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Test mode: no real money moves.') : null);
 }
 
 function pickCompany(id){ S.mf = null; S.view = null; S.openBooks = false; S.grpCo = false; const pc = S.companies.find(x => x.id === id); if (pc && pc.is_practice) S.grpPr = true; closeMenu(); S.sel = id; S.tab = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.ek = null; say(null); render(); window.scrollTo(0, 0); }
@@ -1947,7 +2020,7 @@ function peoplePanel(c){
         await load();
       } }, ROLES.map(r => h('option', { value: r[0], selected: r[0] === p.role }, r[1])));
     return h('li', {}, h('span', {}, label), h('span', { class: 'ctl' }, sel,
-      h('button', { type: 'button', class: 'quiet', onclick: async () => {
+      ib('del', { onclick: async () => {
         if (!await askOk('Remove ' + p.display_name + ' from ' + c.name + '?', 'They will no longer be able to open its books.', 'Remove')) return;
         await run(() => sb.rpc('remove_member', { p_company: c.id, p_user: p.user_id }), 'Person removed.'); await load();
       } }, 'Remove')));
@@ -2164,6 +2237,30 @@ function paintForm(){
   syncSheet();
 }
 
+function costPaste(c, f){
+  const ta = h('textarea', { id: 'pm', rows: '3', placeholder: 'Paste an M-Pesa or bank message here' });
+  ta.value = f.src || '';
+  const note = h('div', { class: 'msg', id: 'pm-note', role: 'status', 'aria-live': 'polite' });
+  if (f.srcMsg) { note.textContent = f.srcMsg; note.className = 'msg' + (f.srcBad ? ' err' : ''); }
+  const read = h('button', { type: 'button', id: 'pm-read', class: 'quiet', style: 'width:100%;margin-top:10px', onclick: async () => {
+      const txt = ta.value.trim();
+      if (!txt) { note.textContent = 'Paste a message first.'; note.className = 'msg err'; return; }
+      const r = readMessage(txt);
+      let dup = null;
+      if (r.reference) { try { dup = await findRef(c.id, r.reference); } catch (e) { dup = null; } }
+      if (r.amount != null) f.amount = r.amount;
+      if (r.date) f.date = r.date;
+      if (r.note && !String(f.note || '').trim()) f.note = r.note;
+      f.src = txt.slice(0, 2000); f.ref = r.reference || null; f.dup = dup;
+      if (r.dir === 'in') { f.srcMsg = 'That message looks like money coming in. Record payment is for money going out, so please check it.'; f.srcBad = true; }
+      else if ((r.missing || []).filter(x => x !== 'whether it was money in or out').length) { f.srcMsg = 'I could not find ' + r.missing.filter(x => x !== 'whether it was money in or out').join(' or ') + '. Please fill it in.'; f.srcBad = false; }
+      else { f.srcMsg = 'Filled in the date and amount. Check them, then save.'; f.srcBad = false; }
+      paintForm();
+    } }, 'Read message');
+  return h('div', { class: 'cpaste', id: 'cpaste' },
+    h('label', { for: 'pm' }, 'Paste the confirmation message (optional)'), ta, note, read,
+    h('p', { class: 'note', style: 'margin:8px 0 0' }, 'It fills the date and amount. Nothing is saved until you tap Save.'));
+}
 function moneyForm(c){
   const f = S.form;
   if (!f) return h('div', { id: 'm-form', class: 'm-form' });
@@ -2172,7 +2269,7 @@ function moneyForm(c){
     h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
     h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
       h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { const rcb = !!f.cost; S.form = null; if (rcb) { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; render(); window.scrollTo(0, 0); } else paintForm(); } }, '✕')),
-      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot }, false)));
+      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : [f.cost ? costPaste(c, f) : null, entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot, source: f.src || null, reference: f.ref || null, dup: f.dup || null }, false)]));
 }
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
@@ -2328,6 +2425,7 @@ function entryForm(c, dir0, pre, paste){
 
   const hints = [];
   if (pre.cost) hints.push(h('p', { class: 'note', id: 'rc-hint', style: 'margin:0 0 6px' }, 'This pays the running cost “' + (pre.costName || '') + '”. When you save, its next due date moves forward one period. If you cancel, nothing changes.'));
+  if (!paste && pre.dup) hints.push(h('div', { class: 'msg err', id: 'dup-hint' }, 'This reference is already saved (' + dayLabel(pre.dup.entry_date) + ', ' + fmt(pre.dup.amount, c.currency) + '). Saving it again will be refused.'));
   if (paste) {
     if (pre.dup) hints.push(h('div', { class: 'msg err' }, 'This reference is already saved (' + dayLabel(pre.dup.entry_date) + ', ' + fmt(pre.dup.amount, c.currency) + '). Saving it again will be refused.'));
     if (pre.missing && pre.missing.length) hints.push(h('div', { class: 'msg' }, 'I could not find ' + pre.missing.join(', ') + '. Please fill ' + (pre.missing.length > 1 ? 'them' : 'it') + ' in.'));
@@ -2664,7 +2762,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? moneyPanel(c) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
+    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -2972,6 +3070,7 @@ function reasonLine(cid, rs){
   return rs ? h('div', { class: 'ps pf-why' }, h('b', {}, GAP_WHY[rs.reason] || rs.reason), rs.note ? ' · ' + rs.note : '', h('small', {}, whoWrote(cid, rs.written_by) + ' · ' + dayLabel(String(rs.written_at).slice(0, 10)))) : null;
 }
 function paintPerf(){
+  try { setTimeout(nfRepaint, 0); } catch (e) {}
   const c = cur(), a = document.getElementById('perf-panel'), b = document.getElementById('perf-ent'), t = document.getElementById('tg-panel');
   if (a && c) a.replaceWith(perfPanel(c, true)); else if (b) b.replaceWith(perfEntPanel(true)); else if (t && c) t.replaceWith(targetsPanel(c, true));
 }
@@ -3070,10 +3169,29 @@ function monthNav(goM, canNext){
     h('b', { 'aria-live': 'polite' }, monthLabel(S.month)),
     h('button', { type: 'button', class: 'quiet', 'aria-label': 'Next month', disabled: !canNext, onclick: () => goM(1) }, '›'));
 }
+function groupCard(c, cm, noLoad){
+  const subs = subsOf(c).filter(canSee); if (!subs.length) return null;
+  const card = h('div', { class: 'card pf-group', id: 'pf-group' }, h('h3', { style: 'margin:0 0 4px' }, 'The whole group \u00b7 ' + monthLabel(S.month)),
+    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'This company\u2019s own books and each sub-company, added together.'));
+  const rows = [{ co: c, m: cm, own: true }]; let wait = false;
+  for (const s of subs) { const E = perfOf(s); if (!E || E.loading) wait = true; else if (E.err || !E.D) rows.push({ co: s, err: true }); else rows.push({ co: s, m: perfMonth(E.D, S.month) }); }
+  for (const r of rows) card.append(h('div', { class: 'pf-gr', 'data-grp': r.co.name },
+    r.own ? h('span', { class: 'pf-grn' }, coLabel(r.co), h('small', {}, ' own books')) : h('button', { type: 'button', class: 'link pf-grn', onclick: () => { pickCompany(r.co.id); S.tab = 'perf'; render(); window.scrollTo(0, 0); } }, coLabel(r.co)),
+    r.err ? h('small', { class: 'pf-gv' }, 'Could not load') : h('span', { class: 'pf-gv' }, 'In ' + fmt(r.m.inc, r.co.currency) + ' \u00b7 Out ' + fmt(r.m.out, r.co.currency))));
+  if (wait) card.append(h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Loading the sub-companies\u2026'));
+  else {
+    const tot = {}; for (const r of rows) if (r.m) { const t = tot[r.co.currency] || (tot[r.co.currency] = { inc: 0, out: 0 }); t.inc += r.m.inc; t.out += r.m.out; }
+    const ks = Object.keys(tot);
+    for (const k of ks) card.append(h('div', { class: 'pf-gt', 'data-cur': k }, h('span', {}, ks.length > 1 ? 'Group total in ' + k : 'Group total'), h('b', {}, 'In ' + fmt(r2(tot[k].inc), k) + ' \u00b7 Out ' + fmt(r2(tot[k].out), k))));
+    if (ks.length > 1) card.append(h('small', { class: 'pexcl' }, 'The companies use different currencies, so each currency has its own total.'));
+  }
+  return card;
+}
 function perfPanel(c, noLoad){
   const E = perfOf(c);
   if (!E && !noLoad) perfLoad(c);
-  const goM = k => { if (k > 0 && S.month >= nowMonth()) return; S.month = shiftMonth(S.month, k); paintPerf(); perfLoad(c); };
+  if (!noLoad) for (const s of subsOf(c)) if (canSee(s)) perfLoad(s);
+  const goM = k => { if (k > 0 && S.month >= nowMonth()) return; S.month = shiftMonth(S.month, k); paintPerf(); perfLoad(c); for (const s of subsOf(c)) if (canSee(s)) perfLoad(s); };
   const body = [h('h2', { style: 'margin:0 0 4px' }, 'Performance'), monthNav(goM, S.month < nowMonth()), msgBox()];
   if (!E || E.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
   else if (E.err) body.push(h('div', { class: 'msg err' }, E.err));
@@ -3086,6 +3204,7 @@ function perfPanel(c, noLoad){
         h('div', {}, h('small', {}, 'Money out'), h('b', { class: 'pf-big', id: 'pf-out' }, fmt(cm.out, cu)), arrowEl(cm.out, pm.out, false, pn))),
       h('div', { class: 'pf-diff' }, h('small', {}, 'Difference'), h('b', { id: 'pf-dif' }, fmt(r2(cm.inc - cm.out), cu)), arrowEl(r2(cm.inc - cm.out), r2(pm.inc - pm.out), true, pn)),
       h('small', { class: 'pexcl' }, 'Money in leaves out investments, loans received and transfers in. Money out counts everything.')));
+    { const gc = groupCard(c, cm, noLoad); if (gc) body.push(gc); }
     if (S.r17 && canSee(c)) {
       const rk = perfCosts(D, S.month, cm.inc), go = () => { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; say(null); render(); window.scrollTo(0, 0); };
       body.push(h('div', { class: 'card', id: 'pf-costs' }, h('h3', { style: 'margin:0 0 6px' }, 'Running costs'),
@@ -3354,8 +3473,55 @@ function roNote(c){
   const why = b.reason === 'fee' ? 'its KES ' + fmtNum(b.fee) + ' sign-up fee has not been paid' : 'the plan has ended';
   return h('div', { id: 'ronote', class: 'bnr bad', role: 'status' },
     h('span', {}, h('b', {}, 'Read-only. '), 'This company is read-only because ' + why + '. You can still look and export.' + (own ? '' : ' Ask the owner.')),
-    own ? h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing') : null);
+    own ? h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'ropay', disabled: !!S.payBusy, onclick: () => (b.reason === 'fee' ? payStart('fee', c.id) : payStart('month')) }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.reason === 'fee' ? b.fee : (S.bill ? S.bill.price : 2400))) : null,
+      h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')) : null);
 }
+
+/* ===== batch 6: pay inside the app with Paystack (test mode first) ===== */
+const payOn = () => !!(S.pay && S.pay.on);
+async function payCall(action, extra){
+  const g = await sb.auth.getSession();
+  const tok = g && g.data && g.data.session && g.data.session.access_token;
+  const r = await fetch(SUPABASE_URL + '/functions/v1/paystack', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (tok || ''), 'apikey': SUPABASE_KEY },
+    body: JSON.stringify(Object.assign({ action }, extra || {})) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return { ok: r.ok, status: r.status, data: j || {} };
+}
+async function payProbe(){
+  const was = JSON.stringify(S.pay || null);
+  if (!(S.r11 && S.bill && !S.bill.exempt)) S.pay = null;
+  else { try { const r = await payCall('config'); S.pay = (r.ok && r.data && r.data.on) ? { on: true, test: !!r.data.test } : { on: false }; } catch (e) { S.pay = { on: false }; } }
+  if (was !== JSON.stringify(S.pay || null) && S.session && S.ready) render();
+}
+async function payStart(kind, cid){
+  if (S.payBusy) return;
+  S.payBusy = true; render();
+  try {
+    const r = await payCall('start', { kind, company: cid || null });
+    if (!r.ok || !r.data.url) throw new Error((r.data && r.data.error) || 'The payment could not be started. Please try again.');
+    location.assign(r.data.url);
+  } catch (e) { S.payBusy = false; render(); flash((e && e.message) || String(e), 'err'); }
+}
+async function payReturn(){
+  const ref = S.payRef; S.payRef = null; if (!ref) return;
+  S.sel = null; S.view = 'billing'; say('Checking your payment\u2026'); render();
+  let res = null;
+  for (let i = 0; i < 6; i++) {
+    try { res = await payCall('verify', { reference: ref }); } catch (e) { res = { ok: false, data: { error: 'Could not reach the payment check. If you were charged, it will show under Plan and billing within a minute.' } }; }
+    if (!(res.ok && res.data && res.data.status === 'pending')) break;
+    say('Waiting for Paystack to confirm\u2026 this can take a moment with M-Pesa.'); if (S.view === 'billing') render();
+    await new Promise(r => setTimeout(r, window.__payWait || 5000));
+  }
+  const d = (res && res.data) || {};
+  if (res && res.ok && d.status === 'paid') { await load(); S.sel = null; S.view = 'billing'; say('Payment received. Thank you.'); }
+  else if (res && res.ok && (d.status === 'abandoned' || d.status === 'failed')) say('The payment was not completed, so nothing was charged. You can try again.', 'err');
+  else if (res && res.ok && d.status === 'pending') say('Paystack has not confirmed it yet. It will update by itself, or open Plan and billing again in a minute.', 'err');
+  else say(d.error || 'The payment could not be checked.', 'err');
+  await refreshBill(); render();
+}
+
+const planList = b => (b && b.plans && b.plans.length) ? b.plans : [{ id: 'month', months: 1, price: (b && b.price) || 3000 }];
 function billBanner(){
   const b = S.bill;
   if (!S.r11 || !b || b.exempt || !b.owns || S.view === 'billing' || S.view === 'print') return null;
@@ -3363,10 +3529,12 @@ function billBanner(){
   if (b.status === 'ended' && cc && roNote(cc)) return null;
   if (b.status === 'ended') return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr bad', role: 'status' },
     h('span', {}, h('b', {}, 'Your plan has ended. '), 'Your companies are read-only: you can still view and export, but not add entries.'),
-    h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')));
+    h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
+      h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   if (b.soon) return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr', role: 'status' },
     h('span', {}, h('b', {}, b.free_month ? 'Your free month ends ' : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + '). Pay KES ' + fmtNum(b.price) + ' to keep adding entries.'),
-    h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')));
+    h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
+      h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   return null;
 }
 function billingView(){
@@ -3383,16 +3551,21 @@ function billingView(){
     h('div', { class: 'card bcard', id: 'bstat' }, h('h3', { style: 'margin-top:18px' }, 'Your plan'),
       h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1])),
     b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
-      row('Each month', 'KES ' + fmtNum(b.price)),
+      ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', 'KES ' + fmtNum(p.price))),
       row('Each company, once', 'KES ' + fmtNum(b.fee)),
-      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Your first month is free. The KES ' + fmtNum(b.fee) + ' for each company is not covered by the free month. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Your first month is free. The KES ' + fmtNum(b.fee) + ' for each company is not covered by the free month, and a sub-company pays its own KES ' + fmtNum(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
     owned.length ? h('div', { class: 'card bcard', id: 'bcos' }, h('h3', { style: 'margin-top:18px' }, 'Your companies'),
       ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? 'KES ' + fmtNum(c.fee) + ' paid' : 'KES ' + fmtNum(c.fee) + ' due', c.fee_paid || b.exempt ? 'bval' : 'bval due'))) : null,
-    b.exempt ? null : h('div', { class: 'card bcard' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
+    b.exempt ? null : (payOn() ? h('div', { class: 'card bcard', id: 'bpay' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
+      ...(b.owns ? planList(b).map(p => h('button', { type: 'button', class: p.id === 'month' ? 'primary' : 'quiet', id: p.id === 'month' ? 'paybtn' : 'pay-' + p.id, 'data-plan': p.id, disabled: !!S.payBusy, style: 'width:100%;margin-top:' + (p.id === 'month' ? '0' : '10px'), onclick: () => payStart(p.id) },
+        S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(p.price) + (p.id === 'month' ? ' for a month' : p.id === 'quarter' ? ' for 3 months' : ' for a year') + (p.id === 'year' && planList(b)[0] && planList(b)[0].price * 12 > p.price ? ' \u00b7 save KES ' + fmtNum(planList(b)[0].price * 12 - p.price) : ''))) : []),
+      ...owned.filter(c => !c.fee_paid).map(c => h('button', { type: 'button', class: 'quiet payfee', 'data-co': c.name, disabled: !!S.payBusy, style: 'width:100%;margin-top:10px', onclick: () => payStart('fee', c.id) }, 'Pay KES ' + fmtNum(c.fee) + ' sign-up fee for ' + c.name)),
+      h('p', { class: 'note', id: 'paynote', style: 'margin:12px 0 0' }, 'You pay on Paystack\u2019s secure page, by card or M-Pesa, and come straight back here. The time you pay for is added to what you have left.' + (S.pay.test ? ' Test mode: no real money moves. Use Paystack\u2019s test cards.' : ''))) :
+      h('div', { class: 'card bcard' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
       h('button', { type: 'button', class: 'primary', disabled: true, style: 'width:100%', id: 'paybtn' }, 'Pay online \u2014 coming next'),
-      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.')),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.'))),
     (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
-      ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + (p.kind === 'fee' ? 'Company fee' : 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
+      ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
     b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
 }
 async function loadBadm(){
@@ -3504,7 +3677,7 @@ function pageTitle(){
   if (v === 'review') return 'Reviews';
   if (v === 'quick') return 'Entries';
   if (v === 'companies') return 'Companies and Practice';
-  if (v === 'add') return 'Add a company';
+  if (v === 'add') return (S.addParent && S.companies.some(x => x.id === S.addParent)) ? 'Add a sub-company' : 'Add a company';
   if (v === 'reports') return 'Reports and summaries';
   if (v === 'billing') return 'Plan and billing';
   if (v === 'badmin') return 'Billing admin';
@@ -3623,17 +3796,23 @@ function goSvg(){
 }
 
 /* ----- companies and practice page ----- */
-function coSub(x){
+function coSub(x, plain){
   if (x.is_practice) return 'Learn here. Nothing is real.';
   let t = roleName(x.myRole);
+  const pp = !plain && parentOf(x); if (pp) t += ' \u00b7 part of ' + pp.name;
   const b = billCo(x);
   if (b && b.writable === false && ['owner', 'manager'].includes(x.myRole)) t += ' \u00b7 read-only (' + (b.reason === 'fee' ? 'KES ' + fmtNum(b.fee) + ' due' : 'plan ended') + ')';
   return t;
 }
 function companiesView(){
   const prac = (S.r4 && pracCo()) || null, real = realCos();
-  const card = x => h('button', { class: 'cocard', type: 'button', 'data-co': x.id, style: coTint(x), onclick: () => pickCompany(x.id) },
-    h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x))), goSvg());
+  const card = (x, sub) => h('button', { class: 'cocard' + (sub ? ' sub' : ''), type: 'button', 'data-co': x.id, 'data-sub': sub ? '1' : null, style: coTint(x), onclick: () => pickCompany(x.id) },
+    h('span', { class: 'cc-main' }, h('span', { class: 'cc-name' }, coLabel(x)), h('span', { class: 'cc-sub' }, coSub(x, !!sub))), goSvg());
+  const addSub = x => { S.view = 'add'; S.addParent = x.id; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); };
+  const top = real.filter(x => !(x.parent_id && real.some(p => p.id === x.parent_id)));
+  const group = x => { const kids = subsOf(x).filter(k => !k.is_practice); return h('div', { class: 'cogroup', 'data-grp': x.name }, card(x),
+    kids.length ? h('div', { class: 'cosubs' }, ...kids.map(k => card(k, true))) : null,
+    (S.r19 && x.myRole === 'owner' && !x.parent_id) ? h('button', { type: 'button', class: 'link addsub', 'data-sub-for': x.name, onclick: () => addSub(x) }, '+ Add a sub-company') : null); };
   const pcard = x => h('button', { class: 'cocard prac', type: 'button', 'data-co': x.id, onclick: () => pickCompany(x.id) },
     h('span', { class: 'cc-pin' }, pinMark('Pinned')),
     h('span', { class: 'cc-name' }, 'Practice'),
@@ -3645,9 +3824,9 @@ function companiesView(){
     msgBox(),
     prac ? sec('1', 'Practice', h('div', { class: 'cogrid one' }, pcard(prac))) : null,
     sec(prac ? '2' : '1', 'Companies',
-      h('div', { class: 'cogrid' }, ...real.map(card)),
+      h('div', { class: 'cogrid' }, ...top.map(group)),
       (!real.length && !S.loading) ? h('p', { class: 'note' }, 'No companies yet. Add your first one below.') : null,
-      h('button', { id: 'addco', class: 'cocard addco', type: 'button', onclick: () => { S.view = 'add'; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); } }, '+ Add a company')));
+      h('button', { id: 'addco', class: 'cocard addco', type: 'button', onclick: () => { S.view = 'add'; S.addParent = null; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); } }, '+ Add a company')));
 }
 
 const aboutSec = (title, ...kids) => h('section', {}, h('h3', {}, title), ...kids);
@@ -3684,7 +3863,7 @@ function howtoView(){
     h('div', { class: 'about-grid' },
       sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'Once you start for real, an entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
       sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
-      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Running costs, Investors, Loans and Tax), People, and Logo and colour.')),
+      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Running costs, Investors, Loans and Tax), People, and Logo and colour.'), h('p', {}, 'A company can have sub-companies. Each keeps its own books, people, colour and KES 300 sign-up fee. The company\u2019s Performance page adds them all together, and the reinvestment pot can send money to a sub-company. On the Companies page, tap \'+ Add a sub-company\' under a company you own.')),
       sec('Running costs', h('p', {}, 'Under Obligations. List what a company pays again and again, such as hosting, domains or rent. It shows what they cost a month and a year, and warns you when one is due within 7 days. Record payment opens Money out already filled in, and moves the next due date on once you save. It is a record only: it never pays anything.')),
       sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
       sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Each pot is a percentage of the money you receive, kept for one purpose, for example running costs, reinvestment, savings, giving or the owner’s share. Pots only show how your money in is shared out. No real money moves.'), h('p', {}, 'Each pot has a “Used as planned?” check for every month. An owner or a manager ticks whether the money was used as planned: all of it, partly or not yet, with a note and, if some is left, a tick to carry it to next month. It lists the money out tagged to that pot, so you can see where it went. Accountants can read the checks but not change them. The owner’s share is a pot only owners can see, with its own check.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Investments, loans and transfers in are not split. An owner chooses how the split works: worked out for the whole month (the default, so changing the percentages also changes earlier months), or worked out on each money in entry when it is saved.')),
@@ -3694,7 +3873,7 @@ function howtoView(){
       sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then Brainstorm, loans and tax. Nothing there counts in any books.')),
       sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
       sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
-      sec('Plan and billing', h('p', {}, 'Shows your plan, what is due and when. Practice is always free.'))));
+      sec('Plan and billing', h('p', {}, 'Shows your plan, what is due and when. You can pay for a month, three months or a year at a time. Practice is always free.'))));
 }
 function reportsView(){
   const list = realCos().filter(x => canSee(x));
@@ -3717,7 +3896,9 @@ function appearanceView(){
       h('div', { class: 'aprow' }, chips('cmrow', 'cm-l', 'Company colour', [['off', 'Off'], ['light', 'Light'], ['bold', 'Bold']], S.cmode, 'data-cm', setCmode),
         h('p', { class: 'note' }, 'Each company\u2019s logo colour, so you can tell them apart. Practice stays plain.')),
       h('div', { class: 'aprow' }, chips('mgrow', 'mg-l', 'Menu gradient', [['off', 'Off'], ['co', 'Company menus'], ['all', 'All menus']], S.mgrad, 'data-mg', setMgrad),
-        h('p', { class: 'note' }, 'A faint wash of colour at the top of the menu. Company menus use the company colour. Practice is grey until you give it a colour.'))));
+        h('p', { class: 'note' }, 'A faint wash of colour at the top of the menu. Company menus use the company colour. Practice is grey until you give it a colour.')),
+      h('div', { class: 'aprow' }, chips('bsrow', 'bs-l', 'Bell sound', [['on', 'On'], ['off', 'Off']], bellOn() ? 'on' : 'off', 'data-bell', k => setBell(k === 'on')),
+        h('p', { class: 'note' }, 'A soft chime when something new needs you. It plays only after you have tapped in the app, and the bell still wiggles when sound is off.'))));
 }
 function youView(){
   return h('div', {}, S.r4 ? namesView(false) : backLink(),
@@ -3727,7 +3908,7 @@ function youView(){
 }
 
 function addView(){
-  return h('section', { class: 'detail', 'aria-label': 'Add a company' },
+  return h('section', { class: 'detail', 'aria-label': (S.addParent && S.companies.some(x => x.id === S.addParent)) ? 'Add a sub-company' : 'Add a company' },
     backLink(), msgBox(), companyForm());
 }
 
@@ -4072,7 +4253,7 @@ function extraPicker(holder, id){
       lab.value = it.label || ''; lab.addEventListener('input', () => { it.label = lab.value; });
       return h('div', { class: 'xitem' }, h('div', { class: 'thumb' }, pic,
         h('div', { class: 'nm' }, f.name || 'File', h('small', {}, sizeText(f.size) + ' · Ready to attach')),
-        h('button', { class: 'link', type: 'button', onclick: () => { holder.items.splice(i, 1); paint(); } }, 'Remove')), lab);
+        ib('del', { onclick: () => { holder.items.splice(i, 1); paint(); } }, 'Remove')), lab);
     }));
     const left = holder.max - holder.items.length;
     btns.hidden = left <= 0;
@@ -4199,7 +4380,7 @@ function taxPanel(c, noLoad){
           f && r.basis === 'other' ? h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Charged on “' + r.basis_reason + '”. Work the tax out yourself and record what you pay.') : null,
           h('div', { class: 'tx-acts' },
             (f && canWrite(c)) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.tab = 'money'; S.form = { mode: 'out', cat: 'Tax payment', taxRule: r.id }; S.tax = null; render(); window.scrollTo(0, 0); } }, 'Record a payment') : null,
-            (c.myRole === 'owner' && S.r16) ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.taxF = { cid: c.id, mode: 'edit', rule: r }; paintTax(); window.scrollTo(0, 0); } }, 'Edit') : null,
+            (c.myRole === 'owner' && S.r16) ? ib('edit', { onclick: () => { S.taxF = { cid: c.id, mode: 'edit', rule: r }; paintTax(); window.scrollTo(0, 0); } }, 'Edit') : null,
             c.myRole === 'owner' ? h('button', { class: 'quiet', type: 'button', onclick: () => { S.taxF = { cid: c.id, mode: 'copy', rule: r }; paintTax(); window.scrollTo(0, 0); } }, 'New rate from a date') : null)));
       }
       body.push(h('p', { class: 'note' }, 'Worked out from live entries only; voided ones and sales marked exempt are left out. Profit means money in (not investments, loans or transfers) less money out (not loan repayments or tax payments). Use these figures to plan, and check them with your accountant.'));
@@ -4348,11 +4529,11 @@ function myInvPanel(c, noLoad){
       diff == null ? null : kvRow(diff >= 0 ? 'Up' : 'Down', fmt(Math.abs(diff), cu)),
       x.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, x.note) : null,
       write ? h('div', { class: 'tx-acts' },
-        h('button', { class: 'quiet', type: 'button', onclick: () => { S.mi.f = { id: x.id }; paintMI(); window.scrollTo(0, 0); } }, 'Edit'),
+        ib('edit', { onclick: () => { S.mi.f = { id: x.id }; paintMI(); window.scrollTo(0, 0); } }, 'Edit'),
         h('button', { class: 'quiet', type: 'button', onclick: async () => {
           const r = await sb.rpc('save_my_investment', { p_company: c.id, p_id: x.id, p_name: x.name, p_amount: x.amount, p_put_in_on: x.put_in_on, p_value_now: x.value_now, p_note: x.note, p_status: x.status === 'open' ? 'closed' : 'open' });
           if (r.error) { flash(friendly(r.error), 'err'); return; } loadMI(c, true); } }, x.status === 'open' ? 'Mark closed' : 'Reopen'),
-        h('button', { class: 'quiet', type: 'button', onclick: async () => {
+        ib('del', { onclick: async () => {
           if (!await askOk('Delete this investment?', 'It is only a record, so no Money in or out changes. This cannot be undone.', 'Delete')) return;
           const r = await sb.rpc('delete_my_investment', { p_id: x.id });
           if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Deleted.'); loadMI(c, true); } }, 'Delete')) : null));
@@ -4390,7 +4571,7 @@ async function loadRC(c, force){
   const p = r.error ? null : await sb.from('running_cost_payments').select('*').eq('company_id', c.id).order('paid_on', { ascending: false });
   if (my !== S.rcSeq) return;
   S.rc = { cid: c.id, rows: r.data || [], pay: (p && p.data) || [], err: r.error ? friendly(r.error) : (p && p.error ? friendly(p.error) : null), f: null };
-  paintRC(); rcMenuSync();
+  paintRC(); rcMenuSync(); nfRepaint();
 }
 function rcRecord(c, x){
   S.tab = 'money'; S.view = null; S.mf = null; S.grpOb = true;
@@ -4487,12 +4668,12 @@ function rcPanel(c, noLoad){
       x.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, x.note) : null,
       write ? h('div', { class: 'tx-acts' },
         stop ? null : h('button', { class: 'primary', type: 'button', 'data-rec': x.name, onclick: () => rcRecord(c, x) }, 'Record payment'),
-        h('button', { class: 'quiet', type: 'button', onclick: () => { S.rc.f = { id: x.id }; paintRC(); window.scrollTo(0, 0); } }, 'Edit'),
+        ib('edit', { onclick: () => { S.rc.f = { id: x.id }; paintRC(); window.scrollTo(0, 0); } }, 'Edit'),
         h('button', { class: 'quiet', type: 'button', onclick: async () => {
           if (!stop && !await askOk('Stop this running cost?', 'It stops counting in the totals. You can restart it later. Entries already recorded stay as they are.', 'Stop it', true)) return;
           const r = await sb.rpc('save_running_cost', { p_company: c.id, p_id: x.id, p_name: x.name, p_amount: x.amount, p_frequency: x.frequency, p_next_due: String(x.next_due).slice(0, 10), p_paid_to: x.paid_to, p_category: x.category, p_pot: x.pot_id, p_note: x.note, p_status: stop ? 'active' : 'stopped' });
           if (r.error) { flash(friendly(r.error), 'err'); return; } loadRC(c, true); } }, stop ? 'Restart' : 'Stop'),
-        h('button', { class: 'quiet', type: 'button', onclick: async () => {
+        ib('del', { onclick: async () => {
           if (!await askOk('Delete this running cost?', 'The Money out entries you recorded for it stay exactly as they are. This cannot be undone.', 'Delete')) return;
           const r = await sb.rpc('delete_running_cost', { p_id: x.id });
           if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Deleted.'); loadRC(c, true); } }, 'Delete')) : null);
@@ -4510,6 +4691,7 @@ async function fetchDrafts(){
   if (!S.r6) { S.drafts = []; return; }
   const r = await sb.from('drafts').select('*').order('created_at', { ascending: false });
   S.drafts = r.error ? [] : (r.data || []);
+  try { nfRepaint(); } catch (e) {}
 }
 function coChips(label, selected, onpick, withLater){
   const list = keyCos();
@@ -4632,8 +4814,8 @@ function draftCard(d){
     h('div', { class: 'dmeta' }, (co ? (co.is_practice ? 'Practice' : co.name) : 'Not chosen yet') + ' · ' + dayLabel(d.entry_date) + (d.category && title !== d.category ? ' · ' + d.category : '') + (who ? ' · keyed by ' + who : '')),
     h('div', { class: 'dtags' }, tags),
     delRow || h('div', { class: 'dact' },
-      h('button', { class: 'link', type: 'button', onclick: () => { S.dedit = d.id; S.ddel = null; render(); } }, 'Edit'),
-      h('button', { class: 'link', type: 'button', onclick: () => { S.ddel = d.id; render(); } }, 'Delete'),
+      ib('edit', { onclick: () => { S.dedit = d.id; S.ddel = null; render(); } }, 'Edit'),
+      ib('del', { onclick: () => { S.ddel = d.id; render(); } }, 'Delete'),
       can ? (iss.length ? null : confirm) : (co ? h('span', { class: 'note', style: 'margin:0 0 0 auto;font-size:14px' }, 'Waiting for an owner or manager') : null)),
     msg);
 }
@@ -4696,7 +4878,7 @@ function draftEditor(d){
     holderX.max = MAX_EXTRA - keep.length;
     xWrap.replaceChildren(...[
       keep.length ? h('div', { class: 'xlist', style: 'margin-top:14px' }, h('div', { class: 'rp-title' }, 'Extra information already attached'),
-        ...keep.map((f, i) => h('div', { class: 'xrow' }, h('span', {}, f.label || ('File ' + (i + 1))), h('button', { class: 'link', type: 'button', onclick: () => { st.files.splice(st.files.indexOf(f), 1); paintX(); } }, 'Remove')))) : null,
+        ...keep.map((f, i) => h('div', { class: 'xrow' }, h('span', {}, f.label || ('File ' + (i + 1))), ib('del', { onclick: () => { st.files.splice(st.files.indexOf(f), 1); paintX(); } }, 'Remove')))) : null,
       d.company_id && st.co !== d.company_id && st.files.length ? h('p', { class: 'note', style: 'margin:14px 0 0' }, 'The extra files belong to the other company, so they were taken off.') : null,
       xPicker].filter(Boolean));
     if (holderX.repaint) holderX.repaint();
@@ -4716,7 +4898,7 @@ function draftEditor(d){
     const have = d.receipt_path && st.co === d.company_id && !st.dropRec;
     if (!c) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, 'Choose where it belongs first, then you can add a receipt.'));
     else if (!canWrite(c)) recWrap.replaceChildren(h('p', { class: 'note', style: 'margin:14px 0 0' }, ['owner', 'manager'].includes(c.myRole) ? 'This company is read-only, so a receipt cannot be added now.' : 'An owner or manager adds the receipt when reviewing.'));
-    else if (have) recWrap.replaceChildren(h('div', { class: 'thumb', style: 'margin-top:14px' }, h('div', { class: 'nm' }, 'A receipt is attached.'), h('button', { class: 'link', type: 'button', onclick: () => { st.dropRec = true; paintRec(); } }, 'Remove')));
+    else if (have) recWrap.replaceChildren(h('div', { class: 'thumb', style: 'margin-top:14px' }, h('div', { class: 'nm' }, 'A receipt is attached.'), ib('del', { onclick: () => { st.dropRec = true; paintRec(); } }, 'Remove')));
     else recWrap.replaceChildren(...[d.receipt_path && st.co !== d.company_id ? h('p', { class: 'note', style: 'margin:14px 0 0' }, 'The attached receipt belongs to the other company, so it was taken off. Add it again if needed.') : null, recPicker].filter(Boolean));
   }
   function sync(){
@@ -5127,6 +5309,139 @@ async function prPaginate(M){
 }
 
 function closeDots(){ const m = document.getElementById('dmenu'); if (m) m.remove(); const b = document.getElementById('dots'); if (b) b.setAttribute('aria-expanded', 'false'); }
+
+/* ===== batch 5: bell and notifications (in the app only) ===== */
+function bellOn(){ try { return localStorage.getItem('tw_bell') !== 'off'; } catch (e) { return true; } }
+function setBell(v){
+  try { localStorage.setItem('tw_bell', v ? 'on' : 'off'); } catch (e) {}
+  try { sb.auth.updateUser({ data: { bell: v ? 'on' : 'off' } }).catch(() => {}); } catch (e) {}
+  render();
+  const on = document.querySelector('.bsrow .tc.on'); if (on) on.focus();
+  if (v) nfChime(true);
+}
+let _ac = null, _tapped = false;
+document.addEventListener('pointerdown', () => {
+  _tapped = true;
+  try { if (!_ac && (window.AudioContext || window.webkitAudioContext)) _ac = new (window.AudioContext || window.webkitAudioContext)(); if (_ac && _ac.state === 'suspended') _ac.resume(); } catch (e) {}
+}, { passive: true });
+function nfChime(force){
+  if (!_tapped || !_ac || (!force && !bellOn())) return;
+  try {
+    const t0 = _ac.currentTime;
+    [[880, 0], [1318.5, 0.16]].forEach(([f, d]) => {
+      const o = _ac.createOscillator(), g = _ac.createGain();
+      o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(_ac.destination);
+      g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.12, t0 + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.55);
+      o.start(t0 + d); o.stop(t0 + d + 0.6);
+    });
+    S.nfChimes = (S.nfChimes || 0) + 1;
+  } catch (e) {}
+}
+const nfCos = () => S.companies.filter(x => !x.is_practice && canSee(x));
+function nfItems(c){
+  const out = [], cos = c ? (c.is_practice ? [] : [c]) : nfCos(), pre = x => c ? '' : x.name + ': ';
+  for (const x of cos) {
+    if (S.r17) {
+      let rows = null;
+      if (S.rc && S.rc.cid === x.id && !S.rc.loading && !S.rc.err) rows = S.rc.rows.filter(rcSoon);
+      else if (S.nf && S.nf.rc) rows = S.nf.rc.filter(r => r.company_id === x.id && rcSoon(r));
+      if (rows && rows.length) {
+        rows.sort((a, b) => dayNum(a.next_due) - dayNum(b.next_due));
+        const r0 = rows[0];
+        out.push({ id: 'rc|' + x.id + '|' + rows.length, kind: 'costs', co: x, text: pre(x) + (rows.length === 1 ? r0.name + ': ' + rcDueText(r0).toLowerCase() : rows.length + ' running costs due soon or overdue'), tab: 'costs' });
+      }
+    }
+    if (S.r15 && S.perfD && S.perfD[x.id] && S.perfD[x.id].D && S.perfD[x.id].key === x.id + '|' + S.month) {
+      const n = gapsOf(S.perfD[x.id].D).length;
+      if (n) out.push({ id: 'gap|' + x.id + '|' + n, kind: 'gaps', co: x, text: pre(x) + n + (n === 1 ? ' pot to check' : ' pots to check') + ' in Performance', tab: 'perf' });
+    }
+    if (S.r10 && x.myRole === 'owner') {
+      const n = ((S.invites && S.invites[x.id]) || []).length;
+      if (n) out.push({ id: 'inv|' + x.id + '|' + n, kind: 'people', co: x, text: pre(x) + n + (n === 1 ? ' person waiting to sign up' : ' people waiting to sign up'), tab: 'people' });
+    }
+  }
+  if (S.r6) {
+    const d = (S.drafts || []).filter(y => !c || y.company_id === c.id);
+    if (d.length) out.push({ id: 'rev|' + (c ? c.id : 'all') + '|' + d.length, kind: 'review', text: d.length + (d.length === 1 ? ' entry waiting' : ' entries waiting') + ' in Reviews' });
+  }
+  const b = S.bill;
+  if (S.r11 && b && !b.exempt && b.owns && (!c || (c.myRole === 'owner' && !c.is_practice))) {
+    if (b.status === 'ended') out.push({ id: 'bill|ended', kind: 'bill', text: 'Your plan has ended. Companies are read-only.' });
+    else if (b.soon) out.push({ id: 'bill|soon', kind: 'bill', text: (b.free_month ? 'Your free month ends ' : 'Your plan ends ') + inDays(b.days_left) });
+  }
+  return out;
+}
+const nfScope = () => (inCompany() && S.view !== 'print') ? cur() : null;
+function nfGo(it){
+  closeBell();
+  if (it.kind === 'review') { S.sel = null; S.view = 'review'; S.dedit = null; S.ddel = null; S.dmsg = null; say(null); fetchDrafts().then(render); render(); window.scrollTo(0, 0); return; }
+  if (it.kind === 'bill') { goBilling(); return; }
+  pickCompany(it.co.id); S.tab = it.tab;
+  if (it.tab === 'costs') { S.grpOb = true; S.rcStale = true; }
+  render(); window.scrollTo(0, 0);
+}
+function closeBell(){ const p = document.getElementById('bellpanel'); if (p) p.remove(); const b = document.getElementById('bell'); if (b) b.setAttribute('aria-expanded', 'false'); }
+function toggleBell(){
+  if (document.getElementById('bellpanel')) { closeBell(); return; }
+  closeDots();
+  const bar = document.querySelector('header.bar'), b = document.getElementById('bell'); if (!bar || !b) return;
+  const items = nfItems(nfScope());
+  b.setAttribute('aria-expanded', 'true');
+  bar.append(h('div', { id: 'bellpanel', class: 'dmenu bellpanel', role: 'dialog', 'aria-label': 'Notifications' },
+    h('div', { class: 'bph' }, 'Notifications'),
+    items.length ? h('div', { class: 'bplist' }, items.map(it => h('button', { type: 'button', class: 'bpi', 'data-kind': it.kind, onclick: () => nfGo(it) }, h('span', {}, it.text), h('i', { class: 'bpgo', 'aria-hidden': 'true' }))))
+      : h('p', { class: 'note', id: 'bp-empty', style: 'margin:6px 10px 10px' }, 'Nothing is waiting. You are up to date.')));
+  const first = document.querySelector('#bellpanel button'); if (first) first.focus();
+}
+function bellEl(){
+  const n = nfItems(nfScope()).length;
+  return h('button', { id: 'bell', class: 'bell', type: 'button', 'aria-label': n ? 'Notifications, ' + n + ' waiting' : 'Notifications', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'data-n': String(n), onclick: ev => { ev.stopPropagation(); toggleBell(); } },
+    h('i', { 'aria-hidden': 'true' }), n ? h('span', { class: 'bn', 'aria-hidden': 'true' }, n > 9 ? '9+' : String(n)) : null);
+}
+function nfSig(){ const s = new Set(); for (const it of nfItems(null)) s.add(it.id); for (const x of nfCos()) for (const it of nfItems(x)) s.add(it.id); return s; }
+function nfRing(){
+  const b = document.getElementById('bell'); if (!b) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+  setTimeout(() => { const e = document.getElementById('bell'); if (e) e.classList.remove('ring'); }, 1500);
+}
+function nfCheck(){
+  if (!(S.session && S.ready && !S.recovering)) return;
+  const now = nfSig(), known = S.nfKnown || (S.nfKnown = new Set());
+  let fresh = false; for (const k of now) if (!known.has(k)) { fresh = true; break; }
+  S.nfKnown = now;
+  if (fresh && now.size) { S.nfRung = (S.nfRung || 0) + 1; nfRing(); nfChime(false); }
+}
+function nfRepaint(){
+  const old = document.getElementById('bell');
+  if (old && S.session && S.ready) { const op = document.getElementById('bellpanel'); old.replaceWith(bellEl()); if (op) closeBell(); }
+  nfCheck();
+  const slot = document.getElementById('nf-slot'), c = cur();
+  if (slot && c) { const nc = nfCard(c); if (nc) slot.replaceChildren(nc); else slot.replaceChildren(); }
+}
+async function nfLoad(){
+  if (!S.session || !S.ready) return;
+  const my = S.nfSeq = (S.nfSeq || 0) + 1, cos = nfCos();
+  let rc = [];
+  if (S.r17 && cos.length) { const r = await sb.from('running_costs').select('id,company_id,name,next_due,status').eq('status', 'active'); if (!r.error) rc = r.data || []; }
+  if (my !== S.nfSeq) return;
+  S.nf = { rc }; nfRepaint();
+  if (S.r15) for (const c of cos) {
+    if (my !== S.nfSeq) return;
+    try { await perfLoad(c); } catch (e) {}
+    nfRepaint();
+  }
+}
+function nfCard(c){
+  const items = nfItems(c).filter(it => it.kind !== 'bill');
+  if (!items.length) return null;
+  return h('div', { id: 'nf-card', class: 'card nfcard', role: 'region', 'aria-label': 'Needs your attention' },
+    h('h3', { style: 'margin:0 0 6px' }, 'Needs your attention'),
+    h('div', { class: 'bplist' }, items.map(it => h('button', { type: 'button', class: 'bpi', 'data-kind': it.kind, onclick: () => nfGo(it) }, h('span', {}, it.text), h('i', { class: 'bpgo', 'aria-hidden': 'true' })))));
+}
+document.addEventListener('click', ev => { if (document.getElementById('bellpanel') && !ev.target.closest('#bellpanel') && !ev.target.closest('#bell')) closeBell(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.getElementById('bellpanel')) { closeBell(); const b = document.getElementById('bell'); if (b) b.focus(); } });
+
 function toggleDots(c){
   if (document.getElementById('dmenu')) { closeDots(); return; }
   const bar = document.querySelector('header.bar'); const b = document.getElementById('dots'); if (!bar || !b) return;
@@ -5367,9 +5682,9 @@ function homeView(){
       h('header', { class: 'bar' + ((hc && S.r8 && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
         h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [(() => { const t = pageTitle(); return t.length > 20 ? h('h1', { class: 'long' }, t) : h('h1', {}, t); })()])),
-        (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
-          ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); toggleDots(ec); } }, h('i'))
-          : h('div'); })())),
+        h('div', { class: 'bar-r' }, (S.view === 'print' || S.needNames) ? null : bellEl(), (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
+          ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); closeBell(); toggleDots(ec); } }, h('i'))
+          : null; })()))),
       S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
       billBanner(),
       (wide() && canGoBack()) ? h('div', { class: 'wrap prevrow' }, h('button', { id: 'backprev', class: 'prevbtn', type: 'button', onclick: prevClick }, '\u2039 Previous')) : null,
@@ -5421,6 +5736,9 @@ function render(){
   if (S.view !== 'print') dropPrintLayer();
   app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
+  if (S.session && S.ready && !S.recovering && !S.loading && S.companies.length && S.r11 && S.bill && S.payProbed !== S.userId) { S.payProbed = S.userId; setTimeout(payProbe, 0); }
+  if (S.payRef && S.session && S.ready && !S.recovering && !S.loading && S.bill) setTimeout(payReturn, 0);
+  if (S.session && S.ready && !S.recovering) { const nk = S.companies.map(x => x.id).join(','); if (S.nfKey !== nk && S.companies.length) { S.nfKey = nk; setTimeout(nfLoad, 0); } queueMicrotask(nfCheck); }
   if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); const wb = wantBS(); if (wb && (!S.bs || S.bs.key !== wb.key)) loadBS(wb.cid); syncSheet(); gCheck(); });
 }
 let wasWide = wide();
@@ -5443,7 +5761,7 @@ function askOk(title, note, okLabel, plain){
     const ov = h('div', { id: 'ask', class: 'askov', onclick: ev => { if (ev.target === ev.currentTarget) done(false); }, onkeydown: ev => { if (ev.key === 'Escape') { ev.preventDefault(); done(false); } } },
       h('div', { class: 'askbox', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': title },
         h('b', {}, title), note ? h('p', {}, note) : null,
-        h('div', { class: 'askbtns' }, no, h('button', { type: 'button', id: 'ask-ok', class: plain ? '' : 'danger', onclick: () => done(true) }, okLabel || 'OK'))));
+        h('div', { class: 'askbtns' }, no, h('button', { type: 'button', id: 'ask-ok', class: plain ? '' : 'danger', onclick: () => done(true) }, (!plain && /^(Delete|Remove)/.test(okLabel || '')) ? h('i', { class: 'binico', 'aria-hidden': 'true' }) : null, okLabel || 'OK'))));
     document.body.append(ov);
     try { no.focus({ preventScroll: true }); } catch (e) {}
   });
@@ -5816,7 +6134,7 @@ function bsSheet(c){
     h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
     h('form', { class: 'bs-ed', novalidate: true, onsubmit: ev => { ev.preventDefault(); bsSave(c, false); } },
       nbox, fmt, hlr,
-      h('div', { class: 'ntool' }, h('button', { type: 'button', id: 'bs-list', class: 'quiet', 'aria-pressed': String(!!F.list), onclick: toggleList }, h('i', { class: 'nbx' }), 'Checklist'), pin, tints, F.id ? h('button', { type: 'button', id: 'bs-del', class: 'quiet bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
+      h('div', { class: 'ntool' }, h('button', { type: 'button', id: 'bs-list', class: 'quiet', 'aria-pressed': String(!!F.list), onclick: toggleList }, h('i', { class: 'nbx' }), 'Checklist'), pin, tints, F.id ? ib('del', { id: 'bs-del', class: 'bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
       h('label', {}, 'Status'), stChips,
       h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), amtBox(cost),
       h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
@@ -6116,6 +6434,8 @@ function gSteps(){
           saveMsg: "Looks good. When you are ready, scroll down and tap 'Save tax rule'." });
       } });
   }
+  if (S.r19) A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.",
+    done: () => !!G.f.subco, tgt: () => ({ el: 'btn', nodim: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.", btn: nxt('subco') }) });
   return A;
 }
 async function gPretendLogo(){
@@ -6371,6 +6691,7 @@ sb.auth.onAuthStateChange((event, session) => {
     if (CMODES.includes(cm) && cm !== S.cmode) { applyCmode(cm); queueMicrotask(render); }
     const mg = session.user && session.user.user_metadata && session.user.user_metadata.mgrad;
     if (MGRADS.includes(mg) && mg !== S.mgrad) { applyMgrad(mg); queueMicrotask(render); }
+    { const bl = session.user && session.user.user_metadata && session.user.user_metadata.bell; if ((bl === 'on' || bl === 'off') && (bl === 'on') !== bellOn()) { try { localStorage.setItem('tw_bell', bl); } catch (e) {} queueMicrotask(render); } }
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
   } else { closePotCheck(); S.userId = null; S.hist = []; S._depth = 0; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.month = todayISO().slice(0,7); render(); }
 });

@@ -1,6 +1,6 @@
 /* Twimali Enterprise service worker: opens the app without signal.
    It only keeps the page shell. Your books are never stored here and always come live from the database. */
-const V = 'tw-ent-v2';
+const V = 'tw-ent-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 self.addEventListener('install', e => {
@@ -17,8 +17,10 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin) {
+    /* a shared message arrives in the address; never keep that in the cache */
+    const shared = u.searchParams.has('text') || u.searchParams.has('title') || u.searchParams.has('url');
     e.respondWith(fetch(r).then(res => {
-      if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
+      if (res.ok && !shared) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
       return res;
     }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('index.html'))));
     return;
