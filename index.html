@@ -1066,6 +1066,13 @@ button.ib.del:hover{background:rgba(255,107,107,.12)}
 .pf-gv{color:var(--muted)}
 .pf-gt{display:grid;gap:2px;padding:10px 0 0;border-top:1px solid var(--line);margin-top:2px}
 @media (min-width:700px){.pf-gt{display:flex;justify-content:space-between;gap:10px}}
+#bfac input{width:100%}
+#facscrim .xcard,#wlscrim .xcard{max-width:420px}
+
+.menu .vine.colist{max-height:min(46vh,360px);overflow-y:auto;overscroll-behavior:contain}
+.menu .vr.vsub .mpr span{padding-left:34px!important}
+.menu .vr.vsep{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+
 </style>
 </head>
 <body>
@@ -1122,7 +1129,8 @@ const CMODES = ['off','light','bold'];
 const MGRADS = ['off','co','all'];
 const WORDMARK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"248\" height=\"99\" viewBox=\"0 -9 248 99\" role=\"img\" aria-label=\"Twimali\"><path fill=\"#f4f4f1\" d=\"M45.72 32.0 46.22 42.85H44.09Q43.90 39.59 42.93 37.79Q41.97 35.99 40.22 35.28Q38.47 34.56 35.80 34.56Q33.29 34.56 32.00 34.68Q30.72 34.81 30.32 35.15Q29.93 35.50 29.93 36.09V61.95Q29.93 64.07 30.37 65.38Q30.82 66.69 32.25 67.31Q33.68 67.92 36.59 68.02V70.0H15.91V68.02Q18.88 67.92 20.31 67.31Q21.74 66.69 22.21 65.38Q22.68 64.07 22.68 61.95V36.09Q22.68 35.50 22.33 35.15Q21.98 34.81 20.90 34.68Q19.81 34.56 17.59 34.56Q15.82 34.56 14.19 34.76Q12.56 34.96 11.32 35.72Q10.09 36.49 9.35 38.16Q8.61 39.84 8.51 42.85H6.59L7.08 32.0Z\"/><path fill=\"#f4f4f1\" d=\"M60.75 70.49 53.99 50.21Q53.50 48.63 52.86 47.69Q52.22 46.75 51.38 46.31Q50.54 45.86 49.40 45.81V43.84H63.52V45.81Q61.74 45.86 61.05 46.33Q60.36 46.80 60.36 47.94Q60.36 48.43 60.53 49.1Q60.70 49.76 60.90 50.60L64.01 62.15H64.21L71.12 43.84H75.16L80.35 62.15H80.59L84.54 51.93Q84.89 51.09 85.06 50.43Q85.23 49.76 85.33 49.19Q85.43 48.63 85.43 48.18Q85.43 46.90 84.59 46.36Q83.75 45.81 82.32 45.81V43.84H92.93V45.81Q92.04 45.81 91.45 46.01Q90.86 46.21 90.29 46.95Q89.72 47.69 89.01 49.22Q88.29 50.75 87.25 53.41L80.44 70.49H76.55L71.31 52.97H71.12L64.45 70.49Z\"/><path fill=\"#f4f4f1\" d=\"M107.86 43.35V61.90Q107.86 64.52 108.13 65.80Q108.41 67.08 109.34 67.50Q110.28 67.92 112.16 68.02V70.0H96.61V68.02Q98.49 67.92 99.42 67.45Q100.36 66.98 100.68 65.78Q101.00 64.57 101.00 62.25V56.18Q101.00 53.31 100.90 51.44Q100.81 49.56 100.66 48.92Q100.41 47.69 99.55 47.29Q98.68 46.90 96.41 46.90V45.22Z\"/><g transform=\"translate(104.09,40.95) scale(1.27)\"><path d=\"M-1.15,-13.8 L-1.8,-17.2 M1.15,-13.8 L1.8,-17.2\" stroke=\"#f4f4f1\" stroke-width=\"1.25\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-1.85\" cy=\"-17.7\" r=\"1.0\" fill=\"#f4f4f1\"/><circle cx=\"1.85\" cy=\"-17.7\" r=\"1.0\" fill=\"#f4f4f1\"/><path d=\"M-2.7,-11.8 C-4.6,-13.4 -7.2,-14.4 -9.5,-14 C-8.5,-11.5 -5.6,-10 -2.8,-10 Z\" fill=\"#f4f4f1\"/><path d=\"M2.7,-11.8 C4.6,-13.4 7.2,-14.4 9.5,-14 C8.5,-11.5 5.6,-10 2.8,-10 Z\" fill=\"#f4f4f1\"/><path d=\"M3.7,-11.3 C5.6,-12.3 7.5,-13 8.6,-13.3 M-3.7,-11.3 C-5.6,-12.3 -7.5,-13 -8.6,-13.3\" stroke=\"#161614\" stroke-width=\".55\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M-1.5,-1.2 C-1.5,-.3 -.8,0 0,0 C.8,0 1.5,-.3 1.5,-1.2 C1.6,-3.5 1.9,-5.5 2.4,-7.5 C2.9,-9.5 3.1,-11 2.9,-12.2 C2.7,-13.5 1.6,-14.2 0,-14.2 C-1.6,-14.2 -2.7,-13.5 -2.9,-12.2 C-3.1,-11 -2.9,-9.5 -2.4,-7.5 C-1.9,-5.5 -1.6,-3.5 -1.5,-1.2 Z\" fill=\"#f4f4f1\"/><ellipse cx=\"-1.9\" cy=\"-10.3\" rx=\".6\" ry=\".42\" fill=\"#161614\" transform=\"rotate(-12 -1.9 -10.3)\"/><ellipse cx=\"1.9\" cy=\"-10.3\" rx=\".6\" ry=\".42\" fill=\"#161614\" transform=\"rotate(12 1.9 -10.3)\"/><ellipse cx=\"-.62\" cy=\"-1.5\" rx=\".26\" ry=\".42\" fill=\"#161614\"/><ellipse cx=\".62\" cy=\"-1.5\" rx=\".26\" ry=\".42\" fill=\"#161614\"/><ellipse cx=\"0\" cy=\"-12.4\" rx=\"0.55\" ry=\"0.38\" fill=\"#161614\" transform=\"rotate(25 0 -12.4)\"/><ellipse cx=\"-0.9\" cy=\"-8.2\" rx=\"0.62\" ry=\"0.45\" fill=\"#161614\" transform=\"rotate(25 -0.9 -8.2)\"/><ellipse cx=\"1.05\" cy=\"-7.2\" rx=\"0.55\" ry=\"0.42\" fill=\"#161614\" transform=\"rotate(25 1.05 -7.2)\"/><ellipse cx=\"-0.1\" cy=\"-4.6\" rx=\"0.5\" ry=\"0.62\" fill=\"#161614\" transform=\"rotate(25 -0.1 -4.6)\"/></g><path fill=\"#f4f4f1\" d=\"M127.93 55.34V61.85Q127.93 64.57 128.17 65.85Q128.42 67.13 129.31 67.50Q130.20 67.87 132.17 68.02V70.0H116.58V68.02Q118.55 67.87 119.49 67.48Q120.43 67.08 120.72 65.90Q121.02 64.71 121.02 62.25V56.13Q121.02 53.31 120.94 51.41Q120.87 49.51 120.67 48.87Q120.38 47.59 119.61 47.24Q118.85 46.90 116.48 46.90V45.22L126.00 43.35L126.60 47.64H126.89Q128.96 45.32 131.09 44.33Q133.21 43.35 135.92 43.35Q139.18 43.35 141.30 44.48Q143.42 45.62 144.51 47.74H144.71Q146.48 45.67 148.98 44.51Q151.47 43.35 154.23 43.35Q157.14 43.35 159.36 44.09Q161.58 44.83 162.82 46.21Q163.81 47.29 164.27 49.17Q164.74 51.04 164.74 54.25V61.85Q164.74 64.57 165.01 65.82Q165.29 67.08 166.20 67.48Q167.11 67.87 169.04 68.02V70.0H153.44V68.02Q155.42 67.92 156.35 67.53Q157.29 67.13 157.56 65.92Q157.83 64.71 157.83 62.25V55.78Q157.83 50.65 156.60 48.60Q155.37 46.55 152.31 46.55Q150.58 46.55 149.47 47.39Q148.36 48.23 147.62 49.56Q147.22 50.30 146.93 51.24Q146.63 52.18 146.48 53.19Q146.34 54.20 146.34 55.34V61.85Q146.34 64.57 146.58 65.82Q146.83 67.08 147.74 67.48Q148.65 67.87 150.68 68.02V70.0H135.03V68.02Q137.01 67.87 137.95 67.48Q138.88 67.08 139.15 65.90Q139.43 64.71 139.43 62.25V55.78Q139.43 52.33 138.88 50.30Q138.34 48.28 137.11 47.42Q135.87 46.55 133.70 46.55Q132.07 46.55 131.01 47.34Q129.95 48.13 129.26 49.47Q128.87 50.25 128.54 51.19Q128.22 52.13 128.08 53.19Q127.93 54.25 127.93 55.34Z\"/><path fill=\"#f4f4f1\" d=\"M194.33 70.49Q192.06 70.49 190.85 69.13Q189.64 67.77 189.64 65.21H189.40Q188.07 67.68 185.75 69.06Q183.43 70.44 180.66 70.44Q178.39 70.44 176.81 69.58Q175.23 68.71 174.44 67.33Q173.65 65.95 173.65 64.37Q173.65 61.95 175.65 60.05Q177.65 58.15 182.04 56.28L188.95 53.31V51.24Q188.95 48.43 187.94 47.10Q186.93 45.76 184.86 45.76Q183.43 45.76 182.69 46.48Q181.95 47.2 181.25 49.07Q180.86 50.21 180.02 50.95Q179.18 51.69 177.80 51.69Q176.42 51.69 175.65 50.87Q174.89 50.06 174.89 48.68Q174.89 46.16 177.50 44.75Q180.12 43.35 185.20 43.35Q190.83 43.35 193.20 45.32Q195.57 47.29 195.57 52.03V62.84Q195.57 65.01 195.99 66.02Q196.41 67.03 197.34 67.03Q197.74 67.03 198.16 66.89Q198.58 66.74 198.97 66.39L199.71 67.82Q199.07 69.01 197.59 69.75Q196.11 70.49 194.33 70.49ZM183.72 65.85Q185.10 65.85 186.29 65.16Q187.47 64.47 188.21 63.26Q188.95 62.05 188.95 60.62V55.93Q185.84 57.41 184.02 58.55Q182.19 59.68 181.40 60.72Q180.61 61.75 180.61 62.94Q180.61 64.27 181.45 65.06Q182.29 65.85 183.72 65.85Z\"/><path fill=\"#f4f4f1\" d=\"M214.69 29.03V61.90Q214.69 64.52 214.97 65.80Q215.24 67.08 216.17 67.50Q217.11 67.92 218.99 68.02V70.0H203.44V68.02Q205.32 67.92 206.25 67.45Q207.19 66.98 207.51 65.78Q207.83 64.57 207.83 62.25V41.87Q207.83 39.00 207.74 37.13Q207.64 35.25 207.49 34.61Q207.24 33.38 206.38 32.98Q205.51 32.59 203.24 32.59V30.91Z\"/><path fill=\"#f4f4f1\" d=\"M234.91 43.35V61.90Q234.91 64.52 235.18 65.80Q235.45 67.08 236.39 67.50Q237.32 67.92 239.20 68.02V70.0H223.65V68.02Q225.53 67.92 226.47 67.45Q227.41 66.98 227.73 65.78Q228.05 64.57 228.05 62.25V56.18Q228.05 53.31 227.95 51.44Q227.85 49.56 227.70 48.92Q227.45 47.69 226.59 47.29Q225.73 46.90 223.46 46.90V45.22ZM227.65 32.83Q227.65 31.25 228.76 30.14Q229.87 29.03 231.50 29.03Q233.08 29.03 234.19 30.14Q235.30 31.25 235.30 32.83Q235.30 34.46 234.19 35.57Q233.08 36.68 231.50 36.68Q229.87 36.68 228.76 35.57Q227.65 34.46 227.65 32.83Z\"/></svg>");
 const PALETTE = ['#E2724A','#E5594F','#E56FA8','#A77BE8','#7C8CF5','#4DA3F0','#2AA7B8','#2bb38c','#8DC63F','#E0A33A','#D9963F','#C8B08A'];
-const RESET_URL = location.origin + location.pathname;
+const APP_BASE = 'https://enterprise.twimali.com/';
+const RESET_URL = APP_BASE;
 const HASH = location.hash || '';
 const HASH_ERR = /error_code=|error=access_denied/.test(HASH);
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1133,7 +1141,7 @@ const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + pa
 const S = { cmode:'light', session:null, ready:false, userId:null, loading:false, companies:[], members:{}, sel:null, mode:'in', email:'', msg:null,
   tab:null, month:todayISO().slice(0,7), rows:[], ek:null, eloading:false, form:null, voiding:null, adding:null, open:null, saving:false, catsOpen:false,
   box:'glass', recovering:false, notice:null, view:null,
-  profile:null, needNames:false, r4:true, r8:true, look:null, pracTry:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
+  profile:null, needNames:false, fac:null, facIn:'', facTried:false, facWasPaid:false, r20:true, r4:true, r8:true, look:null, pracTry:null, openBooks:false, grpCo:true, grpPr:false, grpSet:false,
   r5:false, il:null, ilSeq:0, iload:false, aopen:null, aadd:null, repOpen:null, grpOb:false, r11:false, bill:null, badm:null, bconf:null, billFrom:null, hist:[], _depth:0, mgrad:'co', printFrom:null, grpRep:false, r19:true, addParent:null };
 
 function h(tag, props, ...kids){
@@ -1248,7 +1256,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1266,6 +1274,15 @@ try {
   const q = new URLSearchParams(location.search), rf = q.get('reference') || q.get('trxref');
   if (rf && /^ENT-[A-Z0-9]{8,}$/.test(rf)) S.payRef = rf;
   if (q.has('reference') || q.has('trxref')) { q.delete('reference'); q.delete('trxref'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
+} catch (e) {}
+
+try {
+  const q = new URLSearchParams(location.search), fc = q.get('fac');
+  if (q.has('fac')) {
+    const code = String(fc || '').replace(/[^A-Za-z0-9 \-]/g, '').slice(0, 40);
+    if (code) { try { sessionStorage.setItem('twmfac', code); } catch (e) {} S.facIn = code; S.mode = 'up'; }
+    q.delete('fac'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
 } catch (e) {}
 
 /* parser:start */
@@ -1685,11 +1702,13 @@ async function load(){
     if (iv.error) S.r10 = false; else for (const i of iv.data || []) (S.invites[i.company_id] = S.invites[i.company_id] || []).push(i);
   }
   { const b = await sb.rpc('my_billing'); if (b.error || !b.data) { S.r11 = false; S.bill = null; } else { S.r11 = true; S.bill = b.data; } }
+  try { await facAfterLoad(); } catch (e) {}
   if (S.sel && !S.companies.some(c => c.id === S.sel)) S.sel = null;
   S.ek = null; S.il = null; S.trules = null; S.tax = null;
   await fetchDrafts();
   takeShare();
   render();
+  showWelcome();
 }
 
 /* a message shared from the phone's SMS app: it opens already read, for the company used last */
@@ -1834,13 +1853,17 @@ function authView(){
   const name = h('input', { id: 'nm', type: 'text', autocomplete: 'nickname', placeholder: 'Rho', maxlength: '40' });
   const email = h('input', { id: 'em', type: 'email', autocomplete: 'email', required: true, placeholder: 'marcus@example.com' });
   const pw = h('input', { id: 'pw', type: 'password', autocomplete: up ? 'new-password' : 'current-password', required: true, minlength: '8' });
+  const fac = h('input', { id: 'fac', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '40' });
+  fac.value = S.facIn || (function(){ try { return sessionStorage.getItem('twmfac') || ''; } catch (e) { return ''; } })();
   email.value = S.email;
   const form = h('form', { onsubmit: async ev => {
       ev.preventDefault(); S.email = email.value.trim();
       if (up) {
         if (official.value.trim().length < 3) { flash('Please give your full name.', 'err'); return; }
         if (!name.value.trim()) { flash('Please say what the app should call you.', 'err'); return; }
-        const r = await run(() => sb.auth.signUp({ email: S.email, password: pw.value, options: { data: { name: name.value.trim(), official_name: official.value.trim() } } }));
+        const dat = { name: name.value.trim(), official_name: official.value.trim() }; const fv = fac.value.trim(); if (fv) dat.fac = fv.slice(0, 40);
+        const r = await run(() => sb.auth.signUp({ email: S.email, password: pw.value, options: { data: dat } }));
+        try { sessionStorage.removeItem('twmfac'); } catch (e) {} S.facIn = '';
         if (r && !r.data.session) { S.mode = 'in'; say('Account created. Check your email to confirm it, then sign in.'); render(); }
       } else {
         const r = await run(() => sb.auth.signInWithPassword({ email: S.email, password: pw.value }));
@@ -1849,8 +1872,10 @@ function authView(){
     } },
     up ? [h('label', { for: 'on' }, 'Your full name'), official, h('label', { for: 'nm' }, 'What should the app call you?'), name,
       h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your full name. The app uses the name you choose.')] : null,
+    up ? h('div', { class: 'bnr', id: 'mailnote', role: 'note', style: 'margin:12px 0 0' }, h('span', {}, 'Use an email address you can open. We send you a message to confirm it. Tap the link in it, then sign in. Check your spam folder too.')) : null,
     h('label', { for: 'em' }, 'Email'), email,
     h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
+    up ? [h('label', { for: 'fac' }, 'F. A. C (optional)'), fac] : null,
     msgBox(),
     h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, up ? 'Create account' : 'Sign in'),
     up ? null : h('p', { style: 'text-align:center;margin:10px 0 0' },
@@ -1968,7 +1993,7 @@ async function resetPractice(c){
   if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
   S.bs = null; S.bform = null;
   closePotCheck(); S.trules = null; S.tax = null; S.taxF = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.perfD = null; S.xs = null; S.mi = null; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.drafts = null; S.look = null;
-  try { G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.holdK = ''; G.sig = ''; } catch (e) {}
+  try { G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.holdK = ''; G.sig = ''; } catch (e) {}
   clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.exs = null;
   render();
 }
@@ -3463,6 +3488,72 @@ function potsPanel(c, noLoad){
 /* ---------- plan and billing (round 11) ---------- */
 const billDate = (iso, yr) => new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(yr ? { year: 'numeric' } : {}) });
 const inDays = n => n === 1 ? 'in 1 day' : 'in ' + n + ' days';
+/* ----- free places (F. A. C) ----- */
+const FAC_NO = 'That code didn\u2019t work.';
+async function facAfterLoad(){
+  if (!S.session || !S.r11 || !S.bill) return;
+  const meta = (S.session.user && S.session.user.user_metadata) || {};
+  if (meta.fac && !S.facTried) {
+    S.facTried = true;
+    let ok = false;
+    if (!S.bill.exempt) { const r = await sb.rpc('claim_free_code', { p_code: String(meta.fac) }); ok = !r.error && !!r.data && r.data.ok === true; }
+    try { await sb.auth.updateUser({ data: { fac: null } }); } catch (e) {}
+    try { sessionStorage.removeItem('twmfac'); } catch (e) {}
+    if (ok) await refreshBill(); else if (!S.bill.exempt) say(FAC_NO, 'err');
+  }
+  const my = await sb.rpc('my_fac');
+  if (my.error) { S.r20 = false; S.fac = null; } else { S.r20 = true; S.fac = my.data; }
+  let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
+  if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
+    try { sessionStorage.removeItem('twmfac'); } catch (e) {}
+    S.facIn = pend; S.view = 'billing'; S.sel = null;
+  }
+}
+function facClose(id){ const el = document.getElementById(id); if (el) el.remove(); document.removeEventListener('keydown', facKey); }
+function facKey(ev){ if (ev.key === 'Escape') { const w = document.getElementById('wlscrim'); if (w) welcomeDone(); else facClose('facscrim'); } }
+function facAsk(code){
+  const v = String(code || '').trim();
+  const m = document.getElementById('facmsg');
+  if (!v) { if (m) { m.textContent = 'Type the code first.'; m.className = 'msg err'; } return; }
+  if (m) { m.textContent = ''; m.className = ''; }
+  const paid = !!(S.bill && S.bill.status === 'active');
+  const close = () => facClose('facscrim');
+  const scrim = h('div', { id: 'facscrim', class: 'xscrim', onclick: ev => { if (ev.target === scrim) close(); } },
+    h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'fact' },
+      h('h2', { id: 'fact' }, 'Switch to a free account?'),
+      paid ? h('p', { class: 'note', style: 'margin:0' }, 'Time you have already paid for is not refunded.') : null,
+      h('div', { class: 'xbtns' },
+        h('button', { class: 'primary', type: 'button', id: 'facgo', onclick: async ev => { ev.target.disabled = true; close(); S.facWasPaid = paid; await facClaim(v); } }, 'Switch'),
+        h('button', { class: 'link', type: 'button', id: 'faccancel', onclick: close }, 'Cancel'))));
+  document.body.append(scrim); document.addEventListener('keydown', facKey);
+  const f = scrim.querySelector('button'); if (f) f.focus();
+}
+async function facClaim(v){
+  const r = await sb.rpc('claim_free_code', { p_code: v });
+  const ok = !r.error && !!r.data && r.data.ok === true;
+  if (!ok) { const m = document.getElementById('facmsg'); if (m) { m.textContent = FAC_NO; m.className = 'msg err'; } else say(FAC_NO, 'err'); return; }
+  S.facIn = '';
+  await refreshBill();
+  const my = await sb.rpc('my_fac'); if (!my.error) S.fac = my.data;
+  say(null); render(); showWelcome();
+}
+function showWelcome(){
+  if (!S.fac || !S.fac.welcome || S.loading || S.needNames || S.recovering || document.getElementById('wlscrim')) return;
+  const scrim = h('div', { id: 'wlscrim', class: 'xscrim' },
+    h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'wlt' },
+      h('h2', { id: 'wlt' }, 'Welcome. Your account is free.'),
+      h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. There is nothing to pay: no monthly fee and no sign-up fee for your companies.'),
+      S.facWasPaid ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Time you had already paid for is not refunded.') : null,
+      h('p', { style: 'margin:12px 0 0;font-weight:600' }, 'Remember: your current email address is linked to this account. Losing it loses your free account. Be mindful!'),
+      h('div', { class: 'xbtns' }, h('button', { class: 'primary', type: 'button', id: 'wldone', onclick: welcomeDone }, 'Got it'))));
+  document.body.append(scrim); document.addEventListener('keydown', facKey);
+  const b = document.getElementById('wldone'); if (b) b.focus();
+}
+async function welcomeDone(){
+  facClose('wlscrim'); S.facWasPaid = false;
+  if (S.fac) S.fac.welcome = false;
+  try { await sb.rpc('fac_welcome_done'); } catch (e) {}
+}
 async function refreshBill(){ const b = await sb.rpc('my_billing'); if (!b.error && b.data) { S.bill = b.data; S.r11 = true; } }
 function goBilling(){ closeMenu(); if (S.sel) { S.billFrom = S.sel; S.sel = null; } S.view = 'billing'; say(null); render(); window.scrollTo(0, 0); refreshBill().then(() => { if (S.view === 'billing') render(); }); }
 function goBadmin(){ closeMenu(); S.view = 'badmin'; S.badm = null; S.bconf = null; say(null); render(); window.scrollTo(0, 0); loadBadm(); }
@@ -3537,11 +3628,19 @@ function billBanner(){
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   return null;
 }
+function facCard(){
+  const inp = h('input', { id: 'facb', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '40', 'aria-label': 'F. A. C' });
+  inp.value = S.facIn || '';
+  return h('div', { class: 'card bcard', id: 'bfac' }, h('h3', { style: 'margin-top:18px' }, 'F. A. C'),
+    h('form', { id: 'facform', onsubmit: ev => { ev.preventDefault(); facAsk(inp.value); } }, inp,
+      h('p', { id: 'facmsg', role: 'status', style: 'margin:8px 0 0' }),
+      h('button', { type: 'submit', class: 'quiet', id: 'facapply', style: 'width:100%;margin-top:10px' }, 'Apply')));
+}
 function billingView(){
   const b = S.bill;
   const back = null;
   if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('p', { class: 'note' }, 'Loading\u2026'));
-  const st = { exempt: ['Free account', 'Your own companies do not pay anything.'],
+  const st = { exempt: ['Free account', S.fac && S.fac.via_code ? 'Nothing to pay.' : 'Your own companies do not pay anything.'],
     free: ['Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     active: ['Active', 'Paid until ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     ended: ['Ended', 'Ended on ' + billDate(b.service_until, true) + '. Your companies are read-only: you can still view and export.'] }[b.status] || ['', ''];
@@ -3549,7 +3648,8 @@ function billingView(){
   const row = (a, z, cls) => h('div', { class: 'brow' }, h('span', {}, a), h('span', { class: cls || 'bval' }, z));
   return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, msgBox(),
     h('div', { class: 'card bcard', id: 'bstat' }, h('h3', { style: 'margin-top:18px' }, 'Your plan'),
-      h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1])),
+      h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1]),
+      b.exempt && S.fac && S.fac.via_code ? h('p', { class: 'note', id: 'facnote', style: 'margin:0 0 6px' }, 'Your current email address is linked to this account. Losing it loses your free account.') : null),
     b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
       ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', 'KES ' + fmtNum(p.price))),
       row('Each company, once', 'KES ' + fmtNum(b.fee)),
@@ -3566,11 +3666,13 @@ function billingView(){
       h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.'))),
     (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
       ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
+    b.exempt || !S.r20 ? null : facCard(),
     b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
 }
 async function loadBadm(){
   const r = await sb.rpc('admin_list');
   S.badm = r.error ? { err: friendly(r.error) } : { rows: r.data || [] };
+  if (!r.error) { const fp = await sb.rpc('admin_free_places'); S.badm.fp = fp.error ? null : fp.data; }
   if (S.view === 'badmin') render();
 }
 async function badmAct(fn, ok){
@@ -3578,6 +3680,13 @@ async function badmAct(fn, ok){
   const r = await fn();
   if (r.error) { say(friendly(r.error), 'err'); render(); return; }
   say(ok); await loadBadm(); await refreshBill(); render();
+}
+function facAdminCard(fp){
+  const rows = fp.rows || [];
+  return h('div', { class: 'card bcard', id: 'bfp' }, h('h3', { style: 'margin-top:18px' }, 'Free places'),
+    h('p', { class: 'bstat', id: 'fpcount' }, fp.total ? fp.used + ' of ' + fp.total + ' used' : 'No free-place codes added yet'),
+    ...rows.map(r => h('div', { class: 'brow', 'data-no': String(r.no) }, h('span', {}, 'No. ' + r.no + ' \u00b7 ' + (r.name || r.email || '')), h('span', { class: 'bval' }, r.at ? billDate(r.at, true) : ''))),
+    fp.total ? h('p', { class: 'note', style: 'margin:10px 0 0' }, (fp.total - fp.used) + ' not used yet. Only you can see this list.') : null);
 }
 function badminView(){
   const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBilling }, '\u2039 Back');
@@ -3591,6 +3700,7 @@ function badminView(){
   const rows = S.badm.rows;
   return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head,
     h('p', { class: 'note', style: 'margin-top:0' }, 'Payments are recorded here by hand for now. Marking a month paid adds time on top of what is left.'),
+    S.badm.fp ? facAdminCard(S.badm.fp) : null,
     h('div', { class: 'brow', style: 'border-top:0' }, h('span', {}, 'Months to add'), monthsSel),
     rows.length ? rows.map(a => h('div', { class: 'card bcard badm', 'data-user': a.user_id },
       h('h3', { style: 'margin-top:18px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)' }, a.email || 'No email'),
@@ -3666,9 +3776,9 @@ window.addEventListener('online', syncOnline); window.addEventListener('offline'
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
-function vineList(rows){
-  return h('ul', { class: 'vine' }, rows.map((r, i) => h('li', { class: 'vr' }, vineSvg(i === rows.length - 1),
-    h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), onclick: r.click }, h('span', {}, r.label), r.badge || null))));
+function vineList(rows, extra){
+  return h('ul', { class: 'vine' + (extra ? ' ' + extra : '') }, rows.map((r, i) => h('li', { class: 'vr' + (r.sub ? ' vsub' : '') + (r.sep ? ' vsep' : '') }, vineSvg(i === rows.length - 1),
+    h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), 'data-co': r.co || null, onclick: r.click }, h('span', {}, r.label), r.badge || null))));
 }
 const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'print'));
 function pageTitle(){
@@ -3768,10 +3878,21 @@ function menuView(){
       h('span', { class: 'sp' }, 'Reviews', n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null)));
   }
   const coOpen = S.grpRep || S.view === 'reports';
-  sect.push(h('div', { class: 'drm' }, h('div', { class: 'drp' },
+  const hoverOpen = () => { if (!S.grpRep && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) { S.grpRep = true; repaintMenu(); setTimeout(() => { try { G.sig = ''; gCheck(); } catch (e) {} }, 0); } };
+  sect.push(h('div', { class: 'drm', onmouseenter: hoverOpen }, h('div', { class: 'drp' },
     h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies')),
-    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show Reports and summaries', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
-  if (coOpen) sect.push(vineList([{ cls: 'mpr', label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) }]));
+    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show companies and reports', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
+  if (coOpen) {
+    const rows = [], pr = S.r4 ? pracCo() : null, real = realCos();
+    const pick = x => () => pickCompany(x.id), here = x => !S.view && S.sel === x.id;
+    if (pr) rows.push({ cls: 'mpr', co: pr.id, label: 'Practice', cur: here(pr), click: pick(pr) });
+    real.filter(x => !(x.parent_id && real.some(p => p.id === x.parent_id))).forEach(x => {
+      rows.push({ cls: 'mpr', co: x.id, label: coLabel(x), cur: here(x), click: pick(x) });
+      subsOf(x).filter(k => !k.is_practice).forEach(k => rows.push({ cls: 'mpr', co: k.id, sub: true, label: coLabel(k), cur: here(k), click: pick(k) }));
+    });
+    rows.push({ cls: 'mpr', sep: rows.length > 0, label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) });
+    sect.push(vineList(rows, 'colist'));
+  }
   if (S.r15 && realCos().some(x => canSee(x))) sect.push(h('button', { id: 'g-perf', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'perf'), onclick: go(() => { S.sel = null; S.view = 'perf'; S.perfD = null; say(null); }) }, h('span', {}, 'Performance')));
   if (S.r13 && realCos().some(x => x.myRole === 'owner')) sect.push(h('button', { id: 'g-brain', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'brain'), onclick: go(() => { S.sel = null; S.view = 'brain'; S.bs = null; S.bform = null; say(null); }) }, h('span', {}, 'Brainstorm')));
   if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
@@ -6250,7 +6371,7 @@ function openCalc(target){
 }
 
 /* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
-const G = { uid: null, s: null, k: null, base: {}, f: {}, used: {}, seen: {}, holdK: '', sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
+const G = { uid: null, s: null, k: null, base: {}, f: {}, used: {}, seen: {}, kx: {}, holdK: '', sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
 const gKey = () => 'twe-guide-' + (S.userId || 'x');
 function gGet(){ try { return JSON.parse(localStorage.getItem(gKey()) || 'null') || {}; } catch (e) { return {}; } }
 function gPut(o){ G.s = o.s || null; G.k = o.k || null; try { localStorage.setItem(gKey(), JSON.stringify({ s: G.s, k: G.k })); } catch (e) {} }
@@ -6271,15 +6392,42 @@ function gToPrac(){
   if (S.view === 'companies' && !S.sel && !gMenuOpen()) { const c = gQ('.cocard.prac'); return c ? { el: c, x: "Tap 'Practice'. Nothing in it is real." } : null; }
   if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
   if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
+  const li = gQ('#menu .mpr[data-co="' + p.id + '"]'); if (li && G.k === 'prac') return { el: li, x: "Tap 'Practice'. Nothing in it is real." };
   return { el: gMenuBtn('Companies'), x: "Tap 'Companies'." };
 }
 function gCount(kind){
   const p = gPrac(); if (!p || S.sel !== p.id || S.eloading) return null;
   if (kind === 'in' || kind === 'out') { if (S.ek !== wantKey()) return null; return S.rows.filter(x => x.direction === kind && !x.voided_at).length; }
   if (kind === 'loan') return (S.il && S.il.cid === p.id) ? S.il.loans.length : null;
+  if (kind === 'inv') return (S.il && S.il.cid === p.id && !S.il.err && S.il.inv) ? S.il.inv.length : null;
+  if (kind === 'cost') return (S.rc && S.rc.cid === p.id && !S.rc.loading && !S.rc.err && S.rc.rows) ? S.rc.rows.length : null;
   if (kind === 'note') return (S.bs && S.bs.key === p.id && !S.bs.loading && !S.bs.err) ? S.bs.notes.length : null;
   if (kind === 'rule') return (S.tax && S.tax.cid === p.id && !S.tax.loading && S.tax.rules) ? S.tax.rules.length : null;
   return null;
+}
+function gAttach(st, t){
+  const real = !!(t && t.x && t.x !== st.x);
+  if (!st.keepx || (real && t.el === 'btn')) return real ? t.x : null;
+  const L = G.kx[st.k] || (G.kx[st.k] = []), tk = st.k + '#';
+  if (!real) { if (!L.length && !G.kx[tk]) { G.kx[tk] = 1; return null; } return 'One moment…'; }
+  if (L.indexOf(t.x) < 0) L.push(t.x);
+  return L.indexOf(t.x) < 2 - (G.kx[tk] ? 1 : 0) ? st.x + ' ' + t.x : t.x;
+}
+function gObTab(txt){
+  if (!gInPrac()) return gToPrac();
+  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
+  if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'.");
+  return gViaMenu(txt, "Tap '" + txt + "'.");
+}
+function gToCos(){
+  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
+  if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
+  const b = gMenuBtn('Companies'); return b ? { el: b, x: "Tap 'Companies'." } : null;
+}
+function gSubBtn(){
+  if (!(S.view === 'companies' && !S.sel)) return gToCos();
+  const b = gQ('button.addsub'); if (!b) return null;
+  return { el: b, x: "Tap '+ Add a sub-company' under " + (b.getAttribute('data-sub-for') || 'a company you own') + '.' };
 }
 function gGain(kind){
   const n = gCount(kind); if (n == null) return false;
@@ -6400,6 +6548,33 @@ function gSteps(){
     if (S.r17) A.push({ k: 'costs', t: "Open 'Running costs'", ex: true, x: "'Running costs' list what the company pays again and again, such as hosting or rent. Add one, and the app shows what they cost a month and warns you when one is due soon. Tap 'Running costs'.",
       done: () => gTab('costs'),
       tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Running costs', "Tap 'Running costs'."); } });
+    if (S.r17) A.push({ k: 'cost', t: 'Add a running cost', ex: true, x: "Add a pretend running cost: hosting, 1,500 every month.",
+      done: () => gGain('cost'),
+      hold: () => "Saved. Here is your running cost, with what it costs a month and when it is next due. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#rc-panel .ilc'),
+      tgt: () => {
+        if (!gTab('costs')) return gInPrac() ? gObTab('Running costs') : gToPrac();
+        if (!(S.rc && S.rc.f)) { const b = gQ('#rc-add'); return b ? { el: b, x: "Tap '+ Add a running cost'." } : null; }
+        const due = new Date(); due.setDate(due.getDate() + 30);
+        return gForm('cost', { ids: ['rc-n', 'rc-a', 'rc-d'], groups: ['#rc-fq'], save: '#rc-form',
+          fill: () => { gSet('rc-n', 'Example hosting'); gSet('rc-a', '1500'); gSet('rc-d', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); },
+          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
+          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save running cost'.",
+          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save running cost'." });
+      } });
+    A.push({ k: 'invopen', t: "Open 'Investors'", ex: true, x: "'Investors' are people who put money into the company. Tap 'Investors'.",
+      done: () => gTab('inv'), tgt: () => gObTab('Investors') });
+    A.push({ k: 'inv', t: 'Record an investor', ex: true, x: "Record a pretend investor: Marcus Example puts in 50,000 for a 10% stake.",
+      done: () => gGain('inv'),
+      hold: () => "Saved. Here is your investor with the amount and the stake. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#il-list .card'),
+      tgt: () => {
+        if (!gTab('inv')) return gInPrac() ? gObTab('Investors') : gToPrac();
+        if (!(S.form && S.form.mode === 'in' && S.form.cat === 'Investment')) { const b = gBtnIn('#il-head', '+ Record money from an investor'); return b ? { el: b, x: "Tap '+ Record money from an investor'." } : null; }
+        return gForm('inv', { ids: ['ea', 'ei'], save: '#m-form',
+          fill: () => { S.form = { mode: 'in', cat: 'Investment', amount: '50000', note: 'Pretend investment' }; paintForm(); gSet('ei', 'Marcus Example'); gSet('es', '10'); },
+          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
+          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save money in'.",
+          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save money in'." });
+      } });
     A.push({ k: 'loans', t: "Open 'Loans'", ex: true, x: "'Loans' are money you have borrowed. Tap 'Loans'.",
       done: () => gTab('loans'),
       tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Loans', "Tap 'Loans'."); } });
@@ -6434,8 +6609,24 @@ function gSteps(){
           saveMsg: "Looks good. When you are ready, scroll down and tap 'Save tax rule'." });
       } });
   }
-  if (S.r19) A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.",
-    done: () => !!G.f.subco, tgt: () => ({ el: 'btn', nodim: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.", btn: nxt('subco') }) });
+  if (S.r19) {
+    const SUBX = "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.";
+    const mine = realCos().find(x => x.myRole === 'owner' && !x.parent_id && !x.is_practice);
+    if (!mine) A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: SUBX, done: () => !!G.f.subco, tgt: () => ({ el: 'btn', nodim: true, x: SUBX, btn: nxt('subco') }) });
+    else {
+      A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. Practice has none, so let us look at the real screen. Open 'Companies'.",
+        done: () => (S.view === 'companies' && !S.sel) || S.view === 'add' || !!G.f.sc3, tgt: () => gToCos() });
+      A.push({ k: 'subco2', t: "Find '+ Add a sub-company'", ex: true, x: "Under each company you own there is a '+ Add a sub-company' button. Tap it. Nothing is added until you save.",
+        done: () => S.view === 'add' || !!G.f.sc3, tgt: () => gSubBtn() });
+      A.push({ k: 'subco3', t: 'The sub-company form', ex: true, x: "This is the form for a sub-company.",
+        done: () => !!G.f.sc3,
+        tgt: () => {
+          if (S.view !== 'add') return gSubBtn();
+          return { el: 'btn', nodim: true, x: "This is the form for a sub-company. 'Name' is what it is called, 'Currency' starts as the parent's, and the logo is optional. After you save, it has its own books and colour, and the parent's Performance page adds it in. Do not save one now unless you want a real sub-company. Tap 'Next' to leave without adding.",
+            btn: { label: 'Next', fn: () => { G.f.sc3 = true; S.view = 'companies'; S.addParent = null; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); G.sig = ''; gCheck(); } } };
+        } });
+    }
+  }
   return A;
 }
 async function gPretendLogo(){
@@ -6462,7 +6653,7 @@ function gActive(){
   if (S.view === 'print') return false;
   return !!gPrac();
 }
-const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
 const gId = i => document.getElementById(i);
 const NSV = 'http://www.w3.org/2000/svg';
 const svgEl = (t, a) => { const e = document.createElementNS(NSV, t); for (const k in (a || {})) e.setAttribute(k, a[k]); return e; };
@@ -6633,7 +6824,7 @@ const gSoon = () => { if (gRaf) return; gRaf = requestAnimationFrame(() => { gRa
 window.addEventListener('scroll', gSoon, true);
 function gCheck(){
   if (!gActive()) { gHide(); return; }
-  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.sig = ''; }
+  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.sig = ''; }
   if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'welcome', k: null }); }
   if (G.s === 'welcome') {
     return gShow({ welcome: true, k: 'welcome', t: 'Welcome to Twimali Enterprise', x: 'Here is a guide on how to find your way around the app.',
@@ -6668,10 +6859,10 @@ function gCheck(){
   if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
   const st = list[i], t = st.tgt ? st.tgt() : null;
   const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
-  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: t && t.x && t.x !== st.x ? (st.keepx && t.el !== 'btn' ? st.x + ' ' + t.x : t.x) : null, el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
+  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: gAttach(st, t), el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
 }
 function gStart(){
-  G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.holdK = ''; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
+  G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.holdK = ''; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
   gPut({ s: 'welcome', k: null });
   closeMenu(); S.sel = null; S.view = null; S.tab = null; S.il = null; S.form = null; S.open = null; say(null);
   render(); window.scrollTo(0, 0);
