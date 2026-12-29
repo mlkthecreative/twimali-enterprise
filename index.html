@@ -35,6 +35,7 @@ button.quiet{border-color:var(--tint-line)}
 button.link{border:0;background:none;padding:0 8px;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 a.mail{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+.facc{margin-left:-1px}
 label{display:block;font-size:14px;color:var(--muted);margin:26px 0 6px;font-weight:600}
 input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:50px;padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid #5c5e58;border-radius:var(--rs);color:var(--ink);font-size:17px}
 select{padding-right:40px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%232bb38c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
@@ -171,6 +172,8 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .cocard .cc-sub{font-size:14px;color:var(--muted)}
 .cocard .go{flex:0 0 auto}
 .cocard.addco{justify-content:center;margin-top:12px;min-height:64px;background:none;color:var(--ink);font-weight:600;border:1px dashed var(--line);box-shadow:none}
+.bnr.bimp{display:block;border:1px solid #e6c88a;background:rgba(230,200,138,.08);box-shadow:none}
+.bnr.bimp .imp{color:#f0c96a;font-weight:700;letter-spacing:.08em}
 .bnr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding:12px 16px;font-size:15px;line-height:1.55;border-radius:var(--rs);background:var(--ca);box-shadow:0 0 0 1px var(--line)}
 .bnr.bad{box-shadow:0 0 0 1px var(--danger)}
 .bnr button{min-height:42px;flex:0 0 auto}
@@ -826,6 +829,12 @@ body.sheet-open #gv{pointer-events:none}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
 .calnav{width:48px;min-height:48px;height:48px;padding:0;border:0;background:none;color:#2bb38c;font-size:30px;line-height:1}
 .caltitle{flex:1;min-height:48px;border:0;background:none;font-size:17px;font-weight:600;color:var(--ink)}
+.calttl{display:flex;align-items:center;justify-content:center;gap:2px;min-height:48px}
+.calpart{border:0;background:none;color:var(--ink);font-size:17px;font-weight:600;min-height:44px;padding:0 8px;border-radius:10px;width:auto}
+.calyb{color:#2bb38c}
+.caly{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 2px;max-height:264px;overflow-y:auto;overscroll-behavior:contain}
+.calyr{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:400;padding:0}
+.calyr.on{background:#2bb38c;color:#0b0b0b;border-color:#2bb38c;font-weight:600}
 .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .calw{font-size:12px;color:var(--muted);padding:6px 0}
 .cald{min-height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);font-size:16px;font-weight:400}
@@ -1872,10 +1881,10 @@ function authView(){
     } },
     up ? [h('label', { for: 'on' }, 'Your full name'), official, h('label', { for: 'nm' }, 'What should the app call you?'), name,
       h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your full name. The app uses the name you choose.')] : null,
-    up ? h('div', { class: 'bnr', id: 'mailnote', role: 'note', style: 'margin:12px 0 0' }, h('span', {}, 'Use an email address you can open. We send you a message to confirm it. Tap the link in it, then sign in. Check your spam folder too.')) : null,
+    up ? h('div', { class: 'bnr bimp', id: 'mailnote', role: 'note', style: 'margin:12px 0 0' }, h('span', {}, h('b', { class: 'imp' }, 'IMPORTANT:'), ' Use an email address you can open. We send you a message to confirm it. Tap the link in it, then sign in. Check your spam folder too.')) : null,
     h('label', { for: 'em' }, 'Email'), email,
     h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
-    up ? [h('label', { for: 'fac' }, 'F. A. C (optional)'), fac] : null,
+    up ? [h('label', { for: 'fac' }, 'F. A. ', h('span', { class: 'facc' }, 'C (optional)')), fac] : null,
     msgBox(),
     h('button', { class: 'primary', type: 'submit', style: 'width:100%' }, up ? 'Create account' : 'Sign in'),
     up ? null : h('p', { style: 'text-align:center;margin:10px 0 0' },
@@ -3172,7 +3181,7 @@ function paintXS(c){
       isPot && !X.id ? (pots.length ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'xs-pl' }, pots.map(p => h('button', { type: 'button', class: 'tc' + (X.potId === p.id ? ' on' : ''), role: 'radio', 'aria-checked': String(X.potId === p.id), 'data-xpot': p.name, onclick: () => { X.potId = p.id; redo(); } }, p.name + (p.is_owner_share ? ' (owner’s share)' : ''))))
         : h('p', { class: 'note' }, 'This company has no pots yet. Set them up first on the Pots page.')) : null,
       hasAmt ? h('label', { for: 'xs-amt', style: 'margin-top:14px' }, 'Amount (' + c.currency + ')') : null,
-      hasAmt ? amt : null,
+      hasAmt ? amtBox(amt) : null,
       !hasAmt ? h('p', { class: 'note', style: 'margin-top:10px' }, 'Met in a month when the pot has been checked and marked “All of it”. A pot that is not checked yet counts as not met.') : null,
       !X.id ? h('h4', { class: 'pk-h', id: 'xs-sl' }, 'Starts') : null,
       !X.id ? h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'xs-sl' }, [[false, 'This month'], [true, 'Next month']].map(([v, t]) => h('button', { type: 'button', id: 'xs-s-' + (v ? 'next' : 'now'), class: 'tc' + (X.next === v ? ' on' : ''), role: 'radio', 'aria-checked': String(X.next === v), onclick: () => { X.next = v; redo(); } }, t))) : null,
@@ -3727,20 +3736,27 @@ function closeMenu(back){
 }
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(true); });
 
-function vineSvg(last){
+function vineSvg(last, kind){
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a, kids) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (kids || []).forEach(x => e.append(x)); return e; };
   const stem = last ? 'M9 0 C6.8 5 11 10 9.2 14' : 'M9 0 C6.8 10 11 20 9 30 C7.6 38 11 46 9 52';
   const thorns = last ? 'M9.84 5.76 L13.93 4.27 L9.96 8.61Z' : 'M9 39.24 L5.03 37.75 L8.88 36.14Z M9.84 6.76 L13.93 5.27 L9.96 10.23Z M9 47.24 L5.65 46.25 L8.75 44.51Z';
-  const T = 'currentColor';
+  const T = 'currentColor', sub = kind === 'sub' || kind === 'subl';
+  const lines = [el('path', { d: stem, 'stroke-width': '1.7' })], fills = [];
+  if (!sub) {
+    lines.push(el('path', { d: 'M9.2 14 C10 27 20 32 33 28.5 C38 27.2 42 25 45 22', 'stroke-width': '1.3' }),
+      el('path', { d: 'M45 22 C47 19.5 50 19 52 20.6', 'stroke-width': '1' }));
+    fills.push(el('g', { transform: 'translate(4.2 2.64) scale(.88)' }, [el('path', { d: 'M24 31 C22 25.6 25.6 20.8 31.6 21.2 C32.6 26.6 29 30.6 24 31Z M34 28.4 C36.6 33.8 42.6 35.6 48 33.4 C45.6 28.8 39.6 27.2 34 28.4Z M38.6 24.6 C37.6 18.6 41.6 14.2 47.2 14.6 C48 20 44.2 24 38.6 24.6Z' })]));
+  }
+  if (kind === 'par') lines.push(el('path', { d: 'M37.6 27.4 C41.5 31 40 41 41.4 52', 'stroke-width': '1.1' }));
+  if (sub) {
+    lines.push(el('path', { d: kind === 'subl' ? 'M41.4 0 C42.4 8 40.4 17 41.4 22 C41.8 25 41.6 27 41.4 28' : 'M41.4 0 C42.4 17 40.4 35 41.4 52', 'stroke-width': '1.1' }));
+    fills.push(el('path', { d: 'M41.4 28 C40.6 23 44.4 19 50 19.6 C50.6 24.4 46.8 28 41.4 28Z' }));
+  }
+  fills.push(el('path', { d: thorns }));
   return el('svg', { viewBox: '0 0 56 52', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
-    el('g', { fill: 'none', stroke: T, 'stroke-linecap': 'round' }, [
-      el('path', { d: stem, 'stroke-width': '1.7' }),
-      el('path', { d: 'M9.2 14 C10 27 20 32 33 28.5 C38 27.2 42 25 45 22', 'stroke-width': '1.3' }),
-      el('path', { d: 'M45 22 C47 19.5 50 19 52 20.6', 'stroke-width': '1' })]),
-    el('g', { fill: T }, [
-      el('g', { transform: 'translate(4.2 2.64) scale(.88)' }, [el('path', { d: 'M24 31 C22 25.6 25.6 20.8 31.6 21.2 C32.6 26.6 29 30.6 24 31Z M34 28.4 C36.6 33.8 42.6 35.6 48 33.4 C45.6 28.8 39.6 27.2 34 28.4Z M38.6 24.6 C37.6 18.6 41.6 14.2 47.2 14.6 C48 20 44.2 24 38.6 24.6Z' })]),
-      el('path', { d: thorns })])]);
+    el('g', { fill: 'none', stroke: T, 'stroke-linecap': 'round' }, lines),
+    el('g', { fill: T }, fills)]);
 }
 function chevSvg(open){
   const NS = 'http://www.w3.org/2000/svg';
@@ -3777,7 +3793,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 function vineList(rows, extra){
-  return h('ul', { class: 'vine' + (extra ? ' ' + extra : '') }, rows.map((r, i) => h('li', { class: 'vr' + (r.sub ? ' vsub' : '') + (r.sep ? ' vsep' : '') }, vineSvg(i === rows.length - 1),
+  return h('ul', { class: 'vine' + (extra ? ' ' + extra : '') }, rows.map((r, i) => h('li', { class: 'vr' + (r.sub ? ' vsub' : '') + (r.sep ? ' vsep' : '') }, vineSvg(i === rows.length - 1, r.sub ? (rows[i + 1] && rows[i + 1].sub ? 'sub' : 'subl') : (rows[i + 1] && rows[i + 1].sub ? 'par' : null)),
     h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), 'data-co': r.co || null, onclick: r.click }, h('span', {}, r.label), r.badge || null))));
 }
 const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'print'));
@@ -4618,8 +4634,10 @@ function myInvForm(c, row){
     h('h3', { style: 'margin-top:0' }, row ? 'Edit investment' : 'Add an investment'),
     h('p', { class: 'note', style: 'margin:0' }, 'Money you put into something, such as a stall, shares or a savings plan. It is a record only. It does not add Money in or Money out.'),
     h('label', { for: 'mi-n' }, 'What you invested in'), name,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'mi-a' }, 'Amount put in'), amt), h('div', {}, h('label', { for: 'mi-d' }, 'Date'), when)),
-    h('label', { for: 'mi-v' }, 'Worth now'), val,
+    h('label', { for: 'mi-a' }, 'Amount put in'), amtBox(amt),
+    h('label', { for: 'mi-d' }, 'Date'), when,
+    h('label', { for: 'mi-v' }, 'Worth now'), amtBox(val),
+    h('p', { class: 'note', style: 'margin:6px 0 0;font-size:14px;color:var(--muted)' }, 'What it is worth today. Optional.'),
     h('label', { for: 'mi-t' }, 'Note'), note,
     fm, save,
     h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.mi.f = null; paintMI(); } }, 'Cancel'));
@@ -4744,7 +4762,8 @@ function rcForm(c, row){
     h('h3', { style: 'margin-top:0' }, row ? 'Edit running cost' : 'Add a running cost'),
     h('p', { class: 'note', style: 'margin:0' }, 'Something this company pays again and again. It is a record only. It does not pay anything, and it does not add Money out by itself.'),
     h('label', { for: 'rc-n' }, 'What it is for'), name,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'rc-a' }, 'Amount each time'), amt), h('div', {}, h('label', { for: 'rc-d' }, 'Next due'), when)),
+    h('label', { for: 'rc-a' }, 'Amount each time'), amtBox(amt),
+    h('label', { for: 'rc-d' }, 'Next due'), when,
     h('label', { id: 'rc-fq-l' }, 'How often'), fch,
     h('label', { for: 'rc-p' }, 'Paid to'), to,
     h('label', { id: 'rc-cat-l' }, 'Category (optional)'), cch,
@@ -5923,12 +5942,21 @@ function openCal(input){
   function paint(){
     const today = todayISO();
     const nav = dir => () => { if (mode === 'days') { vm += dir; if (vm < 0) { vm = 11; vy--; } if (vm > 11) { vm = 0; vy++; } } else vy += dir; paint(); };
-    const head = h('div', { class: 'calhd' },
-      h('button', { type: 'button', id: 'cal-prev', class: 'calnav', 'aria-label': mode === 'days' ? 'Previous month' : 'Previous year', onclick: nav(-1) }, '‹'),
-      h('button', { type: 'button', id: 'cal-title', class: 'caltitle', 'aria-label': 'Choose month and year', onclick: () => { mode = mode === 'days' ? 'months' : 'days'; paint(); } }, mode === 'days' ? MN[vm] + ' ' + vy : String(vy)),
-      h('button', { type: 'button', id: 'cal-next', class: 'calnav', 'aria-label': mode === 'days' ? 'Next month' : 'Next year', onclick: nav(1) }, '›'));
+    const goYears = () => { mode = 'years'; paint(); const on = box.querySelector('.calyr.on'); if (on) on.scrollIntoView({ block: 'center' }); };
+    const head = mode === 'years'
+      ? h('div', { class: 'calhd' }, h('span', { class: 'caltitle', id: 'cal-title', role: 'heading', 'aria-level': '2' }, 'Choose a year'))
+      : h('div', { class: 'calhd' },
+        h('button', { type: 'button', id: 'cal-prev', class: 'calnav', 'aria-label': mode === 'days' ? 'Previous month' : 'Previous year', onclick: nav(-1) }, '‹'),
+        h('div', { class: 'caltitle calttl' },
+          mode === 'days' ? h('button', { type: 'button', id: 'cal-title', class: 'calpart', 'aria-label': 'Choose a month', onclick: () => { mode = 'months'; paint(); } }, MN[vm]) : null,
+          h('button', { type: 'button', id: mode === 'days' ? 'cal-year' : 'cal-title', class: 'calpart calyb', 'aria-label': 'Choose a year', onclick: goYears }, String(vy))),
+        h('button', { type: 'button', id: 'cal-next', class: 'calnav', 'aria-label': mode === 'days' ? 'Next month' : 'Next year', onclick: nav(1) }, '›'));
     let body;
-    if (mode === 'days') {
+    if (mode === 'years') {
+      const y0 = 1980, y1 = +today.slice(0, 4) + 40, ys = [];
+      for (let y = y0; y <= y1; y++) ys.push(h('button', { type: 'button', class: 'calyr' + (y === vy ? ' on' : ''), 'data-y': String(y), 'aria-pressed': String(y === vy), onclick: () => { vy = y; mode = 'days'; paint(); } }, String(y)));
+      body = h('div', { class: 'caly', id: 'cal-years' }, ...ys);
+    } else if (mode === 'days') {
       const lead = (new Date(vy, vm, 1).getDay() + 6) % 7, dim = new Date(vy, vm + 1, 0).getDate(), cells = [];
       ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(d => cells.push(h('span', { class: 'calw', 'aria-hidden': 'true' }, d)));
       for (let k = 0; k < lead; k++) cells.push(h('span', { 'aria-hidden': 'true' }));
