@@ -566,6 +566,30 @@ body.offline .bar{top:44px}
   .ent:hover{border-radius:12px;box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
   .dcard:hover{box-shadow:0 0 0 1px var(--muted),0 6px 14px rgba(0,0,0,.35);transform:translateY(-1px)}
 }
+/* Manual and first-run card */
+.manual input[type=search]{width:100%;margin:0 0 12px}
+.man-list{display:flex;flex-direction:column;gap:8px}
+.man-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:12px 16px;text-align:left;border:0;border-radius:var(--r);background:var(--ca);box-shadow:0 0 0 1px var(--line);font-weight:500}
+.man-row.hit{flex-wrap:wrap}
+.man-row .go{flex:none}
+.man-row .man-r1{font-weight:600;flex:1 1 0;min-width:0}
+.man-row .man-r2{flex:1 1 100%;font-weight:400;font-size:14px;color:var(--muted);line-height:1.45}
+.man-row .man-r3{font-size:13px;color:var(--muted);font-weight:400}
+.man-back{min-height:40px;padding:0;margin:0 0 6px}
+.man-back::before{content:"\2039  "}
+.man-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.man-chips .tc{min-height:40px;padding:0 14px;font-size:14px}
+.man-sec{scroll-margin-top:72px}
+.man-tip{border:1px solid var(--tint-line);border-radius:var(--rs);padding:10px 14px;margin:6px 0 10px}
+.man-tip b{display:block;font-size:13px;margin:0 0 2px}
+.man-tip p{margin:0;font-size:15px;color:var(--muted)}
+.man-next{margin:22px 0 8px;width:100%}
+.man-first{margin:0 0 16px;padding:16px 18px}
+.man-fh{margin:0 0 6px;font-weight:600;font-size:17px}
+.man-steps{margin:0 0 12px;padding-left:22px;line-height:1.7}
+.man-fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.man-fb .quiet{min-height:44px;padding:0 14px}
+.man-fb .link{min-height:44px;margin-left:auto}
 /* cards on Shop, Projections, Items and report pages join the hover and scroll focus */
 .plist,.psum,.pexp{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
 @media (hover:hover) and (pointer:fine){
@@ -2022,6 +2046,7 @@ function welcomeView(){
   return h('section', { class: 'welcome', 'aria-label': 'Welcome' },
     h('h2', { class: 'big' }, 'Welcome, ' + whoName()),
     msgBox(),
+    firstRunCard(),
     h('p', { class: 'note lead' }, S.loading ? 'Loading…' : real.length ? 'Open the menu and choose a company to see its books.' : 'No companies yet. Add your first one below.'),
     (!S.loading && !real.length) ? companyForm() : null);
 }
@@ -2062,12 +2087,11 @@ function sampleMessage(){
 }
 async function resetPractice(c){
   if (!await askOk('Clear everything in your practice company?', 'This removes everything you keyed in: money, tax rules, pots, targets, notes, loans and investments. It starts again from empty. Nothing real is affected.', 'Clear it')) return;
-  const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can run Step by Step again from the Practice menu.');
+  const r = await run(() => sb.rpc('reset_practice', { p_company: c.id }), 'Practice cleared. You can start again with pretend money.');
   if (!r) return;
   if (S.r13) { try { await sb.from('brainstorm_notes').delete().eq('company_id', c.id); } catch (e) {} }
   S.bs = null; S.bform = null;
   closePotCheck(); S.trules = null; S.tax = null; S.taxF = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.perfD = null; S.xs = null; S.mi = null; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.drafts = null; S.look = null;
-  try { G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.holdK = ''; G.sig = ''; } catch (e) {}
   clearPrintSeen(); S.il = null; S.rows = []; S.ek = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.exs = null;
   render();
 }
@@ -2214,7 +2238,7 @@ function entryRow(c, e){
       } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
       h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
   }
-  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id || S.tagEd === e.id || (S.addm && S.addm.id === e.id);
+  const isOpen = !!(window.__expandAll === true || (S.exs && S.exs.has(e.id)) || op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id || S.tagEd === e.id || (S.addm && S.addm.id === e.id));
   const toggleRow = () => {
     if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.tagEd === e.id) S.tagEd = null; if (S.addm && S.addm.id === e.id) S.addm = null; if (S.exs) S.exs.delete(e.id); }
     else { S.exs = S.exs || new Set(); S.exs.add(e.id); }
@@ -2404,7 +2428,7 @@ function moneyForm(c){
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
   document.body.classList.toggle('sheet-open', on || !!document.getElementById('pk-sheet') || !!document.getElementById('xs-sheet'));
-  if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && !gActive() && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-form .sheetpanel'))) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+  if (on && !S._sheet) { S._sheet = true; setTimeout(() => { try { const q = x => document.querySelector('#m-form .sheetpanel ' + x); const i = q('#ea') || q('#pm') || q('#ll') || q('input:not([type=hidden]):not([type=file]):not([type=checkbox]),textarea'); if (i && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-form .sheetpanel'))) i.focus({ preventScroll: true }); } catch (e) {} }, 60); }
   if (!on) S._sheet = false;
 }
 
@@ -2421,7 +2445,7 @@ function kbSync(){
   r.setProperty('--kb', kb + 'px'); r.setProperty('--vvt', top + 'px');
   document.body.classList.toggle('kbopen', open);
 }
-if (window.visualViewport) { visualViewport.addEventListener('resize', () => { kbSync(); if (typeof gSoon === 'function') gSoon(); }); visualViewport.addEventListener('scroll', kbSync); }
+if (window.visualViewport) { visualViewport.addEventListener('resize', () => { kbSync(); }); visualViewport.addEventListener('scroll', kbSync); }
 window.addEventListener('orientationchange', () => { kbMax = 0; setTimeout(kbSync, 350); });
 kbSync();
 
@@ -4005,13 +4029,13 @@ function badminView(){
 
 /* ----- menu and about ----- */
 function openMenu(){
-  document.body.classList.add('menu-open'); setTimeout(() => { try { gCheck(); } catch (e) {} }, 0);
+  document.body.classList.add('menu-open'); 
   const b = document.getElementById('burger'); if (b) b.setAttribute('aria-expanded', 'true');
   setTimeout(() => { const f = document.querySelector('#menu .mco,#menu .mrow'); if (f) f.focus(); }, 30);
 }
 function closeMenu(back){
   if (!document.body.classList.contains('menu-open')) return;
-  document.body.classList.remove('menu-open'); setTimeout(() => { try { gCheck(); } catch (e) {} }, 0);
+  document.body.classList.remove('menu-open'); S.grpRepShut = false;
   const b = document.getElementById('burger'); if (b) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); }
 }
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeMenu(true); });
@@ -4085,7 +4109,7 @@ function pageTitle(){
   if (v === 'about') return 'About Twimali';
   if (v === 'you' || v === 'names') return 'You';
   if (v === 'appearance') return 'Appearance';
-  if (v === 'howto') return 'How to use Twimali Enterprise';
+  if (v === 'howto') return 'Manual';
   if (v === 'privacy') return 'Privacy Policy';
   if (v === 'brain') return 'Brainstorm';
   if (v === 'perf') return 'Performance';
@@ -4133,7 +4157,6 @@ function companyMenu(c){
   const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; closePotCheck(); S.perfD = null; if (S.tab === 'pots') S.pots = null; say(null); };
   const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'shop') S.shop = null; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
-  if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r15 && canSee(c)) { sect.push(row('perf', 'Performance')); sect.push(row('targets', 'Targets')); }
   if (isSvc(c) && canSee(c)) { sect.push(row('prices', 'Price list')); sect.push(row('proj', 'Projections')); }
@@ -4170,11 +4193,11 @@ function menuView(){
     sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'review'), onclick: go(() => { S.sel = null; S.view = 'review'; S.dedit = null; S.ddel = null; S.dmsg = null; say(null); fetchDrafts().then(render); }) },
       h('span', { class: 'sp' }, 'Reviews', n ? h('span', { class: 'cnt', 'aria-label': n + ' waiting' }, String(n)) : null)));
   }
-  const coOpen = S.grpRep || S.view === 'reports';
-  const hoverOpen = () => { if (!S.grpRep && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) { S.grpRep = true; repaintMenu(); setTimeout(() => { try { G.sig = ''; gCheck(); } catch (e) {} }, 0); } };
-  sect.push(h('div', { class: 'drm', onmouseenter: hoverOpen }, h('div', { class: 'drp' },
+  const coOpen = !!(S.grpRep || (S.view === 'reports' && !S.grpRepShut));
+  const hoverOpen = () => { if (!S.grpRep && !S.grpRepShut && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) { S.grpRep = true; repaintMenu();  } };
+  sect.push(h('div', { class: 'drm', onmouseenter: hoverOpen, onmouseleave: () => { S.grpRepShut = false; } }, h('div', { class: 'drp' },
     h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'companies' || S.view === 'add'), onclick: go(() => { S.sel = null; S.view = 'companies'; S.nlogo = null; S.form = null; say(null); }) }, h('span', { class: 'sp' }, 'Companies')),
-    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show companies and reports', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
+    h('button', { id: 'g-cotog', class: 'drx', type: 'button', 'aria-label': 'Show companies and reports', 'aria-expanded': String(coOpen), onclick: () => { S.grpRep = !coOpen; S.grpRepShut = coOpen; repaintMenu('g-cotog'); } }, chevSvg(coOpen)))));
   if (coOpen) {
     const rows = [], pr = S.r4 ? pracCo() : null, real = realCos();
     const pick = x => () => pickCompany(x.id), here = x => !S.view && S.sel === x.id;
@@ -4200,7 +4223,7 @@ function menuView(){
       { cls: 'mpr', label: 'You', cur: S.view === 'you' || S.view === 'names', click: goSet('you') },
       { cls: 'mpr', label: 'Appearance', cur: S.view === 'appearance', click: goSet('appearance') },
       { cls: 'mpr', label: 'About Twimali', cur: S.view === 'about', click: goSet('about') },
-      { cls: 'mpr', label: 'How to use Twimali Enterprise', cur: S.view === 'howto', click: goSet('howto') },
+      { cls: 'mpr', label: 'Manual', cur: S.view === 'howto', click: () => { S.man = null; S.manQ = ''; goSet('howto')(); } },
       { cls: 'mpr', label: 'Privacy Policy', cur: S.view === 'privacy', click: goSet('privacy') }])] : []));
 }
 function goSvg(){
@@ -4270,25 +4293,135 @@ function privacyView(){
       sec('Your side', ul('What you enter is your responsibility.', 'Keep the original receipts and statements.', 'Print and keep your own copies.', 'Keep your sign-in safe.')),
       sec('Questions', h('p', {}, 'Write to ', h('a', { class: 'mail', href: 'mailto:twimali.by.mk@gmail.com' }, 'twimali.by.mk@gmail.com'), '.'))));
 }
-function howtoView(){
+/* ===== Manual (replaces Step by Step) ===== */
+const MANUAL = [
+  { id: 'start', title: 'Getting started', mins: '5 min',
+    intro: 'The short tour: what the app is, how to begin, and what is safe to try.',
+    secs: [
+      { t: 'What Twimali Enterprise is', p: ['It keeps the books for your own companies: money in, money out, who recorded it and when. It records. It never moves money, pays anyone or reads your bank.'] },
+      { t: 'Your names', p: ['The first time in, you give your full name and the name you like to be called. Prints and official statements use your full name, with your preferred name in quotes.'] },
+      { t: 'Add your first company', p: ['Open the menu, choose Companies and Practice, then Add a company. Give it a name and pick a type: Service or subscription, Shop, Rental or General. You can change the type later and nothing is deleted.', 'Each company has its own money, people, pots and colour.'] },
+      { t: 'Setup first, then start for real', p: ['A new company begins in setup. Anything you enter while setting up is only for trying things out.', 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. From then on everything you add is permanent and can only be voided.'], tip: 'Not sure yet? Try everything in Practice first.' },
+      { t: 'Practice', p: ['Practice is a safe copy of the app with pretend money. It sits first in your list. Nothing there counts in any books and it is always free.'] },
+      { t: 'Install on your phone', p: ['If your browser offers it, the menu shows Install Twimali Enterprise. It then opens like an app, full screen. Once installed, you can also share an M-Pesa or bank message to it from your Messages app (see Money in and out).'] },
+      { t: 'The bell', p: ['The bell shows what needs you, such as entries waiting under Reviews and payments coming due. A soft chime can be turned on or off under Appearance.'] }
+    ] },
+  { id: 'companies', title: 'Companies and sub-companies', mins: '',
+    intro: 'How companies are listed, typed, coloured and nested.',
+    secs: [
+      { t: 'The Companies page', p: ['Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Running costs, Investors, Loans and Tax), People, and Logo and colour.'] },
+      { t: 'Company types', p: ['Service or subscription: customers pay you monthly, quarterly, yearly or once. You get a price list, payment tags and Projections.', 'Shop: items sold by the kilo or piece, stock from named suppliers, and a Shop report.', 'Rental: tenants and rent due. Those pages are coming; until then it works like General.', 'General: the core pages only.'] },
+      { t: 'Sub-companies', p: ['A company can have sub-companies. Each keeps its own books, people and colour, and has its own sign-up fee. The parent company\u2019s Performance page adds them all together, and the reinvestment pot can send money to a sub-company.', 'On the Companies page, tap + Add a sub-company under a company you own.'] },
+      { t: 'Logo and colour', p: ['Each company can have a logo, a choice of how it shows in the top bar, and a colour. Under Appearance, Company colour (Off, Light or Bold) tints menus and cards so you can tell companies apart. Practice stays plain.'] }
+    ] },
+  { id: 'money', title: 'Money in and out', mins: '',
+    intro: 'Recording money, with messages, receipts, other currencies and voiding.',
+    secs: [
+      { t: 'Money in and money out', p: ['Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date, a type and a note, then save.'], tip: 'Money out types are kept under Categories for money out on the Money page.' },
+      { t: 'Messages', p: ['The Message box on Entries and on the Money forms is for the M-Pesa or bank message. It is kept with the entry for good.', 'The Paste message button beside + Money in and + Money out reads what you paste and suggests the amount, date and who. You check it and save. The app only reads what you paste. It does not read your messages in the background.', 'On an older entry with no message, use Add message. You can add one once. It cannot be edited or removed, and the entry says who added it and when, and that it was not part of the original entry.'] },
+      { t: 'Receipts and extra files', p: ['Add a photo or PDF receipt when you record money, or later with Add receipt. The reader suggests the amount and date from a photo. It only suggests. You check it.', 'Add information attaches more photos or PDFs, such as an invoice or an agreement.'] },
+      { t: 'Other currency', p: ['Switch on In another currency in the form. Pick the currency and type what it came to. Type the amount in KES above, as it came to. The rate is worked out and shown. Add a receipt or file showing the rate, because the Reviews page flags entries with no proof of rate.'] },
+      { t: 'Entries and Reviews', p: ['Entries is the quick way to key something in without opening a company. It waits under Reviews first. Nothing is in the books until you check it and confirm it.', 'A draft can carry a message too, and it is saved when you confirm.'] },
+      { t: 'Voiding', p: ['Once you start for real, an entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible, struck through, with who voided it and why. Then enter it again correctly.'] },
+      { t: 'Sharing a message from your phone', p: ['With the app installed, share an M-Pesa or bank message to Twimali Enterprise. Pick the company. A message it can read goes to Money in already filled in. One it cannot read goes to Paste message. Shared text is shown as plain text and links in it are ignored.'] }
+    ] },
+  { id: 'shop', title: 'Shops, Items and stock', mins: '',
+    intro: 'For Shop companies, and for Service companies with a price list.',
+    secs: [
+      { t: 'Items (Shop)', p: ['Items lists what you sell, what it is sold by (kg, piece, litre, tray, bunch or your own word) and the price for one. Example: Beef, kg, 900.'] },
+      { t: 'Sales by item', p: ['In Money in, choose Sale, tap the item and type how many. The amount fills itself in. Change the amount by hand and it stops filling in. A sale with no item is still allowed.'] },
+      { t: 'Stock from suppliers', p: ['In Money out, choose Stock, tap the item, type how many, the amount you paid and the supplier. It shows what you paid per kilo or piece. Stock is its own type, so it is not a running cost.', 'For an older entry, open it and use Tag as sale item or Add stock details.'] },
+      { t: 'Shop report', p: ['Pick This month or Last 3 months. Best sellers shows kilos or pieces and cash. Margin per item compares what you sold at with what you actually paid. Suppliers shows what you spent with each one and what each charged per kilo month by month.'] },
+      { t: 'Price list (Service companies)', p: ['A Service company has a price list with monthly, quarterly, yearly, one-off or per-unit prices. In Money in, a payment tag says which price a customer paid for. Per-unit prices also take a quantity.'] },
+      { t: 'Things to know', p: ['Each sale or stock entry covers one item. There are no stock counts, and margin does not know about stock that went off or was not sold.'] }
+    ] },
+  { id: 'plan', title: 'Pots, Targets and Projections', mins: '',
+    intro: 'Sharing money in by purpose, aiming for figures, and looking ahead.',
+    secs: [
+      { t: 'Pots', p: ['Each pot is a percentage of the money you receive, kept for one purpose, for example running costs, reinvestment, savings, giving or the owner\u2019s share. Pots only show how your money in is shared out. No real money moves.', 'Investments, loans and transfers in are not split. An owner chooses how the split works: worked out for the whole month (the default), or on each money in entry when it is saved.'] },
+      { t: 'Used as planned?', p: ['Each pot has a check for every month. An owner or a manager ticks whether the money was used as planned: all of it, partly or not yet, with a note. It lists the money out tagged to that pot, so you can see where it went. Accountants can read the checks but not change them.', 'When you record money out, you can choose which pot it came from. If the pot is wrong, void the entry and record it again.'] },
+      { t: 'Performance', p: ['Each company has a Performance page for any month: money in and money out against the month before, the last six months, how each pot was used, and your targets. Money in leaves out investments, loans received and transfers in.', 'In the Enterprise menu, Performance shows the totals for all your companies. Companies in different currencies get their own totals, never mixed.'] },
+      { t: 'Targets', p: ['A target is a figure to aim for: money in at least an amount, money out no more than an amount, a pot set aside at least an amount, or a pot used as planned. It repeats every month until you end it. Owners and managers set targets.', 'Gaps to fill lists pots with money in or out that nobody has checked. Tap Check it, or Give a reason: money not received yet, waiting for a receipt, forgot, not needed this month, or your own words. The pot still counts as not met until it is checked.'] },
+      { t: 'Projections', p: ['For Service and Shop companies. Set a monthly target and Projections shows what is in so far, what is short, and what would close the gap: for a Service company, how many more paying customers; for a Shop, how many more kilos or pieces of each item.', 'If no target is set, you will see a card to set one.'] }
+    ] },
+  { id: 'obligations', title: 'Running costs, Loans, Investments and Tax', mins: '',
+    intro: 'What the company owes and pays, and what you have put in.',
+    secs: [
+      { t: 'Running costs', p: ['Under Obligations. List what a company pays again and again, such as hosting, domains or rent. It shows what they cost a month and a year, and warns you when one is due within 7 days. Record payment opens Money out already filled in, and moves the next due date on once you save. It is a record only: it never pays anything.'] },
+      { t: 'Loans', p: ['Loans keeps each loan, who it is with, its agreement file and the repayments you record, so you can see what is still owed.'] },
+      { t: 'Investors and My investments', p: ['Investors lists money people have put into a company. My investments lists what you have invested yourself, with your targets and reasons.'] },
+      { t: 'Tax', p: ['Add a tax rule with its rate and how often it is due. The Tax page shows what has built up and what you have paid. Sales can be marked exempt, and paying tax is its own type of Money out. It is a record. It does not file or pay anything.'], tip: 'Check rates and dates with your tax adviser.' },
+      { t: 'Brainstorm', p: ['A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.', 'Each note has a status (New, Trying or Done). Estimated cost is for planning only and never reaches the books. Turn into a pot and Turn into a loan open the normal form with the title filled in, and you still check it and save.'] },
+      { t: 'Calculator', p: ['The three dots hold a Calculator. A small calculator button also sits beside the amount boxes. Use puts the answer in the box.'] }
+    ] },
+  { id: 'reports', title: 'Reports, Print and Export', mins: '',
+    intro: 'Getting your records out of the app.',
+    secs: [
+      { t: 'Reports', p: ['Under Companies and Practice. Pick a company to open its statement and print options.'] },
+      { t: 'Print', p: ['Choose a personal statement, or a professional or legal two-page layout. Preview it, then print to A4 or save as PDF. A print is a record for you to keep. It is not proof by itself.'] },
+      { t: 'Export your data', p: ['The three dots hold Export. It makes a zip with your entries and files so you hold your own copy. Keep the original receipts and statements as well.'] }
+    ] },
+  { id: 'people', title: 'People and who can do what', mins: '',
+    intro: 'Roles in a company, and what each can do.',
+    secs: [
+      { t: 'The four roles', p: ['Owner: everything, including adding people and clearing the books.', 'Manager: records and voids entries, adds receipts and messages, sets pots and targets.', 'Staff: can key things in for review and see who is in the company.', 'Accountant: read-only. Can see and print, but not change.'] },
+      { t: 'Adding people', p: ['Only owners can add or change people. Add an email and a role. If they have not signed up yet, they appear under waiting for sign-up, and you can Cancel the invitation.'] },
+      { t: 'Who did what', p: ['Every entry records who made it and when. A message or receipt added later says who added it and when.'] }
+    ] },
+  { id: 'billing', title: 'Plan and billing', mins: '',
+    intro: 'Your plan, what is due, and what happens if it is not paid.',
+    secs: [
+      { t: 'Your plan', p: ['Plan and billing shows your plan, what is due and when. You can pay for a month, three months or a year at a time. The first month is free, and Practice is always free. Prices are shown on that page before you pay.'] },
+      { t: 'Reminders and read-only', p: ['A warning shows seven days before a plan runs out. If it runs out, the company becomes read-only: you can still see and print everything, but cannot add to it until it is paid.'] },
+      { t: 'Paying', p: ['Payments go through Paystack. Twimali Enterprise never sees your card details.'] }
+    ] }
+];
+const manNorm = x => String(x || '').toLowerCase();
+function manScroll(id){ setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 30); }
+function manualView(){
   const sec = aboutSec;
-  return h('section', { class: 'about', 'aria-label': 'How to use Twimali Enterprise' },
+  const q = manNorm(S.manQ).trim();
+  const openT = S.man ? MANUAL.find(m => m.id === S.man) : null;
+  if (openT) {
+    const idx = MANUAL.indexOf(openT), nxt = MANUAL[idx + 1];
+    return h('section', { class: 'about manual', 'aria-label': 'Manual: ' + openT.title },
+      h('button', { type: 'button', class: 'link man-back', id: 'man-back', onclick: () => { S.man = null; render(); window.scrollTo(0, 0); } }, 'Manual'),
+      h('h2', {}, openT.title),
+      h('p', { class: 'lead' }, openT.intro),
+      h('div', { class: 'man-chips' }, ...openT.secs.map((s, i) => h('button', { type: 'button', class: 'tc', onclick: () => { const el = document.getElementById('ms-' + openT.id + '-' + i); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, s.t))),
+      h('div', { class: 'about-grid' }, ...openT.secs.map((s, i) => h('section', { id: 'ms-' + openT.id + '-' + i, class: 'man-sec' },
+        h('h3', {}, s.t), ...s.p.map(t => h('p', {}, t)),
+        s.tip ? h('div', { class: 'man-tip' }, h('b', {}, 'Good to know'), h('p', {}, s.tip)) : null))),
+      nxt ? h('button', { type: 'button', class: 'quiet man-next', id: 'man-next', onclick: () => { S.man = nxt.id; render(); window.scrollTo(0, 0); } }, 'Next: ' + nxt.title) : null);
+  }
+  const hits = [];
+  if (q) for (const m of MANUAL) m.secs.forEach((s, i) => { const text = manNorm(m.title + ' ' + s.t + ' ' + s.p.join(' ') + ' ' + (s.tip || '')); if (text.includes(q)) { const at = manNorm(s.p.join(' ')).indexOf(q); const raw = s.p.join(' '); hits.push({ m, s, i, snip: at >= 0 ? (at > 30 ? '…' : '') + raw.slice(Math.max(0, at - 30), at + 80) + '…' : raw.slice(0, 90) + '…' }); } });
+  const box = h('input', { id: 'man-q', type: 'search', placeholder: 'Search the Manual', 'aria-label': 'Search the Manual', autocomplete: 'off', value: S.manQ || '', oninput: ev => { S.manQ = ev.target.value; const pos = ev.target.selectionStart; render(); const n = document.getElementById('man-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } } });
+  return h('section', { class: 'about manual', 'aria-label': 'Manual' },
     backLink(),
-    h('p', { class: 'lead' }, 'Short explainers, so you know where things are and why.'),
-    h('div', { class: 'about-grid' },
-      sec('Money in and money out', h('p', {}, 'Every company has a Money page. Money in is what comes to the company. Money out is what leaves it. Add an amount, a date and what it was.'), h('p', {}, 'Once you start for real, an entry is never edited or deleted. If it is wrong, void it with a reason. It stays visible.')),
-      sec('Entries and Reviews', h('p', {}, 'Entries is the quick way to key something in without opening a company. It waits under Reviews first.'), h('p', {}, 'Nothing is in the books until you check it and confirm it.')),
-      sec('Companies', h('p', {}, 'Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Running costs, Investors, Loans and Tax), People, and Logo and colour.'), h('p', {}, 'A company can have sub-companies. Each keeps its own books, people, colour and KES 300 sign-up fee. The company\u2019s Performance page adds them all together, and the reinvestment pot can send money to a sub-company. On the Companies page, tap \'+ Add a sub-company\' under a company you own.')),
-      sec('Running costs', h('p', {}, 'Under Obligations. List what a company pays again and again, such as hosting, domains or rent. It shows what they cost a month and a year, and warns you when one is due within 7 days. Record payment opens Money out already filled in, and moves the next due date on once you save. It is a record only: it never pays anything.')),
-      sec('Clear the books and start for real', h('p', {}, 'A new company begins in setup. Anything you enter while setting up is only for trying things out.'), h('p', {}, 'When you are ready, the owner opens the three dots and chooses Clear the books. This clears the setup entries, once only. Then you start for real: everything you add from then on is permanent and can only be voided.')),
-      sec('Pots and reinvestment', h('p', {}, 'Each company has a Pots page. Each pot is a percentage of the money you receive, kept for one purpose, for example running costs, reinvestment, savings, giving or the owner’s share. Pots only show how your money in is shared out. No real money moves.'), h('p', {}, 'Each pot has a “Used as planned?” check for every month. An owner or a manager ticks whether the money was used as planned: all of it, partly or not yet, with a note and, if some is left, a tick to carry it to next month. It lists the money out tagged to that pot, so you can see where it went. Accountants can read the checks but not change them. The owner’s share is a pot only owners can see, with its own check.'), h('p', {}, 'When you record money out, you can choose which pot it came from. Money out of the reinvestment pot also asks which of your companies receives it, so the page can show where reinvested money went. The pot is chosen when the entry is recorded. If it is wrong, void the entry and record it again.'), h('p', {}, 'Investments, loans and transfers in are not split. An owner chooses how the split works: worked out for the whole month (the default, so changing the percentages also changes earlier months), or worked out on each money in entry when it is saved.')),
-      sec('Performance and targets', h('p', {}, 'Each company has a Performance page for any month: money in and money out against the month before, the last six months, how each pot was used, and your targets. Money in leaves out investments, loans received and transfers in.'), h('p', {}, 'A target is a figure to aim for: money in at least an amount, money out no more than an amount, a pot set aside at least an amount, or a pot used as planned. It repeats every month until you end it. Owners and managers set targets. Accountants can read them. A pot that has not been checked yet counts as not met.'), h('p', {}, 'Gaps to fill lists every pot with money in or out that nobody has checked yet, for this month and the five before. Tap Check it to fill the gap, or Give a reason to explain it: money not received yet, waiting for a receipt, forgot, not needed this month, or your own words. A reason shows who wrote it and when, but the pot still counts as not met until it is checked.'), h('p', {}, 'In the Enterprise menu, Performance shows the totals for all your companies (Practice is not counted), a card for each company, and the reasons given for gaps. Companies that use different currencies each get their own totals, never mixed. The owner’s share is counted for owners only.')),
-      sec('Brainstorm', h('p', {}, 'A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.'), h('p', {}, "Each note has a status ('New', 'Trying' or 'Done'). 'Estimated cost' is for planning only and never reaches the books. 'Turn into a pot' and 'Turn into a loan' open the normal form with the title filled in, and you still check it and save. The questions at the top are there to help you think. They are not forms to fill in.")),
-      sec('Calculator', h('p', {}, "The three dots hold a 'Calculator'. A small calculator button sits beside the amount boxes. 'Use' puts the answer in the box.")),
-      sec('Practice', h('p', {}, 'A safe copy of the app with pretend money. Step by Step, in the Practice menu, walks you through money in and out, pots, and then Brainstorm, loans and tax. Nothing there counts in any books.')),
-      sec('People and roles', h('p', {}, 'Each person has a role in a company: owner, manager, staff or accountant. What they see and can do depends on that role.')),
-      sec('Reports and summaries', h('p', {}, 'Under Companies and Practice. Pick a company to open its statement and print options. A print is a record for you to keep. It is not proof by itself.')),
-      sec('Plan and billing', h('p', {}, 'Shows your plan, what is due and when. You can pay for a month, three months or a year at a time. Practice is always free.'))));
+    h('p', { class: 'lead' }, 'Short explanations of how everything works.'),
+    box,
+    q ? (hits.length
+      ? h('div', { id: 'man-hits', class: 'man-list' }, ...hits.slice(0, 30).map(x => h('button', { type: 'button', class: 'man-row hit', onclick: () => { S.man = x.m.id; render(); window.scrollTo(0, 0); const id = 'ms-' + x.m.id + '-' + x.i; setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 50); } },
+          h('span', { class: 'man-r1' }, x.m.title + ' \u203A ' + x.s.t), h('span', { class: 'man-r2' }, x.snip))))
+      : h('p', { class: 'note', id: 'man-none' }, 'Nothing found for \u201C' + S.manQ.trim() + '\u201D. Try a shorter word, such as receipt, pot or tax.'))
+      : h('div', { id: 'man-toc', class: 'man-list' }, ...MANUAL.map(m => h('button', { type: 'button', class: 'man-row', 'data-topic': m.id, onclick: () => { S.man = m.id; render(); window.scrollTo(0, 0); } },
+          h('span', { class: 'man-r1' }, m.title), m.mins ? h('span', { class: 'man-r3' }, m.mins) : goSvg()))));
+}
+/* first-run card on Home */
+const frKey = () => 'twe-first-' + (S.userId || 'x');
+const frHidden = () => { try { return localStorage.getItem(frKey()) === '1'; } catch (e) { return false; } };
+function frHide(){ try { localStorage.setItem(frKey(), '1'); } catch (e) {} render(); }
+function firstRunCard(){
+  if (frHidden() || S.loading || !S.userId) return null;
+  const prac = (S.r4 && pracCo()) || null;
+  return h('div', { class: 'card man-first', id: 'first-run', role: 'region', 'aria-label': 'Getting started' },
+    h('p', { class: 'man-fh' }, 'Three steps to get going'),
+    h('ol', { class: 'man-steps' }, h('li', {}, 'Add your first company'), h('li', {}, 'Record some money in'), h('li', {}, 'See your report')),
+    h('div', { class: 'man-fb' },
+      h('button', { type: 'button', class: 'quiet', id: 'fr-manual', onclick: () => { try { localStorage.setItem(frKey(), '1'); } catch (e) {} S.sel = null; S.view = 'howto'; S.man = 'start'; S.grpSet = true; render(); window.scrollTo(0, 0); } }, 'Open the Manual'),
+      prac ? h('button', { type: 'button', class: 'quiet', id: 'fr-prac', onclick: () => { try { localStorage.setItem(frKey(), '1'); } catch (e) {} S.sel = prac.id; S.view = null; S.tab = null; render(); window.scrollTo(0, 0); } }, 'Try Practice') : null,
+      h('button', { type: 'button', class: 'link', id: 'fr-hide', onclick: frHide }, 'Hide')));
 }
 function reportsView(){
   const list = realCos().filter(x => canSee(x));
@@ -4333,7 +4466,7 @@ function mainView(){
   if (S.view === 'brain' && S.r13) return brainEntView();
   if (S.view === 'perf' && S.r15) return perfEntView();
   if (S.view === 'privacy') return privacyView();
-  if (S.view === 'howto') return howtoView();
+  if (S.view === 'howto') return manualView();
   if (S.view === 'appearance') return appearanceView();
   if (S.view === 'reports') return reportsView();
   if (S.view === 'you') return youView();
@@ -5201,6 +5334,7 @@ function quickView(home){
   return h('section', { class: 'qpage', 'aria-label': home ? 'Welcome' : 'Entries' },
     home ? h('h2', { class: 'big' }, 'Welcome, ' + whoName()) : null,
     home ? msgBox() : null,
+    home ? firstRunCard() : null,
     (home && !real.length) ? h('p', { class: 'note lead', style: 'margin:0 0 6px' }, 'No companies yet. Add your first one below. You can practise with Entry in the meantime.') : null,
     h('p', { class: 'note', style: 'margin:0 0 10px' }, 'Key it in now, finish the details later. Nothing here goes into the books until you confirm it.'),
     h('form', { class: 'card formcard', novalidate: true, onsubmit: async ev => {
@@ -6231,7 +6365,7 @@ function render(){
   if (S.session && S.ready && !S.recovering && !S.loading && S.companies.length && S.r11 && S.bill && S.payProbed !== S.userId) { S.payProbed = S.userId; setTimeout(payProbe, 0); }
   if (S.payRef && S.session && S.ready && !S.recovering && !S.loading && S.bill) setTimeout(payReturn, 0);
   if (S.session && S.ready && !S.recovering) { const nk = S.companies.map(x => x.id).join(','); if (S.nfKey !== nk && S.companies.length) { S.nfKey = nk; setTimeout(nfLoad, 0); } queueMicrotask(nfCheck); }
-  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); const wb = wantBS(); if (wb && (!S.bs || S.bs.key !== wb.key)) loadBS(wb.cid); syncSheet(); gCheck(); });
+  if (S.session && S.ready && !S.recovering) queueMicrotask(() => { fetchEntries(); const wl = wantIL(); if (wl && !S.iload && (!S.il || S.il.cid !== wl)) loadIL(cur()); const wb = wantBS(); if (wb && (!S.bs || S.bs.key !== wb.key)) loadBS(wb.cid); syncSheet(); });
 }
 let wasWide = wide();
 window.addEventListener('resize', () => {
@@ -7340,505 +7474,10 @@ function openCalc(target){
   show();
 }
 
-/* ===== round 20: Step by Step guide (a glowing dot shows where to tap) ===== */
-const G = { uid: null, s: null, k: null, base: {}, f: {}, used: {}, seen: {}, kx: {}, holdK: '', sig: '', msig: '', ack: null, tgt: null, node: null, timer: null };
-const gKey = () => 'twe-guide-' + (S.userId || 'x');
-function gGet(){ try { return JSON.parse(localStorage.getItem(gKey()) || 'null') || {}; } catch (e) { return {}; } }
-function gPut(o){ G.s = o.s || null; G.k = o.k || null; try { localStorage.setItem(gKey(), JSON.stringify({ s: G.s, k: G.k })); } catch (e) {} }
-const gQ = s => document.querySelector(s);
-const gPrac = () => (S.r4 && pracCo()) || null;
-const gMenuOpen = () => document.body.classList.contains('menu-open');
-const gInPrac = () => { const p = gPrac(); return !!(p && S.sel === p.id && !S.view); };
-const gTab = t => { const p = gPrac(); return gInPrac() && curTab(p) === t; };
-const gTxt = b => b.textContent.replace(/\s+/g, ' ').trim();
-const gMenuBtn = txt => [...document.querySelectorAll('#menu .mrow, #menu .mpr')].find(b => gTxt(b).indexOf(txt) === 0);
-const gBtnIn = (sel, txt) => [...document.querySelectorAll(sel + ' button')].find(b => gTxt(b).indexOf(txt) === 0);
-function gViaMenu(txt, say){
-  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
-  const b = gMenuBtn(txt); return b ? { el: b, x: say } : null;
-}
-function gToPrac(){
-  const p = gPrac(); if (!p || gInPrac()) return null;
-  if (S.view === 'companies' && !S.sel && !gMenuOpen()) { const c = gQ('.cocard.prac'); return c ? { el: c, x: "Tap 'Practice'. Nothing in it is real." } : null; }
-  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
-  if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
-  const li = gQ('#menu .mpr[data-co="' + p.id + '"]'); if (li && G.k === 'prac') return { el: li, x: "Tap 'Practice'. Nothing in it is real." };
-  return { el: gMenuBtn('Companies'), x: "Tap 'Companies'." };
-}
-function gCount(kind){
-  const p = gPrac(); if (!p || S.sel !== p.id || S.eloading) return null;
-  if (kind === 'in' || kind === 'out') { if (S.ek !== wantKey()) return null; return S.rows.filter(x => x.direction === kind && !x.voided_at).length; }
-  if (kind === 'loan') return (S.il && S.il.cid === p.id) ? S.il.loans.length : null;
-  if (kind === 'inv') return (S.il && S.il.cid === p.id && !S.il.err && S.il.inv) ? S.il.inv.length : null;
-  if (kind === 'cost') return (S.rc && S.rc.cid === p.id && !S.rc.loading && !S.rc.err && S.rc.rows) ? S.rc.rows.length : null;
-  if (kind === 'note') return (S.bs && S.bs.key === p.id && !S.bs.loading && !S.bs.err) ? S.bs.notes.length : null;
-  if (kind === 'rule') return (S.tax && S.tax.cid === p.id && !S.tax.loading && S.tax.rules) ? S.tax.rules.length : null;
-  return null;
-}
-function gAttach(st, t){
-  const real = !!(t && t.x && t.x !== st.x);
-  if (!st.keepx || (real && t.el === 'btn')) return real ? t.x : null;
-  const L = G.kx[st.k] || (G.kx[st.k] = []), tk = st.k + '#';
-  if (!real) { if (!L.length && !G.kx[tk]) { G.kx[tk] = 1; return null; } return 'One moment…'; }
-  if (L.indexOf(t.x) < 0) L.push(t.x);
-  return L.indexOf(t.x) < 2 - (G.kx[tk] ? 1 : 0) ? st.x + ' ' + t.x : t.x;
-}
-function gObTab(txt){
-  if (!gInPrac()) return gToPrac();
-  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
-  if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'.");
-  return gViaMenu(txt, "Tap '" + txt + "'.");
-}
-function gToCos(){
-  if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
-  if (inCompany()) return { el: gQ('#backent'), x: 'Tap the arrow to go back to Enterprise.' };
-  const b = gMenuBtn('Companies'); return b ? { el: b, x: "Tap 'Companies'." } : null;
-}
-function gSubBtn(){
-  if (!(S.view === 'companies' && !S.sel)) return gToCos();
-  const b = gQ('button.addsub'); if (!b) return null;
-  return { el: b, x: "Tap '+ Add a sub-company' under " + (b.getAttribute('data-sub-for') || 'a company you own') + '.' };
-}
-function gGain(kind){
-  const n = gCount(kind); if (n == null) return false;
-  if (G.base[kind] == null) { G.base[kind] = n; return false; }
-  return n > G.base[kind];
-}
-const gSet = (id, v) => { const el = document.getElementById(id); if (!el) return; if (el.isContentEditable) { el.dispatchEvent(new CustomEvent('twset', { detail: v })); return; } el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-const gChip = (scope, txt) => { const b = scope && [...scope.querySelectorAll('button.tc')].find(x => gTxt(x) === txt); if (b) b.click(); };
-const gEmpty = id => { const el = document.getElementById(id); return !!el && !String(el.value || '').trim(); };
-function gSave(sel){ return gQ(sel + ' form button[type=submit]') || gQ(sel + ' button[type=submit]'); }
-/* ===== batch 4: guide helpers ===== */
-const gVal = el => el ? String(el.isContentEditable ? el.textContent : (el.value || '')).trim() : '';
-function gMissing(ids, groups){
-  const out = [];
-  (ids || []).forEach(i => { const el = gId(i); if (el && !gVal(el)) out.push(el); });
-  (groups || []).forEach(s => { const g = gQ(s); if (g && !g.querySelector('.tc.on')) out.push(g); });
-  return out;
-}
-/* one pretend-values form step: the pill glows with an arrow; once used it goes grey; if she fills it herself it disappears */
-function gForm(k, o){
-  const first = gId(o.ids[0]);
-  if (G.used[k] && first && !gVal(first)) G.used[k] = false;
-  const req = gMissing(o.ids, o.groups);
-  const pre = { label: 'Use pretend values', fn: () => { G.used[k] = true; o.fill(); setTimeout(gCheck, 60); } };
-  if (!G.used[k] && first && !gVal(first)) return { el: 'btn', x: o.fillMsg, btn: pre, req };
-  const sv = gSave(o.save);
-  if (G.used[k]) return { el: sv, x: o.readMsg, btn: { label: 'Pretend values used', grey: true }, still: true, req };
-  return { el: sv, x: o.saveMsg, still: true, req };
-}
-function gMoney(dir){
-  const p = gPrac();
-  if (!gInPrac()) return gToPrac();
-  if (curTab(p) !== 'money') return gViaMenu('Money', "Tap 'Money'.");
-  if (!(S.form && S.form.mode === dir)) { const b = gBtnIn('#m-head .btnrow', dir === 'in' ? '+ Money in' : '+ Money out'); return b ? { el: b, x: dir === 'in' ? "Tap '+ Money in'." : "Tap '+ Money out'." } : null; }
-  const lab = dir === 'in' ? 'Save money in' : 'Save';
-  return gForm(dir, { ids: ['ea'], save: '#m-form',
-    fill: () => { S.form = dir === 'in' ? { mode: 'in', cat: 'Sale', amount: '1500', note: 'First sale' } : { mode: 'out', cat: 'Supplies', amount: '650', note: 'Paper' }; paintForm(); },
-    fillMsg: "Fill in the amount yourself, or let 'Use pretend values' do it.",
-    readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap '" + lab + "'.",
-    saveMsg: "Looks good. When you are ready, scroll down and tap '" + lab + "'." });
-}
-function gSteps(){
-  const p = gPrac(), own = !!(p && p.myRole === 'owner'), A = [];
-  const nxt = (key, label) => ({ label: label || 'Next', fn: () => { G.f[key] = true; G.sig = ''; gCheck(); } });
-  A.push({ k: 'menu', t: 'Open the menu', x: 'The menu is how you get around. Tap the menu lines, top left.',
-    done: () => gMenuOpen(), tgt: () => ({ el: gQ('#burger') }) });
-  A.push({ k: 'cos', t: "Open 'Companies'", x: "Your companies live in 'Companies'.",
-    done: () => (S.view === 'companies' && !S.sel) || gInPrac(), tgt: () => gToPrac() });
-  A.push({ k: 'prac', t: "Open 'Practice'", x: "'Practice' is a safe copy of the app with pretend money. Tap it.",
-    done: () => gInPrac(), tgt: () => gToPrac() });
-  A.push({ k: 'inopen', t: "Open the 'Money in' form", x: "'Money in' is every sale or payment you receive. Tap '+ Money in' to add one.",
-    done: () => (gTab('money') && !!S.form && S.form.mode === 'in') || gGain('in'),
-    tgt: () => { if (!gInPrac()) return gToPrac(); if (curTab(gPrac()) !== 'money') return gViaMenu('Money', "Tap 'Money'."); const b = gBtnIn('#m-head .btnrow', '+ Money in'); return b ? { el: b } : null; } });
-  A.push({ k: 'in', t: "Save your first 'Money in'", x: "Enter an amount and save. 'Use pretend values' fills it in for you.",
-    done: () => gGain('in'), tgt: () => gMoney('in'),
-    hold: () => "Saved. Your first 'Money in' is at the top of the list. Scroll, tap it, have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head') });
-  A.push({ k: 'out', t: "Add 'Money out'", x: "'Money out' is every cost. Tap '+ Money out', fill it in and save.",
-    done: () => gGain('out'), tgt: () => gMoney('out'),
-    hold: () => "Saved. Your 'Money out' is in the list. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head') });
-  A.push({ k: 'open', t: 'Open an entry', x: 'Tap an entry to see its details: date, category, pot and receipt.',
-    holdIf: () => !!gQ('#m-list .ent-head[aria-expanded="true"]'),
-    hold: () => "Here are the details of your entry: date, category, pot and receipt. Scroll and have a look. Tap 'Next' when you are ready.", look: () => gQ('#m-list .ent-head[aria-expanded="true"]'),
-    done: () => !!gQ('#m-list .ent-head[aria-expanded="true"]') || (gTab('money') && S.ek === wantKey() && !S.eloading && !gQ('#m-list .ent-head')),
-    tgt: () => { if (!gTab('money')) return gInPrac() ? gViaMenu('Money', "Tap 'Money'.") : gToPrac(); const e = gQ('#m-list .ent-head'); return e ? { el: e } : null; } });
-  if (S.r12 && p && canSee(p)) A.push({ k: 'pots', keepx: true, t: "Set up 'Pots'", x: "A pot is a percentage of your money in, kept for one purpose, such as running costs or savings. It only shows what each part is for. No real money moves.",
-    done: () => !!G.f.pots,
-    tgt: () => {
-      if (!gTab('pots')) return gInPrac() ? gViaMenu('Pots', "Tap 'Pots'.") : gToPrac();
-      if (S.potEdit) {
-        if (!G.f.potsRead) return { el: 'btn', nodim: true, x: "These are starter pots. Read them. You can rename a pot, change its percentage (they must add up to 100), tick the reinvestment pot, add your own with '+ Add a pot' or remove one with the red cross. Change anything you like, then tap 'Next'.", btn: nxt('potsRead') };
-        return { el: gQ('#pe-save'), x: "Tap 'Save pots'." };
-      }
-      const b = gQ('#pots-setup'); if (b) return { el: b, x: "Tap 'Set up pots'." };
-      if (S.pots && S.pots.pots && S.pots.pots.length) return { el: 'btn', nodim: true, x: "Saved. This is your 'Pots' page. Scroll down to see each pot and what it holds. To change the pots later, tap 'Edit split' (names, percentages, the reinvestment pot, the owner's share) or '+ Pot' to add one. Tap 'Next' when you are ready.", btn: nxt('pots') };
-      return null;
-    } });
-  if (S.r8 && own) A.push({ k: 'brand', keepx: true, t: "'Logo and colour'", x: "Add a logo and pick a colour for a company here. 'Practice' has no logo yet, so this badge stands in for one. Both are optional.",
-    done: () => !!G.f.brand,
-    tgt: () => {
-      if (!gTab('brand')) return gInPrac() ? gViaMenu('Logo and colour', "Tap 'Logo and colour'.") : gToPrac();
-      const c = gPrac(), L = lookState(c), skip = { label: 'Skip this step', cls: 'gquiet', fn: () => { G.f.brand = true; G.sig = ''; gCheck(); } };
-      if (L.msg && /^Saved/.test(L.msg.t) && !L.change) return { el: 'btn', nodim: true, x: "Saved. Look at the top bar and the menu: they use your logo and colour now. Tap 'Next' when you are ready.", btn: nxt('brand') };
-      const touched = !!(L.logo || L.colour || L.change);
-      if (G.used.brand && !touched) G.used.brand = false;
-      const pre = { label: 'Use pretend values', fn: () => { G.used.brand = true; gPretendLogo(); } };
-      if (!touched) return { el: 'btn', nodim: true, x: "Add a logo and pick a colour yourself, or let 'Use pretend values' do it. Both are optional.", btns: [pre, skip] };
-      return { el: gQ('#look-card button[type=submit]'), nodim: true, still: true,
-        x: (G.used.brand ? 'The pretend logo and colour are in. ' : '') + "Try 'Logo background': Light, Dark or None. The logo changes as you choose. When you are ready, scroll down and tap 'Save'.",
-        btns: (G.used.brand ? [{ label: 'Pretend values used', grey: true }] : []).concat([skip]) };
-    } });
-  A.push({ k: 'home', t: "Back to 'Enterprise'", x: 'When you want to leave a company, tap the arrow at the top left of its menu.',
-    done: () => !S.sel,
-    tgt: () => {
-      if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' };
-      return { el: gQ('#backent'), x: 'Tap the arrow.' };
-    } });
-  if (S.r13 && gPrac() && gPrac().myRole === 'owner') {
-    A.push({ k: 'bs', t: "Open 'Brainstorm'", ex: true, x: "'Brainstorm' is a private notepad for ideas. Only you, as owner, can see it.",
-      done: () => gTab('brain'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); return gViaMenu('Brainstorm', "Tap 'Brainstorm'."); } });
-    A.push({ k: 'note', keepx: true, t: 'Take a note', ex: true, x: "Add a pretend idea. A note has a status, an optional 'Estimated cost' for planning only, and the buttons 'Turn into a pot' and 'Turn into a loan'.",
-      done: () => gGain('note'),
-      hold: () => "Saved. Here is your note. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('.bs-card'),
-      tgt: () => {
-        if (!gTab('brain')) return gInPrac() ? gViaMenu('Brainstorm', "Tap 'Brainstorm'.") : gToPrac();
-        if (!S.bform) { const b = gQ('#bs-add'); return b ? { el: b, x: "Tap 'Take a note…'." } : null; }
-        return gForm('note', { ids: ['bs-t'], save: '#m-form',
-          fill: () => { gSet('bs-t', 'Try a market stall'); gSet('bs-b', '\u2022 Stall hire\n\u2022 Frames'); gSet('bs-c', '5000'); gChip(gQ('#m-form'), 'Trying'); },
-          fillMsg: "Write a title and a few lines yourself, or let 'Use pretend values' do it.",
-          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save note'.",
-          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save note'." });
-      } });
-  }
-  if (S.r5) {
-    A.push({ k: 'ob', keepx: true, t: "'Obligations'", ex: true, x: "'Obligations' are money you owe or must set aside. They hold four things: 'Running costs', which is what the company pays again and again, 'Investors', which is money other people put into the company, 'Loans', which is money borrowed and paid back, and 'Tax', which is money set aside for the tax office.",
-      done: () => gInPrac() && S.grpOb && gMenuOpen() || gTab('loans') || gTab('inv') || gTab('costs'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); const r = gViaMenu('Obligations', "Tap 'Obligations'."); return r; } });
-    if (S.r17) A.push({ k: 'costs', t: "Open 'Running costs'", ex: true, x: "'Running costs' list what the company pays again and again, such as hosting or rent. Add one, and the app shows what they cost a month and warns you when one is due soon. Tap 'Running costs'.",
-      done: () => gTab('costs'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Running costs', "Tap 'Running costs'."); } });
-    if (S.r17) A.push({ k: 'cost', t: 'Add a running cost', ex: true, x: "Add a pretend running cost: hosting, 1,500 every month.",
-      done: () => gGain('cost'),
-      hold: () => "Saved. Here is your running cost, with what it costs a month and when it is next due. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#rc-panel .ilc'),
-      tgt: () => {
-        if (!gTab('costs')) return gInPrac() ? gObTab('Running costs') : gToPrac();
-        if (!(S.rc && S.rc.f)) { const b = gQ('#rc-add'); return b ? { el: b, x: "Tap '+ Add a running cost'." } : null; }
-        const due = new Date(); due.setDate(due.getDate() + 30);
-        return gForm('cost', { ids: ['rc-n', 'rc-a', 'rc-d'], groups: ['#rc-fq'], save: '#rc-form',
-          fill: () => { gSet('rc-n', 'Example hosting'); gSet('rc-a', '1500'); gSet('rc-d', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); },
-          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
-          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save running cost'.",
-          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save running cost'." });
-      } });
-    A.push({ k: 'invopen', t: "Open 'Investors'", ex: true, x: "'Investors' are people who put money into the company. Tap 'Investors'.",
-      done: () => gTab('inv'), tgt: () => gObTab('Investors') });
-    A.push({ k: 'inv', t: 'Record an investor', ex: true, x: "Record a pretend investor: Marcus Example puts in 50,000 for a 10% stake.",
-      done: () => gGain('inv'),
-      hold: () => "Saved. Here is your investor with the amount and the stake. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#il-list .card'),
-      tgt: () => {
-        if (!gTab('inv')) return gInPrac() ? gObTab('Investors') : gToPrac();
-        if (!(S.form && S.form.mode === 'in' && S.form.cat === 'Investment')) { const b = gBtnIn('#il-head', '+ Record money from an investor'); return b ? { el: b, x: "Tap '+ Record money from an investor'." } : null; }
-        return gForm('inv', { ids: ['ea', 'ei'], save: '#m-form',
-          fill: () => { S.form = { mode: 'in', cat: 'Investment', amount: '50000', note: 'Pretend investment' }; paintForm(); gSet('ei', 'Marcus Example'); gSet('es', '10'); },
-          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
-          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save money in'.",
-          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save money in'." });
-      } });
-    A.push({ k: 'loans', t: "Open 'Loans'", ex: true, x: "'Loans' are money you have borrowed. Tap 'Loans'.",
-      done: () => gTab('loans'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Loans', "Tap 'Loans'."); } });
-    A.push({ k: 'loan', t: 'Add a loan', ex: true, x: "Add a pretend loan: lender 'Twimali Ltd', 20,000, no interest.",
-      done: () => gGain('loan'),
-      hold: () => "Saved. Here is your loan with what is still owed. Scroll and have a look at how it reads. Tap 'Next' when you are ready.", look: () => gQ('#il-list .card'),
-      tgt: () => {
-        if (!gTab('loans')) return gInPrac() ? gViaMenu('Loans', "Tap 'Loans'.") : gToPrac();
-        if (!(S.form && S.form.mode === 'loan')) { const b = gBtnIn('#il-head', '+ Add a loan'); return b ? { el: b, x: "Tap '+ Add a loan'." } : null; }
-        const due = new Date(); due.setMonth(due.getMonth() + 6);
-        return gForm('loan', { ids: ['ll', 'la', 'lr', 'ldu'], save: '#m-form',
-          fill: () => { gSet('ll', 'Twimali Ltd'); gSet('la', '20000'); gSet('lr', '0'); gSet('ldu', due.getFullYear() + '-' + pad2(due.getMonth() + 1) + '-' + pad2(due.getDate())); },
-          fillMsg: "Fill the form in yourself, or let 'Use pretend values' do it.",
-          readMsg: "The pretend values are in. Read them and change anything you like. When you are ready, scroll down and tap 'Save loan'.",
-          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save loan'." });
-      } });
-  }
-  if (S.r5 && S.r7) {
-    A.push({ k: 'tax', t: "Open 'Tax'", ex: true, x: "'Tax' is money you set aside for the tax office. Tap 'Tax'.",
-      done: () => gTab('tax'),
-      tgt: () => { if (!gInPrac()) return gToPrac(); if (!gMenuOpen()) return { el: gQ('#burger'), x: 'Tap the menu lines, top left.' }; if (!S.grpOb) return gViaMenu('Obligations', "Tap 'Obligations'."); return gViaMenu('Tax', "Tap 'Tax'."); } });
-    A.push({ k: 'rule', keepx: true, t: 'Set a tax rule', ex: true, x: "A rule tells the app which tax applies and how much, and the app does the sums. Give it a 'Name', say where it applies ('Country or region'), what it is 'Charged on', the 'Rate', who it is 'Paid to' and 'How often it is paid'. To change a rate when the law changes, tap 'New rate from a date' on the rule. The old figures stay. To fix a mistake, tap 'Edit'.",
-      done: () => gGain('rule'),
-      hold: () => "Saved. Here is the rule and the sums the app does from it. They stay at 0 until there are sales. 'Edit' fixes a mistake, and 'New rate from a date' is for when the law changes. Tap 'Next' when you are ready.", look: () => gQ('#tax-panel .tx-card'),
-      tgt: () => {
-        if (!gTab('tax')) return gInPrac() ? gViaMenu('Tax', "Tap 'Tax'.") : gToPrac();
-        const form = gQ('#tax-panel form.txadd'); if (!form) return null;
-        return gForm('rule', { ids: ['tn', 'tg', 'tr', 'tp'], groups: ['#tax-panel .tchips[aria-labelledby="tb-l"]', '#tax-panel .tchips[aria-labelledby="tfq-l"]'], save: '#tax-panel',
-          fill: () => { gSet('tn', 'Example sales tax'); gSet('tg', 'Pretend land'); gChip(gQ('#tax-panel'), 'Sales'); gSet('tr', '10'); gSet('tp', 'Pretend Tax Office'); gChip(gQ('#tax-panel'), 'Monthly'); },
-          fillMsg: "'Use pretend values' fills the form in. They are made up, not a real rate.",
-          readMsg: "The pretend values are in. They are made up, not a real rate. Read them, change anything you like, then scroll down and tap 'Save tax rule'.",
-          saveMsg: "Looks good. When you are ready, scroll down and tap 'Save tax rule'." });
-      } });
-  }
-  if (S.r19) {
-    const SUBX = "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. To add one, open 'Companies', then tap '+ Add a sub-company' under a company you own. Practice has none, so there is nothing to try here. Tap 'Next'.";
-    const mine = realCos().find(x => x.myRole === 'owner' && !x.parent_id && !x.is_practice);
-    if (!mine) A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: SUBX, done: () => !!G.f.subco, tgt: () => ({ el: 'btn', nodim: true, x: SUBX, btn: nxt('subco') }) });
-    else {
-      A.push({ k: 'subco', t: 'Sub-companies', ex: true, x: "A company can have sub-companies. Each keeps its own books, colour and KES 300 sign-up fee, and the parent's Performance page adds them all together. Practice has none, so let us look at the real screen. Open 'Companies'.",
-        done: () => (S.view === 'companies' && !S.sel) || S.view === 'add' || !!G.f.sc3, tgt: () => gToCos() });
-      A.push({ k: 'subco2', t: "Find '+ Add a sub-company'", ex: true, x: "Under each company you own there is a '+ Add a sub-company' button. Tap it. Nothing is added until you save.",
-        done: () => S.view === 'add' || !!G.f.sc3, tgt: () => gSubBtn() });
-      A.push({ k: 'subco3', t: 'The sub-company form', ex: true, x: "This is the form for a sub-company.",
-        done: () => !!G.f.sc3,
-        tgt: () => {
-          if (S.view !== 'add') return gSubBtn();
-          return { el: 'btn', nodim: true, x: "This is the form for a sub-company. 'Name' is what it is called, 'Currency' starts as the parent's, and the logo is optional. After you save, it has its own books and colour, and the parent's Performance page adds it in. Do not save one now unless you want a real sub-company. Tap 'Next' to leave without adding.",
-            btn: { label: 'Next', fn: () => { G.f.sc3 = true; S.view = 'companies'; S.addParent = null; S.nlogo = null; S.form = null; say(null); render(); window.scrollTo(0, 0); G.sig = ''; gCheck(); } } };
-        } });
-    }
-  }
-  return A;
-}
-async function gPretendLogo(){
-  const c = gPrac(); if (!c) return;
-  const L = lookState(c);
-  const cv = document.createElement('canvas'); cv.width = 360; cv.height = 120;
-  const x = cv.getContext('2d');
-  x.fillStyle = '#2bb38c'; x.beginPath(); x.arc(60, 60, 44, 0, 7); x.fill();
-  x.fillStyle = '#ffffff'; x.font = '600 52px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P', 60, 64);
-  x.fillStyle = '#d9a441'; x.textAlign = 'left'; x.font = '600 40px sans-serif'; x.fillText('Practice', 122, 62);
-  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-  try {
-    const r = await logoFromFile(new File([blob], 'pretend-logo.png', { type: 'image/png' }));
-    L.logo = r.url; L.change = true; L.sw = r.sw; L.swFor = r.url; L.plate = r.plate; if (L.display === 'name') L.display = 'logo';
-    L.colour = (r.sw && r.sw[0]) || '#2bb38c';
-    L.msg = { t: 'Pretend logo and colour added. Nothing is saved until you tap Save.' };
-    repaintLook();
-  } catch (e) { G.used.brand = false; }
-  setTimeout(gCheck, 60);
-}
-function gActive(){
-  if (window.__noGuide) return false;
-  if (!(S.session && S.ready && !S.recovering && !S.needNames && S.userId)) return false;
-  if (S.view === 'print') return false;
-  return !!gPrac();
-}
-const GW = ['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
-const gId = i => document.getElementById(i);
 const NSV = 'http://www.w3.org/2000/svg';
 const svgEl = (t, a) => { const e = document.createElementNS(NSV, t); for (const k in (a || {})) e.setAttribute(k, a[k]); return e; };
-function gUnglow(){
-  if (G.node) { G.node.classList.remove('gglow', 'gpos'); G.node.querySelectorAll(':scope > .gpin').forEach(p => p.remove()); G.node = null; }
-}
-function gHide(){
-  const m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
-  if (m) m.hidden = true; if (b) b.hidden = true; if (v) v.hidden = true; if (vn) vn.style.display = 'none';
-  document.body.classList.remove('gmodal', 'gsheetchip'); document.body.style.paddingBottom = '';
-  G.msig = ''; G.sig = ''; G.info = null; G.vkey = ''; gUnglow(); gBlinkClear();
-}
-function gEnsureNodes(){
-  let m = gId('gm'), b = gId('gb'), v = gId('gv'), vn = gId('gvine');
-  if (!m) { m = h('div', { id: 'gm', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Step by Step guide', hidden: true }); document.body.append(m); }
-  if (!b) { b = h('div', { id: 'gb', role: 'status', 'aria-live': 'polite', hidden: true }); document.body.append(b); }
-  if (!v) { v = h('div', { id: 'gv', 'aria-hidden': 'true', hidden: true, onclick: ev => { ev.preventDefault(); ev.stopPropagation(); } }, h('i', { id: 'gh' })); document.body.append(v); }
-  if (!vn) { vn = svgEl('svg', { id: 'gvine', 'aria-hidden': 'true' }); vn.style.display = 'none'; document.body.append(vn); }
-  return [m, b, v, vn];
-}
-function gGlow(el){
-  if (!el || !el.classList || !el.isConnected) { gUnglow(); return null; }
-  if (G.node !== el) { gUnglow(); G.node = el; el.classList.add('gglow'); if (getComputedStyle(el).position === 'static') el.classList.add('gpos'); }
-  if (!el.querySelector(':scope > .gpin')) el.append(h('tw-dot', { class: 'gpin', 'aria-hidden': 'true' }));
-  const r = el.getBoundingClientRect();
-  return (r.width || r.height) ? r : null;
-}
-function gSkip(){ gPut({ s: 'skipped', k: null }); gHide(); }
-/* what stays sharp: the open form, or the one thing to tap */
-function gHoleEl(info){
-  if (info.nodim) return null;
-  const sh = gQ('#m-form.sheeton .sheetpanel'); if (sh) return sh;
-  if (info.k === 'rule' && gQ('#tax-panel form.txadd')) return gQ('#tax-panel');
-  if (info.k === 'brand' && gQ('#look-card')) return gQ('main.layout');
-  return info.el && info.el !== 'btn' && info.el.isConnected ? info.el : null;
-}
-function gBez(t, p0, p1, p2, p3){
-  const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-  const x = a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], y = a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1];
-  const dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
-  const dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
-  return { x, y, ang: Math.atan2(dy, dx) * 180 / Math.PI };
-}
-function gVine(vn, A, B, anim){
-  vn.replaceChildren();
-  vn.setAttribute('width', innerWidth); vn.setAttribute('height', innerHeight);
-  const dy = B[1] - A[1], amp = 24;
-  const c1 = [A[0] + (B[0] - A[0]) * 0.25, A[1] + dy * 0.35], c2 = [B[0], B[1] - (Math.abs(dy) < 40 ? Math.sign(dy || 1) * 14 : dy * 0.3)];
-  const col = '#2bb38c';
-  vn.append(svgEl('path', { d: 'M' + A[0] + ' ' + A[1] + ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + B[0] + ' ' + B[1], fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', pathLength: '1', class: anim ? 'gvg' : '' }));
-  [[0.28, 1], [0.52, -1], [0.76, 1]].forEach(([t, side]) => {
-    const q = gBez(t, A, c1, c2, B);
-    vn.append(svgEl('path', { d: 'M0 0 Q5 -8 13 -4 Q6 3 0 0Z', fill: col, class: anim ? 'gvl' : '', style: '--d:' + (0.15 + t * 1.1).toFixed(2), transform: 'translate(' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ') rotate(' + (q.ang + side * 60).toFixed(0) + ') scale(1 ' + side + ')' }));
-  });
-  const e = gBez(1, A, c1, c2, B);
-  vn.append(svgEl('path', { d: 'M-7 -5 L0 0 L-7 5', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: anim ? 'gva' : '', transform: 'translate(' + B[0] + ' ' + B[1] + ') rotate(' + e.ang.toFixed(0) + ')' }));
-  vn.style.display = '';
-}
-function gBlinkClear(){ document.querySelectorAll('.gblink').forEach(e => e.classList.remove('gblink')); }
-function gBlink(list){
-  const want = new Set((list || []).filter(e => e && e.isConnected));
-  document.querySelectorAll('.gblink').forEach(e => { if (!want.has(e)) e.classList.remove('gblink'); });
-  want.forEach(e => e.classList.add('gblink'));
-}
-function gTyping(){
-  const ae = document.activeElement;
-  return !!ae && ae !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable) && !ae.closest('#gb, #gm');
-}
-function gPlace(){
-  const info = G.info, b = gId('gb'), v = gId('gv'), vn = gId('gvine');
-  if (!info || !b || !v || !vn || b.hidden) { if (v) v.hidden = true; if (vn) vn.style.display = 'none'; return; }
-  const hole = gHoleEl(info), hr = hole ? hole.getBoundingClientRect() : null;
-  const real = info.el && info.el !== 'btn' && info.el.isConnected ? info.el : null;
-  const sheet = !!gQ('#m-form.sheeton .sheetpanel');
-  const tr = real ? real.getBoundingClientRect() : null;
-  const bar = gQ('header.bar'), TOP = Math.max(10, bar ? Math.round(bar.getBoundingClientRect().bottom) + 10 : 70);
-  const bh = b.offsetHeight, ih = innerHeight, iw = innerWidth;
-  const focus = (sheet && hr) ? hr : tr;
-  let top = TOP, below = false;
-  if (sheet) top = 10;
-  else if (focus && focus.top < TOP + bh + 40 && focus.bottom + 36 + bh < ih - 8) { top = Math.round(focus.bottom + 36); below = true; }
-  b.style.top = top + 'px'; b.style.bottom = 'auto';
-  document.documentElement.style.setProperty('--gch', (sheet ? Math.round(b.offsetHeight) + 18 : 176) + 'px');
-  v.hidden = !!info.nodim || gTyping();
-  const gh = gId('gh');
-  v.style.clipPath = 'none';
-  if (hr && hr.width > 0 && hr.height > 0) {
-    const p = 6, x1 = Math.round(Math.max(0, hr.left - p)), y1 = Math.round(Math.max(0, hr.top - p)), x2 = Math.round(Math.min(iw, hr.right + p)), y2 = Math.round(Math.min(ih, hr.bottom + p));
-    v.style.background = 'transparent';
-    const q = 1; v.style.clipPath = 'polygon(evenodd, 0 0, ' + iw + 'px 0, ' + iw + 'px ' + ih + 'px, 0 ' + ih + 'px, 0 0, ' + (x1 + q) + 'px ' + (y1 + q) + 'px, ' + (x1 + q) + 'px ' + (y2 - q) + 'px, ' + (x2 - q) + 'px ' + (y2 - q) + 'px, ' + (x2 - q) + 'px ' + (y1 + q) + 'px, ' + (x1 + q) + 'px ' + (y1 + q) + 'px)';
-    if (gh) gh.style.cssText = 'display:block;left:' + x1 + 'px;top:' + y1 + 'px;width:' + Math.max(0, x2 - x1) + 'px;height:' + Math.max(0, y2 - y1) + 'px';
-  } else { v.style.background = ''; if (gh) gh.style.display = 'none'; }
-  const vt = (sheet && hr) ? hr : tr, nr = b.getBoundingClientRect();
-  if (!info.nodim && !gTyping() && vt && vt.width && !(vt.top < nr.bottom && vt.bottom > nr.top)) {
-    const ax = nr.left + 44, ay = below ? nr.top : nr.bottom;
-    const bx = Math.min(Math.max(ax, vt.left + 14), Math.max(vt.left + 14, vt.right - 14)), by = below ? vt.bottom + 6 : vt.top - 6;
-    if (Math.abs(by - ay) > 18) { const vk = String(info.k) + '|' + String(info.n) + '|' + (sheet ? 's' : ''); const anim = vk !== G.vkey; G.vkey = vk; gVine(vn, [Math.round(ax), Math.round(ay)], [Math.round(bx), Math.round(by)], anim); } else vn.style.display = 'none';
-  } else vn.style.display = 'none';
-}
-function gShow(info){
-  const [m, b, v, vn] = gEnsureNodes();
-  if (info.welcome || info.card || G.ack !== info.k) {
-    b.hidden = true; v.hidden = true; vn.style.display = 'none'; gUnglow(); gBlinkClear(); document.body.classList.remove('gsheetchip'); G.sig = ''; G.info = null;
-    const sig = JSON.stringify([info.k, info.t, info.x, (info.btns || []).map(z => z.label)]);
-    if (sig !== G.msig || m.hidden) {
-      G.msig = sig; G.mAt = Date.now();
-      const gate = fn => ev => { if (Date.now() - (G.mAt || 0) < 400) return; fn(ev); };
-      const btns = info.welcome || info.card ? info.btns : [{ label: 'Show me', fn: () => { G.ack = info.k; G.msig = ''; G.scrolledK = ''; gCheck(); } }];
-      m.replaceChildren(h('div', { class: 'gcard' },
-        h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
-        h('div', { class: 'gbody' },
-          info.n ? h('div', { class: 'gk' }, info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')) : null,
-          h('b', { class: 'gt' }, info.n ? 'Step ' + GW[info.n - 1] + ': ' + info.t : info.t),
-          h('p', {}, info.x),
-          h('div', { class: 'grow' },
-            ...btns.map((z, i) => h('button', { type: 'button', class: z.cls || (i === 0 ? 'gnext' : 'gquiet'), onclick: gate(z.fn) }, z.label)),
-            info.noskip ? null : h('button', { type: 'button', class: 'glink', onclick: gate(gSkip) }, 'Skip the guide')))));
-      m.hidden = false;
-      document.body.classList.add('gmodal');
-      try { m.querySelector('.gnext').focus({ preventScroll: true }); } catch (e) {}
-    }
-    m.hidden = false; document.body.classList.add('gmodal');
-    return;
-  }
-  m.hidden = true; G.msig = ''; document.body.classList.remove('gmodal');
-  const sig = JSON.stringify([info.n, info.k, info.a || info.x, info.el === 'btn', (info.btns || []).map(z => z.label + (z.grey ? '!' : ''))]);
-  if (sig !== G.sig) {
-    G.sig = sig;
-    const arrow = () => { const sv = svgEl('svg', { viewBox: '0 0 34 24', 'aria-hidden': 'true' }); sv.append(svgEl('path', { d: 'M2 12h26M20 4l9 8-9 8', fill: 'none', stroke: 'currentColor', 'stroke-width': '4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return h('span', { class: 'garr', 'aria-hidden': 'true' }, sv); };
-    const pillTarget = info.el === 'btn'; let arrowed = false;
-    const btnEls = (info.btns || []).map(z => {
-      if (z.grey) return h('button', { type: 'button', class: 'gused', 'aria-disabled': 'true', onclick: ev => ev.preventDefault() }, z.label);
-      const bt = h('button', { type: 'button', class: z.cls || 'gnext', onclick: z.fn }, z.label);
-      if (pillTarget && !z.cls && !arrowed) { arrowed = true; return [arrow(), bt]; }
-      return bt;
-    });
-    b.replaceChildren(
-      h('div', { class: 'gstripe', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
-      h('div', { class: 'gbody' },
-        h('div', { class: 'gk' }, 'Step ' + info.n + ' of ' + info.N + (info.ex ? ' · optional' : '')),
-        h('p', { class: 'gx' }, info.a || info.x),
-        btnEls.length ? h('div', { class: 'gact' }, ...btnEls) : null,
-        h('div', { class: 'glinks' },
-          h('button', { type: 'button', class: 'glink ginst', onclick: () => { G.ack = null; G.sig = ''; gCheck(); } }, 'Instructions'),
-          h('button', { type: 'button', class: 'glink gskip', onclick: gSkip }, 'Skip the guide'))));
-  }
-  b.hidden = false; G.info = info; gBlink(info.req);
-  const own = b.querySelector('.gnext');
-  const real = info.el && info.el !== 'btn' ? info.el : null;
-  const r = real ? gGlow(real) : (info.el === 'btn' && own ? gGlow(own) : (gUnglow(), null));
-  document.body.classList.toggle('gsheetchip', !!gQ('#m-form.sheeton'));
-  const skey = String(info.k) + '|' + String(info.n) + '|' + (real ? (real.id || real.tagName) : '');
-  if (info.still) G.scrolledK = skey;
-  if (r && real && skey !== G.scrolledK && !real.closest('header.bar')) {
-    const ae = document.activeElement, sp = gQ('#m-form.sheeton .sheetpanel');
-    const typing = !!ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable);
-    if (!typing) {
-      G.scrolledK = skey;
-      if (sp) {
-        if (sp.contains(real)) { const pr = sp.getBoundingClientRect(); if (r.top < pr.top + 8 || r.bottom > pr.bottom - 8) sp.scrollTop += (r.top - pr.top) - Math.max(16, (pr.height - r.height) / 3); }
-      } else if (r.top < 100 || r.bottom > innerHeight - 20) { try { real.scrollIntoView({ block: 'center' }); } catch (e) {} }
-    }
-  }
-  gPlace();
-}
-let gRaf = 0;
-const gSoon = () => { if (gRaf) return; gRaf = requestAnimationFrame(() => { gRaf = 0; try { gPlace(); } catch (e) {} }); };
-window.addEventListener('scroll', gSoon, true);
-function gCheck(){
-  if (!gActive()) { gHide(); return; }
-  if (G.uid !== S.userId) { G.uid = S.userId; const o = gGet(); G.s = o.s || null; G.k = o.k || null; G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.sig = ''; }
-  if (!G.s) { if (window.__guideAuto === false) return; gPut({ s: 'welcome', k: null }); }
-  if (G.s === 'welcome') {
-    return gShow({ welcome: true, k: 'welcome', t: 'Welcome to Twimali Enterprise', x: 'Here is a guide on how to find your way around the app.',
-      btns: [{ label: 'Begin', fn: () => { G.ack = null; G.sig = ''; gPut({ s: 'run', k: 'menu' }); gCheck(); } }] });
-  }
-  if (G.s === 'done' || G.s === 'skipped') { gHide(); return; }
-  const all = gSteps(), N = all.length;
-  if (G.s === 'basics') {
-    return gShow({ card: true, k: 'basics', t: 'Basics done', x: (S.r13 ? "You can add money in and out, open an entry, set pots and move around. Next are 'Brainstorm', a private notepad for ideas, and 'Obligations': 'Loans' are money you borrow and pay back, and 'Tax' is money you set aside for the tax office, from rules you set. Want to try them, with pretend values?" : "You can add money in and out, open an entry, set pots and move around. Next is 'Obligations': 'Loans' are money you borrow and pay back, and 'Tax' is money you set aside for the tax office, from rules you set. Want to try both, with pretend values?"),
-      btns: [{ label: 'Try it, ' + all.filter(z => z.ex).length + ' steps', fn: () => { S.grpOb = false; G.base = {}; gPut({ s: 'extras', k: (S.r13 && gPrac() && gPrac().myRole === 'owner') ? 'bs' : 'ob' }); gCheck(); } }, { label: 'Not now', cls: 'gquiet', fn: () => { gPut({ s: 'fin', k: null }); gCheck(); } }], noskip: true });
-  }
-  if (G.s === 'fin') {
-    return gShow({ card: true, k: 'fin', t: 'All done', x: "The guide will not appear again. To go through it once more, open 'Practice', then 'Step by Step'.",
-      btns: [{ label: 'Done', fn: () => { gPut({ s: 'done', k: null }); gHide(); } }], noskip: true });
-  }
-  const phase = G.s === 'extras';
-  const list = all.filter(z => !!z.ex === phase);
-  let i = Math.max(0, list.findIndex(z => z.k === G.k));
-  let held = null;
-  for (let guard = 0; guard < 20 && i < list.length && list[i].done(); guard++) {
-    if (list[i].hold && !G.seen[list[i].k] && (!list[i].holdIf || list[i].holdIf())) { held = list[i]; break; }
-    i++; G.sig = '';
-  }
-  if (held) {
-    if (held.k !== G.k) gPut({ s: G.s, k: held.k });
-    const hn = (phase ? all.filter(z => !z.ex).length : 0) + list.indexOf(held) + 1, ht = held.hold();
-    if (G.holdK !== held.k) { G.holdK = held.k; setTimeout(() => { try { const e = held.look && held.look(); if (e) e.scrollIntoView({ block: 'center' }); } catch (x) {} }, 300); }
-    return gShow({ n: hn, N, k: held.k, ex: phase, t: held.t, x: ht, a: ht, el: 'btn', nodim: true, req: [],
-      btns: [{ label: 'Next', fn: () => { G.seen[held.k] = true; G.sig = ''; gCheck(); } }] });
-  }
-  if (i >= list.length) { gPut(phase ? { s: 'fin', k: null } : { s: 'basics', k: null }); G.base = {}; return gCheck(); }
-  if (list[i].k !== G.k) gPut({ s: G.s, k: list[i].k });
-  const st = list[i], t = st.tgt ? st.tgt() : null;
-  const n = (phase ? all.filter(z => !z.ex).length : 0) + i + 1;
-  gShow({ n, N, k: st.k, ex: phase, t: st.t, x: st.x, a: gAttach(st, t), el: t ? t.el : null, nodim: !!(t && t.nodim), still: !!(t && t.still), req: (t && t.req) || [], btns: t && t.btns ? t.btns : (t && t.btn ? [t.btn] : []) });
-}
-function gStart(){
-  G.base = {}; G.f = {}; G.used = {}; G.seen = {}; G.kx = {}; G.holdK = ''; G.sig = ''; G.ack = null; S.grpOb = false; S.mf = null;
-  gPut({ s: 'welcome', k: null });
-  closeMenu(); S.sel = null; S.view = null; S.tab = null; S.il = null; S.form = null; S.open = null; say(null);
-  render(); window.scrollTo(0, 0);
-}
-setInterval(() => { try { syncSheet(); gCheck(); } catch (e) {} }, 350);
-window.addEventListener('resize', () => { kbSync(); gSoon(); });
+setInterval(() => { try { syncSheet(); } catch (e) {} }, 350);
+window.addEventListener('resize', () => { kbSync(); });
 
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
