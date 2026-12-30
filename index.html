@@ -1154,6 +1154,7 @@ function outTypes(c){
     if (i < 0) l.push(x); else l.splice(i, 0, x);
   };
   if (S.r5) add('Loan repayment');
+  if (isShop(c)) add('Stock');
   if (S.r7 && taxRules(c).length) add('Tax payment');
   return l;
 }
@@ -1278,7 +1279,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c)) || (S.r23 && (t === 'prices' || t === 'proj') && isSvc(c) && canSee(c));
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c)) || (S.r23 && (t === 'prices' || t === 'proj') && isSvc(c) && canSee(c)) || (isShop(c) && (t === 'prices' || t === 'proj' || t === 'shop') && canSee(c));
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -1297,7 +1298,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1804,6 +1805,7 @@ async function fetchEntries(force){
   S.rows = r.data || [];
   try { await loadFx(c); } catch (e) {}
   try { if (isSvc(c)) await loadTags(c); } catch (e) {}
+  try { if (isShop(c)) { await loadPL(c); await loadTags(c); await loadStock(c); } } catch (e) {}
   if (S.ek !== k) return;
   if (S.r7 && canSee(c)) {
     try {
@@ -2187,6 +2189,7 @@ function entryRow(c, e){
   if (S.r7 && !v && canWrite(c) && xfs.length < MAX_EXTRA) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.addx && S.addx.id === e.id)), onclick: () => { S.addx = S.addx && S.addx.id === e.id ? null : { id: e.id, items: [], max: MAX_EXTRA - xfs.length }; S.voiding = null; S.adding = null; paintLists(); } }, 'Add information'));
   if (!v && canWrite(c) && !e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.adding && S.adding.id === e.id)), onclick: () => { S.adding = S.adding && S.adding.id === e.id ? null : { id: e.id, file: null }; S.voiding = null; paintLists(); } }, 'Add receipt'));
   if (S.r23 && isSvc(c) && e.direction === 'in' && !v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(S.tagEd === e.id), onclick: () => { S.tagEd = S.tagEd === e.id ? null : e.id; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, tagOf(e.id) ? 'Payment tag' : 'Tag as payment'));
+  if (isShop(c) && !v && canWrite(c) && (e.direction === 'in' ? String(e.category || '').toLowerCase() === 'sale' : String(e.category || '').toLowerCase() === 'stock')) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(S.tagEd === e.id), onclick: () => { S.tagEd = S.tagEd === e.id ? null : e.id; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, e.direction === 'in' ? (tagOf(e.id) ? 'Sale item' : 'Tag as sale item') : (stockOf(e.id) ? 'Stock details' : 'Add stock details')));
   if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; S.adding = null; paintLists(); } }, 'Void'));
   const adder = e.receipt_added_at ? ((S.members[c.id] || []).find(m => m.user_id === e.receipt_added_by) || {}).display_name : null;
   let voidForm = null;
@@ -2220,7 +2223,7 @@ function entryRow(c, e){
     voidForm,
     S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
     S.addx && S.addx.id === e.id && !v ? addExtraForm(c, e) : null,
-    S.tagEd === e.id && !v ? tagEditor(c, e) : null,
+    S.tagEd === e.id && !v ? (isShop(c) ? shopTagEditor(c, e) : tagEditor(c, e)) : null,
     op && op.kind === 'extra' ? extraViewer(e, xfs, op) : null,
     op && op.kind === 'receipt' ? (op.pdf
       ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
@@ -2232,7 +2235,8 @@ function entryRow(c, e){
         h('span', { class: 'ent-title' }, e.note || e.category),
         h('span', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
         fxOf('entry', e.id) ? h('span', { class: 'ent-sub fxsub' }, fxLine(fxOf('entry', e.id), c.currency)) : null,
-        (S.r23 && tagOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-tag': '1' }, tagLine(tagOf(e.id))) : null,
+        (S.r23 && tagOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-tag': '1' }, isShop(c) ? saleLine(c, tagOf(e.id)) : tagLine(tagOf(e.id))) : null,
+        (isShop(c) && stockOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-stock': '1' }, stockLine(c, stockOf(e.id))) : null,
         v ? h('span', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null),
       h('span', { class: 'ent-r' }, h('b', { class: 'amt' + (e.direction === 'in' ? ' inc' : '') }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount)), chevSvg(isOpen))),
     panel);
@@ -2435,9 +2439,13 @@ function entryForm(c, dir0, pre, paste){
   const holderX = { items: [], max: MAX_EXTRA };
   const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
   let exempt = false, taxId = pre.taxRule || null;
-  const tagOnFn = () => !!(S.r23 && dir === 'in' && isSvc(c) && String(cat.value || '').trim().toLowerCase() === 'payment');
-  const tb = (S.r23 && isSvc(c)) ? tagBlock(c, pre.tag || null, p => { if (!String(amt.value).trim() && !(fxb && fxb.val())) amt.value = String(Number(p.amount)); }, amt) : null;
+  const shopOn = isShop(c);
+  const tagOnFn = () => !!(S.r23 && dir === 'in' && ((isSvc(c) && String(cat.value || '').trim().toLowerCase() === 'payment') || (shopOn && String(cat.value || '').trim().toLowerCase() === 'sale')));
+  const stkOnFn = () => !!(shopOn && dir === 'out' && String(cat.value || '').trim().toLowerCase() === 'stock');
+  const tb = (S.r23 && isSvc(c)) ? tagBlock(c, pre.tag || null, p => { if (!String(amt.value).trim() && !(fxb && fxb.val())) amt.value = String(Number(p.amount)); }, amt) : (shopOn ? itemBlock(c, null, amt, 'sale') : null);
+  const stk = shopOn ? itemBlock(c, null, amt, 'stock') : null;
   const tagWrap = h('div', { id: 'tagbox', hidden: true }, tb ? tb.node : null);
+  const stkWrap = h('div', { id: 'stockbox', hidden: true }, stk ? stk.node : null);
   const exWrap = h('div', {}), taxWrap = h('div', {});
   const isSaleT = () => dir === 'in' && ['sale', 'invoice paid', 'payment'].includes(String(cat.value || '').trim().toLowerCase());
   const isTaxPay = () => dir === 'out' && String(cat.value || '').trim().toLowerCase() === 'tax payment';
@@ -2512,7 +2520,7 @@ function entryForm(c, dir0, pre, paste){
   }
   function sync(){
     feeWrap.hidden = !(dir === 'out' && pre.fee > 0);
-    invWrap.hidden = !isInv(); loanWrap.hidden = !isRep(); tagWrap.hidden = !(tb && tagOnFn());
+    invWrap.hidden = !isInv(); loanWrap.hidden = !isRep(); tagWrap.hidden = !(tb && tagOnFn()); stkWrap.hidden = !(stk && stkOnFn());
     exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
     paintPot();
@@ -2551,6 +2559,7 @@ function entryForm(c, dir0, pre, paste){
       if (isRep() && !loanId) return fail('Choose which loan this repays.');
       if (isTaxPay() && !taxId) return fail('Choose which tax this pays.');
       if (tb && tagOnFn()) { const te = tb.check(); if (te) return fail(te); }
+      if (stk && stkOnFn()) { const te = stk.check(); if (te) return fail(te); }
       { const ps = dir === 'out' ? potSel() : null; if (ps && ps.is_reinvest && potTo === undefined) return fail('Choose which company receives the reinvestment, or "Stays in this company".'); }
       S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
@@ -2576,7 +2585,8 @@ function entryForm(c, dir0, pre, paste){
         const newId = entryIdOf(r);
         if (fxb && newId) extra += await fxApply('entry', newId, fxb, false);
         if (S.r23) S.proj = null;
-        if (tb && tagOnFn() && newId) { const tv = tb.val(); extra += await tagApply(newId, tv.period, tv.customer, tv.price, tv.quantity, tv.unit); }
+        if (tb && tagOnFn() && newId) { const tv = tb.val(); if (shopOn) { if (tv.price) extra += await tagApply(newId, 'per_unit', '', tv.price, tv.quantity, tv.unit); } else extra += await tagApply(newId, tv.period, tv.customer, tv.price, tv.quantity, tv.unit); }
+        if (stk && stkOnFn() && newId) { const sv = stk.val(); if (sv.price || sv.supplier) extra += await stockApply(newId, sv.price, sv.quantity, sv.supplier); }
         if (S.r7 && newId && exempt && isSaleT() && !exWrap.hidden) { const mx = await sb.rpc('mark_exempt', { p_entry: newId }); if (mx.error) extra += ' It could not be marked exempt: ' + friendly(mx.error); }
         if (S.r7 && newId && holderX.items.length) extra += await saveExtras(c, newId, holderX);
         if (S.r17 && pre.cost && newId) {
@@ -2606,7 +2616,7 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, amtLab, amtBox(amt))),
     fxb ? fxb.node : null,
     catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
-    exWrap, taxWrap, tagWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
+    exWrap, taxWrap, tagWrap, stkWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
 }
 
 function categoriesCard(c){
@@ -2878,7 +2888,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'prices' ? pricesPanel(c) : tab === 'proj' ? projPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
+    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'prices' ? pricesPanel(c) : tab === 'shop' ? shopPanel(c) : tab === 'proj' ? projPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -3598,6 +3608,7 @@ async function facAfterLoad(){
   try { const t = await sb.from('fx_notes').select('id').limit(1); S.r22 = !t.error; } catch (e) { S.r22 = false; }
   try { const t = await sb.from('companies').select('id,kind'); S.r23 = !t.error; S.kinds = {}; if (!t.error) for (const x of (t.data || [])) S.kinds[x.id] = x.kind; } catch (e) { S.r23 = false; S.kinds = null; }
   try { if (S.r23) { const t = await sb.from('price_list').select('unit').limit(1); S.r24 = !t.error; } else S.r24 = false; } catch (e) { S.r24 = false; }
+  try { if (S.r24) { const t = await sb.from('stock_tags').select('id').limit(1); S.r25 = !t.error; } else S.r25 = false; } catch (e) { S.r25 = false; }
   let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
   if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
@@ -4084,12 +4095,13 @@ function companyMenu(c){
   const rcN = (S.r17 && canSee(c) && rcFor(c)) ? rcTotals(rcFor(c).rows).soon : 0;
   const rcBadge = rcN ? h('span', { class: 'cnt', 'aria-label': rcN + ' due soon' }, String(rcN)) : null;
   const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; closePotCheck(); S.perfD = null; if (S.tab === 'pots') S.pots = null; say(null); };
-  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'shop') S.shop = null; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
   if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r15 && canSee(c)) { sect.push(row('perf', 'Performance')); sect.push(row('targets', 'Targets')); }
   if (isSvc(c) && canSee(c)) { sect.push(row('prices', 'Price list')); sect.push(row('proj', 'Projections')); }
+  if (isShop(c) && canSee(c)) { sect.push(row('prices', 'Items')); sect.push(row('shop', 'Shop report')); sect.push(row('proj', 'Projections')); }
   if (S.r13 && c.myRole === 'owner') sect.push(row('brain', 'Brainstorm'));
   if (S.r5 && canSee(c)) {
     if (S.r16) sect.push(row('myinv', 'My investments'));
@@ -6666,7 +6678,7 @@ function fxLine(f, cur){ return f.currency + ' ' + fmtNum(Number(f.orig_amount))
 /* ---------- company types, price list, payment tags and Projections (round 23) ---------- */
 const KINDS = [
   ['service', 'Service or subscription', 'Customers pay you monthly, quarterly, yearly or once. Gives you a price list, payment tags and Projections.'],
-  ['shop', 'Shop', 'Items sold by the kilo or piece, and stock bought from suppliers. These pages are coming; until then it works like General.'],
+  ['shop', 'Shop', 'Items sold by the kilo or piece, stock bought from named suppliers, and a report of best sellers, margin per item and what each supplier charged.'],
   ['rental', 'Rental', 'Tenants, rent due and who has paid. These pages are coming; until then it works like General.'],
   ['general', 'General', 'Just the core: money in and out, pots, reports, running costs, targets, loans and tax.']
 ];
@@ -6699,7 +6711,7 @@ async function tagApply(entryId, period, customer, priceId, quantity, unit){
   const args = { p_entry: entryId, p_period: period, p_customer: String(customer || '').trim(), p_price: priceId || null };
   if (period === 'per_unit') { args.p_quantity = quantity; args.p_unit = unit || null; }
   const r = await sb.rpc('set_payment_tag', args);
-  S.ptags = null; S.proj = null;
+  S.ptags = null; S.proj = null; S.shop = null;
   return r.error ? ' The payment tag was not saved: ' + friendly(r.error) : '';
 }
 function knownCustomers(){
@@ -6791,13 +6803,14 @@ function typeCard(c){
 function pricesPanel(c){
   const P = (S.pl && S.pl.cid === c.id) ? S.pl : null;
   if (!P) { loadPL(c).then(() => repaintPrices()).catch(e => { say(friendly(e), 'err'); repaintPrices(); }); }
-  const write = canWrite(c), body = [h('h2', { style: 'margin:0 0 4px' }, 'Price list'), msgBox()];
-  body.push(h('div', { class: 'card pexp' }, h('p', {}, 'What this company charges. When you record a payment you can pick the price, and Projections uses these figures to show what gets you on track.'),
+  const shop = isShop(c);
+  const write = canWrite(c), body = [h('h2', { style: 'margin:0 0 4px' }, shop ? 'Items' : 'Price list'), msgBox()];
+  body.push(h('div', { class: 'card pexp' }, h('p', {}, shop ? 'What you sell, and the price for one kilo or one piece. When you record a sale you pick the item and how many, and the amount fills itself in.' : 'What this company charges. When you record a payment you can pick the price, and Projections uses these figures to show what gets you on track.'),
     write ? null : h('p', {}, 'You can read the list here. Only an owner or a manager can change it.')));
   if (!P) body.push(h('p', { class: 'note' }, 'Loading…'));
   else {
     const card = h('div', { class: 'card plist', id: 'pr-list' });
-    if (!P.rows.length) card.append(h('p', { class: 'note', style: 'margin:0' }, 'No prices yet.'));
+    if (!P.rows.length) card.append(h('p', { class: 'note', style: 'margin:0' }, shop ? 'No items yet.' : 'No prices yet.'));
     for (const p of P.rows) {
       const mv = perMonthOf(p.amount, p.period);
       card.append(h('div', { class: 'pot-row', 'data-prrow': p.name },
@@ -6806,7 +6819,7 @@ function pricesPanel(c){
         write ? h('div', { class: 'pk-row' },
           h('button', { type: 'button', class: 'quiet pk-btn', 'data-edit': p.name, onclick: () => { S.prf = { id: p.id, name: p.name, period: p.period, amount: String(Number(p.amount)), unit: p.unit || '', msg: '' }; repaintPrices(); } }, 'Change'),
           h('button', { type: 'button', class: 'quiet pk-btn', 'data-del': p.name, onclick: async () => {
-            if (!(await askOk('Delete this price?', 'Payments already recorded keep their tags. Only the list entry goes.', 'Delete it', true))) return;
+            if (!(await askOk(shop ? 'Delete this item?' : 'Delete this price?', 'Sales and stock already recorded keep their quantities. Only the list entry goes.', 'Delete it', true))) return;
             const r = await sb.rpc('delete_price', { p_id: p.id });
             if (r.error) { flash(friendly(r.error), 'err'); return; }
             S.proj = null; await loadPL(c, true); flash('Price deleted.'); repaintPrices();
@@ -6815,38 +6828,40 @@ function pricesPanel(c){
     body.push(card);
     if (write) {
       const F = S.prf;
-      if (!F) body.push(h('button', { id: 'pr-add', type: 'button', class: 'primary', onclick: () => { S.prf = { id: null, name: '', period: 'monthly', amount: '', unit: '', msg: '' }; repaintPrices(); } }, '+ Add a price'));
+      if (!F) body.push(h('button', { id: 'pr-add', type: 'button', class: 'primary', onclick: () => { S.prf = { id: null, name: '', period: shop ? 'per_unit' : 'monthly', amount: '', unit: '', msg: '' }; repaintPrices(); } }, shop ? '+ Add an item' : '+ Add a price'));
       else {
-        const nm = h('input', { id: 'pr-name', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Standard plan', 'aria-label': 'What the price is for', value: F.name, oninput: ev => { F.name = ev.target.value; } });
+        const nm = h('input', { id: 'pr-name', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: shop ? 'For example Beef' : 'For example Standard plan', 'aria-label': 'What the price is for', value: F.name, oninput: ev => { F.name = ev.target.value; } });
         const am = h('input', { id: 'pr-amt', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-label': 'Amount', value: F.amount, oninput: ev => { F.amount = ev.target.value; } });
-        const pbox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pr-pl' });
-        const un = h('input', { id: 'pr-unit', type: 'text', maxlength: '30', autocomplete: 'off', placeholder: 'For example session, hour or photo', 'aria-label': 'What one unit is', value: F.unit || '', oninput: ev => { F.unit = ev.target.value; } });
+        const pbox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pr-pl' }), pbl = h('label', { id: 'pr-pl' }, 'How often?');
+        const un = h('input', { id: 'pr-unit', type: 'text', maxlength: '30', autocomplete: 'off', placeholder: shop ? 'For example kg, piece or tray' : 'For example session, hour or photo', 'aria-label': 'What one unit is', value: F.unit || '', oninput: ev => { F.unit = ev.target.value; } });
         const unBox = h('div', { id: 'pr-unitbox' }), amLab = h('label', { for: 'pr-amt' }, '');
         const pp = () => {
-          pbox.replaceChildren(...periodList().map(([k, t]) => h('button', { type: 'button', class: 'tc' + (F.period === k ? ' on' : ''), role: 'radio', 'aria-checked': String(F.period === k), 'data-per': k, onclick: () => { F.period = k; pp(); } }, t)));
+          if (shop) F.period = 'per_unit';
+          pbox.hidden = shop; pbl.hidden = shop;
+          pbox.replaceChildren(...(shop ? [] : periodList()).map(([k, t]) => h('button', { type: 'button', class: 'tc' + (F.period === k ? ' on' : ''), role: 'radio', 'aria-checked': String(F.period === k), 'data-per': k, onclick: () => { F.period = k; pp(); } }, t)));
           unBox.hidden = F.period !== 'per_unit';
-          unBox.replaceChildren(...(F.period === 'per_unit' ? [h('label', { for: 'pr-unit' }, 'What is one unit?'), un] : []));
-          amLab.textContent = (F.period === 'per_unit' ? 'Price for one unit (' : 'Amount (') + c.currency + ')';
+          unBox.replaceChildren(...(F.period === 'per_unit' ? [h('label', { for: 'pr-unit' }, shop ? 'Sold by the…' : 'What is one unit?'), ...(shop ? [h('div', { class: 'tchips', id: 'pr-uchips' }, ['kg', 'piece', 'litre', 'tray', 'bunch'].map(u => h('button', { type: 'button', class: 'tc' + (F.unit === u ? ' on' : ''), 'data-u': u, onclick: () => { F.unit = u; un.value = u; pp(); } }, u)))] : []), un] : []));
+          amLab.textContent = (F.period === 'per_unit' ? (shop ? 'Price for one ' + ((F.unit || '').trim() || 'unit') + ' (' : 'Price for one unit (') : 'Amount (') + c.currency + ')';
         };
         pp();
         const fm = h('div', { class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || '');
         body.push(h('form', { class: 'card', id: 'pr-form', onsubmit: async ev => {
             ev.preventDefault();
             const a = numOf(F.amount);
-            if (F.name.trim().length < 2) { fm.textContent = 'Say what the price is for.'; fm.className = 'msg err'; return; }
+            if (F.name.trim().length < 2) { fm.textContent = shop ? 'Say what the item is.' : 'Say what the price is for.'; fm.className = 'msg err'; return; }
             if (!(a > 0)) { fm.textContent = 'Enter an amount above zero.'; fm.className = 'msg err'; return; }
-            if (F.period === 'per_unit' && !F.unit.trim()) { fm.textContent = 'Say what one unit is, for example session or hour.'; fm.className = 'msg err'; return; }
+            if (F.period === 'per_unit' && !F.unit.trim()) { fm.textContent = shop ? 'Say what it is sold by, for example kg or piece.' : 'Say what one unit is, for example session or hour.'; fm.className = 'msg err'; return; }
             const sa = { p_company: c.id, p_id: F.id, p_name: F.name.trim(), p_period: F.period, p_amount: a };
             if (F.period === 'per_unit') sa.p_unit = F.unit.trim();
             const r = await sb.rpc('save_price', sa);
             if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
-            S.prf = null; S.proj = null; await loadPL(c, true); flash('Price saved.'); repaintPrices();
+            S.prf = null; S.proj = null; await loadPL(c, true); flash(shop ? 'Item saved.' : 'Price saved.'); repaintPrices();
           } },
-          h('h3', { style: 'margin-top:0' }, F.id ? 'Change price' : 'Add a price'),
-          h('label', { for: 'pr-name' }, 'What is it for?'), nm,
-          h('label', { id: 'pr-pl' }, 'How often?'), pbox, unBox,
+          h('h3', { style: 'margin-top:0' }, shop ? (F.id ? 'Change item' : 'Add an item') : (F.id ? 'Change price' : 'Add a price')),
+          h('label', { for: 'pr-name' }, shop ? 'Item name' : 'What is it for?'), nm,
+          pbl, pbox, unBox,
           amLab, amtBox(am), fm,
-          h('div', { class: 'btnrow' }, h('button', { class: 'primary', type: 'submit', id: 'pr-save' }, 'Save price'),
+          h('div', { class: 'btnrow' }, h('button', { class: 'primary', type: 'submit', id: 'pr-save' }, shop ? 'Save item' : 'Save price'),
             h('button', { class: 'quiet', type: 'button', onclick: () => { S.prf = null; repaintPrices(); } }, 'Cancel'))));
       }
     }
@@ -6878,7 +6893,9 @@ function projCalc(c, P){
   const cover = (x, m) => { const s = PER_SPAN[x.t.period]; if (!s) return false; const d = monIdx(m) - monIdx(String(x.e.entry_date).slice(0, 7)); return d >= 0 && d < s; };
   const keyOf = x => (x.t.customer || '').trim().toLowerCase() || ('#' + x.t.id);
   const pu = tags.filter(x => x.t.period === 'per_unit');
-  const puIn = m => r2(pu.filter(x => String(x.e.entry_date).slice(0, 7) === m).reduce((a, x) => a + Number(x.e.amount), 0));
+  const taggedAll = new Set(P.tags.map(t => t.entry_id));
+  const looseIn = m => isShop(c) ? r2(D.ents.filter(e => !e.voided_at && e.direction === 'in' && !taggedAll.has(e.id) && String(e.entry_date).slice(0, 7) === m).reduce((a, e) => a + Number(e.amount), 0)) : 0;
+  const puIn = m => r2(pu.filter(x => String(x.e.entry_date).slice(0, 7) === m).reduce((a, x) => a + Number(x.e.amount), 0) + looseIn(m));
   const valueIn = m => r2(tags.filter(x => cover(x, m)).reduce((a, x) => a + perMonthOf(x.e.amount, x.t.period), 0) + puIn(m));
   const nowTags = tags.filter(x => cover(x, now));
   const nowKeys = new Set(nowTags.map(keyOf));
@@ -6915,7 +6932,7 @@ function projCalc(c, P){
 }
 const perMonth_ = (D, m) => { const x = perfMonth(D, m); return { inc: x.inc, out: x.out }; };
 function projCards(c, P){
-  const K = projCalc(c, P), cu = c.currency, write = canWrite(c), out = [];
+  const K = projCalc(c, P), cu = c.currency, write = canWrite(c), out = [], shop = isShop(c);
   const goTab = t => () => { S.tab = t; S.proj = null; say(null); render(); window.scrollTo(0, 0); };
   const openT = async () => { if (!perfOf(c)) await perfLoad(c); openTargetSheet(c, K.tg); };
   if (K.T == null) {
@@ -6928,18 +6945,18 @@ function projCards(c, P){
       h('small', {}, 'Your target: money in at least'), h('div', { class: 'big' }, fmt(K.T, cu) + ' a month'),
       h('div', { class: 'pj-track', role: 'img', 'aria-label': pct + ' per cent of the target' }, h('i', { style: 'width:' + pct + '%' })),
       h('p', { class: 'pj-line' }, 'Monthly value so far this month: ', h('b', {}, fmt(K.V, cu))),
-      K.puNow > 0 ? h('p', { class: 'pj-line', id: 'pj-pu' }, 'Of this, paid per unit: ' + fmt(K.puNow, cu)) : null,
+      K.puNow > 0 ? h('p', { class: 'pj-line', id: 'pj-pu' }, (shop ? 'Of this, from sales and other money in: ' : 'Of this, paid per unit: ') + fmt(K.puNow, cu)) : null,
       K.dueV > 0 ? h('p', { class: 'pj-line', id: 'pj-due' }, 'Plus ' + fmt(K.dueV, cu) + ' still expected from regulars who paid last month: ' + K.due.map(x => x.t.customer.trim()).join(', ') + '.') : null,
       h('p', { class: 'pj-verdict ' + (ok ? 'pf-good' : 'pf-bad'), id: 'pj-verdict' }, ok ? 'On track. ' + (K.total > K.T ? fmt(r2(K.total - K.T), cu) + ' above the target.' : 'Right on the target.') : 'Not there yet. Short by ' + fmt(K.gap, cu) + ' a month.'),
-      K.tagged === 0 ? h('p', { class: 'note', id: 'pj-notags' }, 'No payments are tagged yet. When you record money in, choose Payment and say whether it is monthly, quarterly, yearly or one-off. Then I can count your paying customers.') : null,
+      K.tagged === 0 ? h('p', { class: 'note', id: 'pj-notags' }, shop ? 'No sales are tagged to an item yet. When you record a sale, pick the item and how many, and I can show how many more kilos or pieces get you to the target.' : 'No payments are tagged yet. When you record money in, choose Payment and say whether it is monthly, quarterly, yearly or one-off. Then I can count your paying customers.') : null,
       write ? h('button', { type: 'button', class: 'quiet', id: 'pj-chg', onclick: openT }, 'Change target') : null));
     if (K.gap > 0) {
       const lines = (K.plan.length || K.unitPlan.length) ? [...K.plan.slice(0, 4).map(x => h('div', { class: 'pot-row', 'data-plan': x.p.name },
         h('div', { class: 'ph' }, h('b', {}, x.n + (x.n === 1 ? ' more customer' : ' more customers') + ' on ' + x.p.name), h('span', {}, '+ ' + fmt(r2(x.n * x.mv), cu))),
         h('div', { class: 'ps' }, fmt(x.p.amount, cu) + ' ' + periodName(x.p.period).toLowerCase() + (x.p.period === 'monthly' ? '' : ' (counts as ' + fmt(x.mv, cu) + ' a month)')))),
         ...K.unitPlan.slice(0, 3).map(x => h('div', { class: 'pot-row', 'data-plan': x.p.name },
-          h('div', { class: 'ph' }, h('b', {}, x.n + ' more ' + plural(x.p.unit || 'unit', x.n) + ' this month'), h('span', {}, '+ ' + fmt(r2(x.n * Number(x.p.amount)), cu))),
-          h('div', { class: 'ps' }, fmt(x.p.amount, cu) + ' per ' + (x.p.unit || 'unit'))))] : [h('p', { class: 'note', style: 'margin:0' }, 'Add your prices on the Price list page and I will show what gets you on track.')];
+          h('div', { class: 'ph' }, h('b', {}, x.n + ' more ' + plural(x.p.unit || 'unit', x.n) + (shop ? ' of ' + x.p.name : '') + ' this month'), h('span', {}, '+ ' + fmt(r2(x.n * Number(x.p.amount)), cu))),
+          h('div', { class: 'ps' }, fmt(x.p.amount, cu) + ' per ' + (x.p.unit || 'unit'))))] : [h('p', { class: 'note', style: 'margin:0' }, shop ? 'Add your items on the Items page and I will show what gets you on track.' : 'Add your prices on the Price list page and I will show what gets you on track.')];
       out.push(h('div', { class: 'card plist', id: 'pj-plan' }, h('h3', { style: 'margin:12px 0 0' }, 'What gets you on track'), ...lines,
         (K.plan.length || K.unitPlan.length) ? h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Any one of these closes the gap. They are not added together.') : null));
     }
@@ -6954,7 +6971,7 @@ function projCards(c, P){
       h('div', { class: 'ph' }, h('b', {}, fmtNum(u.thisQ) + ' ' + plural(u.unit, u.thisQ)), h('span', {}, fmt(u.thisCash, cu))),
       h('div', { class: 'ps' }, 'Usual pace ' + fmtNum(u.avg) + ' a month over the last three months' + (u.people ? ' · ' + u.people + (u.people === 1 ? ' customer' : ' different customers') + ' this month' : '')))),
     h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Per-unit money counts in the month it arrived.')));
-  out.push(h('div', { class: 'card plist', id: 'pj-cust' }, h('h3', { style: 'margin:12px 0 0' }, 'Paying customers: ' + K.people.length),
+  if (!shop) out.push(h('div', { class: 'card plist', id: 'pj-cust' }, h('h3', { style: 'margin:12px 0 0' }, 'Paying customers: ' + K.people.length),
     ...(K.people.length ? K.people.map(p => h('div', { class: 'pot-row', 'data-cust': p.name || 'No name' },
       h('div', { class: 'ph' }, h('b', {}, p.name || 'No name given'), h('span', {}, fmt(p.mv, cu) + ' a month')),
       h('div', { class: 'ps' }, periodName(p.period) + (p.due ? ' · paid last month, not yet this month' : '')))) : [h('p', { class: 'note', style: 'margin:0 0 12px' }, 'No tagged payments count for this month yet.')])));
@@ -6965,7 +6982,7 @@ function projCards(c, P){
       h('div', { class: 'pj-bars', 'aria-hidden': 'true' }, r.inc > 0 ? h('i', { class: 'pj-in', style: 'width:' + Math.round(r.inc / mx * 100) + '%' }) : null, r.out > 0 ? h('i', { class: 'pj-out', style: 'width:' + Math.round(r.out / mx * 100) + '%' }) : null),
       h('div', { class: 'ps' }, 'Out ' + fmt(r.out, cu) + ' · monthly value ' + fmt(r.val, cu) + (K.T != null ? ' · target ' + fmt(K.T, cu) : '')))),
     h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Money in is cash that arrived. Monthly value spreads quarterly and yearly payments over the months they cover and counts per-unit money in the month it arrived.')));
-  out.push(h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'quiet', id: 'pj-prices', onclick: goTab('prices') }, 'Price list'), h('button', { type: 'button', class: 'quiet', id: 'pj-targets', onclick: goTab('targets') }, 'Targets')));
+  out.push(h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'quiet', id: 'pj-prices', onclick: goTab('prices') }, shop ? 'Items' : 'Price list'), h('button', { type: 'button', class: 'quiet', id: 'pj-targets', onclick: goTab('targets') }, 'Targets')));
   return out;
 }
 function projPanel(c, noLoad){
@@ -6976,6 +6993,179 @@ function projPanel(c, noLoad){
   else if (P.err) body.push(h('div', { class: 'msg err' }, P.err));
   else body.push(...projCards(c, P));
   return h('div', { id: 'proj-panel', class: 'pots perf' }, ...body);
+}
+
+/* ===== Shop: items sold by the unit, stock bought from suppliers, shop report (round 25) ===== */
+function isShop(c){ return !!(S.r25 && c && !c.is_practice && kindOf(c) === 'shop'); }
+const stockOf = id => (S.stock && S.stock.by && S.stock.by[id]) || null;
+async function loadStock(c, force){
+  if (!S.r25 || !canSee(c)) { S.stock = { cid: c.id, by: {}, list: [] }; return S.stock; }
+  if (!force && S.stock && S.stock.cid === c.id) return S.stock;
+  const list = await fetchAll('stock_tags', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }));
+  const by = {}; for (const t of list) by[t.entry_id] = t;
+  S.stock = { cid: c.id, by, list }; return S.stock;
+}
+const itemRows = c => ((S.pl && S.pl.cid === c.id) ? S.pl.rows : []).filter(p => p.period === 'per_unit');
+const itemName = (c, id) => { const p = itemRows(c).find(x => x.id === id); return p ? p.name : ''; };
+function knownSuppliers(){
+  const set = new Map();
+  for (const t of ((S.stock && S.stock.list) || [])) { const n = String(t.supplier || '').trim(); if (n && !set.has(n.toLowerCase())) set.set(n.toLowerCase(), n); }
+  return [...set.values()].sort((a, b) => a.localeCompare(b));
+}
+async function stockApply(entryId, priceId, quantity, supplier){
+  if (!S.r25 || !entryId) return '';
+  const r = await sb.rpc('set_stock_tag', { p_entry: entryId, p_price: priceId || null, p_quantity: priceId ? quantity : null, p_supplier: String(supplier || '').trim() });
+  S.stock = null; S.shop = null;
+  return r.error ? ' The stock details were not saved: ' + friendly(r.error) : '';
+}
+const qfmt = n => Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+function saleLine(c, t){ return 'Sold · ' + qfmt(t.quantity) + ' ' + (t.unit || 'unit') + (itemName(c, t.price_id) ? ' · ' + itemName(c, t.price_id) : ''); }
+function stockLine(c, t){ return 'Stock · ' + (t.quantity ? qfmt(t.quantity) + ' ' + (t.unit || 'unit') : 'no item') + (itemName(c, t.price_id) ? ' · ' + itemName(c, t.price_id) : '') + (t.supplier ? ' · ' + t.supplier : ''); }
+/* mode 'sale' (Money in) or 'stock' (Money out). Returns { node, val(), check() } */
+function itemBlock(c, init, amtInput, mode){
+  const sale = mode === 'sale', pfx = sale ? 'sl' : 'st';
+  let priceId = init && init.price_id ? init.price_id : null, touched = false;
+  const qty = h('input', { id: pfx + '-qty', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-label': 'How many', value: init && init.quantity ? String(Number(init.quantity)) : '' });
+  const sup = h('input', { id: 'st-sup', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Rhoda Meats', 'aria-label': 'Supplier', list: 'st-supl', value: init && init.supplier ? init.supplier : '' });
+  const dl = h('datalist', { id: 'st-supl' }, ...knownSuppliers().map(n => h('option', { value: n })));
+  const chips = h('div', {}), qBox = h('div', { id: pfx + '-qbox' }), cost = h('p', { class: 'note', id: 'st-cost', style: 'margin:6px 0 0' });
+  const sel = () => itemRows(c).find(p => p.id === priceId) || null;
+  const total = () => { const p = sel(), q = numOf(qty.value); if (sale && p && q > 0 && amtInput && !touched) amtInput.value = String(r2(q * Number(p.amount))); };
+  const costTxt = () => { const p = sel(), q = numOf(qty.value), a = amtInput ? numOf(amtInput.value) : 0; cost.textContent = (!sale && p && q > 0 && a > 0) ? 'That works out at ' + fmt(r2(a / q), c.currency) + ' per ' + p.unit + '.' : ''; };
+  if (amtInput) amtInput.addEventListener('input', () => { if (sale) touched = String(amtInput.value).trim() !== ''; else costTxt(); });
+  qty.addEventListener('input', () => { total(); costTxt(); });
+  const paint = () => {
+    const items = itemRows(c);
+    chips.replaceChildren(...(items.length ? [h('label', { id: pfx + '-l' }, sale ? 'Which item? (optional)' : 'Which item did you buy? (optional)'),
+      h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': pfx + '-l' }, items.map(p => h('button', { type: 'button', class: 'tc' + (priceId === p.id ? ' on' : ''), role: 'radio', 'aria-checked': String(priceId === p.id), 'data-item': p.name,
+        onclick: () => { priceId = priceId === p.id ? null : p.id; if (priceId && !qty.value.trim() && sale) qty.value = '1'; total(); costTxt(); paint(); } }, p.name + (sale ? ' · ' + priceTxt(p) : ' · per ' + p.unit))))]
+      : [h('p', { class: 'note', id: pfx + '-none', style: 'margin:0 0 6px' }, 'No items yet. Add them on the Items page to record kilos or pieces.')]));
+    const p = sel();
+    qBox.hidden = !p;
+    qBox.replaceChildren(...(p ? [h('label', { for: pfx + '-qty' }, 'How many ' + plural(p.unit, 2) + (sale ? ' did you sell?' : ' did you buy?')), qty,
+      ...(sale ? [h('p', { class: 'note', id: 'sl-note', style: 'margin:6px 0 0' }, 'Each ' + p.unit + ' is ' + fmt(p.amount, c.currency) + '.')] : [cost])] : []));
+  };
+  if (!(S.pl && S.pl.cid === c.id)) loadPL(c).then(paint).catch(() => {});
+  paint();
+  const node = h('div', { id: pfx + '-wrap' }, chips, qBox, ...(sale ? [] : [h('label', { for: 'st-sup' }, 'Who sold it to you? (optional)'), sup, dl]));
+  return { node,
+    val: () => { const p = sel(); return { price: priceId && p ? priceId : null, quantity: p ? r2(numOf(qty.value)) : null, unit: p ? p.unit : null, supplier: sup.value.trim() }; },
+    check: () => {
+      const p = sel();
+      if (p && !(numOf(qty.value) > 0)) return 'Enter how many ' + plural(p.unit, 2) + ', above zero.';
+      return null;
+    } };
+}
+function shopTagEditor(c, e){
+  const sale = e.direction === 'in', cur0 = sale ? tagOf(e.id) : stockOf(e.id), msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const tb = itemBlock(c, cur0, null, sale ? 'sale' : 'stock');
+  const close = () => { S.tagEd = null; paintLists(); };
+  return h('div', { class: 'tagedit', id: 'tag-editor' }, tb.node, msg,
+    h('div', { class: 'btnrow' },
+      h('button', { type: 'button', class: 'primary', id: 'tag-save', onclick: async () => {
+        let er = tb.check(); const v = tb.val();
+        if (!er && !v.price && (!sale && !v.supplier)) er = 'Choose the item or give the supplier’s name.';
+        if (!er && sale && !v.price) er = 'Choose the item that was sold.';
+        if (er) { msg.textContent = er; msg.className = 'msg err'; return; }
+        const x = sale ? await tagApply(e.id, 'per_unit', '', v.price, v.quantity, v.unit) : await stockApply(e.id, v.price, v.quantity, v.supplier);
+        if (x) { msg.textContent = x.trim(); msg.className = 'msg err'; return; }
+        S.tagEd = null; await loadTags(c, true); await loadStock(c, true); flash(sale ? 'Sale item saved.' : 'Stock details saved.'); paintLists();
+      } }, sale ? 'Save item' : 'Save stock details'),
+      cur0 ? h('button', { type: 'button', class: 'quiet', id: 'tag-clear', onclick: async () => {
+        const r = sale ? await sb.rpc('clear_payment_tag', { p_entry: e.id }) : await sb.rpc('clear_stock_tag', { p_entry: e.id });
+        if (r.error) { msg.textContent = friendly(r.error); msg.className = 'msg err'; return; }
+        S.ptags = null; S.proj = null; S.stock = null; S.shop = null; S.tagEd = null; await loadTags(c, true); await loadStock(c, true); flash('Removed.'); paintLists();
+      } }, 'Remove') : null,
+      h('button', { type: 'button', class: 'quiet', onclick: close }, 'Cancel')));
+}
+/* Shop report */
+async function shopLoad(c){
+  const my = S.shop = { cid: c.id, loading: true };
+  try {
+    const D = await loadPerfData(c, nowMonth(), 5);
+    await loadTags(c, true); await loadPL(c, true); await loadStock(c, true);
+    if (S.shop !== my) return;
+    S.shop = { cid: c.id, D, tags: S.ptags.list, stock: S.stock.list, prices: S.pl.rows };
+  } catch (e) { if (S.shop !== my) return; S.shop = { cid: c.id, err: friendly(e) }; }
+  const el = document.getElementById('shop-panel'), cc = cur(); if (el && cc && cc.id === c.id) el.replaceWith(shopPanel(cc, true));
+}
+function shopCalc(c, P, per){
+  const now = nowMonth(), months = per === 'q' ? [now, shiftMonth(now, -1), shiftMonth(now, -2)] : [now];
+  const mOf = e => String(e.entry_date).slice(0, 7), inR = e => months.includes(mOf(e));
+  const ents = {}; for (const e of P.D.ents) if (!e.voided_at) ents[e.id] = e;
+  const pr = {}; for (const p of P.prices) pr[p.id] = p;
+  const sales = P.tags.filter(t => t.period === 'per_unit' && Number(t.quantity) > 0).map(t => ({ t, e: ents[t.entry_id] })).filter(x => x.e && x.e.direction === 'in' && inR(x.e));
+  const buys = P.stock.map(t => ({ t, e: ents[t.entry_id] })).filter(x => x.e && x.e.direction === 'out' && x.t.price_id && Number(x.t.quantity) > 0);
+  const taggedIds = new Set(P.tags.map(t => t.entry_id));
+  const loose = P.D.ents.filter(e => !e.voided_at && e.direction === 'in' && inR(e) && String(e.category || '').toLowerCase() === 'sale' && !taggedIds.has(e.id));
+  const looseCash = r2(loose.reduce((a, e) => a + Number(e.amount), 0));
+  const items = new Map();
+  for (const x of sales) {
+    const k = x.t.price_id || ('u:' + (x.t.unit || 'unit'));
+    const it = items.get(k) || { key: k, name: (pr[x.t.price_id] && pr[x.t.price_id].name) || 'Removed item', unit: x.t.unit || (pr[x.t.price_id] && pr[x.t.price_id].unit) || 'unit', list: pr[x.t.price_id] ? Number(pr[x.t.price_id].amount) : null, qty: 0, cash: 0 };
+    it.qty = r2(it.qty + Number(x.t.quantity)); it.cash = r2(it.cash + Number(x.e.amount)); items.set(k, it);
+  }
+  const allCash = r2([...items.values()].reduce((a, i) => a + i.cash, 0) + looseCash);
+  const costOf = (k, onlyRange) => {
+    const l = buys.filter(x => x.t.price_id === k && (!onlyRange || inR(x.e)));
+    const q = l.reduce((a, x) => a + Number(x.t.quantity), 0), a = l.reduce((s, x) => s + Number(x.e.amount), 0);
+    return q > 0 ? r2(a / q) : null;
+  };
+  const rows = [...items.values()].sort((a, b) => b.cash - a.cash).map(i => {
+    const avgSell = i.qty > 0 ? r2(i.cash / i.qty) : 0;
+    let cost = costOf(i.key, true), older = false;
+    if (cost == null) { cost = costOf(i.key, false); older = cost != null; }
+    const mU = cost == null ? null : r2(avgSell - cost);
+    return Object.assign({}, i, { share: allCash > 0 ? Math.round(i.cash / allCash * 100) : 0, avgSell, cost, older, mU, mPct: (mU != null && avgSell > 0) ? Math.round(mU / avgSell * 100) : null, mTot: mU == null ? null : r2(mU * i.qty) });
+  });
+  const sup = new Map();
+  for (const x of P.stock.map(t => ({ t, e: ents[t.entry_id] })).filter(x => x.e && x.e.direction === 'out')) {
+    const nm = (x.t.supplier || '').trim(), k = nm.toLowerCase();
+    const s = sup.get(k) || { name: nm || 'No supplier named', spent: 0, by: new Map() };
+    if (inR(x.e)) s.spent = r2(s.spent + Number(x.e.amount));
+    sup.set(k, s);
+    if (!(x.t.price_id && Number(x.t.quantity) > 0)) continue;
+    const ik = x.t.price_id, m = mOf(x.e), line = s.by.get(ik) || { name: (pr[ik] && pr[ik].name) || 'Removed item', unit: x.t.unit || 'unit', mm: new Map() };
+    const cell = line.mm.get(m) || { a: 0, q: 0 }; cell.a += Number(x.e.amount); cell.q += Number(x.t.quantity); line.mm.set(m, cell); s.by.set(ik, line); sup.set(k, s);
+  }
+  const suppliers = [...sup.values()].sort((a, b) => b.spent - a.spent).map(s => ({ name: s.name, spent: s.spent, lines: [...s.by.values()].map(l => {
+    const pts = [...l.mm.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([m, v]) => ({ m, u: r2(v.a / v.q) }));
+    const ch = pts.length >= 2 && pts[0].u > 0 ? Math.round((pts[pts.length - 1].u - pts[0].u) / pts[0].u * 100) : null;
+    return { name: l.name, unit: l.unit, pts, ch };
+  }) }));
+  return { months, rows, looseCash, looseN: loose.length, allCash, suppliers };
+}
+function shopPanel(c, noLoad){
+  const P = S.shop && S.shop.cid === c.id ? S.shop : null;
+  if (!P && !noLoad) shopLoad(c);
+  const body = [h('h2', { style: 'margin:0 0 4px' }, 'Shop report'), msgBox()];
+  const per = S.shopPer === 'q' ? 'q' : 'm', cu = c.currency;
+  body.push(h('div', { class: 'tchips', id: 'sh-per', role: 'radiogroup', 'aria-label': 'Period' }, [['m', 'This month'], ['q', 'Last 3 months']].map(([k, t]) => h('button', { type: 'button', class: 'tc' + (per === k ? ' on' : ''), role: 'radio', 'aria-checked': String(per === k), 'data-per': k,
+    onclick: () => { S.shopPer = k; const el = document.getElementById('shop-panel'); if (el) el.replaceWith(shopPanel(c, true)); } }, t))));
+  if (!P || P.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (P.err) body.push(h('div', { class: 'msg err' }, P.err));
+  else {
+    const K = shopCalc(c, P, per);
+    if (!K.rows.length && !K.looseN) body.push(h('div', { class: 'card pexp', id: 'sh-empty' }, h('p', { style: 'margin:0' }, 'Nothing sold in this period yet. Add your items, then record a sale with the item and how many kilos or pieces.')));
+    else {
+      body.push(h('div', { class: 'card plist', id: 'sh-best' }, h('h3', { style: 'margin:12px 0 0' }, 'Best sellers'),
+        ...K.rows.map(r => h('div', { class: 'pot-row', 'data-best': r.name },
+          h('div', { class: 'ph' }, h('b', {}, r.name), h('span', {}, fmt(r.cash, cu))),
+          h('div', { class: 'ps' }, qfmt(r.qty) + ' ' + plural(r.unit, r.qty) + ' sold · ' + r.share + '% of sales'))),
+        K.looseN ? h('div', { class: 'pot-row', id: 'sh-loose' }, h('div', { class: 'ph' }, h('b', {}, 'Sales with no item'), h('span', {}, fmt(K.looseCash, cu))), h('div', { class: 'ps' }, K.looseN + (K.looseN === 1 ? ' sale is' : ' sales are') + ' not tagged to an item.')) : null));
+      body.push(h('div', { class: 'card plist', id: 'sh-margin' }, h('h3', { style: 'margin:12px 0 0' }, 'Margin per item'),
+        ...(K.rows.length ? K.rows.map(r => h('div', { class: 'pot-row', 'data-margin': r.name },
+          h('div', { class: 'ph' }, h('b', {}, r.name), h('span', {}, r.mU == null ? 'No stock bought yet' : fmt(r.mU, cu) + ' a ' + r.unit)),
+          h('div', { class: 'ps' }, 'Sold at ' + fmt(r.avgSell, cu) + ' a ' + r.unit + (r.cost == null ? '. Tag your stock purchases with this item to see the margin.' : ', paid ' + fmt(r.cost, cu) + ' a ' + r.unit + (r.older ? ' (from the last six months)' : '') + ' · ' + (r.mPct == null ? '' : r.mPct + '% · ') + 'about ' + fmt(r.mTot, cu) + ' on what was sold')))) : [h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Nothing sold in this period yet.')]),
+        h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Margin is the selling price less what you paid per ' + 'unit. Stock that went off or was not sold is not counted.')));
+    }
+    body.push(h('div', { class: 'card plist', id: 'sh-sup' }, h('h3', { style: 'margin:12px 0 0' }, 'Suppliers'),
+      ...(K.suppliers.length ? K.suppliers.map(s => h('div', { class: 'pot-row', 'data-sup': s.name },
+        h('div', { class: 'ph' }, h('b', {}, s.name), h('span', {}, fmt(s.spent, cu))),
+        ...s.lines.map(l => h('div', { class: 'ps', 'data-line': l.name }, l.name + ' per ' + l.unit + ': ' + l.pts.slice(-6).map(p => monthLabel(p.m).split(' ')[0].slice(0, 3) + ' ' + fmtNum(p.u)).join(' · ') + (l.ch == null ? '' : (l.ch === 0 ? ' (no change)' : ' (' + (l.ch > 0 ? 'up ' : 'down ') + Math.abs(l.ch) + '%)')))))) : [h('p', { class: 'note', style: 'margin:0 0 12px' }, 'No stock is tagged yet. When you record Money out as Stock, pick the item, how many, and who sold it to you.')]),
+      h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Money spent is for the period chosen above. The prices per unit run over the last six months.')));
+  }
+  return h('div', { id: 'shop-panel', class: 'pots perf' }, ...body);
 }
 
 const fxOf = (kind, id) => (S.fxm && S.fxm[kind] && S.fxm[kind][id]) || null;
