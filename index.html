@@ -1079,9 +1079,41 @@ button.ib.del:hover{background:rgba(255,107,107,.12)}
 #facscrim .xcard,#wlscrim .xcard{max-width:420px}
 
 .menu .vine.colist{max-height:min(46vh,360px);overflow-y:auto;overscroll-behavior:contain}
-.menu .vr.vsub .mpr span{padding-left:34px!important}
+.menu .vr.vsub .mpr span{padding-left:50px!important}
+.menu .vr.vsub::before,.menu .vr.vsub::after,.menu .vr.vpar::after{content:"";position:absolute;pointer-events:none;border:0 solid var(--vc,#2bb38c)}
+.menu .vr.vpar::after{left:76px;top:calc(50% + 11px);bottom:0;border-left-width:1.5px}
+.menu .vr.vpar.vtile::after{left:87px;top:calc(50% + 15px)}
+.menu .vr.vsub::before{left:76px;top:0;bottom:0;border-left-width:1.5px}
+.menu .vr.vsub.vlast::before{bottom:calc(50% + 10px)}
+.menu .vr.vsub::after{left:76px;top:calc(50% - 10px);width:28px;height:10px;border-left-width:1.5px;border-bottom-width:1.5px;border-bottom-left-radius:10px}
+.menu .vr.vsub.vtile::before{left:87px}
+.menu .vr.vsub.vtile::after{left:87px;width:17px}
 .menu .vr.vsep{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
 
+.codeval{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:700;letter-spacing:.06em;text-align:center;margin:6px 0 0;user-select:all}
+.qrbox{width:200px;max-width:100%;margin:12px auto 0;border-radius:10px;overflow:hidden;background:#fff}
+.qrbox svg{display:block;width:100%;height:auto}
+a.linkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.ftree{font-size:14px}
+.fxwrap{margin:12px 0 4px}
+.fxrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fxk{position:relative;flex:none;width:40px;height:22px;border-radius:11px;background:var(--line)}
+.fxk::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.fxrow[aria-checked=true] .fxk{background:#2bb38c}
+.fxrow[aria-checked=true] .fxk::after{left:20px}
+#fx-panel{margin-top:10px}
+.fxsub{color:var(--muted)}
+.tagedit{margin:8px 0 4px;padding:10px 0 0;border-top:1px solid var(--line)}
+.pj-track{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 12px}
+.pj-track i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.pj-line{margin:6px 0;font-size:15px;line-height:1.5}
+.pj-verdict{margin:10px 0 8px;font-weight:600}
+.pj-bars{margin-top:8px}
+.pj-line b,.pot-row .ph span{white-space:nowrap}
+.pj-bars i{display:block;height:6px;border-radius:4px;margin:3px 0;min-width:2px}
+.pj-in{background:var(--accent)}
+.pj-out{background:var(--muted);opacity:.6}
+.fxnoproof{color:#e0a030}
 </style>
 </head>
 <body>
@@ -1113,7 +1145,7 @@ const ROLES = [['owner','Owner'],['manager','Manager'],['staff','Staff'],['accou
 const CURRENCIES = ['KES','USD','GBP','EUR','UGX','TZS'];
 const IN_TYPES = ['Sale','Donation','Invoice paid','Transfer in','Other'];
 const IN_TYPES5 = ['Sale','Donation','Invoice paid','Transfer in','Investment','Other'];
-const inTypes = () => S.r5 ? IN_TYPES5 : IN_TYPES;
+const inTypes = c => { const b = S.r5 ? IN_TYPES5 : IN_TYPES; return (c && isSvc(c)) ? ['Payment', ...b] : b; };
 function outTypes(c){
   const l = c.categories.slice();
   const add = x => {
@@ -1246,7 +1278,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c));
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c)) || (S.r23 && (t === 'prices' || t === 'proj') && isSvc(c) && canSee(c));
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -1265,7 +1297,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1452,6 +1484,15 @@ function rcParse(raw){
     out.place=known&&!(gp&&new RegExp('\\b'+known.replace(/ /g,'\\s*')+'\\b','i').test(gp))?known:gp;
   }
   out.iso=rcWhen(all).iso;
+  {
+    const kes=/\b(KES|KSH[S]?)\b|\bKsh\b/i.test(all);
+    if(!kes){
+      const cnt={};
+      for(const mm of all.matchAll(/\b(USD|EUR|GBP|UGX|TZS|RWF|ZAR|AED|CNY|INR|CAD|AUD)\b|([$\u20ac\u00a3])/gi)){const k=(mm[1]||{'$':'USD','\u20ac':'EUR','\u00a3':'GBP'}[mm[2]]).toUpperCase();cnt[k]=(cnt[k]||0)+1;}
+      const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+      if(top)out.cur=top[0];
+    }
+  }
   return out;
 }
 function rcLoadTess(){
@@ -1602,14 +1643,16 @@ function receiptPicker(holder, id, title, reader){
     else if (p.big > 0 && p.amount < p.big - 0.004) warn = 'The total read (' + fmt(p.amount, cur) + ') is smaller than a price on the receipt (' + fmt(p.big, cur) + '). Check it, or crop the photo and read it again.';
     const iso = dateOk(p.iso) ? p.iso : null;
     const any = p.amount !== null || p.place || iso;
+    const fc = p.cur && p.cur !== cur ? p.cur : null;
     const use = amount => {
-      reader.fill({ amount, place: p.place, iso });
+      reader.fill({ amount, place: p.place, iso, foreign: fc });
       rd.replaceChildren(h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Filled in. Check the amount, date and note, then save.'),
         h('div', { style: 'margin-top:8px' }, h('button', { type: 'button', class: 'link', onclick: go }, 'Read again')));
     };
     rd.replaceChildren(h('div', { class: 'sug' },
       warn ? h('div', { class: 'msg err', role: 'alert', style: 'margin:0 0 6px' }, warn) : h('p', { class: 'note', style: 'margin:0 0 4px' }, 'Read from the photo. Check it against the receipt.'),
-      rrow('Total', p.amount === null ? 'not found. Type it' : fmt(p.amount, cur), p.amount === null),
+      rrow('Total', p.amount === null ? 'not found. Type it' : (fc ? fc + ' ' + fmtNum(p.amount) : fmt(p.amount, cur)), p.amount === null),
+      fc ? h('p', { class: 'note', style: 'margin:6px 0 0' }, 'This receipt is in ' + fc + '. It will switch on \u201cIn another currency\u201d. Type what it came to in ' + cur + ' yourself.') : null,
       rrow('Shop', p.place || 'not clear. Type it', !p.place),
       rrow('Date', iso ? niceDate(iso) : 'not found. Today is used', !iso),
       p.promo > 0 ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'The receipt shows ' + fmt(p.promo, cur) + ' paid with a promo or voucher, so ' + fmt(p.paid, cur) + ' left your pocket. Use that instead?') : null,
@@ -1759,6 +1802,9 @@ async function fetchEntries(force){
   S.eloading = false;
   if (r.error) { S.rows = []; flash(friendly(r.error), 'err'); paintLists(); return; }
   S.rows = r.data || [];
+  try { await loadFx(c); } catch (e) {}
+  try { if (isSvc(c)) await loadTags(c); } catch (e) {}
+  if (S.ek !== k) return;
   if (S.r7 && canSee(c)) {
     try {
       const fl = await fetchAll('entry_files', q => q.select('*').eq('company_id', c.id).order('added_at', { ascending: true }));
@@ -1904,6 +1950,10 @@ function companyForm(){
   const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: par ? 'Sub-company One' : 'Company One' });
   const curr = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
   if (par && CURRENCIES.includes(par.currency)) curr.value = par.currency;
+  S.nkind = S.nkind || 'general';
+  const kBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'nk-l', id: 'nk-box' }), kNote = h('p', { class: 'note', id: 'nk-note', style: 'margin:8px 0 0' });
+  const paintK = () => { kBox.replaceChildren(...KINDS.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (S.nkind === k ? ' on' : ''), role: 'radio', 'aria-checked': String(S.nkind === k), 'data-kind': k, onclick: () => { S.nkind = k; paintK(); } }, t))); kNote.textContent = (KINDS.find(x => x[0] === S.nkind) || ['', '', ''])[2]; };
+  paintK();
   const file = h('input', { id: 'nlf', type: 'file', accept: 'image/png,image/jpeg,image/webp,image/svg+xml,.svg', hidden: true, 'aria-label': 'Choose a logo' });
   const box = h('div', {});
   const msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
@@ -1926,6 +1976,8 @@ function companyForm(){
       const autoCol = par ? subColour(par) : null;
       const r = await run(() => par ? sb.rpc('create_sub_company', { p_parent: par.id, p_name: name.value, p_currency: curr.value }) : sb.rpc('create_company', { p_name: name.value, p_currency: curr.value }), par ? 'Sub-company added.' : 'Company added.');
       if (r) {
+        if (S.r23 && S.nkind && S.nkind !== 'general') { try { const kr = await sb.rpc('set_company_kind', { p_company: r.data.id, p_kind: S.nkind }); if (kr.error) throw kr.error; S.kinds = S.kinds || {}; S.kinds[r.data.id] = S.nkind; } catch (e) { say('Company added, but the type did not save: ' + friendly(e), 'err'); } }
+        S.nkind = null;
         if (S.r8 && S.nlogo) {
           try {
             const lr = await sb.rpc('set_company_look', { p_company: r.data.id, p_change_logo: true, p_logo: S.nlogo.url, p_plate: S.nlogo.plate, p_display: 'logo', p_colour: S.nlogo.colour || autoCol });
@@ -1942,6 +1994,7 @@ function companyForm(){
     par ? h('p', { class: 'note', id: 'subnote', style: 'margin:0 0 10px' }, 'Part of ' + par.name + '. It keeps its own books, people, colour and sign-up fee. Everyone who owns ' + par.name + ' owns it too.') : null,
     h('label', { for: 'cn' }, par ? 'Sub-company name' : 'Company name'), name,
     h('label', { for: 'cc' }, 'Currency'), curr,
+    S.r23 ? [h('label', { id: 'nk-l' }, 'Type of company'), kBox, kNote] : null,
     S.r8 ? [h('label', { id: 'nl-l' }, 'Logo (optional)'),
       h('p', { class: 'note', style: 'margin:0 0 8px' }, 'It shows at the top of the company\u2019s pages. You can add or change it later under Logo and colour.'),
       box, msg, file] : null,
@@ -2133,6 +2186,7 @@ function entryRow(c, e){
   if (xfs.length) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'extra')), onclick: () => toggleOpen(e, 'extra') }, 'Extra (' + xfs.length + ')'));
   if (S.r7 && !v && canWrite(c) && xfs.length < MAX_EXTRA) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.addx && S.addx.id === e.id)), onclick: () => { S.addx = S.addx && S.addx.id === e.id ? null : { id: e.id, items: [], max: MAX_EXTRA - xfs.length }; S.voiding = null; S.adding = null; paintLists(); } }, 'Add information'));
   if (!v && canWrite(c) && !e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.adding && S.adding.id === e.id)), onclick: () => { S.adding = S.adding && S.adding.id === e.id ? null : { id: e.id, file: null }; S.voiding = null; paintLists(); } }, 'Add receipt'));
+  if (S.r23 && isSvc(c) && e.direction === 'in' && !v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(S.tagEd === e.id), onclick: () => { S.tagEd = S.tagEd === e.id ? null : e.id; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, tagOf(e.id) ? 'Payment tag' : 'Tag as payment'));
   if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; S.adding = null; paintLists(); } }, 'Void'));
   const adder = e.receipt_added_at ? ((S.members[c.id] || []).find(m => m.user_id === e.receipt_added_by) || {}).display_name : null;
   let voidForm = null;
@@ -2146,9 +2200,9 @@ function entryRow(c, e){
       } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
       h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
   }
-  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id;
+  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id || S.tagEd === e.id;
   const toggleRow = () => {
-    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.exs) S.exs.delete(e.id); }
+    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.tagEd === e.id) S.tagEd = null; if (S.exs) S.exs.delete(e.id); }
     else { S.exs = S.exs || new Set(); S.exs.add(e.id); }
     paintLists();
   };
@@ -2158,11 +2212,15 @@ function entryRow(c, e){
     (S.xp && S.xp[e.id] && S.pmap && S.pmap[S.xp[e.id].pot_id]) ? kvRow('Pot', potLabel(S.xp[e.id])) : null,
     (S.rcp && S.rcp[e.id]) ? kvRow('Running cost', S.rcp[e.id]) : null,
     e.reference ? kvRow('Reference', e.reference) : null,
+    fxOf('entry', e.id) ? kvRow('Other currency', fxLine(fxOf('entry', e.id), c.currency)) : null,
+    (S.r23 && tagOf(e.id)) ? kvRow('Payment', tagKind(tagOf(e.id)) + (tagOf(e.id).customer ? ' · ' + tagOf(e.id).customer : '')) : null,
+    (fxOf('entry', e.id) && !v && !e.receipt_path && !e.source_text && !xfs.length) ? h('p', { class: 'note fxnoproof', style: 'margin:6px 0' }, 'No proof of rate yet. Add the receipt or an extra file showing what it cost in ' + c.currency + '.') : null,
     kvRow('Receipt', e.receipt_added_at ? 'Added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member') : (e.receipt_path ? 'Attached' : 'None yet')),
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
     S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
     S.addx && S.addx.id === e.id && !v ? addExtraForm(c, e) : null,
+    S.tagEd === e.id && !v ? tagEditor(c, e) : null,
     op && op.kind === 'extra' ? extraViewer(e, xfs, op) : null,
     op && op.kind === 'receipt' ? (op.pdf
       ? h('a', { class: 'pdflink', href: op.url, target: '_blank', rel: 'noopener' }, 'Open the PDF in a new tab')
@@ -2173,6 +2231,8 @@ function entryRow(c, e){
       h('span', { class: 'ent-l' },
         h('span', { class: 'ent-title' }, e.note || e.category),
         h('span', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
+        fxOf('entry', e.id) ? h('span', { class: 'ent-sub fxsub' }, fxLine(fxOf('entry', e.id), c.currency)) : null,
+        (S.r23 && tagOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-tag': '1' }, tagLine(tagOf(e.id))) : null,
         v ? h('span', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null),
       h('span', { class: 'ent-r' }, h('b', { class: 'amt' + (e.direction === 'in' ? ' inc' : '') }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount)), chevSvg(isOpen))),
     panel);
@@ -2303,7 +2363,7 @@ function moneyForm(c){
     h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
     h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
       h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { const rcb = !!f.cost; S.form = null; if (rcb) { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; render(); window.scrollTo(0, 0); } else paintForm(); } }, '✕')),
-      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : [f.cost ? costPaste(c, f) : null, entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot, source: f.src || null, reference: f.ref || null, dup: f.dup || null }, false)]));
+      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : [f.cost ? costPaste(c, f) : null, entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot, source: f.src || null, reference: f.ref || null, dup: f.dup || null, fx: f.fx || null }, false)]));
 }
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
@@ -2338,6 +2398,7 @@ function pasteCard(c, f){
       if (!f.text.trim()) { note.textContent = 'Paste a message first.'; note.className = 'msg err'; return; }
       const r = readMessage(f.text);
       r.source = f.text.trim().slice(0, 2000);
+      if (S.r22) r.fx = fxDetect(f.text, c.currency);
       if (r.reference) { try { r.dup = await findRef(c.id, r.reference); } catch (e) { r.dup = null; } }
       f.result = r; paintForm();
     } }, 'Read message');
@@ -2362,16 +2423,23 @@ function entryForm(c, dir0, pre, paste){
   const cat = h('select', { id: 'ec', class: 'sr', 'aria-hidden': 'true', tabindex: '-1' });
   const note = h('input', { id: 'en', type: 'text', maxlength: '300', placeholder: 'What was it for?' }); note.value = pre.note || '';
   const holder = { file: null };
+  const amtLab = h('label', { for: 'ea' }, 'Amount (' + c.currency + ')');
+  let fxb = null;
   const recWrap = receiptPicker(holder, 'er', null, { cur: c.currency, fill: sug => {
-    if (sug.amount !== null && sug.amount !== undefined) amt.value = String(sug.amount);
+    if (sug.foreign && fxb) fxb.set(true, sug.foreign, sug.amount);
+    else if (sug.amount !== null && sug.amount !== undefined) amt.value = String(sug.amount);
     if (sug.iso) date.value = sug.iso;
     if (sug.place && !note.value.trim()) note.value = sug.place;
   } });
+  fxb = S.r22 ? fxBlock(c, amt, amtLab, 'Amount (' + c.currency + ')', pre.fx ? { cur: pre.fx.cur, amt: pre.fx.amt } : null) : null;
   const holderX = { items: [], max: MAX_EXTRA };
   const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
   let exempt = false, taxId = pre.taxRule || null;
+  const tagOnFn = () => !!(S.r23 && dir === 'in' && isSvc(c) && String(cat.value || '').trim().toLowerCase() === 'payment');
+  const tb = (S.r23 && isSvc(c)) ? tagBlock(c, pre.tag || null, p => { if (!String(amt.value).trim() && !(fxb && fxb.val())) amt.value = String(Number(p.amount)); }, amt) : null;
+  const tagWrap = h('div', { id: 'tagbox', hidden: true }, tb ? tb.node : null);
   const exWrap = h('div', {}), taxWrap = h('div', {});
-  const isSaleT = () => dir === 'in' && ['sale', 'invoice paid'].includes(String(cat.value || '').trim().toLowerCase());
+  const isSaleT = () => dir === 'in' && ['sale', 'invoice paid', 'payment'].includes(String(cat.value || '').trim().toLowerCase());
   const isTaxPay = () => dir === 'out' && String(cat.value || '').trim().toLowerCase() === 'tax payment';
   function paintTaxBits(){
     const rs = taxRules(c);
@@ -2432,19 +2500,19 @@ function entryForm(c, dir0, pre, paste){
   const noteLabel = h('label', { for: 'en' }, 'Note');
   const isOther = () => String(cat.value || '').trim().toLowerCase() === 'other';
   function paintChips(){
-    const list = dir === 'in' ? inTypes() : outTypes(c);
+    const list = dir === 'in' ? inTypes(c) : outTypes(c);
     tchips.replaceChildren(...list.map(x => h('button', { type: 'button', class: 'tc' + (cat.value === x ? ' on' : ''), role: 'radio', 'aria-checked': String(cat.value === x),
       onclick: () => { cat.value = x; paintChips(); sync(); } }, x)));
   }
   function fill(){
     catLabel.textContent = dir === 'in' ? 'Type' : 'Category';
     cat.replaceChildren(h('option', { value: '' }, dir === 'in' ? 'Choose a type' : 'Choose a category'),
-      ...(dir === 'in' ? inTypes() : outTypes(c)).map(x => h('option', { value: x }, x)));
+      ...(dir === 'in' ? inTypes(c) : outTypes(c)).map(x => h('option', { value: x }, x)));
     paintChips();
   }
   function sync(){
     feeWrap.hidden = !(dir === 'out' && pre.fee > 0);
-    invWrap.hidden = !isInv(); loanWrap.hidden = !isRep();
+    invWrap.hidden = !isInv(); loanWrap.hidden = !isRep(); tagWrap.hidden = !(tb && tagOnFn());
     exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
     paintPot();
@@ -2470,7 +2538,8 @@ function entryForm(c, dir0, pre, paste){
       if (S.saving) return;
       if (!dir) return fail('Choose money in or money out.');
       const a = Math.round(parseFloat(String(amt.value).replace(/,/g, '')) * 100) / 100;
-      if (!(a > 0)) return fail('Enter an amount above zero.');
+      if (!(a > 0)) return fail(/[A-Za-z$\u20ac\u00a3]/.test(String(amt.value)) && fxb ? 'Type the number only. For USD or another currency, switch on "In another currency" above.' : 'Enter an amount above zero.');
+      { const fe = fxb ? fxb.check() : null; if (fe) return fail(fe); }
       if (!cat.value) return fail('Choose a ' + (dir === 'in' ? 'type' : 'category') + '.');
       if (isOther() && note.value.trim().length < 3) return fail('Please give a reason for Other, even one word such as "private".');
       if (!isoDate(date.value)) return fail('Choose a date.');
@@ -2481,6 +2550,7 @@ function entryForm(c, dir0, pre, paste){
       }
       if (isRep() && !loanId) return fail('Choose which loan this repays.');
       if (isTaxPay() && !taxId) return fail('Choose which tax this pays.');
+      if (tb && tagOnFn()) { const te = tb.check(); if (te) return fail(te); }
       { const ps = dir === 'out' ? potSel() : null; if (ps && ps.is_reinvest && potTo === undefined) return fail('Choose which company receives the reinvestment, or "Stays in this company".'); }
       S.saving = true; saveBtn.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
@@ -2504,6 +2574,9 @@ function entryForm(c, dir0, pre, paste){
         if (r.error) throw r.error;
         let extra = '';
         const newId = entryIdOf(r);
+        if (fxb && newId) extra += await fxApply('entry', newId, fxb, false);
+        if (S.r23) S.proj = null;
+        if (tb && tagOnFn() && newId) { const tv = tb.val(); extra += await tagApply(newId, tv.period, tv.customer, tv.price, tv.quantity, tv.unit); }
         if (S.r7 && newId && exempt && isSaleT() && !exWrap.hidden) { const mx = await sb.rpc('mark_exempt', { p_entry: newId }); if (mx.error) extra += ' It could not be marked exempt: ' + friendly(mx.error); }
         if (S.r7 && newId && holderX.items.length) extra += await saveExtras(c, newId, holderX);
         if (S.r17 && pre.cost && newId) {
@@ -2530,9 +2603,10 @@ function entryForm(c, dir0, pre, paste){
     paste ? [h('label', { for: 'edir' }, 'Money in or out'), dirSel] : null,
     h('div', { class: 'two' },
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
-      h('div', {}, h('label', { for: 'ea' }, 'Amount (' + c.currency + ')'), amtBox(amt))),
+      h('div', {}, amtLab, amtBox(amt))),
+    fxb ? fxb.node : null,
     catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
-    exWrap, taxWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
+    exWrap, taxWrap, tagWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
 }
 
 function categoriesCard(c){
@@ -2579,6 +2653,8 @@ async function loadIL(c, force){
     sb.from('loans').select('*').eq('company_id', c.id),
     sb.from('loan_repayments').select('*').eq('company_id', c.id),
     sb.from('entries').select('id,direction,amount,entry_date,category,note,voided_at,void_reason,reference,receipt_path,created_at').eq('company_id', c.id).in('category', IL_CATS).order('entry_date', { ascending: false })]);
+  if (my !== S.ilSeq) return null;
+  try { await loadFx(c); } catch (e) {}
   if (my !== S.ilSeq) return null;
   S.iload = false;
   const err = a.error || b.error || d.error || e.error;
@@ -2714,6 +2790,7 @@ function loanCard(c, L, k){
   return h('section', { class: 'card ilc' + (k.void_ ? ' void' : ''), 'aria-label': 'Loan from ' + L.lender_official },
     h('div', { class: 'il-top' }, h('div', { class: 'il-name' }, L.lender_official), h('span', { class: 'tag ' + tag[1] }, tag[0])),
     kvRow('Borrowed', fmt(k.P, cu) + ' on ' + dateLabel(e.entry_date)),
+    fxOf('entry', e.id) ? kvRow('In ' + fxOf('entry', e.id).currency, fxLine(fxOf('entry', e.id), cu)) : null,
     kvRow('Interest', Number(L.interest_pct) === 0 ? '0% (none)' : fmtNum(L.interest_pct) + '% ' + basis),
     (k.void_ || Number(L.interest_pct) === 0) ? null : kvRow('Interest so far (about)', fmt(k.interest, cu)),
     kvRow('Due', dateLabel(L.due_on)),
@@ -2743,6 +2820,8 @@ function loanForm(c){
   function paintB(){ bch.replaceChildren(...bopts.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (basis === k ? ' on' : ''), role: 'radio', 'aria-checked': String(basis === k), onclick: () => { basis = k; paintB(); } }, t))); }
   function syncB(){ bwrap.hidden = !(numOf(rate.value) > 0); }
   rate.addEventListener('input', syncB); paintB(); syncB();
+  const amtLabL = h('label', { for: 'la' }, 'Amount (' + c.currency + ')');
+  const fxb = S.r22 ? fxBlock(c, amt, amtLabL, 'Amount (' + c.currency + ')', null) : null;
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
   const saveBtn = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, 'Save loan');
@@ -2752,6 +2831,7 @@ function loanForm(c){
     if (lender.value.trim().length < 3) return fail('Give the lender’s official name.');
     const a = Math.round(numOf(amt.value) * 100) / 100;
     if (!(a > 0)) return fail('Enter the amount borrowed, above zero.');
+    { const fe = fxb ? fxb.check() : null; if (fe) return fail(fe); }
     if (rate.value.trim() === '') return fail('The interest is always required. Write 0 if there is none.');
     const rt = numOf(rate.value);
     if (!(rt >= 0 && rt <= 1000)) return fail('Enter the interest as a number from 0 to 1000.');
@@ -2765,7 +2845,8 @@ function loanForm(c){
       const r = await sb.rpc('add_loan', { p_company: c.id, p_amount: a, p_date: recd.value, p_lender: lender.value.trim(), p_interest: rt, p_basis: rt > 0 ? basis : null,
         p_due: due.value, p_note: note.value.trim(), p_agreement_path: ag, p_receipt_path: null });
       if (r.error) throw r.error;
-      S.form = null; S.il = null; flash('Loan saved. The money received is on your Money page too.');
+      const lfx = fxb ? await fxApply('entry', entryIdOf(r), fxb, false) : '';
+      S.form = null; S.il = null; flash('Loan saved. The money received is on your Money page too.' + lfx);
       const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c)); syncSheet();
       await loadIL(c, true);
     } catch (e) { fail(friendly(e)); }
@@ -2774,7 +2855,8 @@ function loanForm(c){
     h('h2', { style: 'margin-top:0' }, 'Add a loan'),
     h('p', { class: 'note', style: 'margin:0' }, 'Borrowed money only.'),
     h('label', { for: 'll' }, 'Lender (official name)'), lender,
-    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'la' }, 'Amount (' + c.currency + ')'), amtBox(amt)), h('div', {}, h('label', { for: 'lr' }, 'Interest (%)'), rate)),
+    fxb ? fxb.node : null,
+    h('div', { class: 'two' }, h('div', {}, amtLabL, amtBox(amt)), h('div', {}, h('label', { for: 'lr' }, 'Interest (%)'), rate)),
     bwrap,
     h('div', { class: 'two' }, h('div', {}, h('label', { for: 'lrd' }, 'Received on'), recd), h('div', {}, h('label', { for: 'ldu' }, 'Due on'), due)),
     h('label', { for: 'ln' }, 'Note'), note,
@@ -2796,7 +2878,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
+    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'prices' ? pricesPanel(c) : tab === 'proj' ? projPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -3105,8 +3187,8 @@ function reasonLine(cid, rs){
 }
 function paintPerf(){
   try { setTimeout(nfRepaint, 0); } catch (e) {}
-  const c = cur(), a = document.getElementById('perf-panel'), b = document.getElementById('perf-ent'), t = document.getElementById('tg-panel');
-  if (a && c) a.replaceWith(perfPanel(c, true)); else if (b) b.replaceWith(perfEntPanel(true)); else if (t && c) t.replaceWith(targetsPanel(c, true));
+  const c = cur(), a = document.getElementById('perf-panel'), b = document.getElementById('perf-ent'), t = document.getElementById('tg-panel'), pj = document.getElementById('proj-panel');
+  if (a && c) a.replaceWith(perfPanel(c, true)); else if (b) b.replaceWith(perfEntPanel(true)); else if (t && c) t.replaceWith(targetsPanel(c, true)); else if (pj && c) { S.proj = null; pj.replaceWith(projPanel(c)); }
 }
 function openPerfCheck(c, pot, m){
   const E = perfOf(c); if (!E || !E.D) return;
@@ -3512,6 +3594,10 @@ async function facAfterLoad(){
   }
   const my = await sb.rpc('my_fac');
   if (my.error) { S.r20 = false; S.fac = null; } else { S.r20 = true; S.fac = my.data; }
+  try { const iv = await sb.rpc('my_invites'); if (iv.error) { S.r21 = false; S.inv = null; } else { S.r21 = true; S.inv = iv.data; } } catch (e) { S.r21 = false; }
+  try { const t = await sb.from('fx_notes').select('id').limit(1); S.r22 = !t.error; } catch (e) { S.r22 = false; }
+  try { const t = await sb.from('companies').select('id,kind'); S.r23 = !t.error; S.kinds = {}; if (!t.error) for (const x of (t.data || [])) S.kinds[x.id] = x.kind; } catch (e) { S.r23 = false; S.kinds = null; }
+  try { if (S.r23) { const t = await sb.from('price_list').select('unit').limit(1); S.r24 = !t.error; } else S.r24 = false; } catch (e) { S.r24 = false; }
   let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
   if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
@@ -3529,10 +3615,10 @@ function facAsk(code){
   const close = () => facClose('facscrim');
   const scrim = h('div', { id: 'facscrim', class: 'xscrim', onclick: ev => { if (ev.target === scrim) close(); } },
     h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'fact' },
-      h('h2', { id: 'fact' }, 'Switch to a free account?'),
+      h('h2', { id: 'fact' }, 'Use this code?'),
       paid ? h('p', { class: 'note', style: 'margin:0' }, 'Time you have already paid for is not refunded.') : null,
       h('div', { class: 'xbtns' },
-        h('button', { class: 'primary', type: 'button', id: 'facgo', onclick: async ev => { ev.target.disabled = true; close(); S.facWasPaid = paid; await facClaim(v); } }, 'Switch'),
+        h('button', { class: 'primary', type: 'button', id: 'facgo', onclick: async ev => { ev.target.disabled = true; close(); S.facWasPaid = paid; await facClaim(v); } }, 'Use it'),
         h('button', { class: 'link', type: 'button', id: 'faccancel', onclick: close }, 'Cancel'))));
   document.body.append(scrim); document.addEventListener('keydown', facKey);
   const f = scrim.querySelector('button'); if (f) f.focus();
@@ -3544,16 +3630,21 @@ async function facClaim(v){
   S.facIn = '';
   await refreshBill();
   const my = await sb.rpc('my_fac'); if (!my.error) S.fac = my.data;
+  try { const iv = await sb.rpc('my_invites'); if (!iv.error) { S.r21 = true; S.inv = iv.data; } } catch (e) {}
   say(null); render(); showWelcome();
 }
 function showWelcome(){
   if (!S.fac || !S.fac.welcome || S.loading || S.needNames || S.recovering || document.getElementById('wlscrim')) return;
   const scrim = h('div', { id: 'wlscrim', class: 'xscrim' },
     h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'wlt' },
-      h('h2', { id: 'wlt' }, 'Welcome. Your account is free.'),
-      h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. There is nothing to pay: no monthly fee and no sign-up fee for your companies.'),
+      (S.fac.rate && S.fac.rate < 100)
+        ? [h('h2', { id: 'wlt' }, 'Welcome. Your first ' + S.fac.free_months + ' months are free.'),
+           h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. After that you pay KES ' + fmtNum(S.fac.prices.month) + ' a month, KES ' + fmtNum(S.fac.prices.quarter) + ' every 3 months, or KES ' + fmtNum(S.fac.prices.year) + ' a year.'),
+           h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Each company is KES ' + fmtNum(S.fac.prices.fee) + ' once, and each sub-company pays its own KES ' + fmtNum(S.fac.prices.fee) + '. The company fee is not covered by the free time.')]
+        : [h('h2', { id: 'wlt' }, 'Welcome. Your account is free.'),
+           h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. There is nothing to pay: no monthly fee and no sign-up fee for your companies.')],
       S.facWasPaid ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Time you had already paid for is not refunded.') : null,
-      h('p', { style: 'margin:12px 0 0;font-weight:600' }, 'Remember: your current email address is linked to this account. Losing it loses your free account. Be mindful!'),
+      h('p', { style: 'margin:12px 0 0;font-weight:600' }, (S.fac.rate && S.fac.rate < 100) ? 'Remember: your current email address is linked to this account. Be mindful!' : 'Remember: your current email address is linked to this account. Losing it loses your free account. Be mindful!'),
       h('div', { class: 'xbtns' }, h('button', { class: 'primary', type: 'button', id: 'wldone', onclick: welcomeDone }, 'Got it'))));
   document.body.append(scrim); document.addEventListener('keydown', facKey);
   const b = document.getElementById('wldone'); if (b) b.focus();
@@ -3632,7 +3723,7 @@ function billBanner(){
     h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   if (b.soon) return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr', role: 'status' },
-    h('span', {}, h('b', {}, b.free_month ? 'Your free month ends ' : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + '). Pay KES ' + fmtNum(b.price) + ' to keep adding entries.'),
+    h('span', {}, h('b', {}, b.free_month ? (b.rate < 100 ? 'Your free time ends ' : 'Your free month ends ') : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + '). Pay KES ' + fmtNum(b.price) + ' to keep adding entries.'),
     h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   return null;
@@ -3650,7 +3741,7 @@ function billingView(){
   const back = null;
   if (!b) return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, h('p', { class: 'note' }, 'Loading\u2026'));
   const st = { exempt: ['Free account', S.fac && S.fac.via_code ? 'Nothing to pay.' : 'Your own companies do not pay anything.'],
-    free: ['Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
+    free: [b.rate < 100 ? 'Free time' : 'Free month', 'Ends ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     active: ['Active', 'Paid until ' + billDate(b.service_until, true) + ' (' + inDays(b.days_left) + ').'],
     ended: ['Ended', 'Ended on ' + billDate(b.service_until, true) + '. Your companies are read-only: you can still view and export.'] }[b.status] || ['', ''];
   const owned = (b.companies || []).filter(c => c.role === 'owner' && !c.practice);
@@ -3662,7 +3753,7 @@ function billingView(){
     b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
       ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', 'KES ' + fmtNum(p.price))),
       row('Each company, once', 'KES ' + fmtNum(b.fee)),
-      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Your first month is free. The KES ' + fmtNum(b.fee) + ' for each company is not covered by the free month, and a sub-company pays its own KES ' + fmtNum(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, (b.rate < 100 ? 'Your first ' + ({ 25: 12, 50: 6, 75: 3 }[b.rate] || 1) + ' months are free. The KES ' : 'Your first month is free. The KES ') + fmtNum(b.fee) + ' for each company is not covered by the free ' + (b.rate < 100 ? 'time' : 'month') + ', and a sub-company pays its own KES ' + fmtNum(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
     owned.length ? h('div', { class: 'card bcard', id: 'bcos' }, h('h3', { style: 'margin-top:18px' }, 'Your companies'),
       ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? 'KES ' + fmtNum(c.fee) + ' paid' : 'KES ' + fmtNum(c.fee) + ' due', c.fee_paid || b.exempt ? 'bval' : 'bval due'))) : null,
     b.exempt ? null : (payOn() ? h('div', { class: 'card bcard', id: 'bpay' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
@@ -3675,7 +3766,8 @@ function billingView(){
       h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.'))),
     (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
       ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
-    b.exempt || !S.r20 ? null : facCard(),
+    shareCard(),
+    b.exempt || !S.r20 || b.rate < 100 ? null : facCard(),
     b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
 }
 async function loadBadm(){
@@ -3690,12 +3782,153 @@ async function badmAct(fn, ok){
   if (r.error) { say(friendly(r.error), 'err'); render(); return; }
   say(ok); await loadBadm(); await refreshBill(); render();
 }
+
+/* ----- share codes (the pilot ladder) ----- */
+const RATE_NAME = { 25: 'quarter price', 50: 'half price', 75: 'three-quarter price' };
+const RATE_FREE = { 25: 12, 50: 6, 75: 3 };
+function qrMatrix(text){
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const TOT = [0, 26, 44, 70, 100, 134, 172], ECC = [0, 10, 16, 26, 18, 24, 16], BLK = [0, 1, 1, 1, 2, 2, 4], AP = [0, 0, 18, 22, 26, 30, 34];
+  let v = 1; while (v <= 6 && bytes.length > TOT[v] - ECC[v] * BLK[v] - 2) v++;
+  if (v > 6) return null;
+  const dcw = TOT[v] - ECC[v] * BLK[v], bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach(b => put(b, 8));
+  put(0, Math.min(4, dcw * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  for (let pad = 0xEC; bits.length < dcw * 8; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  const EXP = [], LOG = [];
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+  const mul = (a, b) => (a && b) ? EXP[(LOG[a] + LOG[b]) % 255] : 0;
+  const gen = n => { let g = [1]; for (let i = 0; i < n; i++) { const ng = new Array(g.length + 1).fill(0); g.forEach((c, j) => { ng[j] ^= c; ng[j + 1] ^= mul(c, EXP[i]); }); g = ng; } return g; };
+  const rs = (d, n) => { const g = gen(n), r = new Array(n).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); if (f) g.slice(1).forEach((c, i) => { r[i] ^= mul(c, f); }); }); return r; };
+  const nb = BLK[v], nshort = nb - (TOT[v] % nb), sl = Math.floor(TOT[v] / nb), el = ECC[v], blocks = []; let k = 0;
+  for (let i = 0; i < nb; i++) { const dl = sl - el + (i < nshort ? 0 : 1), d = data.slice(k, k + dl); k += dl; blocks.push({ d, e: rs(d, el) }); }
+  const out = [];
+  for (let i = 0; i <= sl - el; i++) blocks.forEach(b => { if (i < b.d.length) out.push(b.d[i]); });
+  for (let i = 0; i < el; i++) blocks.forEach(b => out.push(b.e[i]));
+  const N = 17 + 4 * v, M = [], F = [];
+  for (let i = 0; i < N; i++) { M.push(new Array(N).fill(0)); F.push(new Array(N).fill(false)); }
+  const set = (x, y, d) => { M[y][x] = d ? 1 : 0; F[y][x] = true; };
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= N || y >= N) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(N - 4, 3); finder(3, N - 4);
+  for (let i = 8; i < N - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v >= 2) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(AP[v] + dx, AP[v] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  for (let i = 0; i < 9; i++) { F[8][i] = true; F[i][8] = true; }
+  for (let i = 0; i < 8; i++) { F[8][N - 1 - i] = true; F[N - 1 - i][8] = true; }
+  set(8, N - 8, true);
+  const all = []; out.forEach(b => { for (let i = 7; i >= 0; i--) all.push((b >> i) & 1); });
+  let bi = 0, up = true;
+  for (let x = N - 1; x > 0; x -= 2) { if (x === 6) x = 5; for (let j = 0; j < N; j++) { const y = up ? N - 1 - j : j; for (let c = 0; c < 2; c++) { const xx = x - c; if (!F[y][xx]) M[y][xx] = bi < all.length ? all[bi++] : 0; } } up = !up; }
+  const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0,
+    (x, y) => (x * y) % 2 + (x * y) % 3 === 0, (x, y) => ((x * y) % 2 + (x * y) % 3) % 2 === 0, (x, y) => ((x + y) % 2 + (x * y) % 3) % 2 === 0];
+  const build = m => {
+    const G = M.map(r => r.slice());
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!F[y][x] && MASK[m](x, y)) G[y][x] ^= 1;
+    let rem = m << 10; for (let i = 4; i >= 0; i--) if ((rem >>> (i + 10)) & 1) rem ^= 0x537 << i;
+    const fb = (((0 << 3 | m) << 10) | rem) ^ 0x5412, bt = i => (fb >>> i) & 1, sf = (x, y, d) => { G[y][x] = d ? 1 : 0; };
+    for (let i = 0; i <= 5; i++) sf(8, i, bt(i)); sf(8, 7, bt(6)); sf(8, 8, bt(7)); sf(7, 8, bt(8)); for (let i = 9; i < 15; i++) sf(14 - i, 8, bt(i));
+    for (let i = 0; i < 8; i++) sf(N - 1 - i, 8, bt(i)); for (let i = 8; i < 15; i++) sf(8, N - 15 + i, bt(i)); sf(8, N - 8, 1);
+    return G;
+  };
+  const pen = G => {
+    let p = 0, dark = 0;
+    for (let a = 0; a < N; a++) for (const row of [true, false]) { let run = 1; for (let b = 1; b < N; b++) { const c = row ? G[a][b] : G[b][a], q = row ? G[a][b - 1] : G[b - 1][a]; if (c === q) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1; } }
+    for (let y = 0; y < N - 1; y++) for (let x = 0; x < N - 1; x++) { const c = G[y][x]; if (c === G[y][x + 1] && c === G[y + 1][x] && c === G[y + 1][x + 1]) p += 3; }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) dark += G[y][x];
+    return p + 10 * Math.floor(Math.abs(dark * 100 / (N * N) - 50) / 5);
+  };
+  let best = null, bp = 1e9; for (let m = 0; m < 8; m++) { const G = build(m), q = pen(G); if (q < bp) { bp = q; best = G; } }
+  return best;
+}
+function qrSvg(text){
+  const G = qrMatrix(text); if (!G) return null;
+  const NS = 'http://www.w3.org/2000/svg', n = G.length, q = 4;
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + (n + q * 2) + ' ' + (n + q * 2)); svg.setAttribute('shape-rendering', 'crispEdges'); svg.setAttribute('aria-hidden', 'true');
+  const bg = document.createElementNS(NS, 'rect'); bg.setAttribute('width', String(n + q * 2)); bg.setAttribute('height', String(n + q * 2)); bg.setAttribute('fill', '#ffffff'); svg.append(bg);
+  let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (G[y][x]) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+  const pth = document.createElementNS(NS, 'path'); pth.setAttribute('d', d); pth.setAttribute('fill', '#111111'); svg.append(pth);
+  return svg;
+}
+async function copyText(t){
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(t); return true; } } catch (e) {}
+  try { const ta = h('textarea', { style: 'position:fixed;left:-9999px;top:0', 'aria-hidden': 'true' }); ta.value = t; document.body.append(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return !!ok; } catch (e) { return false; }
+}
+const shareMsg = (d) => d.kind === 'long'
+  ? 'Your Twimali Long code: ' + d.code + '. https://twimali.com/?long=' + d.code.replace(/-/g, '')
+  : 'You are invited to Twimali Enterprise. Open https://enterprise.twimali.com/?fac=' + d.code.replace(/-/g, '') + ' to create your account, or type the code ' + d.code + ' in the F. A. C box.';
+function closeCode(){ const el = document.getElementById('codescrim'); if (el) el.remove(); document.removeEventListener('keydown', codeKey); render(); }
+function codeKey(ev){ if (ev.key === 'Escape') { ev.preventDefault(); } }
+function showCode(d){
+  if (!d || !d.code || document.getElementById('codescrim')) return;
+  const url = d.kind === 'long' ? 'https://twimali.com/?long=' + d.code.replace(/-/g, '') : 'https://enterprise.twimali.com/?fac=' + d.code.replace(/-/g, '');
+  const qr = qrSvg(url);
+  const cm = h('p', { id: 'codecopied', role: 'status', style: 'margin:6px 0 0;min-height:20px' });
+  const scrim = h('div', { id: 'codescrim', class: 'xscrim' },
+    h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'codet' },
+      h('h2', { id: 'codet' }, d.kind === 'long' ? 'Your Twimali Long code' : 'Your Enterprise code'),
+      h('div', { class: 'bnr bimp', id: 'codeonce', role: 'note', style: 'margin:0 0 12px' }, h('span', {}, h('b', { class: 'imp' }, 'IMPORTANT:'), ' This code is shown once. Copy it or send it now. It can not be shown again.')),
+      h('p', { id: 'codeval', class: 'codeval' }, d.code),
+      qr ? h('div', { class: 'qrbox', role: 'img', 'aria-label': 'QR code for this code' }, qr) : null,
+      cm,
+      h('div', { class: 'xbtns' },
+        h('button', { class: 'primary', type: 'button', id: 'codecopy', onclick: async () => { const ok = await copyText(d.code); cm.textContent = ok ? 'Copied.' : 'Could not copy. Select the code and copy it by hand.'; } }, 'Copy'),
+        h('a', { class: 'quiet linkbtn', id: 'codewa', href: 'https://wa.me/?text=' + encodeURIComponent(shareMsg(d)), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'),
+        h('button', { class: 'link', type: 'button', id: 'codedone', onclick: closeCode }, 'Done'))));
+  document.body.append(scrim); document.addEventListener('keydown', codeKey);
+  const b = document.getElementById('codecopy'); if (b) b.focus();
+}
+async function shareMake(kind, slot, replace){
+  if (S.shBusy) return;
+  S.shBusy = true; S.shConf = null; render();
+  const r = await sb.rpc('make_share_code', { p_kind: kind, p_slot: slot, p_replace: !!replace });
+  S.shBusy = false;
+  if (r.error) { say(friendly(r.error), 'err'); render(); return; }
+  try { const iv = await sb.rpc('my_invites'); if (!iv.error) S.inv = iv.data; } catch (e) {}
+  say(null); render(); showCode(r.data);
+}
+function shareCard(){
+  const v = S.inv;
+  if (!S.r21 || !v || !v.on) return null;
+  const ir = v.ent_rate, rows = [];
+  const st = { none: 'Not made', made: 'Made, not used', used: 'Used' };
+  const btn = (key, label, fn, cls) => h('button', { type: 'button', class: S.shConf === key ? 'primary' : (cls || 'quiet'), 'data-key': key, disabled: !!S.shBusy, style: 'margin-left:10px',
+    onclick: () => { if (key.indexOf('r') === 0 && S.shConf !== key) { S.shConf = key; render(); } else fn(); } }, S.shConf === key ? 'Tap again to confirm' : label);
+  (v.ent || []).forEach(e => rows.push(h('div', { class: 'brow', 'data-kind': 'ent', 'data-slot': String(e.slot) },
+    h('span', {}, 'Enterprise code ' + e.slot), h('span', { class: 'bval' }, st[e.state],
+      e.state === 'none' ? btn('m-ent-' + e.slot, 'Make code', () => shareMake('ent', e.slot, false)) : e.state === 'made' ? btn('r-ent-' + e.slot, 'Replace', () => shareMake('ent', e.slot, true)) : null))));
+  const lrows = (v.long || []).map(e => h('div', { class: 'brow', 'data-kind': 'long', 'data-slot': String(e.slot) },
+    h('span', {}, 'Twimali Long code ' + e.slot), h('span', { class: 'bval' }, e.state === 'none' ? 'Not made' : 'Made',
+      e.state === 'none' ? btn('m-long-' + e.slot, 'Make code', () => shareMake('long', e.slot, false)) : null)));
+  return h('div', { class: 'card bcard', id: 'bshare' }, h('h3', { style: 'margin-top:18px' }, 'Share'),
+    ir ? h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Each Enterprise code gives one person ' + RATE_NAME[ir] + ' on Twimali Enterprise: KES ' + fmtNum(3000 * ir / 100) + ' a month, with the first ' + RATE_FREE[ir] + ' months free.') : null,
+    ...rows,
+    h('p', { class: 'note', style: 'margin:' + (rows.length ? '14px' : '0') + ' 0 6px' }, 'Each Twimali Long code gives one person the Long for-ever plan on personal Twimali. If one is lost, ask MK.'),
+    ...lrows,
+    h('p', { class: 'note', style: 'margin:12px 0 0' }, 'A code is shown once, when you make it, and then it is gone. Each code works for one person. Only people you give a code to can use it.'));
+}
 function facAdminCard(fp){
   const rows = fp.rows || [];
   return h('div', { class: 'card bcard', id: 'bfp' }, h('h3', { style: 'margin-top:18px' }, 'Free places'),
     h('p', { class: 'bstat', id: 'fpcount' }, fp.total ? fp.used + ' of ' + fp.total + ' used' : 'No free-place codes added yet'),
     ...rows.map(r => h('div', { class: 'brow', 'data-no': String(r.no) }, h('span', {}, 'No. ' + r.no + ' \u00b7 ' + (r.name || r.email || '')), h('span', { class: 'bval' }, r.at ? billDate(r.at, true) : ''))),
-    fp.total ? h('p', { class: 'note', style: 'margin:10px 0 0' }, (fp.total - fp.used) + ' not used yet. Only you can see this list.') : null);
+    fp.total ? h('p', { class: 'note', style: 'margin:10px 0 0' }, (fp.total - fp.used) + ' not used yet. Only you can see this list.') : null,
+    facTree(fp));
+}
+function facTree(fp){
+  const nodes = fp.tree || [], pool = fp.pool || null;
+  if (!nodes.length && !pool) return null;
+  const out = [];
+  const walk = (n, depth) => {
+    out.push(h('div', { class: 'brow ftree', 'data-user': n.user_id, style: 'padding-left:' + (depth * 18) + 'px' },
+      h('span', {}, (n.label || n.name || n.email || 'Account') + ' \u00b7 ' + (n.rate ? RATE_NAME[n.rate] : 'free for ever')),
+      h('span', { class: 'bval' }, (n.rate === 75 ? '' : 'Enterprise ' + n.used + '/' + n.made + ' used \u00b7 ') + 'Long ' + n.long_made + ' made')));
+    nodes.filter(k => k.invited_by === n.user_id).forEach(k => walk(k, depth + 1));
+  };
+  nodes.filter(n => !n.invited_by).forEach(n => walk(n, 0));
+  return h('div', { id: 'bftree', style: 'margin-top:14px' }, h('h3', { style: 'margin:14px 0 6px;font-size:15px' }, 'Who invited whom'), ...out,
+    pool ? h('p', { class: 'note', id: 'poolnote', style: 'margin:10px 0 0' }, 'Twimali Long codes: ' + pool.left + ' free, ' + pool.given + ' given out.' + (pool.left < 6 ? ' Running low. Ask for more.' : '')) : null);
 }
 function badminView(){
   const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBilling }, '\u2039 Back');
@@ -3713,7 +3946,7 @@ function badminView(){
     h('div', { class: 'brow', style: 'border-top:0' }, h('span', {}, 'Months to add'), monthsSel),
     rows.length ? rows.map(a => h('div', { class: 'card bcard badm', 'data-user': a.user_id },
       h('h3', { style: 'margin-top:18px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)' }, a.email || 'No email'),
-      h('p', { class: 'note', style: 'margin:0 0 8px' }, ({ exempt: 'Free account', free: 'Free month, until ' + billDate(a.service_until, true), active: 'Active, until ' + billDate(a.service_until, true), ended: 'Ended ' + billDate(a.service_until, true) }[a.status] || a.status)),
+      h('p', { class: 'note', style: 'margin:0 0 8px' }, ({ exempt: 'Free account', free: 'Free month, until ' + billDate(a.service_until, true), active: 'Active, until ' + billDate(a.service_until, true), ended: 'Ended ' + billDate(a.service_until, true) }[a.status] || a.status) + (a.rate && a.rate < 100 ? ' \u00b7 ' + RATE_NAME[a.rate] : '')),
       ...a.companies.map(c => h('div', { class: 'brow' }, h('span', {}, c.name),
         c.fee_paid ? h('span', { class: 'bval' }, 'KES ' + fmtNum(c.fee) + ' paid ', confirm2('u' + c.id, 'Undo', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: false }), 'Fee marked unpaid.')))
           : confirm2('f' + c.id, 'Mark KES ' + fmtNum(c.fee) + ' paid', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: true }), 'Fee marked paid.')))),
@@ -3747,11 +3980,6 @@ function vineSvg(last, kind){
     lines.push(el('path', { d: 'M9.2 14 C10 27 20 32 33 28.5 C38 27.2 42 25 45 22', 'stroke-width': '1.3' }),
       el('path', { d: 'M45 22 C47 19.5 50 19 52 20.6', 'stroke-width': '1' }));
     fills.push(el('g', { transform: 'translate(4.2 2.64) scale(.88)' }, [el('path', { d: 'M24 31 C22 25.6 25.6 20.8 31.6 21.2 C32.6 26.6 29 30.6 24 31Z M34 28.4 C36.6 33.8 42.6 35.6 48 33.4 C45.6 28.8 39.6 27.2 34 28.4Z M38.6 24.6 C37.6 18.6 41.6 14.2 47.2 14.6 C48 20 44.2 24 38.6 24.6Z' })]));
-  }
-  if (kind === 'par') lines.push(el('path', { d: 'M37.6 27.4 C41.5 31 40 41 41.4 52', 'stroke-width': '1.1' }));
-  if (sub) {
-    lines.push(el('path', { d: kind === 'subl' ? 'M41.4 0 C42.4 8 40.4 17 41.4 22 C41.8 25 41.6 27 41.4 28' : 'M41.4 0 C42.4 17 40.4 35 41.4 52', 'stroke-width': '1.1' }));
-    fills.push(el('path', { d: 'M41.4 28 C40.6 23 44.4 19 50 19.6 C50.6 24.4 46.8 28 41.4 28Z' }));
   }
   fills.push(el('path', { d: thorns }));
   return el('svg', { viewBox: '0 0 56 52', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [
@@ -3793,7 +4021,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 function vineList(rows, extra){
-  return h('ul', { class: 'vine' + (extra ? ' ' + extra : '') }, rows.map((r, i) => h('li', { class: 'vr' + (r.sub ? ' vsub' : '') + (r.sep ? ' vsep' : '') }, vineSvg(i === rows.length - 1, r.sub ? (rows[i + 1] && rows[i + 1].sub ? 'sub' : 'subl') : (rows[i + 1] && rows[i + 1].sub ? 'par' : null)),
+  return h('ul', { class: 'vine' + (extra ? ' ' + extra : '') }, rows.map((r, i) => h('li', { class: 'vr' + (r.sub ? ' vsub' : '') + (r.sep ? ' vsep' : '') + (r.sub && !(rows[i + 1] && rows[i + 1].sub) ? ' vlast' : '') + (!r.sub && rows[i + 1] && rows[i + 1].sub ? ' vpar' : '') + (r.tile ? ' vtile' : '') }, vineSvg(i === rows.length - 1, r.sub ? 'sub' : null),
     h('button', { class: r.cls, type: 'button', 'aria-current': String(!!r.cur), 'data-co': r.co || null, onclick: r.click }, h('span', {}, r.label), r.badge || null))));
 }
 const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'print'));
@@ -3856,11 +4084,12 @@ function companyMenu(c){
   const rcN = (S.r17 && canSee(c) && rcFor(c)) ? rcTotals(rcFor(c).rows).soon : 0;
   const rcBadge = rcN ? h('span', { class: 'cnt', 'aria-label': rcN + ' due soon' }, String(rcN)) : null;
   const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; closePotCheck(); S.perfD = null; if (S.tab === 'pots') S.pots = null; say(null); };
-  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
   if (prac) sect.push(h('button', { id: 'g-start', class: 'mrow', type: 'button', onclick: () => { gStart(); } }, h('span', {}, 'Step by Step')));
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r15 && canSee(c)) { sect.push(row('perf', 'Performance')); sect.push(row('targets', 'Targets')); }
+  if (isSvc(c) && canSee(c)) { sect.push(row('prices', 'Price list')); sect.push(row('proj', 'Projections')); }
   if (S.r13 && c.myRole === 'owner') sect.push(row('brain', 'Brainstorm'));
   if (S.r5 && canSee(c)) {
     if (S.r16) sect.push(row('myinv', 'My investments'));
@@ -3903,8 +4132,9 @@ function menuView(){
     const pick = x => () => pickCompany(x.id), here = x => !S.view && S.sel === x.id;
     if (pr) rows.push({ cls: 'mpr', co: pr.id, label: 'Practice', cur: here(pr), click: pick(pr) });
     real.filter(x => !(x.parent_id && real.some(p => p.id === x.parent_id))).forEach(x => {
-      rows.push({ cls: 'mpr', co: x.id, label: coLabel(x), cur: here(x), click: pick(x) });
-      subsOf(x).filter(k => !k.is_practice).forEach(k => rows.push({ cls: 'mpr', co: k.id, sub: true, label: coLabel(k), cur: here(k), click: pick(k) }));
+      const pt = !!(S.r8 && x.logo && (dispOf(x) === 'logo' || dispOf(x) === 'both'));
+      rows.push({ cls: 'mpr', co: x.id, label: coLabel(x), cur: here(x), click: pick(x), tile: pt });
+      subsOf(x).filter(k => !k.is_practice).forEach(k => rows.push({ cls: 'mpr', co: k.id, sub: true, tile: pt, label: coLabel(k), cur: here(k), click: pick(k) }));
     });
     rows.push({ cls: 'mpr', sep: rows.length > 0, label: 'Reports and summaries', cur: S.view === 'reports', click: go(() => { S.sel = null; S.view = 'reports'; S.grpRep = true; say(null); }) });
     sect.push(vineList(rows, 'colist'));
@@ -4268,7 +4498,7 @@ function previewBar(c, L){
 function repaintLook(){ const el = document.getElementById('look-card'), c = cur(); if (el && c) el.replaceWith(lookCard(c)); }
 function brandPanel(c){
   if (c.myRole !== 'owner') return h('p', { class: 'note' }, 'Only an owner can change the logo and colour.');
-  return lookCard(c);
+  return h('div', {}, lookCard(c), S.r23 ? typeCard(c) : null);
 }
 function lookCard(c){
   const L = lookState(c);
@@ -4459,7 +4689,7 @@ function taxFigures(rule, end, T){
   const lc = e => String(e.category || '').toLowerCase();
   let base = null, tax = null;
   if (rule.basis === 'sales') {
-    base = ents.filter(e => e.direction === 'in' && (lc(e) === 'sale' || lc(e) === 'invoice paid') && !T.ex.has(e.id)).reduce((a, e) => a + cents(e.amount), 0) / 100;
+    base = ents.filter(e => e.direction === 'in' && (lc(e) === 'sale' || lc(e) === 'invoice paid' || lc(e) === 'payment') && !T.ex.has(e.id)).reduce((a, e) => a + cents(e.amount), 0) / 100;
     tax = rule.includes_tax ? base * Number(rule.rate) / (100 + Number(rule.rate)) : base * Number(rule.rate) / 100;
   } else if (rule.basis === 'profit') {
     const inc = ents.filter(e => e.direction === 'in' && !['investment', 'loan received', 'transfer in'].includes(lc(e))).reduce((a, e) => a + cents(e.amount), 0);
@@ -4603,12 +4833,17 @@ async function loadMI(c, force){
   S.mi = { cid: c.id, loading: true, rows: [], f: null }; paintMI();
   const r = await sb.from('my_investments').select('*').eq('company_id', c.id).order('put_in_on', { ascending: false }).order('created_at', { ascending: false });
   if (my !== S.miSeq) return;
+  try { await loadFx(c); } catch (e) {}
+  if (my !== S.miSeq) return;
   S.mi = { cid: c.id, rows: r.data || [], err: r.error ? friendly(r.error) : null, f: null };
   paintMI();
 }
 function myInvForm(c, row){
   const name = h('input', { id: 'mi-n', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Market stall' });
   const amt = h('input', { id: 'mi-a', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Amount you put in' });
+  const amtLab = h('label', { for: 'mi-a' }, 'Amount put in');
+  const hadFx = row ? fxOf('invest', row.id) : null;
+  const fxb = S.r22 ? fxBlock(c, amt, amtLab, 'Amount put in', hadFx) : null;
   const when = dateInput({ id: 'mi-d' }); when.value = row ? row.put_in_on : todayISO();
   const val = h('input', { id: 'mi-v', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional' });
   const note = h('textarea', { id: 'mi-t', rows: '2', maxlength: '300', placeholder: 'Optional' });
@@ -4620,6 +4855,7 @@ function myInvForm(c, row){
       ev.preventDefault(); if (S.saving) return;
       if (name.value.trim().length < 2) return fail('Say what you invested in.');
       const a = numOf(amt.value); if (!(a > 0)) return fail('Enter the amount you put in.');
+      { const fe = fxb ? fxb.check() : null; if (fe) return fail(fe); }
       if (!isoDate(when.value)) return fail('Choose the date you put it in.');
       if (when.value > todayISO()) return fail('That date is in the future.');
       let v = null; if (val.value.trim() !== '') { v = numOf(val.value); if (!(v >= 0)) return fail('The value now must be a number, or leave it empty.'); }
@@ -4627,14 +4863,17 @@ function myInvForm(c, row){
       try {
         const r = await sb.rpc('save_my_investment', { p_company: c.id, p_id: row ? row.id : null, p_name: name.value.trim(), p_amount: a, p_put_in_on: when.value, p_value_now: v, p_note: note.value.trim(), p_status: row ? row.status : 'open' });
         if (r.error) throw r.error;
-        flash(row ? 'Investment changed.' : 'Investment saved.'); loadMI(c, true);
+        let fxm = '';
+        if (fxb) { const rid = row ? row.id : (Array.isArray(r.data) ? (r.data[0] || {}).id : (r.data || {}).id); fxm = await fxApply('invest', rid, fxb, !!hadFx); }
+        flash((row ? 'Investment changed.' : 'Investment saved.') + fxm); loadMI(c, true);
       } catch (e) { fail(friendly(e)); }
       finally { S.saving = false; save.textContent = row ? 'Save changes' : 'Save investment'; }
     } },
     h('h3', { style: 'margin-top:0' }, row ? 'Edit investment' : 'Add an investment'),
     h('p', { class: 'note', style: 'margin:0' }, 'Money you put into something, such as a stall, shares or a savings plan. It is a record only. It does not add Money in or Money out.'),
     h('label', { for: 'mi-n' }, 'What you invested in'), name,
-    h('label', { for: 'mi-a' }, 'Amount put in'), amtBox(amt),
+    fxb ? fxb.node : null,
+    amtLab, amtBox(amt),
     h('label', { for: 'mi-d' }, 'Date'), when,
     h('label', { for: 'mi-v' }, 'Worth now'), amtBox(val),
     h('p', { class: 'note', style: 'margin:6px 0 0;font-size:14px;color:var(--muted)' }, 'What it is worth today. Optional.'),
@@ -4664,6 +4903,7 @@ function myInvPanel(c, noLoad){
     body.push(h('section', { class: 'card ilc' + (x.status === 'closed' ? ' void' : ''), 'aria-label': x.name },
       h('div', { class: 'il-top' }, h('div', { class: 'il-name' }, x.name), h('span', { class: 'tag' + (x.status === 'closed' ? ' warn' : '') }, x.status === 'closed' ? 'Closed' : 'Open')),
       kvRow('Put in', fmt(x.amount, cu) + ' on ' + dateLabel(x.put_in_on)),
+      fxOf('invest', x.id) ? kvRow('In ' + fxOf('invest', x.id).currency, fxLine(fxOf('invest', x.id), cu)) : null,
       kvRow('Worth now', x.value_now == null ? 'Not entered' : fmt(x.value_now, cu)),
       diff == null ? null : kvRow(diff >= 0 ? 'Up' : 'Down', fmt(Math.abs(diff), cu)),
       x.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, x.note) : null,
@@ -4709,18 +4949,29 @@ async function loadRC(c, force){
   const r = await sb.from('running_costs').select('*').eq('company_id', c.id).order('next_due', { ascending: true }).order('created_at', { ascending: true });
   const p = r.error ? null : await sb.from('running_cost_payments').select('*').eq('company_id', c.id).order('paid_on', { ascending: false });
   if (my !== S.rcSeq) return;
+  try { await loadFx(c); } catch (e) {}
+  if (my !== S.rcSeq) return;
   S.rc = { cid: c.id, rows: r.data || [], pay: (p && p.data) || [], err: r.error ? friendly(r.error) : (p && p.error ? friendly(p.error) : null), f: null };
   paintRC(); rcMenuSync(); nfRepaint();
+}
+function rcRateRows(c, x, M){
+  const pays = (M.pay || []).filter(z => z.cost_id === x.id && fxOf('entry', z.entry_id));
+  if (!pays.length) return [];
+  return [h('p', { class: 'note rcrates', style: 'margin:10px 0 2px;font-weight:600' }, 'What it cost you each time'),
+    ...pays.slice(0, 6).map(z => { const f = fxOf('entry', z.entry_id); return kvRow(dateLabel(String(z.paid_on).slice(0, 10)), f.currency + ' ' + fmtNum(Number(f.orig_amount)) + ' \u00b7 ' + c.currency + ' ' + fmtNum(Math.round(Number(f.rate) * Number(f.orig_amount))) + ' \u00b7 rate ' + fmtRate(f.rate)); })];
 }
 function rcRecord(c, x){
   S.tab = 'money'; S.view = null; S.mf = null; S.grpOb = true;
   S.form = { mode: 'out', cat: outTypes(c).includes(x.category) ? x.category : '', amount: String(Number(x.amount)), date: todayISO(), cost: x.id, costName: x.name, pot: x.pot_id || null,
     note: x.name + (x.paid_to ? ' (paid to ' + x.paid_to + ')' : '') };
+  { const f = fxOf('cost', x.id); if (f) S.form.fx = { cur: f.currency, amt: Number(f.orig_amount) }; }
   say(null); render(); window.scrollTo(0, 0);
 }
 function rcForm(c, row){
   const name = h('input', { id: 'rc-n', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Website hosting' });
   const amt = h('input', { id: 'rc-a', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Amount each time' });
+  const amtLab = h('label', { for: 'rc-a' }, 'Amount each time');
+  const hadFx = row ? fxOf('cost', row.id) : null;
   const when = dateInput({ id: 'rc-d' }); when.value = row ? String(row.next_due).slice(0, 10) : '';
   const to = h('input', { id: 'rc-p', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'Optional, for example Sample Host Ltd' });
   const note = h('textarea', { id: 'rc-t', rows: '2', maxlength: '300', placeholder: 'Optional' });
@@ -4739,6 +4990,7 @@ function rcForm(c, row){
     potWrap.replaceChildren(h('label', { id: 'rc-pot-l' }, 'Pot that pays it (optional)'),
       h('div', { class: 'tchips', role: 'group', 'aria-labelledby': 'rc-pot-l' }, pl.pots.map(p => h('button', { type: 'button', class: 'tc' + (pot === p.id ? ' on' : ''), 'aria-pressed': String(pot === p.id), onclick: () => { pot = pot === p.id ? null : p.id; paintPotC(); } }, p.name))));
   };
+  const fxb = S.r22 ? fxBlock(c, amt, amtLab, 'Amount each time', hadFx) : null;
   paintFq(); paintCat();
   if (S.r12 && canSee(c) && !(S.potList && S.potList.cid === c.id)) loadPotList(c).then(paintPotC).catch(() => { potWrap.hidden = true; });
   paintPotC();
@@ -4749,20 +5001,24 @@ function rcForm(c, row){
       ev.preventDefault(); if (S.saving) return;
       if (name.value.trim().length < 2) return fail('Say what the cost is for.');
       const a = numOf(amt.value); if (!(a > 0)) return fail('Enter the amount you pay each time.');
+      { const fe = fxb ? fxb.check() : null; if (fe) return fail(fe); }
       if (!isoDate(when.value)) return fail('Choose the next due date.');
       S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
       try {
         const r = await sb.rpc('save_running_cost', { p_company: c.id, p_id: row ? row.id : null, p_name: name.value.trim(), p_amount: a, p_frequency: fq, p_next_due: when.value,
           p_paid_to: to.value.trim(), p_category: cat, p_pot: pot, p_note: note.value.trim(), p_status: row ? row.status : 'active' });
         if (r.error) throw r.error;
-        flash(row ? 'Running cost changed.' : 'Running cost saved.'); loadRC(c, true);
+        let fxm = '';
+        if (fxb) { const rid = row ? row.id : (Array.isArray(r.data) ? (r.data[0] || {}).id : (r.data || {}).id); fxm = await fxApply('cost', rid, fxb, !!hadFx); }
+        flash((row ? 'Running cost changed.' : 'Running cost saved.') + fxm); loadRC(c, true);
       } catch (e) { fail(friendly(e)); }
       finally { S.saving = false; save.textContent = row ? 'Save changes' : 'Save running cost'; }
     } },
     h('h3', { style: 'margin-top:0' }, row ? 'Edit running cost' : 'Add a running cost'),
     h('p', { class: 'note', style: 'margin:0' }, 'Something this company pays again and again. It is a record only. It does not pay anything, and it does not add Money out by itself.'),
     h('label', { for: 'rc-n' }, 'What it is for'), name,
-    h('label', { for: 'rc-a' }, 'Amount each time'), amtBox(amt),
+    fxb ? fxb.node : null,
+    amtLab, amtBox(amt),
     h('label', { for: 'rc-d' }, 'Next due'), when,
     h('label', { id: 'rc-fq-l' }, 'How often'), fch,
     h('label', { for: 'rc-p' }, 'Paid to'), to,
@@ -4781,7 +5037,7 @@ function rcPanel(c, noLoad){
   if (M.err) return h('div', { id: 'rc-panel', role: 'tabpanel' }, h('h2', { class: 'il-h' }, 'Running costs'), h('div', { class: 'msg err' }, M.err));
   const T = rcTotals(M.rows), live = M.rows.filter(x => x.status === 'active'), stopped = M.rows.filter(x => x.status !== 'active');
   const potName = id => { const pl = (S.potList && S.potList.cid === c.id) ? S.potList : null, p = pl && pl.pots.find(y => y.id === id); return p ? p.name : (S.pmap && S.pmap[id] ? S.pmap[id].name : ''); };
-  if (S.r12 && canSee(c) && !(S.potList && S.potList.cid === c.id) && !S.rcPotAsked) { S.rcPotAsked = c.id; loadPotList(c).then(() => { S.rcPotAsked = null; paintRC(); }).catch(() => { S.rcPotAsked = null; }); }
+  if (S.r12 && canSee(c) && !(S.potList && S.potList.cid === c.id) && !S.rcPotAsked) { S.rcPotAsked = c.id; loadPotList(c).then(() => { S.rcPotAsked = null; if (!(S.rc && S.rc.f)) paintRC(); }).catch(() => { S.rcPotAsked = null; }); }
   body.push(h('h2', { class: 'il-h' }, 'Running costs'));
   body.push(h('p', { class: 'note', style: 'margin:0 0 8px' }, 'What this company pays again and again, such as hosting, domains, rent or wages. It is a record only. It does not pay anything and it does not add entries by itself.'));
   body.push(h('div', { class: 'metrics', id: 'rc-tot' },
@@ -4799,6 +5055,8 @@ function rcPanel(c, noLoad){
     return h('section', { class: 'card ilc' + (stop ? ' void' : ''), 'aria-label': x.name, 'data-rc': x.name },
       h('div', { class: 'il-top' }, h('div', { class: 'il-name' }, x.name), stop ? h('span', { class: 'tag warn' }, 'Stopped') : soon ? h('span', { class: 'tag warn rc-soon' }, rcDueText(x)) : h('span', { class: 'tag' }, 'Active')),
       kvRow('Amount', fmt(x.amount, cu) + ' ' + RC_FREQ[x.frequency]),
+      fxOf('cost', x.id) ? kvRow('In ' + fxOf('cost', x.id).currency, fxLine(fxOf('cost', x.id), cu)) : null,
+      ...rcRateRows(c, x, M),
       stop ? null : kvRow('Next due', dateLabel(String(x.next_due).slice(0, 10)) + (soon ? '' : ' (' + rcDueText(x).toLowerCase() + ')')),
       x.frequency === 'monthly' ? null : kvRow('A month', fmt(rcMonthly(x), cu)),
       x.paid_to ? kvRow('Paid to', x.paid_to) : null,
@@ -4831,7 +5089,41 @@ async function fetchDrafts(){
   if (!S.r6) { S.drafts = []; return; }
   const r = await sb.from('drafts').select('*').order('created_at', { ascending: false });
   S.drafts = r.error ? [] : (r.data || []);
+  try { await fetchFxProof(); } catch (e) { S.fxProof = []; }
   try { nfRepaint(); } catch (e) {}
+}
+/* other-currency entries with nothing attached to show the rate (receipt, pasted message or extra file) */
+async function fetchFxProof(){
+  S.fxProof = [];
+  if (!S.r22) return;
+  const fx = await fetchAll('fx_notes', q => q.select('*').not('entry_id', 'is', null).order('id', { ascending: true }));
+  const ids = fx.map(x => x.entry_id); if (!ids.length) return;
+  const out = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const part = ids.slice(i, i + 100);
+    const er = await sb.from('entries').select('id,company_id,entry_date,amount,category,direction,receipt_path,source_text,voided_at').in('id', part);
+    if (er.error) continue;
+    let withFile = new Set();
+    if (S.r7) { const fr = await sb.from('entry_files').select('entry_id').in('entry_id', part); if (!fr.error) withFile = new Set((fr.data || []).map(z => z.entry_id)); }
+    for (const e of (er.data || [])) {
+      if (e.voided_at || e.receipt_path || (e.source_text && String(e.source_text).trim()) || withFile.has(e.id)) continue;
+      out.push({ e, f: fx.find(x => x.entry_id === e.id) });
+    }
+  }
+  out.sort((a, b) => String(b.e.entry_date).localeCompare(String(a.e.entry_date)));
+  S.fxProof = out;
+}
+function fxProofCard(){
+  const L = S.fxProof || [];
+  if (!L.length) return null;
+  return h('section', { class: 'card', id: 'fx-proof', 'aria-label': 'Other currency, no proof of rate' },
+    h('h3', { style: 'margin-top:0' }, 'Other currency, no proof of rate'),
+    h('p', { class: 'note', style: 'margin:0 0 8px' }, 'These were recorded in another currency with no receipt, pasted message or extra file. Add one so the rate can be checked.'),
+    ...L.map(({ e, f }) => { const co = coById(e.company_id) || (S.companies || []).find(x => x.id === e.company_id), cu = co ? co.currency : 'KES';
+      return h('div', { class: 'fxp-row', 'data-fxp': e.id, style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)' },
+        h('div', { style: 'min-width:0' }, h('b', {}, (co ? (co.is_practice ? 'Practice' : co.name) : 'A company') + ' · ' + dayLabel(String(e.entry_date).slice(0, 10))),
+          h('div', { class: 'note', style: 'margin:2px 0 0' }, e.category + ' · ' + fxLine(f, cu))),
+        h('button', { class: 'quiet', type: 'button', onclick: () => { S.view = null; S.sel = e.company_id; S.tab = 'money'; S.open = null; S.il = null; S.mf = null; S.month = String(e.entry_date).slice(0, 7); S.exs = new Set([e.id]); S.ek = null; render(); window.scrollTo(0, 0); } }, 'Open')); }));
 }
 function coChips(label, selected, onpick, withLater){
   const list = keyCos();
@@ -4918,7 +5210,8 @@ function reviewView(){
       list.length ? h('span', { class: 'wpill', role: 'status' }, list.length + ' waiting') : null,
       h('p', { class: 'note rvnote' }, list.length ? 'Nothing here is in the books until you confirm it. Check each one, then confirm.' : 'Nothing waiting.')),
     S.dmsg ? h('p', { class: 'msg', role: 'status', 'aria-live': 'polite', style: 'margin:0 0 14px' }, S.dmsg) : null,
-    h('div', { id: 'dlist' }, body));
+    h('div', { id: 'dlist' }, body),
+    fxProofCard());
 }
 
 function draftCard(d){
@@ -4992,7 +5285,7 @@ function draftEditor(d){
   const coBox = coChips('dco-l', st.co, v => { const was = st.co; st.co = v; if (v !== was) { if (st.cat && !typeList().includes(st.cat)) st.cat = ''; st.loan = null; sync(); } }, true);
   function typeList(){
     const c = co0();
-    const l = isIn() ? inTypes().slice() : outTypes(c || { categories: (keyCos()[0] || {}).categories || DEF_CATS });
+    const l = isIn() ? inTypes(c).slice() : outTypes(c || { categories: (keyCos()[0] || {}).categories || DEF_CATS });
     if (st.cat && !l.some(t => t.toLowerCase() === st.cat.toLowerCase())) l.push(st.cat);
     return l;
   }
@@ -5010,7 +5303,7 @@ function draftEditor(d){
   }
   const recPicker = receiptPicker(holder, 'derp', 'Receipt or proof (optional)');
   const xPicker = extraPicker(holderX, 'dexf');
-  const isSaleD = () => st.dir === 'in' && ['sale', 'invoice paid'].includes(cl());
+  const isSaleD = () => st.dir === 'in' && ['sale', 'invoice paid', 'payment'].includes(cl());
   function paintX(){
     const c = co0();
     if (!S.r7 || !c || !canWrite(c)) { xWrap.replaceChildren(); return; }
@@ -5662,6 +5955,10 @@ async function buildExport(c, withFiles, say){
     for (const l of await fetchAll('entry_pots', q => q.select('entry_id,pot_id,to_company').eq('company_id', c.id).order('entry_id', { ascending: true }))) potLinks[l.entry_id] = l;
   }
   const potBy = {}; for (const p of potRows) potBy[p.id] = p;
+  const fxEx = { entry: {}, cost: {}, invest: {} };
+  if (S.r22 && canSee(c)) {
+    try { for (const x of await fetchAll('fx_notes', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) { if (x.entry_id) fxEx.entry[x.entry_id] = x; else if (x.cost_id) fxEx.cost[x.cost_id] = x; else if (x.invest_id) fxEx.invest[x.invest_id] = x; } } catch (e) {}
+  }
   const coNm = id => { const x = S.companies.find(y => y.id === id); return x ? x.name : (id ? 'Another company' : ''); };
 
   const paths = []; // {path, zipPath}
@@ -5671,7 +5968,10 @@ async function buildExport(c, withFiles, say){
   const zip = new JSZip();
   zip.file('entries.csv', toCsv([
     ['Date', r => r.e.entry_date], ['Direction', r => r.e.direction === 'in' ? 'Money in' : 'Money out'], ['Category', r => r.e.category],
-    ['Amount', r => Number(r.e.amount)], ['Note', r => r.e.note], ['Reference', r => r.e.reference],
+    ['Amount', r => Number(r.e.amount)],
+    ['Original currency', r => fxEx.entry[r.e.id] ? fxEx.entry[r.e.id].currency : ''], ['Original amount', r => fxEx.entry[r.e.id] ? Number(fxEx.entry[r.e.id].orig_amount) : ''],
+    ['Rate (company currency per 1 original)', r => fxEx.entry[r.e.id] ? Number(fxEx.entry[r.e.id].rate) : ''],
+    ['Note', r => r.e.note], ['Reference', r => r.e.reference],
     ['Recorded by', r => who(r.e.created_by)], ['Recorded at', r => r.e.created_at],
     ['Receipt', r => r.e.receipt_path ? 'Yes' : 'No'], ['Receipt file', r => r.rf],
     ['Extra files', r => r.xs.length || ''], ['Extra file names', r => r.xs.map(x => (x.f.label || 'File') + (x.z ? ' (' + x.z + ')' : '')).join('; ')],
@@ -5717,7 +6017,9 @@ async function buildExport(c, withFiles, say){
     for (const p of rcPays) { const e = byId[p.entry_id]; if (!e || e.voided_at) continue; cnt[p.cost_id] = (cnt[p.cost_id] || 0) + 1; if (!lastP[p.cost_id] || p.paid_on > lastP[p.cost_id]) lastP[p.cost_id] = p.paid_on; }
     const pName = {}; for (const p of potRows) pName[p.id] = p.name;
     zip.file('running-costs.csv', toCsv([
-      ['Name', r => r.name], ['Amount each time', r => Number(r.amount)], ['How often', r => RC_FREQ_T[r.frequency]], ['Next due', r => r.next_due], ['A month', r => rcMonthly(r)], ['A year', r => rcYear(r)],
+      ['Name', r => r.name], ['Amount each time', r => Number(r.amount)],
+      ['Original currency', r => fxEx.cost[r.id] ? fxEx.cost[r.id].currency : ''], ['Original amount', r => fxEx.cost[r.id] ? Number(fxEx.cost[r.id].orig_amount) : ''], ['Rate (company currency per 1 original)', r => fxEx.cost[r.id] ? Number(fxEx.cost[r.id].rate) : ''],
+      ['How often', r => RC_FREQ_T[r.frequency]], ['Next due', r => r.next_due], ['A month', r => rcMonthly(r)], ['A year', r => rcYear(r)],
       ['Paid to', r => r.paid_to], ['Category', r => r.category], ['Pot', r => r.pot_id ? (pName[r.pot_id] || '') : ''], ['Note', r => r.note],
       ['Status', r => r.status === 'active' ? 'Active' : 'Stopped'], ['Stopped on', r => r.stopped_on || ''], ['Last paid', r => lastP[r.id] || ''], ['Payments recorded', r => cnt[r.id] || 0], ['Running cost ID', r => r.id]], rcRows));
   }
@@ -6355,6 +6657,384 @@ function calcIcon(){
   add('rect', { x: '8', y: '6', width: '8', height: '4', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' });
   [[9, 14], [12, 14], [15, 14], [9, 17.5], [12, 17.5], [15, 17.5]].forEach(p => add('circle', { cx: String(p[0]), cy: String(p[1]), r: '1', fill: 'currentColor' }));
   return sv;
+}
+
+/* ----- money in another currency (round 22) ----- */
+const FX_CURS = ['USD','EUR','GBP','UGX','TZS','KES','RWF','ZAR','AED','CNY','INR','CAD','AUD'];
+function fmtRate(r){ r = Number(r); if (!isFinite(r) || r <= 0) return ''; const t = r >= 100 ? r.toFixed(1) : r >= 1 ? r.toFixed(2) : r.toFixed(4); return t.replace(/\.?0+$/, ''); }
+function fxLine(f, cur){ return f.currency + ' ' + fmtNum(Number(f.orig_amount)) + ' \u00b7 ' + cur + ' ' + fmtRate(f.rate) + ' per ' + f.currency; }
+/* ---------- company types, price list, payment tags and Projections (round 23) ---------- */
+const KINDS = [
+  ['service', 'Service or subscription', 'Customers pay you monthly, quarterly, yearly or once. Gives you a price list, payment tags and Projections.'],
+  ['shop', 'Shop', 'Items sold by the kilo or piece, and stock bought from suppliers. These pages are coming; until then it works like General.'],
+  ['rental', 'Rental', 'Tenants, rent due and who has paid. These pages are coming; until then it works like General.'],
+  ['general', 'General', 'Just the core: money in and out, pots, reports, running costs, targets, loans and tax.']
+];
+function kindOf(c){ return (S.r23 && c && S.kinds && S.kinds[c.id]) || 'general'; }
+function isSvc(c){ return !!(S.r23 && c && !c.is_practice && kindOf(c) === 'service'); }
+const PERIODS = [['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['yearly', 'Yearly'], ['one_off', 'One-off']];
+const PER_SPAN = { monthly: 1, quarterly: 3, yearly: 12, one_off: 0, per_unit: 0 };
+const periodName = p => (PERIODS.concat([['per_unit', 'Per unit']]).find(x => x[0] === p) || ['', String(p || '')])[1];
+const perMonthOf = (amt, p) => PER_SPAN[p] ? r2(Number(amt) / PER_SPAN[p]) : 0;
+const monIdx = m => Number(String(m).slice(0, 4)) * 12 + Number(String(m).slice(5, 7)) - 1;
+const tagOf = id => (S.ptags && S.ptags.by && S.ptags.by[id]) || null;
+const tagLine = t => 'Payment · ' + tagKind(t) + (t.customer ? ' · ' + t.customer : '');
+
+async function loadPL(c, force){
+  if (!S.r23 || !canSee(c)) { S.pl = { cid: c.id, rows: [] }; return S.pl; }
+  if (!force && S.pl && S.pl.cid === c.id) return S.pl;
+  const rows = await fetchAll('price_list', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }));
+  rows.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  S.pl = { cid: c.id, rows }; return S.pl;
+}
+async function loadTags(c, force){
+  if (!S.r23 || !canSee(c)) { S.ptags = { cid: c.id, by: {}, list: [] }; return S.ptags; }
+  if (!force && S.ptags && S.ptags.cid === c.id) return S.ptags;
+  const list = await fetchAll('payment_tags', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }));
+  const by = {}; for (const t of list) by[t.entry_id] = t;
+  S.ptags = { cid: c.id, by, list }; return S.ptags;
+}
+async function tagApply(entryId, period, customer, priceId, quantity, unit){
+  if (!S.r23 || !entryId || !period) return '';
+  const args = { p_entry: entryId, p_period: period, p_customer: String(customer || '').trim(), p_price: priceId || null };
+  if (period === 'per_unit') { args.p_quantity = quantity; args.p_unit = unit || null; }
+  const r = await sb.rpc('set_payment_tag', args);
+  S.ptags = null; S.proj = null;
+  return r.error ? ' The payment tag was not saved: ' + friendly(r.error) : '';
+}
+function knownCustomers(){
+  const set = new Map();
+  for (const t of ((S.ptags && S.ptags.list) || [])) { const n = String(t.customer || '').trim(); if (n && !set.has(n.toLowerCase())) set.set(n.toLowerCase(), n); }
+  return [...set.values()].sort((a, b) => a.localeCompare(b));
+}
+/* Payment tag controls used on Money in (new entry) and in an entry's own panel. Returns { node, val(), on } */
+function periodList(){ return S.r24 ? PERIODS.concat([['per_unit', 'Per unit']]) : PERIODS; }
+const plural = (u, n) => (Number(n) === 1 || /s$|kg$/i.test(u)) ? u : u + 's';
+const priceTxt = p => fmtNum(p.amount) + (p.period === 'per_unit' && p.unit ? ' per ' + p.unit : '');
+const tagKind = t => t.period === 'per_unit' ? (fmtNum(t.quantity) + ' × ' + (t.unit || 'unit')) : periodName(t.period);
+function tagBlock(c, init, onPick, amtInput){
+  let per = init && init.period ? init.period : null, priceId = init && init.price_id ? init.price_id : null, touched = false;
+  const who = h('input', { id: 'etc', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'Optional, for example Marcus', 'aria-label': 'Who paid?', list: 'etcl', value: init && init.customer ? init.customer : '' });
+  const dl = h('datalist', { id: 'etcl' }, ...knownCustomers().map(n => h('option', { value: n })));
+  const qty = h('input', { id: 'etq', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '1', 'aria-label': 'How many', value: init && init.quantity ? String(Number(init.quantity)) : '' });
+  const unit = h('input', { id: 'etu', type: 'text', maxlength: '30', autocomplete: 'off', placeholder: 'For example session or hour', 'aria-label': 'What one unit is', value: init && init.unit ? init.unit : '' });
+  const perBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'etp-l' });
+  const prBox = h('div', {}), unitBox = h('div', { id: 'unitbox' });
+  const selPrice = () => { const pl = (S.pl && S.pl.cid === c.id) ? S.pl.rows : []; return pl.find(p => p.id === priceId) || null; };
+  const total = () => { const p = selPrice(), q = numOf(qty.value); if (per === 'per_unit' && p && p.period === 'per_unit' && q > 0 && amtInput && !touched) amtInput.value = String(r2(q * Number(p.amount))); };
+  if (amtInput) amtInput.addEventListener('input', () => { touched = String(amtInput.value).trim() !== ''; });
+  qty.addEventListener('input', total);
+  const paint = () => {
+    perBox.replaceChildren(...periodList().map(([k, t]) => h('button', { type: 'button', class: 'tc' + (per === k ? ' on' : ''), role: 'radio', 'aria-checked': String(per === k), 'data-per': k,
+      onclick: () => { per = k; priceId = null; paint(); } }, t)));
+    const pl = (S.pl && S.pl.cid === c.id) ? S.pl.rows : [];
+    prBox.replaceChildren(...(pl.length ? [h('label', { id: 'etr-l' }, 'Which price? (optional)'),
+      h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'etr-l' }, pl.map(p => h('button', { type: 'button', class: 'tc' + (priceId === p.id ? ' on' : ''), role: 'radio', 'aria-checked': String(priceId === p.id), 'data-price': p.name,
+        onclick: () => {
+          priceId = priceId === p.id ? null : p.id;
+          if (priceId) { per = p.period; if (p.period === 'per_unit') { if (!qty.value.trim()) qty.value = '1'; total(); } else if (onPick) onPick(p); }
+          paint();
+        } }, p.name + ' · ' + priceTxt(p))))] : []));
+    const sp = selPrice();
+    unitBox.hidden = per !== 'per_unit';
+    unitBox.replaceChildren(...(per === 'per_unit' ? [h('label', { for: 'etq' }, 'How many?'), qty,
+      ...((sp && sp.unit) ? [h('p', { class: 'note', id: 'unit-note', style: 'margin:6px 0 0' }, 'Each ' + sp.unit + ' is ' + fmt(sp.amount, c.currency) + '.')] : [h('label', { for: 'etu' }, 'What is one unit?'), unit])] : []));
+  };
+  if (!(S.pl && S.pl.cid === c.id)) loadPL(c).then(paint).catch(() => {});
+  paint();
+  const node = h('div', { id: 'tagwrap' }, h('label', { id: 'etp-l' }, 'How often does this payment come?'), perBox, prBox, unitBox, h('label', { for: 'etc' }, 'Who paid? (optional)'), who, dl);
+  return { node,
+    val: () => { const sp = selPrice(); return { period: per, customer: who.value.trim(), price: priceId, quantity: per === 'per_unit' ? r2(numOf(qty.value)) : null, unit: per === 'per_unit' ? ((sp && sp.unit) || unit.value.trim()) : null }; },
+    check: () => {
+      if (!per) return 'Choose how often this payment comes: monthly, quarterly, yearly, one-off or per unit.';
+      if (per === 'per_unit') { if (!(numOf(qty.value) > 0)) return 'Enter how many units, above zero.'; const sp = selPrice(); if (!((sp && sp.unit) || unit.value.trim())) return 'Say what one unit is, for example session or hour.'; }
+      return null;
+    } };
+}
+function tagEditor(c, e){
+  const cur0 = tagOf(e.id), msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const tb = tagBlock(c, cur0, null);
+  const close = () => { S.tagEd = null; paintLists(); };
+  return h('div', { class: 'tagedit', id: 'tag-editor' }, tb.node, msg,
+    h('div', { class: 'btnrow' },
+      h('button', { type: 'button', class: 'primary', id: 'tag-save', onclick: async () => {
+        const er = tb.check(); if (er) { msg.textContent = er; msg.className = 'msg err'; return; }
+        const v = tb.val(); const x = await tagApply(e.id, v.period, v.customer, v.price, v.quantity, v.unit);
+        if (x) { msg.textContent = x.trim(); msg.className = 'msg err'; return; }
+        S.tagEd = null; await loadTags(c, true); flash('Payment tag saved.'); paintLists();
+      } }, 'Save tag'),
+      cur0 ? h('button', { type: 'button', class: 'quiet', id: 'tag-clear', onclick: async () => {
+        const r = await sb.rpc('clear_payment_tag', { p_entry: e.id });
+        if (r.error) { msg.textContent = friendly(r.error); msg.className = 'msg err'; return; }
+        S.ptags = null; S.proj = null; S.tagEd = null; await loadTags(c, true); flash('Payment tag removed.'); paintLists();
+      } }, 'Remove tag') : null,
+      h('button', { type: 'button', class: 'quiet', onclick: close }, 'Cancel')));
+}
+
+/* Company type card (owner) */
+function typeCard(c){
+  const cur0 = kindOf(c), msg = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  if (c.is_practice) return h('div', { class: 'card', id: 'type-card' }, h('b', {}, 'Company type'), h('p', { class: 'note' }, 'Practice stays a General company.'));
+  return h('div', { class: 'card', id: 'type-card' }, h('b', {}, 'Company type'),
+    h('p', { class: 'note', style: 'margin:6px 0 10px' }, 'The type decides which extra pages this company shows. Nothing you have recorded is ever lost when you change it.'),
+    h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Company type' }, KINDS.map(([k, t]) => h('button', { type: 'button', class: 'tc' + (cur0 === k ? ' on' : ''), role: 'radio', 'aria-checked': String(cur0 === k), 'data-kind': k,
+      onclick: async () => {
+        if (k === cur0) return;
+        const r = await sb.rpc('set_company_kind', { p_company: c.id, p_kind: k });
+        if (r.error) { msg.textContent = friendly(r.error); msg.className = 'msg err'; return; }
+        S.kinds = S.kinds || {}; S.kinds[c.id] = k; S.proj = null; S.tab = 'brand'; flash('Company type changed to ' + (KINDS.find(x => x[0] === k) || ['', k])[1] + '.'); render();
+      } }, t))),
+    h('p', { class: 'note', id: 'kind-note', style: 'margin:10px 0 0' }, (KINDS.find(x => x[0] === cur0) || ['', '', ''])[2]), msg);
+}
+
+/* Price list page */
+function pricesPanel(c){
+  const P = (S.pl && S.pl.cid === c.id) ? S.pl : null;
+  if (!P) { loadPL(c).then(() => repaintPrices()).catch(e => { say(friendly(e), 'err'); repaintPrices(); }); }
+  const write = canWrite(c), body = [h('h2', { style: 'margin:0 0 4px' }, 'Price list'), msgBox()];
+  body.push(h('div', { class: 'card pexp' }, h('p', {}, 'What this company charges. When you record a payment you can pick the price, and Projections uses these figures to show what gets you on track.'),
+    write ? null : h('p', {}, 'You can read the list here. Only an owner or a manager can change it.')));
+  if (!P) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else {
+    const card = h('div', { class: 'card plist', id: 'pr-list' });
+    if (!P.rows.length) card.append(h('p', { class: 'note', style: 'margin:0' }, 'No prices yet.'));
+    for (const p of P.rows) {
+      const mv = perMonthOf(p.amount, p.period);
+      card.append(h('div', { class: 'pot-row', 'data-prrow': p.name },
+        h('div', { class: 'ph' }, h('b', {}, p.name), h('span', {}, fmt(p.amount, c.currency))),
+        h('div', { class: 'ps' }, (p.period === 'per_unit' ? 'Per ' + (p.unit || 'unit') : periodName(p.period)) + (p.period === 'quarterly' || p.period === 'yearly' ? ' · counts as ' + fmt(mv, c.currency) + ' a month' : '')),
+        write ? h('div', { class: 'pk-row' },
+          h('button', { type: 'button', class: 'quiet pk-btn', 'data-edit': p.name, onclick: () => { S.prf = { id: p.id, name: p.name, period: p.period, amount: String(Number(p.amount)), unit: p.unit || '', msg: '' }; repaintPrices(); } }, 'Change'),
+          h('button', { type: 'button', class: 'quiet pk-btn', 'data-del': p.name, onclick: async () => {
+            if (!(await askOk('Delete this price?', 'Payments already recorded keep their tags. Only the list entry goes.', 'Delete it', true))) return;
+            const r = await sb.rpc('delete_price', { p_id: p.id });
+            if (r.error) { flash(friendly(r.error), 'err'); return; }
+            S.proj = null; await loadPL(c, true); flash('Price deleted.'); repaintPrices();
+          } }, 'Delete')) : null));
+    }
+    body.push(card);
+    if (write) {
+      const F = S.prf;
+      if (!F) body.push(h('button', { id: 'pr-add', type: 'button', class: 'primary', onclick: () => { S.prf = { id: null, name: '', period: 'monthly', amount: '', unit: '', msg: '' }; repaintPrices(); } }, '+ Add a price'));
+      else {
+        const nm = h('input', { id: 'pr-name', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Standard plan', 'aria-label': 'What the price is for', value: F.name, oninput: ev => { F.name = ev.target.value; } });
+        const am = h('input', { id: 'pr-amt', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-label': 'Amount', value: F.amount, oninput: ev => { F.amount = ev.target.value; } });
+        const pbox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'pr-pl' });
+        const un = h('input', { id: 'pr-unit', type: 'text', maxlength: '30', autocomplete: 'off', placeholder: 'For example session, hour or photo', 'aria-label': 'What one unit is', value: F.unit || '', oninput: ev => { F.unit = ev.target.value; } });
+        const unBox = h('div', { id: 'pr-unitbox' }), amLab = h('label', { for: 'pr-amt' }, '');
+        const pp = () => {
+          pbox.replaceChildren(...periodList().map(([k, t]) => h('button', { type: 'button', class: 'tc' + (F.period === k ? ' on' : ''), role: 'radio', 'aria-checked': String(F.period === k), 'data-per': k, onclick: () => { F.period = k; pp(); } }, t)));
+          unBox.hidden = F.period !== 'per_unit';
+          unBox.replaceChildren(...(F.period === 'per_unit' ? [h('label', { for: 'pr-unit' }, 'What is one unit?'), un] : []));
+          amLab.textContent = (F.period === 'per_unit' ? 'Price for one unit (' : 'Amount (') + c.currency + ')';
+        };
+        pp();
+        const fm = h('div', { class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || '');
+        body.push(h('form', { class: 'card', id: 'pr-form', onsubmit: async ev => {
+            ev.preventDefault();
+            const a = numOf(F.amount);
+            if (F.name.trim().length < 2) { fm.textContent = 'Say what the price is for.'; fm.className = 'msg err'; return; }
+            if (!(a > 0)) { fm.textContent = 'Enter an amount above zero.'; fm.className = 'msg err'; return; }
+            if (F.period === 'per_unit' && !F.unit.trim()) { fm.textContent = 'Say what one unit is, for example session or hour.'; fm.className = 'msg err'; return; }
+            const sa = { p_company: c.id, p_id: F.id, p_name: F.name.trim(), p_period: F.period, p_amount: a };
+            if (F.period === 'per_unit') sa.p_unit = F.unit.trim();
+            const r = await sb.rpc('save_price', sa);
+            if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
+            S.prf = null; S.proj = null; await loadPL(c, true); flash('Price saved.'); repaintPrices();
+          } },
+          h('h3', { style: 'margin-top:0' }, F.id ? 'Change price' : 'Add a price'),
+          h('label', { for: 'pr-name' }, 'What is it for?'), nm,
+          h('label', { id: 'pr-pl' }, 'How often?'), pbox, unBox,
+          amLab, amtBox(am), fm,
+          h('div', { class: 'btnrow' }, h('button', { class: 'primary', type: 'submit', id: 'pr-save' }, 'Save price'),
+            h('button', { class: 'quiet', type: 'button', onclick: () => { S.prf = null; repaintPrices(); } }, 'Cancel'))));
+      }
+    }
+  }
+  return h('div', { id: 'pr-panel', class: 'pots perf' }, ...body);
+}
+function repaintPrices(){ const el = document.getElementById('pr-panel'), c = cur(); if (el && c) el.replaceWith(pricesPanel(c)); }
+
+/* Projections */
+async function projLoad(c){
+  const my = S.proj = { cid: c.id, loading: true };
+  try {
+    const D = await loadPerfData(c, nowMonth(), 11);
+    await loadTags(c, true); await loadPL(c, true);
+    if (S.proj !== my) return;
+    S.proj = { cid: c.id, D, tags: S.ptags.list, prices: S.pl.rows };
+  } catch (e) { if (S.proj !== my) return; S.proj = { cid: c.id, err: friendly(e) }; }
+  const el = document.getElementById('proj-panel'), cc = cur(); if (el && cc && cc.id === c.id) el.replaceWith(projPanel(cc, true));
+}
+function projTarget(D){
+  const now = nowMonth();
+  const l = (D.targets || []).filter(t => t.kind === 'money_in_min' && !t.pot_id && !t.personal_income && String(t.from_month).slice(0, 7) <= now && !(t.ended_month && now >= String(t.ended_month).slice(0, 7)));
+  return l.length ? l[l.length - 1] : null;
+}
+function projCalc(c, P){
+  const D = P.D, now = nowMonth(), prev = shiftMonth(now, -1);
+  const ents = {}; for (const e of D.ents) if (!e.voided_at && e.direction === 'in') ents[e.id] = e;
+  const tags = P.tags.map(t => ({ t, e: ents[t.entry_id] })).filter(x => x.e);
+  const cover = (x, m) => { const s = PER_SPAN[x.t.period]; if (!s) return false; const d = monIdx(m) - monIdx(String(x.e.entry_date).slice(0, 7)); return d >= 0 && d < s; };
+  const keyOf = x => (x.t.customer || '').trim().toLowerCase() || ('#' + x.t.id);
+  const pu = tags.filter(x => x.t.period === 'per_unit');
+  const puIn = m => r2(pu.filter(x => String(x.e.entry_date).slice(0, 7) === m).reduce((a, x) => a + Number(x.e.amount), 0));
+  const valueIn = m => r2(tags.filter(x => cover(x, m)).reduce((a, x) => a + perMonthOf(x.e.amount, x.t.period), 0) + puIn(m));
+  const nowTags = tags.filter(x => cover(x, now));
+  const nowKeys = new Set(nowTags.map(keyOf));
+  const named = x => !!(x.t.customer || '').trim();
+  const due = []; const dueSeen = new Set();
+  for (const x of tags) {
+    if (x.t.period !== 'monthly' || !cover(x, prev) || !named(x)) continue;
+    const k = keyOf(x); if (nowKeys.has(k) || dueSeen.has(k)) continue;
+    dueSeen.add(k); due.push(x);
+  }
+  const V = valueIn(now), dueV = r2(due.reduce((a, x) => a + Number(x.e.amount), 0)), total = r2(V + dueV);
+  const tg = projTarget(D), T = tg ? Number(tg.amount) : null;
+  const monthlyBase = r2(nowTags.filter(x => x.t.period === 'monthly').reduce((a, x) => a + Number(x.e.amount), 0) + dueV);
+  const puAvg = r2((puIn(now) + puIn(shiftMonth(now, -1)) + puIn(shiftMonth(now, -2))) / 3);
+  const fwd = [1, 2, 3].map(i => { const m = shiftMonth(now, i); const v = r2(tags.filter(x => x.t.period !== 'monthly' && cover(x, m)).reduce((a, x) => a + perMonthOf(x.e.amount, x.t.period), 0) + monthlyBase + puAvg); return { m, v, ok: T == null ? null : v >= T, short: T == null ? null : r2(Math.max(0, T - v)) }; });
+  const people = new Map();
+  for (const x of nowTags) people.set(keyOf(x), { name: (x.t.customer || '').trim() || '', mv: 0, period: x.t.period, due: false });
+  for (const x of nowTags) people.get(keyOf(x)).mv = r2(people.get(keyOf(x)).mv + perMonthOf(x.e.amount, x.t.period));
+  for (const x of due) people.set(keyOf(x), { name: x.t.customer.trim(), mv: Number(x.e.amount), period: 'monthly', due: true });
+  const gap = T == null ? null : r2(Math.max(0, T - total));
+  const rec = (P.prices || []).filter(p => PER_SPAN[p.period]).map(p => ({ p, mv: perMonthOf(p.amount, p.period) })).filter(x => x.mv > 0);
+  const plan = gap > 0 ? rec.map(x => ({ p: x.p, mv: x.mv, n: Math.ceil(gap / x.mv - 1e-9) })) : [];
+  const unitsMap = new Map();
+  for (const x of pu) {
+    const m = String(x.e.entry_date).slice(0, 7), d = monIdx(now) - monIdx(m); if (d < 0 || d > 2) continue;
+    const k = x.t.unit || 'unit', u = unitsMap.get(k) || { unit: k, thisQ: 0, thisCash: 0, all: 0, names: new Set() };
+    if (m === now) { u.thisQ += Number(x.t.quantity); u.thisCash += Number(x.e.amount); const nm = (x.t.customer || '').trim().toLowerCase(); if (nm) u.names.add(nm); }
+    u.all += Number(x.t.quantity); unitsMap.set(k, u);
+  }
+  const units = [...unitsMap.values()].map(u => ({ unit: u.unit, thisQ: r2(u.thisQ), thisCash: r2(u.thisCash), avg: r2(u.all / 3), people: u.names.size }));
+  const unitPlan = gap > 0 ? (P.prices || []).filter(p => p.period === 'per_unit' && Number(p.amount) > 0).map(p => ({ p, n: Math.ceil(gap / Number(p.amount) - 1e-9) })) : [];
+  const rows = D.months.slice(-6).map(m => { const pm = perMonth_(D, m); return { m, inc: pm.inc, out: pm.out, val: valueIn(m) }; });
+  return { now, V, dueV, total, T, tg, gap, fwd, puNow: puIn(now), units, unitPlan, people: [...people.values()], plan, rec, rows, tagged: tags.length, due };
+}
+const perMonth_ = (D, m) => { const x = perfMonth(D, m); return { inc: x.inc, out: x.out }; };
+function projCards(c, P){
+  const K = projCalc(c, P), cu = c.currency, write = canWrite(c), out = [];
+  const goTab = t => () => { S.tab = t; S.proj = null; say(null); render(); window.scrollTo(0, 0); };
+  const openT = async () => { if (!perfOf(c)) await perfLoad(c); openTargetSheet(c, K.tg); };
+  if (K.T == null) {
+    out.push(h('div', { class: 'card pexp', id: 'pj-notarget' },
+      h('p', { style: 'margin:0 0 8px' }, 'Projections shows whether you are on track for a target. Set a money-in target first, for example the figure you want coming in every month.'),
+      write ? h('button', { type: 'button', class: 'primary', id: 'pj-settarget', onclick: openT }, 'Set a target') : h('p', { class: 'note' }, 'An owner or a manager can set one.')));
+  } else {
+    const pct = K.T > 0 ? Math.min(100, Math.round(K.total / K.T * 100)) : 0, ok = K.gap === 0;
+    out.push(h('div', { class: 'card psum', id: 'pj-status' },
+      h('small', {}, 'Your target: money in at least'), h('div', { class: 'big' }, fmt(K.T, cu) + ' a month'),
+      h('div', { class: 'pj-track', role: 'img', 'aria-label': pct + ' per cent of the target' }, h('i', { style: 'width:' + pct + '%' })),
+      h('p', { class: 'pj-line' }, 'Monthly value so far this month: ', h('b', {}, fmt(K.V, cu))),
+      K.puNow > 0 ? h('p', { class: 'pj-line', id: 'pj-pu' }, 'Of this, paid per unit: ' + fmt(K.puNow, cu)) : null,
+      K.dueV > 0 ? h('p', { class: 'pj-line', id: 'pj-due' }, 'Plus ' + fmt(K.dueV, cu) + ' still expected from regulars who paid last month: ' + K.due.map(x => x.t.customer.trim()).join(', ') + '.') : null,
+      h('p', { class: 'pj-verdict ' + (ok ? 'pf-good' : 'pf-bad'), id: 'pj-verdict' }, ok ? 'On track. ' + (K.total > K.T ? fmt(r2(K.total - K.T), cu) + ' above the target.' : 'Right on the target.') : 'Not there yet. Short by ' + fmt(K.gap, cu) + ' a month.'),
+      K.tagged === 0 ? h('p', { class: 'note', id: 'pj-notags' }, 'No payments are tagged yet. When you record money in, choose Payment and say whether it is monthly, quarterly, yearly or one-off. Then I can count your paying customers.') : null,
+      write ? h('button', { type: 'button', class: 'quiet', id: 'pj-chg', onclick: openT }, 'Change target') : null));
+    if (K.gap > 0) {
+      const lines = (K.plan.length || K.unitPlan.length) ? [...K.plan.slice(0, 4).map(x => h('div', { class: 'pot-row', 'data-plan': x.p.name },
+        h('div', { class: 'ph' }, h('b', {}, x.n + (x.n === 1 ? ' more customer' : ' more customers') + ' on ' + x.p.name), h('span', {}, '+ ' + fmt(r2(x.n * x.mv), cu))),
+        h('div', { class: 'ps' }, fmt(x.p.amount, cu) + ' ' + periodName(x.p.period).toLowerCase() + (x.p.period === 'monthly' ? '' : ' (counts as ' + fmt(x.mv, cu) + ' a month)')))),
+        ...K.unitPlan.slice(0, 3).map(x => h('div', { class: 'pot-row', 'data-plan': x.p.name },
+          h('div', { class: 'ph' }, h('b', {}, x.n + ' more ' + plural(x.p.unit || 'unit', x.n) + ' this month'), h('span', {}, '+ ' + fmt(r2(x.n * Number(x.p.amount)), cu))),
+          h('div', { class: 'ps' }, fmt(x.p.amount, cu) + ' per ' + (x.p.unit || 'unit'))))] : [h('p', { class: 'note', style: 'margin:0' }, 'Add your prices on the Price list page and I will show what gets you on track.')];
+      out.push(h('div', { class: 'card plist', id: 'pj-plan' }, h('h3', { style: 'margin:12px 0 0' }, 'What gets you on track'), ...lines,
+        (K.plan.length || K.unitPlan.length) ? h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Any one of these closes the gap. They are not added together.') : null));
+    }
+    out.push(h('div', { class: 'card plist', id: 'pj-next' }, h('h3', { style: 'margin:12px 0 0' }, 'The next three months'),
+      ...K.fwd.map(f => h('div', { class: 'pot-row', 'data-fwd': f.m },
+        h('div', { class: 'ph' }, h('b', {}, monthLabel(f.m)), h('span', {}, fmt(f.v, cu))),
+        h('div', { class: 'ps ' + (f.ok ? '' : 'over') }, f.ok ? 'Meets the target' : 'Short by ' + fmt(f.short, cu)))),
+      h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Counts quarterly and yearly payments that are still running, assumes your monthly customers pay again, and adds your usual per-unit pace.')));
+  }
+  if (K.units.length) out.push(h('div', { class: 'card plist', id: 'pj-units' }, h('h3', { style: 'margin:12px 0 0' }, 'Units this month'),
+    ...K.units.map(u => h('div', { class: 'pot-row', 'data-unit': u.unit },
+      h('div', { class: 'ph' }, h('b', {}, fmtNum(u.thisQ) + ' ' + plural(u.unit, u.thisQ)), h('span', {}, fmt(u.thisCash, cu))),
+      h('div', { class: 'ps' }, 'Usual pace ' + fmtNum(u.avg) + ' a month over the last three months' + (u.people ? ' · ' + u.people + (u.people === 1 ? ' customer' : ' different customers') + ' this month' : '')))),
+    h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Per-unit money counts in the month it arrived.')));
+  out.push(h('div', { class: 'card plist', id: 'pj-cust' }, h('h3', { style: 'margin:12px 0 0' }, 'Paying customers: ' + K.people.length),
+    ...(K.people.length ? K.people.map(p => h('div', { class: 'pot-row', 'data-cust': p.name || 'No name' },
+      h('div', { class: 'ph' }, h('b', {}, p.name || 'No name given'), h('span', {}, fmt(p.mv, cu) + ' a month')),
+      h('div', { class: 'ps' }, periodName(p.period) + (p.due ? ' · paid last month, not yet this month' : '')))) : [h('p', { class: 'note', style: 'margin:0 0 12px' }, 'No tagged payments count for this month yet.')])));
+  const mx = Math.max(1, ...K.rows.map(r => Math.max(r.inc, r.out, r.val)), K.T || 0);
+  out.push(h('div', { class: 'card plist', id: 'pj-trend' }, h('h3', { style: 'margin:12px 0 0' }, 'The last six months'),
+    ...K.rows.map(r => h('div', { class: 'pot-row', 'data-trend': r.m },
+      h('div', { class: 'ph' }, h('b', {}, monthLabel(r.m)), h('span', {}, fmt(r.inc, cu) + ' in')),
+      h('div', { class: 'pj-bars', 'aria-hidden': 'true' }, r.inc > 0 ? h('i', { class: 'pj-in', style: 'width:' + Math.round(r.inc / mx * 100) + '%' }) : null, r.out > 0 ? h('i', { class: 'pj-out', style: 'width:' + Math.round(r.out / mx * 100) + '%' }) : null),
+      h('div', { class: 'ps' }, 'Out ' + fmt(r.out, cu) + ' · monthly value ' + fmt(r.val, cu) + (K.T != null ? ' · target ' + fmt(K.T, cu) : '')))),
+    h('p', { class: 'note', style: 'margin:0 0 12px' }, 'Money in is cash that arrived. Monthly value spreads quarterly and yearly payments over the months they cover and counts per-unit money in the month it arrived.')));
+  out.push(h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'quiet', id: 'pj-prices', onclick: goTab('prices') }, 'Price list'), h('button', { type: 'button', class: 'quiet', id: 'pj-targets', onclick: goTab('targets') }, 'Targets')));
+  return out;
+}
+function projPanel(c, noLoad){
+  const P = S.proj && S.proj.cid === c.id ? S.proj : null;
+  if (!P && !noLoad) projLoad(c);
+  const body = [h('h2', { style: 'margin:0 0 4px' }, 'Projections'), msgBox()];
+  if (!P || P.loading) body.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (P.err) body.push(h('div', { class: 'msg err' }, P.err));
+  else body.push(...projCards(c, P));
+  return h('div', { id: 'proj-panel', class: 'pots perf' }, ...body);
+}
+
+const fxOf = (kind, id) => (S.fxm && S.fxm[kind] && S.fxm[kind][id]) || null;
+async function loadFx(c, force){
+  if (!S.r22 || !canSee(c)) { S.fxm = { cid: c.id, entry: {}, cost: {}, invest: {} }; return S.fxm; }
+  if (!force && S.fxm && S.fxm.cid === c.id) return S.fxm;
+  const m = { cid: c.id, entry: {}, cost: {}, invest: {} };
+  try {
+    const rows = await fetchAll('fx_notes', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }));
+    for (const x of rows) { if (x.entry_id) m.entry[x.entry_id] = x; else if (x.cost_id) m.cost[x.cost_id] = x; else if (x.invest_id) m.invest[x.invest_id] = x; }
+  } catch (e) {}
+  S.fxm = m; return m;
+}
+/* The switch, currency, original amount and the rate it works out. amtInput is the form's own amount box (the company currency). */
+function fxBlock(c, amtInput, amtLabel, baseText, init){
+  let on = false;
+  const others = FX_CURS.filter(x => x !== c.currency);
+  const sel = h('select', { id: 'fx-cur', 'aria-label': 'Currency' }, ...others.map(x => h('option', { value: x }, x)));
+  const orig = h('input', { id: 'fx-amt', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0' });
+  const rate = h('p', { id: 'fx-rate', class: 'note', 'aria-live': 'polite', style: 'margin:6px 0 0;font-weight:600' });
+  const hint = h('p', { class: 'note', id: 'fx-hint', style: 'margin:6px 0 0' });
+  const origLab = h('label', { for: 'fx-amt' }, 'Amount');
+  const panel = h('div', { id: 'fx-panel', hidden: true },
+    h('div', { class: 'two' }, h('div', {}, h('label', { for: 'fx-cur' }, 'Currency'), sel), h('div', {}, origLab, amtBox(orig))), hint, rate);
+  const paint = () => {
+    origLab.textContent = 'Amount in ' + sel.value;
+    hint.textContent = 'Type the amount below as it came to in ' + c.currency + ', from your M-Pesa or bank message. No exchange rate is looked up.';
+    const a = numOf(amtInput.value), o = numOf(orig.value);
+    rate.textContent = a > 0 && o > 0 ? 'Rate: ' + c.currency + ' ' + fmtRate(a / o) + ' per ' + sel.value : '';
+  };
+  const sw = h('button', { type: 'button', id: 'fx-sw', class: 'fxrow', role: 'switch', 'aria-checked': 'false', onclick: () => set(!on) },
+    h('span', {}, 'In another currency'), h('span', { class: 'fxk', 'aria-hidden': 'true' }));
+  function set(v, cur, amt){
+    on = !!v; sw.setAttribute('aria-checked', String(on)); panel.hidden = !on;
+    if (cur && FX_CURS.includes(cur) && cur !== c.currency) sel.value = cur;
+    if (amt != null) orig.value = String(amt);
+    amtLabel.textContent = on ? 'What it came to (' + c.currency + ')' : baseText;
+    paint();
+  }
+  [amtInput, orig].forEach(i => i.addEventListener('input', paint)); sel.addEventListener('change', paint);
+  if (init) set(true, init.currency || init.cur, init.orig_amount != null ? init.orig_amount : init.amt);
+  return { node: h('div', { class: 'fxwrap' }, sw, panel), on: () => on, set,
+    check(){ if (!on) return null; return numOf(orig.value) > 0 ? null : 'Enter the amount in ' + sel.value + '.'; },
+    val(){ return on ? { cur: sel.value, amt: Math.round(numOf(orig.value) * 100) / 100 } : null; } };
+}
+async function fxApply(kind, id, fb, had){
+  if (!S.r22 || !id) return '';
+  const v = fb ? fb.val() : null;
+  if (v) { const r = await sb.rpc('set_fx', { p_kind: kind, p_ref: id, p_currency: v.cur, p_amount: v.amt }); S.fxm = null; return r.error ? ' The other-currency note was not saved: ' + friendly(r.error) : ''; }
+  if (had) { const r = await sb.rpc('clear_fx', { p_kind: kind, p_ref: id }); S.fxm = null; return r.error ? ' The other-currency note was not removed: ' + friendly(r.error) : ''; }
+  return '';
+}
+const FX_SYM = { '$': 'USD', '\u20ac': 'EUR', '\u00a3': 'GBP' };
+function fxDetect(text, homeCur){
+  const t = String(text || ''), codes = 'USD|EUR|GBP|UGX|TZS|RWF|ZAR|AED|CNY|INR|CAD|AUD';
+  const m = t.match(new RegExp('\\b(' + codes + ')\\.?\\s*([\\d,]*\\d(?:\\.\\d{1,2})?)', 'i')) || t.match(/([$\u20ac\u00a3])\s*([\d,]*\d(?:\.\d{1,2})?)/);
+  if (!m) return null;
+  const cur = (FX_SYM[m[1]] || m[1]).toUpperCase(), amt = parseFloat(m[2].replace(/,/g, ''));
+  return cur !== homeCur && amt > 0 ? { cur, amt } : null;
 }
 function amtBox(input){
   return h('div', { class: 'amtrow' }, input,
