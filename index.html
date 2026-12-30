@@ -566,6 +566,15 @@ body.offline .bar{top:44px}
   .ent:hover{border-radius:12px;box-shadow:0 0 0 1px var(--muted);transform:translateY(-1px)}
   .dcard:hover{box-shadow:0 0 0 1px var(--muted),0 6px 14px rgba(0,0,0,.35);transform:translateY(-1px)}
 }
+/* cards on Shop, Projections, Items and report pages join the hover and scroll focus */
+.plist,.psum,.pexp{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+@media (hover:hover) and (pointer:fine){
+  :has(> .plist:hover)>.plist:not(:hover),:has(> .psum:hover)>.plist{opacity:.4;transform:scale(.97)}
+  .plist:hover,.psum:hover{box-shadow:0 0 0 1px var(--muted),0 6px 14px rgba(0,0,0,.35);transform:translateY(-1px)}
+}
+/* touch: the card in the middle of the screen comes forward, the others fade (like Twimali on the phone) */
+.sf-dim{opacity:.42;transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.sf-dim{transform:none}.plist,.psum,.pexp{transition:none}}
 @media (prefers-reduced-motion:reduce){.dcard{transition:none}main:has(.ent:hover) .ent:not(:hover),main:has(.dcard:hover) .dcard:not(:hover){transform:none}}
 .menu.mgrad{background-image:linear-gradient(180deg,color-mix(in srgb,var(--mg) 13%,var(--bg)) 0,var(--bg) 62%)}
 .menu .mrow,.menu .grp,.menu .mco,.menu .mpr{min-height:66px}
@@ -1252,6 +1261,7 @@ function flash(text, kind){
 function friendly(err){
   const m = (err && err.message) || String(err);
   if (/give your official names \(at least 3/i.test(m)) return 'Please give your full name (at least 3 characters).';
+  if (/could not find the function.*attach_message/i.test(m)) return 'Adding a message later needs one more setup step. Run setup-round26.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(save_draft|confirm_draft|delete_draft|drafts)/i.test(m) || /permission denied.*drafts/i.test(m)) return 'Entry needs one more setup step. Run setup-round6.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_entry_file|add_tax_rule|add_tax_payment|mark_exempt|entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m) || /permission denied.*(entry_files|tax_rules|entry_exempt|tax_payments)/i.test(m)) return 'Extra information and Tax need one more setup step. Run setup-round7.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation|column).*(set_company_look|logo_display|logo_plate)/i.test(m)) return 'Logo and colour need one more setup step. Run setup-round8.sql in Supabase (SQL Editor), then reload this page.';
@@ -1298,7 +1308,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.r26 = false; S.addm = null; S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -2188,6 +2198,7 @@ function entryRow(c, e){
   if (xfs.length) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(op && op.kind === 'extra')), onclick: () => toggleOpen(e, 'extra') }, 'Extra (' + xfs.length + ')'));
   if (S.r7 && !v && canWrite(c) && xfs.length < MAX_EXTRA) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.addx && S.addx.id === e.id)), onclick: () => { S.addx = S.addx && S.addx.id === e.id ? null : { id: e.id, items: [], max: MAX_EXTRA - xfs.length }; S.voiding = null; S.adding = null; paintLists(); } }, 'Add information'));
   if (!v && canWrite(c) && !e.receipt_path) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(!!(S.adding && S.adding.id === e.id)), onclick: () => { S.adding = S.adding && S.adding.id === e.id ? null : { id: e.id, file: null }; S.voiding = null; paintLists(); } }, 'Add receipt'));
+  if (S.r26 && !v && canWrite(c) && !(e.source_text && String(e.source_text).trim())) acts.push(h('button', { class: 'link', type: 'button', 'data-addmsg': '1', 'aria-expanded': String(!!(S.addm && S.addm.id === e.id)), onclick: () => { S.addm = S.addm && S.addm.id === e.id ? null : { id: e.id }; S.voiding = null; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, 'Add message'));
   if (S.r23 && isSvc(c) && e.direction === 'in' && !v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(S.tagEd === e.id), onclick: () => { S.tagEd = S.tagEd === e.id ? null : e.id; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, tagOf(e.id) ? 'Payment tag' : 'Tag as payment'));
   if (isShop(c) && !v && canWrite(c) && (e.direction === 'in' ? String(e.category || '').toLowerCase() === 'sale' : String(e.category || '').toLowerCase() === 'stock')) acts.push(h('button', { class: 'link', type: 'button', 'aria-expanded': String(S.tagEd === e.id), onclick: () => { S.tagEd = S.tagEd === e.id ? null : e.id; S.exs = S.exs || new Set(); S.exs.add(e.id); paintLists(); } }, e.direction === 'in' ? (tagOf(e.id) ? 'Sale item' : 'Tag as sale item') : (stockOf(e.id) ? 'Stock details' : 'Add stock details')));
   if (!v && canWrite(c)) acts.push(h('button', { class: 'link', type: 'button', onclick: () => { S.voiding = S.voiding === e.id ? null : e.id; S.adding = null; paintLists(); } }, 'Void'));
@@ -2203,9 +2214,9 @@ function entryRow(c, e){
       } }, why, h('button', { class: 'primary', type: 'submit' }, 'Void entry'),
       h('button', { class: 'quiet', type: 'button', onclick: () => { S.voiding = null; paintLists(); } }, 'Cancel'));
   }
-  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id || S.tagEd === e.id;
+  const isOpen = window.__expandAll === true || (S.exs && S.exs.has(e.id)) || !!op || (S.adding && S.adding.id === e.id) || (S.addx && S.addx.id === e.id) || S.voiding === e.id || S.tagEd === e.id || (S.addm && S.addm.id === e.id);
   const toggleRow = () => {
-    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.tagEd === e.id) S.tagEd = null; if (S.exs) S.exs.delete(e.id); }
+    if (isOpen) { if (S.open && S.open.id === e.id) S.open = null; if (S.adding && S.adding.id === e.id) S.adding = null; if (S.addx && S.addx.id === e.id) S.addx = null; if (S.voiding === e.id) S.voiding = null; if (S.tagEd === e.id) S.tagEd = null; if (S.addm && S.addm.id === e.id) S.addm = null; if (S.exs) S.exs.delete(e.id); }
     else { S.exs = S.exs || new Set(); S.exs.add(e.id); }
     paintLists();
   };
@@ -2216,11 +2227,15 @@ function entryRow(c, e){
     (S.rcp && S.rcp[e.id]) ? kvRow('Running cost', S.rcp[e.id]) : null,
     e.reference ? kvRow('Reference', e.reference) : null,
     fxOf('entry', e.id) ? kvRow('Other currency', fxLine(fxOf('entry', e.id), c.currency)) : null,
-    (S.r23 && tagOf(e.id)) ? kvRow('Payment', tagKind(tagOf(e.id)) + (tagOf(e.id).customer ? ' · ' + tagOf(e.id).customer : '')) : null,
+    (S.r23 && tagOf(e.id) && !isShop(c)) ? kvRow('Payment', tagKind(tagOf(e.id)) + (tagOf(e.id).customer ? ' · ' + tagOf(e.id).customer : '')) : null,
+    (isShop(c) && tagOf(e.id)) ? kvRow('Sold', saleLine(c, tagOf(e.id)).replace('Sold · ', '')) : null,
+    (isShop(c) && stockOf(e.id)) ? kvRow('Stock', stockLine(c, stockOf(e.id)).replace('Stock · ', '')) : null,
     (fxOf('entry', e.id) && !v && !e.receipt_path && !e.source_text && !xfs.length) ? h('p', { class: 'note fxnoproof', style: 'margin:6px 0' }, 'No proof of rate yet. Add the receipt or an extra file showing what it cost in ' + c.currency + '.') : null,
     kvRow('Receipt', e.receipt_added_at ? 'Added ' + dayLabel(localDay(e.receipt_added_at)) + ' by ' + (adder || 'a team member') : (e.receipt_path ? 'Attached' : 'None yet')),
+    (S.r26 || e.source_text) ? kvRow('Message', e.source_added_at ? 'Added later by ' + (((S.members[c.id] || []).find(m => m.user_id === e.source_added_by) || {}).display_name || 'a team member') + ', ' + dayLabel(localDay(e.source_added_at)) + ' ' + localDay(e.source_added_at).slice(0, 4) + '. Not part of the original entry.' : (e.source_text ? 'Saved with the entry' : 'None yet')) : null,
     acts.length ? h('div', { class: 'acts' }, acts) : null,
     voidForm,
+    S.addm && S.addm.id === e.id && !v && !(e.source_text && String(e.source_text).trim()) ? addMessageForm(c, e) : null,
     S.adding && S.adding.id === e.id && !v && !e.receipt_path ? addReceiptForm(c, e) : null,
     S.addx && S.addx.id === e.id && !v ? addExtraForm(c, e) : null,
     S.tagEd === e.id && !v ? (isShop(c) ? shopTagEditor(c, e) : tagEditor(c, e)) : null,
@@ -2242,6 +2257,23 @@ function entryRow(c, e){
     panel);
 }
 
+function addMessageForm(c, e){
+  const ta = h('textarea', { id: 'am-text', rows: '4', maxlength: '2000', placeholder: 'Paste the message here', 'aria-label': 'Message', style: 'min-height:96px', oninput: () => { fm.hidden = true; } });
+  const fm = h('div', { class: 'msg err', role: 'alert', hidden: true });
+  const save = h('button', { class: 'primary', type: 'button', id: 'am-save', onclick: async () => {
+    if (S.saving) return;
+    if (!ta.value.trim()) { fm.textContent = 'Paste the message first.'; fm.hidden = false; return; }
+    S.saving = true; save.textContent = 'Saving…'; fm.hidden = true;
+    try {
+      const r = await sb.rpc('attach_message', { p_entry: e.id, p_text: ta.value });
+      if (r.error) throw r.error;
+      S.addm = null; flash('Message added.'); await fetchEntries(true);
+    } catch (x) { fm.textContent = friendly(x); fm.hidden = false; }
+    finally { S.saving = false; save.textContent = 'Save message'; }
+  } }, 'Save message');
+  return h('div', { class: 'addrow', id: 'am-form' }, ta, h('p', { class: 'note', style: 'margin:6px 0' }, 'You can add a message once. It cannot be changed or removed afterwards.'), fm,
+    h('div', { class: 'go' }, save, h('button', { class: 'quiet', type: 'button', onclick: () => { S.addm = null; paintLists(); } }, 'Cancel')));
+}
 function addReceiptForm(c, e){
   const A = S.adding;
   const fm = h('div', { class: 'msg err', role: 'alert', hidden: true });
@@ -2437,6 +2469,8 @@ function entryForm(c, dir0, pre, paste){
   } });
   fxb = S.r22 ? fxBlock(c, amt, amtLab, 'Amount (' + c.currency + ')', pre.fx ? { cur: pre.fx.cur, amt: pre.fx.amt } : null) : null;
   const holderX = { items: [], max: MAX_EXTRA };
+  const srcTa = pre.source ? null : h('textarea', { id: 'em', rows: '3', maxlength: '2000', placeholder: 'Paste the M-Pesa or bank message here. Optional.', 'aria-label': 'Message', style: 'min-height:84px' });
+  const srcVal = () => pre.source || (srcTa && srcTa.value.trim()) || null;
   const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
   let exempt = false, taxId = pre.taxRule || null;
   const shopOn = isShop(c);
@@ -2567,18 +2601,18 @@ function entryForm(c, dir0, pre, paste){
         let path = null;
         if (holder.file) path = await uploadReceipt(c.id, holder.file);
         const args = { p_company: c.id, p_direction: dir, p_amount: a, p_date: date.value, p_category: cat.value,
-          p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: pre.source || null, p_receipt_path: path };
+          p_note: note.value.trim(), p_reference: pre.reference || null, p_source_text: srcVal(), p_receipt_path: path };
         let r;
         if (isInv()) {
           let ag = null; if (holderA.file) ag = await uploadReceipt(c.id, holderA.file, 'agreements');
           r = await sb.rpc('add_investment', { p_company: c.id, p_amount: a, p_date: date.value, p_investor: invName.value.trim(), p_stake: sk, p_note: note.value.trim(),
-            p_agreement_path: ag, p_receipt_path: path, p_reference: pre.reference || null, p_source_text: pre.source || null });
+            p_agreement_path: ag, p_receipt_path: path, p_reference: pre.reference || null, p_source_text: srcVal() });
         } else if (isRep()) {
           r = await sb.rpc('add_loan_repayment', { p_loan: loanId, p_amount: a, p_date: date.value, p_note: note.value.trim(), p_receipt_path: path,
-            p_reference: pre.reference || null, p_source_text: pre.source || null });
+            p_reference: pre.reference || null, p_source_text: srcVal() });
         } else if (isTaxPay()) {
           r = await sb.rpc('add_tax_payment', { p_rule: taxId, p_amount: a, p_date: date.value, p_note: note.value.trim(), p_receipt_path: path,
-            p_reference: pre.reference || null, p_source_text: pre.source || null });
+            p_reference: pre.reference || null, p_source_text: srcVal() });
         } else r = await sb.rpc('add_entry', args);
         if (r.error) throw r.error;
         let extra = '';
@@ -2616,6 +2650,7 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, amtLab, amtBox(amt))),
     fxb ? fxb.node : null,
     catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
+    srcTa ? h('label', { for: 'em' }, 'Message (optional)') : null, srcTa, srcTa ? h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Paste the M-Pesa or bank message. It is kept with the entry for good.') : null,
     exWrap, taxWrap, tagWrap, stkWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
 }
 
@@ -3609,6 +3644,7 @@ async function facAfterLoad(){
   try { const t = await sb.from('companies').select('id,kind'); S.r23 = !t.error; S.kinds = {}; if (!t.error) for (const x of (t.data || [])) S.kinds[x.id] = x.kind; } catch (e) { S.r23 = false; S.kinds = null; }
   try { if (S.r23) { const t = await sb.from('price_list').select('unit').limit(1); S.r24 = !t.error; } else S.r24 = false; } catch (e) { S.r24 = false; }
   try { if (S.r24) { const t = await sb.from('stock_tags').select('id').limit(1); S.r25 = !t.error; } else S.r25 = false; } catch (e) { S.r25 = false; }
+  try { const t = await sb.from('entries').select('source_added_at').limit(1); S.r26 = !t.error; } catch (e) { S.r26 = false; }
   let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
   if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
@@ -5152,6 +5188,7 @@ function quickView(home){
   const amt = h('input', { id: 'qa', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-describedby': 'qa-c' });
   const date = dateInput({ id: 'qd' }); date.value = todayISO();
   const note = h('input', { id: 'qn', type: 'text', maxlength: '300', placeholder: 'What was it? Optional' });
+  const msgTa = h('textarea', { id: 'qm', rows: '3', maxlength: '2000', placeholder: 'Paste the M-Pesa or bank message here. Optional.', 'aria-label': 'Message', style: 'min-height:84px' });
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
   const dirBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Money in or out' });
@@ -5175,10 +5212,10 @@ function quickView(home){
         S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
         try {
           const r = await sb.rpc('save_draft', { p_id: null, p_company: f.co || null, p_direction: f.dir, p_amount: a, p_date: date.value, p_category: null,
-            p_note: note.value.trim(), p_reference: null, p_source_text: null, p_receipt_path: null, p_extra: {} });
+            p_note: note.value.trim(), p_reference: null, p_source_text: msgTa.value.trim() || null, p_receipt_path: null, p_extra: {} });
           if (r.error) throw r.error;
           await fetchDrafts(); repaintMenu();
-          amt.value = ''; note.value = '';
+          amt.value = ''; note.value = ''; msgTa.value = '';
           const c2 = f.co ? coById(f.co) : null;
           fm.className = 'msg'; fm.replaceChildren('Saved to review' + (c2 ? ' for ' + (c2.is_practice ? 'Practice' : c2.name) : '') + '. ',
             h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.sel = null; S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'Reviews (' + (S.drafts || []).length + ')'));
@@ -5188,6 +5225,7 @@ function quickView(home){
       } },
       dirBox,
       h('div', { class: 'two' }, h('div', {}, h('label', { for: 'qd' }, 'Date'), date), h('div', {}, h('label', { for: 'qa', id: 'qa-c' }, 'Amount'), amtBox(amt)), h('div', { class: 'qnote' }, h('label', { for: 'qn' }, 'Note'), note)),
+      h('label', { for: 'qm' }, 'Message (optional)'), msgTa, h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Paste the M-Pesa or bank message. It is kept with the entry for good.'),
       h('label', { id: 'qco-l' }, 'Where does it belong?'), co,
       fm, save),
     (home && !S.loading && !real.length) ? h('div', { style: 'margin-top:26px' }, companyForm()) : null,
@@ -7168,6 +7206,40 @@ function shopPanel(c, noLoad){
   return h('div', { id: 'shop-panel', class: 'pots perf' }, ...body);
 }
 
+/* ===== touch scroll focus: the card in the middle of the screen comes forward ===== */
+(function(){
+  const SEL = '.ent,.co,.dcard,.opt,.ilc,.metric,.plist';
+  const touchy = () => { if (window.__forceTouch === true) return true; try { return matchMedia('(hover:none),(pointer:coarse)').matches; } catch (e) { return false; } };
+  let busy = false;
+  function run(){
+    busy = false;
+    const all = [...document.querySelectorAll(SEL)];
+    if (!touchy() || window.__noScrollFocus) { for (const el of all) el.classList.remove('sf-dim'); return; }
+    const groups = new Map(), mid = window.innerHeight * 0.5, act = document.activeElement;
+    for (const el of all.slice(0, 500)) {
+      if (!el.offsetParent || el.closest('.menu,.sheet,.xs,.modal,.guide,form.formcard,.m-form')) { el.classList.remove('sf-dim'); continue; }
+      const key = (el.matches('.ent,.dcard') ? el.closest('main') : el.parentElement) || document.body;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(el);
+    }
+    for (const [, list] of groups) {
+      if (list.length < 2) { for (const el of list) el.classList.remove('sf-dim'); continue; }
+      let best = null, bd = Infinity;
+      for (const el of list) {
+        const r = el.getBoundingClientRect();
+        const d = (r.top <= mid && r.bottom >= mid) ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+        if (d < bd) { bd = d; best = el; }
+      }
+      for (const el of list) el.classList.toggle('sf-dim', el !== best && !(act && el.contains(act) && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName)));
+    }
+  }
+  const go = () => { if (!busy) { busy = true; requestAnimationFrame(run); } };
+  window.addEventListener('scroll', go, { passive: true });
+  window.addEventListener('resize', go);
+  try { new MutationObserver(() => go()).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  window.__scrollFocus = run;
+})();
+
 const fxOf = (kind, id) => (S.fxm && S.fxm[kind] && S.fxm[kind][id]) || null;
 async function loadFx(c, force){
   if (!S.r22 || !canSee(c)) { S.fxm = { cid: c.id, entry: {}, cost: {}, invest: {} }; return S.fxm; }
@@ -7192,7 +7264,7 @@ function fxBlock(c, amtInput, amtLabel, baseText, init){
     h('div', { class: 'two' }, h('div', {}, h('label', { for: 'fx-cur' }, 'Currency'), sel), h('div', {}, origLab, amtBox(orig))), hint, rate);
   const paint = () => {
     origLab.textContent = 'Amount in ' + sel.value;
-    hint.textContent = 'Type the amount below as it came to in ' + c.currency + ', from your M-Pesa or bank message. No exchange rate is looked up.';
+    hint.textContent = 'Type the amount above as it came to in ' + c.currency + ', from your M-Pesa or bank message. No exchange rate is looked up.';
     const a = numOf(amtInput.value), o = numOf(orig.value);
     rate.textContent = a > 0 && o > 0 ? 'Rate: ' + c.currency + ' ' + fmtRate(a / o) + ' per ' + sel.value : '';
   };
