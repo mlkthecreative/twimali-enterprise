@@ -183,6 +183,14 @@ input:-webkit-autofill{-webkit-text-fill-color:#efede6;caret-color:#fff;transiti
 .bcard h3+.brow{border-top:0}
 .brow .bval{text-align:right;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .brow .bval.due{color:var(--danger)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:12px 0 0}
+.tgrid label{display:block;margin:0 0 4px;font-size:14px;color:var(--muted)}
+.tgrid input{width:100%}
+@media (min-width:760px){.tgrid{grid-template-columns:repeat(4,1fr)}}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--tint-line);white-space:nowrap}
+.pill.chk{color:var(--danger);border-color:var(--danger)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.crow select{width:auto;max-width:62%;min-height:44px}
 .brow button{min-height:42px}
 button:disabled{opacity:.55;cursor:default}
 button.primary:disabled{background:var(--ca);border-color:var(--line);color:var(--muted);opacity:1}
@@ -1366,6 +1374,7 @@ function friendly(err){
   if (/(could not find the (function|table)|relation).*(invoices|invoice_lines|invoice_payments|company_details|create_invoice|cancel_invoice|save_company_details|record_invoice_payment)/i.test(m) || /permission denied.*(invoices|invoice_lines|invoice_payments|company_details)/i.test(m)) return 'Invoices need one more setup step. Run setup-round28.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(tenants|tenant_rents|rent_links|save_tenant|change_rent|end_tenancy|delete_tenant|record_rent_link)/i.test(m) || /permission denied.*(tenants|rent_links|tenant_rents)/i.test(m)) return 'Rental needs one more setup step. Run setup-round27.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(running_costs|save_running_cost|delete_running_cost|record_cost_payment|running_cost_payments)/i.test(m) || /permission denied.*running_cost/i.test(m)) return 'Running costs need one more setup step. Run setup-round17.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(country_list|set_my_country|admin_tiers|admin_set_tier|admin_add_tier|admin_countries|admin_set_country_tier|admin_set_user_country|admin_payment_countries|price_tiers|public\.countries)/i.test(m) || /permission denied.*(price_tiers|countries)/i.test(m)) return 'Prices by region need one more setup step. Run setup-round30.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
   if (/mime type/i.test(m)) return 'PDF receipts need one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), or use a photo or screenshot instead.';
   if ((err && (err.code === 'PGRST205' || err.code === '42P01' || err.code === '42703' || err.code === 'PGRST202')) || /schema cache|does not exist|could not find the function/i.test(m))
@@ -1377,6 +1386,16 @@ function msgBox(){ const m = S.msg; return h('div', { id: 'mainmsg', class: 'msg
 /* ---------- small helpers ---------- */
 function fmtNum(n){ const v = Number(n); return v.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }); }
 const fmt = (n, cur) => cur + ' ' + fmtNum(n);
+/* ----- round 30: prices by region. Money on the plan pages is in the plan's own currency. ----- */
+const bcur = b => (b && b.currency) || 'KES';
+const bm = (n, cur) => (cur || 'KES') + ' ' + fmtNum(n);
+const r30 = () => !!(S.r11 && S.bill && S.bill.tiered && !window.__noRound30);
+const needCountry = () => !!(r30() && S.bill.country_set === false);
+const codeOf = name => { const n = String(name || '').trim().toLowerCase(); const c = (S.countries || []).find(x => x.name.toLowerCase() === n); return c ? c.code : null; };
+async function loadCountries(){
+  if (S.countries || window.__noRound30) return;
+  try { const r = await sb.rpc('country_list'); if (!r.error && Array.isArray(r.data) && r.data.length) S.countries = r.data; } catch (e) {}
+}
 const numOf = x => parseFloat(String(x == null ? '' : x).replace(/,/g, ''));
 function shiftMonth(m, k){ let [y, mo] = m.split('-').map(Number); mo += k; while (mo > 12) { mo -= 12; y++; } while (mo < 1) { mo += 12; y--; } return y + '-' + pad2(mo); }
 function monthLabel(m){ const [y, mo] = m.split('-').map(Number); return MONTHS_LONG[mo - 1] + ' ' + y; }
@@ -1872,7 +1891,7 @@ async function load(){
 
 /* a message shared from the phone's SMS app: it opens already read, for the company used last */
 function takeShare(){
-  if (!shareText || S.needNames || S.recovering) return;
+  if (!shareText || S.needNames || needCountry() || S.recovering) return;
   const raw = shareText; shareText = '';
   const cos = S.companies.filter(canWrite);
   if (!cos.length) { say('A shared message can be added only where you are an owner or manager and the plan is active. Nothing was saved.', 'err'); return; }
@@ -2018,6 +2037,13 @@ function authView(){
   const name = h('input', { id: 'nm', type: 'text', autocomplete: 'nickname', placeholder: 'Rho', maxlength: '40' });
   const email = h('input', { id: 'em', type: 'email', autocomplete: 'email', required: true, placeholder: 'marcus@example.com' });
   const pw = h('input', { id: 'pw', type: 'password', autocomplete: up ? 'new-password' : 'current-password', required: true, minlength: '8' });
+  const cin = h('input', { id: 'cty', type: 'text', list: 'clist', autocomplete: 'off', placeholder: 'Start typing your country' });
+  const clist = h('datalist', { id: 'clist' });
+  const cbox = h('div', { id: 'ctybox' }, h('label', { for: 'cty' }, 'Where are you based?'), cin, clist,
+    h('p', { class: 'note', style: 'margin:8px 0 0' }, 'You choose this once. It sets your currency and your price. Only the owner of Twimali Enterprise can change it later.'));
+  cbox.hidden = !S.countries;
+  const fillC = () => { if (!S.countries) return; clist.replaceChildren(...S.countries.map(c => h('option', { value: c.name }))); cbox.hidden = false; };
+  fillC(); if (up && !S.countries) loadCountries().then(fillC);
   const fac = h('input', { id: 'fac', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '40' });
   fac.value = S.facIn || (function(){ try { return sessionStorage.getItem('twmfac') || ''; } catch (e) { return ''; } })();
   email.value = S.email;
@@ -2027,6 +2053,7 @@ function authView(){
         if (official.value.trim().length < 3) { flash('Please give your full name.', 'err'); return; }
         if (!name.value.trim()) { flash('Please say what the app should call you.', 'err'); return; }
         const dat = { name: name.value.trim(), official_name: official.value.trim() }; const fv = fac.value.trim(); if (fv) dat.fac = fv.slice(0, 40);
+        if (S.countries) { const cc = codeOf(cin.value); if (!cc) { flash('Please choose your country from the list.', 'err'); return; } dat.country = cc; }
         const r = await run(() => sb.auth.signUp({ email: S.email, password: pw.value, options: { data: dat } }));
         try { sessionStorage.removeItem('twmfac'); } catch (e) {} S.facIn = '';
         if (r && !r.data.session) { S.mode = 'in'; say('Account created. Check your email to confirm it, then sign in.'); render(); }
@@ -2036,7 +2063,7 @@ function authView(){
       }
     } },
     up ? [h('label', { for: 'on' }, 'Your full name'), official, h('label', { for: 'nm' }, 'What should the app call you?'), name,
-      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your full name. The app uses the name you choose.')] : null,
+      h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Prints and official statements use your full name. The app uses the name you choose.'), cbox] : null,
     up ? h('div', { class: 'bnr bimp', id: 'mailnote', role: 'note', style: 'margin:12px 0 0' }, h('span', {}, h('b', { class: 'imp' }, 'IMPORTANT:'), ' Use an email address you can open. We send you a message to confirm it. Tap the link in it, then sign in. Check your spam folder too.')) : null,
     h('label', { for: 'em' }, 'Email'), email,
     h('label', { for: 'pw' }, up ? 'Password (at least 8 characters)' : 'Password'), pw,
@@ -2056,7 +2083,7 @@ function authView(){
 
 function companyForm(){
   const par = (S.addParent && S.companies.find(x => x.id === S.addParent && x.myRole === 'owner' && !x.parent_id && !x.is_practice)) || null;
-  const payFee = payOn() && S.r11 && S.bill && !S.bill.exempt;
+  const payFee = payOn() && S.r11 && S.bill && !S.bill.exempt && S.bill.fee != null;
   const name = h('input', { id: 'cn', type: 'text', required: true, maxlength: '80', placeholder: par ? 'Sub-company One' : 'Company One' });
   const curr = h('select', { id: 'cc' }, CURRENCIES.map(c => h('option', { value: c }, c)));
   if (par && CURRENCIES.includes(par.currency)) curr.value = par.currency;
@@ -2108,8 +2135,8 @@ function companyForm(){
     S.r8 ? [h('label', { id: 'nl-l' }, 'Logo (optional)'),
       h('p', { class: 'note', style: 'margin:0 0 8px' }, 'It shows at the top of the company\u2019s pages. You can add or change it later under Logo and colour.'),
       box, msg, file] : null,
-    (S.r11 && S.bill && !S.bill.exempt) ? h('p', { id: 'feenote', class: 'note', style: 'margin:14px 0 0' }, 'Each company has a one-off sign-up fee of KES ' + fmtNum(S.bill.fee) + '. The company is read-only until it is paid.') : null,
-    h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit', id: 'addgo' }, payFee ? 'Pay KES ' + fmtNum(S.bill.fee) + (par ? ' and add sub-company' : ' and add company') : (par ? 'Add sub-company' : 'Add company'))),
+    (S.r11 && S.bill && !S.bill.exempt && S.bill.fee != null) ? h('p', { id: 'feenote', class: 'note', style: 'margin:14px 0 0' }, 'Each company has a one-off sign-up fee of ' + bm(S.bill.fee, bcur(S.bill)) + '. The company is read-only until it is paid.') : null,
+    h('div', { style: 'margin-top:14px' }, h('button', { class: 'primary', type: 'submit', id: 'addgo' }, payFee ? 'Pay ' + bm(S.bill.fee, bcur(S.bill)) + (par ? ' and add sub-company' : ' and add company') : (par ? 'Add sub-company' : 'Add company'))),
     payFee && S.pay.test ? h('p', { class: 'note', style: 'margin:8px 0 0' }, 'Test mode: no real money moves.') : null);
 }
 
@@ -2151,6 +2178,27 @@ function namesView(first){
       h('p', { class: 'note', style: 'margin:22px 0 4px' }, 'On prints and official statements'), prev,
       fm, h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:22px' }, 'Save names')),
     first ? h('p', { style: 'text-align:center;margin:18px 0 0' }, h('button', { id: 'signout', class: 'link', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out')) : null);
+}
+
+function countryView(){
+  const dl = h('datalist', { id: 'clist2' }, ...(S.countries || []).map(c => h('option', { value: c.name })));
+  const inp = h('input', { id: 'ctyin', type: 'text', list: 'clist2', required: true, autocomplete: 'off', placeholder: 'Start typing your country' });
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  if (!S.countries && !S.cTried) { S.cTried = true; loadCountries().then(() => { if (needCountry()) render(); }); }
+  return h('section', { class: 'detail', 'aria-label': 'Your country' },
+    h('h2', {}, 'One last step'),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Choose the country you are based in. It sets your currency and your price. You choose it once. Only the owner of Twimali Enterprise can change it later.'),
+    h('form', { class: 'card', id: 'ctyform', onsubmit: async ev => {
+        ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
+        const cc = codeOf(inp.value); if (!cc) { fm.textContent = 'Please choose your country from the list.'; fm.className = 'msg err'; return; }
+        const r = await sb.rpc('set_my_country', { p_code: cc });
+        if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
+        await refreshBill(); say('Country saved.'); render(); showWelcome();
+      } },
+      h('label', { for: 'ctyin' }, 'Where are you based?'), inp, dl,
+      S.countries ? null : h('p', { class: 'note', id: 'ctyfail', style: 'margin:8px 0 0' }, S.cTried ? 'The list has not loaded. Check your connection, then ' : 'Loading the list\u2026 ', S.cTried ? h('button', { class: 'link', type: 'button', id: 'ctyretry', onclick: () => { S.cTried = false; render(); } }, 'try again') : null),
+      fm, h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:22px' }, 'Save country')),
+    h('p', { style: 'text-align:center;margin:18px 0 0' }, h('button', { id: 'signout', class: 'link', type: 'button', onclick: () => sb.auth.signOut() }, 'Sign out')));
 }
 
 /* ----- practice company and the tour ----- */
@@ -3817,6 +3865,11 @@ async function facAfterLoad(){
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
     if (ok) await refreshBill(); else if (!S.bill.exempt) say(FAC_NO, 'err');
   }
+  if (r30() && S.bill.country_set === false && meta.country) {
+    const cr = await sb.rpc('set_my_country', { p_code: String(meta.country) });
+    try { await sb.auth.updateUser({ data: { country: null } }); } catch (e) {}
+    if (!cr.error) await refreshBill();
+  }
   const my = await sb.rpc('my_fac');
   if (my.error) { S.r20 = false; S.fac = null; } else { S.r20 = true; S.fac = my.data; }
   try { const iv = await sb.rpc('my_invites'); if (iv.error) { S.r21 = false; S.inv = null; } else { S.r21 = true; S.inv = iv.data; } } catch (e) { S.r21 = false; }
@@ -3829,7 +3882,7 @@ async function facAfterLoad(){
   try { if (window.__noRound28) S.r28 = false; else { const t = await sb.from('invoices').select('id').limit(1); S.r28 = !t.error; } } catch (e) { S.r28 = false; }
   try { if (window.__noRound29) S.r29 = false; else { const t = await sb.from('note_links').select('note_id').limit(1); S.r29 = !t.error; } } catch (e) { S.r29 = false; }
   let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
-  if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
+  if (pend && S.r20 && !S.bill.exempt && !S.needNames && !needCountry() && !S.recovering) {
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
     S.facIn = pend; S.view = 'billing'; S.sel = null;
   }
@@ -3863,14 +3916,22 @@ async function facClaim(v){
   try { const iv = await sb.rpc('my_invites'); if (!iv.error) { S.r21 = true; S.inv = iv.data; } } catch (e) {}
   say(null); render(); showWelcome();
 }
+function facPriceLine(F){
+  const c = F.currency || 'KES', p = F.prices || {}, bits = [];
+  if (p.month != null) bits.push(bm(p.month, c) + ' a month');
+  if (p.quarter != null) bits.push(bm(p.quarter, c) + ' every 3 months');
+  if (p.year != null) bits.push(bm(p.year, c) + ' a year');
+  if (!bits.length) return 'Pricing for your region is not ready yet.';
+  return 'After that you pay ' + (bits.length > 1 ? bits.slice(0, -1).join(', ') + ', or ' + bits[bits.length - 1] : bits[0]) + '.';
+}
 function showWelcome(){
-  if (!S.fac || !S.fac.welcome || S.loading || S.needNames || S.recovering || document.getElementById('wlscrim')) return;
+  if (!S.fac || !S.fac.welcome || S.loading || S.needNames || needCountry() || S.recovering || document.getElementById('wlscrim')) return;
   const scrim = h('div', { id: 'wlscrim', class: 'xscrim' },
     h('div', { class: 'xcard', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'wlt' },
       (S.fac.rate && S.fac.rate < 100)
         ? [h('h2', { id: 'wlt' }, 'Welcome. Your first ' + S.fac.free_months + ' months are free.'),
-           h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. After that you pay KES ' + fmtNum(S.fac.prices.month) + ' a month, KES ' + fmtNum(S.fac.prices.quarter) + ' every 3 months, or KES ' + fmtNum(S.fac.prices.year) + ' a year.'),
-           h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Each company is KES ' + fmtNum(S.fac.prices.fee) + ' once, and each sub-company pays its own KES ' + fmtNum(S.fac.prices.fee) + '. The company fee is not covered by the free time.')]
+           h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. ' + facPriceLine(S.fac)),
+           S.fac.prices && S.fac.prices.fee != null ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Each company is ' + bm(S.fac.prices.fee, S.fac.currency) + ' once, and each sub-company pays its own ' + bm(S.fac.prices.fee, S.fac.currency) + '. The company fee is not covered by the free time.') : null]
         : [h('h2', { id: 'wlt' }, 'Welcome. Your account is free.'),
            h('p', { class: 'note', style: 'margin:0' }, 'Thank you for using Twimali Enterprise. There is nothing to pay: no monthly fee and no sign-up fee for your companies.')],
       S.facWasPaid ? h('p', { class: 'note', style: 'margin:10px 0 0' }, 'Time you had already paid for is not refunded.') : null,
@@ -3886,15 +3947,15 @@ async function welcomeDone(){
 }
 async function refreshBill(){ const b = await sb.rpc('my_billing'); if (!b.error && b.data) { S.bill = b.data; S.r11 = true; } }
 function goBilling(){ closeMenu(); if (S.sel) { S.billFrom = S.sel; S.sel = null; } S.view = 'billing'; say(null); render(); window.scrollTo(0, 0); refreshBill().then(() => { if (S.view === 'billing') render(); }); }
-function goBadmin(){ closeMenu(); S.view = 'badmin'; S.badm = null; S.bconf = null; say(null); render(); window.scrollTo(0, 0); loadBadm(); }
+function goBadmin(){ closeMenu(); S.view = 'badmin'; S.badm = null; S.bconf = null; S.bcty = {}; say(null); render(); window.scrollTo(0, 0); loadBadm(); loadCountries().then(() => { if (S.view === 'badmin') render(); }); }
 function roNote(c){
   const b = billCo(c);
   if (!b || b.writable !== false || !['owner', 'manager'].includes(c.myRole)) return null;
   const own = c.myRole === 'owner';
-  const why = b.reason === 'fee' ? 'its KES ' + fmtNum(b.fee) + ' sign-up fee has not been paid' : 'the plan has ended';
+  const why = b.reason === 'fee' ? 'its ' + bm(b.fee, b.fee_currency || bcur(S.bill)) + ' sign-up fee has not been paid' : 'the plan has ended';
   return h('div', { id: 'ronote', class: 'bnr bad', role: 'status' },
     h('span', {}, h('b', {}, 'Read-only. '), 'This company is read-only because ' + why + '. You can still look and export.' + (own ? '' : ' Ask the owner.')),
-    own ? h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'ropay', disabled: !!S.payBusy, onclick: () => (b.reason === 'fee' ? payStart('fee', c.id) : payStart('month')) }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.reason === 'fee' ? b.fee : (S.bill ? S.bill.price : 2400))) : null,
+    own ? h('span', { class: 'bnrb' }, (payOn() && (b.reason === 'fee' ? b.fee != null : !!(S.bill && S.bill.price != null))) ? h('button', { type: 'button', class: 'primary', id: 'ropay', disabled: !!S.payBusy, onclick: () => (b.reason === 'fee' ? payStart('fee', c.id) : payStart('month')) }, S.payBusy ? 'Opening\u2026' : 'Pay ' + (b.reason === 'fee' ? bm(b.fee, b.fee_currency || bcur(S.bill)) : bm(S.bill ? S.bill.price : 0, bcur(S.bill)))) : null,
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing')) : null);
 }
 
@@ -3942,7 +4003,7 @@ async function payReturn(){
   await refreshBill(); render();
 }
 
-const planList = b => (b && b.plans && b.plans.length) ? b.plans : [{ id: 'month', months: 1, price: (b && b.price) || 3000 }];
+const planList = b => (b && b.plans && b.plans.length) ? b.plans : (b && b.tiered ? [] : [{ id: 'month', months: 1, price: (b && b.price) || 3000 }]);
 function billBanner(){
   const b = S.bill;
   if (!S.r11 || !b || b.exempt || !b.owns || S.view === 'billing' || S.view === 'print') return null;
@@ -3950,11 +4011,11 @@ function billBanner(){
   if (b.status === 'ended' && cc && roNote(cc)) return null;
   if (b.status === 'ended') return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr bad', role: 'status' },
     h('span', {}, h('b', {}, 'Your plan has ended. '), 'Your companies are read-only: you can still view and export, but not add entries.'),
-    h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
+    h('span', { class: 'bnrb' }, (payOn() && b.price != null) ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay ' + bm(b.price, bcur(b))) : null,
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   if (b.soon) return h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'billbar', class: 'bnr', role: 'status' },
-    h('span', {}, h('b', {}, b.free_month ? (b.rate < 100 ? 'Your free time ends ' : 'Your free month ends ') : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + '). Pay KES ' + fmtNum(b.price) + ' to keep adding entries.'),
-    h('span', { class: 'bnrb' }, payOn() ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(b.price)) : null,
+    h('span', {}, h('b', {}, b.free_month ? (b.rate < 100 ? 'Your free time ends ' : 'Your free month ends ') : 'Your plan ends '), billDate(b.service_until) + ' (' + inDays(b.days_left) + ').' + (b.price != null ? ' Pay ' + bm(b.price, bcur(b)) + ' to keep adding entries.' : '')),
+    h('span', { class: 'bnrb' }, (payOn() && b.price != null) ? h('button', { type: 'button', class: 'primary', id: 'banpay', disabled: !!S.payBusy, onclick: () => payStart('month') }, S.payBusy ? 'Opening\u2026' : 'Pay ' + bm(b.price, bcur(b))) : null,
       h('button', { type: 'button', class: 'quiet', onclick: goBilling }, 'Plan and billing'))));
   return null;
 }
@@ -3976,26 +4037,29 @@ function billingView(){
     ended: ['Ended', 'Ended on ' + billDate(b.service_until, true) + '. Your companies are read-only: you can still view and export.'] }[b.status] || ['', ''];
   const owned = (b.companies || []).filter(c => c.role === 'owner' && !c.practice);
   const row = (a, z, cls) => h('div', { class: 'brow' }, h('span', {}, a), h('span', { class: cls || 'bval' }, z));
+  const cc = bcur(b), M = n => bm(n, cc);
   return h('section', { class: 'detail', 'aria-label': 'Plan and billing' }, back, msgBox(),
     h('div', { class: 'card bcard', id: 'bstat' }, h('h3', { style: 'margin-top:18px' }, 'Your plan'),
       h('p', { class: 'bstat', 'data-status': b.status }, st[0]), h('p', { class: 'note', style: 'margin:0 0 6px' }, st[1]),
       b.exempt && S.fac && S.fac.via_code ? h('p', { class: 'note', id: 'facnote', style: 'margin:0 0 6px' }, 'Your current email address is linked to this account. Losing it loses your free account.') : null),
     b.exempt ? null : h('div', { class: 'card bcard', id: 'bprice' }, h('h3', { style: 'margin-top:18px' }, 'What it costs'),
-      ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', 'KES ' + fmtNum(p.price))),
-      row('Each company, once', 'KES ' + fmtNum(b.fee)),
-      h('p', { class: 'note', style: 'margin:12px 0 0' }, (b.rate < 100 ? 'Your first ' + ({ 25: 12, 50: 6, 75: 3 }[b.rate] || 1) + ' months are free. The KES ' : 'Your first month is free. The KES ') + fmtNum(b.fee) + ' for each company is not covered by the free ' + (b.rate < 100 ? 'time' : 'month') + ', and a sub-company pays its own KES ' + fmtNum(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s KES ' + fmtNum(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.')),
+      b.country_name ? row('Your country', b.country_name + ' \u00b7 prices in ' + cc) : null,
+      b.priced === false ? h('p', { class: 'note', id: 'notready', style: 'margin:12px 0 0' }, 'Pricing for your region is not ready yet. Your free ' + (b.rate < 100 ? 'time' : 'month') + ' still applies.') : [
+      ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', M(p.price))),
+      b.fee != null ? row('Each company, once', M(b.fee)) : null,
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, (b.rate < 100 ? 'Your first ' + ({ 25: 12, 50: 6, 75: 3 }[b.rate] || 1) + ' months are free.' : 'Your first month is free.') + (b.fee != null ? ' The ' + M(b.fee) + ' for each company is not covered by the free ' + (b.rate < 100 ? 'time' : 'month') + ', and a sub-company pays its own ' + M(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s ' + M(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.' : ' Practice is always free. If the plan ends, your companies become read-only: you can still view and export.'))]),
     owned.length ? h('div', { class: 'card bcard', id: 'bcos' }, h('h3', { style: 'margin-top:18px' }, 'Your companies'),
-      ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? 'KES ' + fmtNum(c.fee) + ' paid' : 'KES ' + fmtNum(c.fee) + ' due', c.fee_paid || b.exempt ? 'bval' : 'bval due'))) : null,
-    b.exempt ? null : (payOn() ? h('div', { class: 'card bcard', id: 'bpay' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
+      ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? bm(c.fee, c.fee_currency || cc) + ' paid' : c.fee == null ? 'No fee yet' : bm(c.fee, c.fee_currency || cc) + ' due', c.fee_paid || b.exempt || c.fee == null ? 'bval' : 'bval due'))) : null,
+    (b.exempt || b.priced === false) ? null : (payOn() ? h('div', { class: 'card bcard', id: 'bpay' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
       ...(b.owns ? planList(b).map(p => h('button', { type: 'button', class: p.id === 'month' ? 'primary' : 'quiet', id: p.id === 'month' ? 'paybtn' : 'pay-' + p.id, 'data-plan': p.id, disabled: !!S.payBusy, style: 'width:100%;margin-top:' + (p.id === 'month' ? '0' : '10px'), onclick: () => payStart(p.id) },
-        S.payBusy ? 'Opening\u2026' : 'Pay KES ' + fmtNum(p.price) + (p.id === 'month' ? ' for a month' : p.id === 'quarter' ? ' for 3 months' : ' for a year') + (p.id === 'year' && planList(b)[0] && planList(b)[0].price * 12 > p.price ? ' \u00b7 save KES ' + fmtNum(planList(b)[0].price * 12 - p.price) : ''))) : []),
-      ...owned.filter(c => !c.fee_paid).map(c => h('button', { type: 'button', class: 'quiet payfee', 'data-co': c.name, disabled: !!S.payBusy, style: 'width:100%;margin-top:10px', onclick: () => payStart('fee', c.id) }, 'Pay KES ' + fmtNum(c.fee) + ' sign-up fee for ' + c.name)),
+        S.payBusy ? 'Opening\u2026' : 'Pay ' + M(p.price) + (p.id === 'month' ? ' for a month' : p.id === 'quarter' ? ' for 3 months' : ' for a year') + (p.id === 'year' && planList(b)[0] && planList(b)[0].price * 12 > p.price ? ' \u00b7 save ' + M(planList(b)[0].price * 12 - p.price) : ''))) : []),
+      ...owned.filter(c => !c.fee_paid && c.fee != null).map(c => h('button', { type: 'button', class: 'quiet payfee', 'data-co': c.name, disabled: !!S.payBusy, style: 'width:100%;margin-top:10px', onclick: () => payStart('fee', c.id) }, 'Pay ' + bm(c.fee, c.fee_currency || cc) + ' sign-up fee for ' + c.name)),
       h('p', { class: 'note', id: 'paynote', style: 'margin:12px 0 0' }, 'You pay on Paystack\u2019s secure page, by card or M-Pesa, and come straight back here. The time you pay for is added to what you have left.' + (S.pay.test ? ' Test mode: no real money moves. Use Paystack\u2019s test cards.' : ''))) :
       h('div', { class: 'card bcard' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
       h('button', { type: 'button', class: 'primary', disabled: true, style: 'width:100%', id: 'paybtn' }, 'Pay online \u2014 coming next'),
       h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Online payment is the next step. Until then, payments are recorded by hand.'))),
     (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
-      ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), 'KES ' + fmtNum(p.amount)))) : null,
+      ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), bm(p.amount, p.currency)))) : null,
     shareCard(),
     b.exempt || !S.r20 || b.rate < 100 ? null : facCard(),
     b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
@@ -4132,7 +4196,7 @@ function shareCard(){
     h('span', {}, 'Twimali Long code ' + e.slot), h('span', { class: 'bval' }, e.state === 'none' ? 'Not made' : 'Made',
       e.state === 'none' ? btn('m-long-' + e.slot, 'Make code', () => shareMake('long', e.slot, false)) : null)));
   return h('div', { class: 'card bcard', id: 'bshare' }, h('h3', { style: 'margin-top:18px' }, 'Share'),
-    ir ? h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Each Enterprise code gives one person ' + RATE_NAME[ir] + ' on Twimali Enterprise: KES ' + fmtNum(3000 * ir / 100) + ' a month, with the first ' + RATE_FREE[ir] + ' months free.') : null,
+    ir ? h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Each Enterprise code gives one person ' + RATE_NAME[ir] + ' on Twimali Enterprise, with the first ' + RATE_FREE[ir] + ' months free.') : null,
     ...rows,
     h('p', { class: 'note', style: 'margin:' + (rows.length ? '14px' : '0') + ' 0 6px' }, 'Each Twimali Long code gives one person the Long for-ever plan on personal Twimali. If one is lost, ask MK.'),
     ...lrows,
@@ -4172,18 +4236,112 @@ function badminView(){
   const rows = S.badm.rows;
   return h('section', { class: 'detail', 'aria-label': 'Billing admin' }, ...head,
     h('p', { class: 'note', style: 'margin-top:0' }, 'Payments are recorded here by hand for now. Marking a month paid adds time on top of what is left.'),
+    r30() ? h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px' },
+      h('button', { type: 'button', class: 'quiet', id: 'totiers', onclick: goBtiers }, 'Prices and countries'),
+      h('button', { type: 'button', class: 'quiet', id: 'topcheck', onclick: goBpcheck }, 'Payment countries')) : null,
+    r30() ? h('datalist', { id: 'clistA' }, ...(S.countries || []).map(c => h('option', { value: c.name }))) : null,
     S.badm.fp ? facAdminCard(S.badm.fp) : null,
     h('div', { class: 'brow', style: 'border-top:0' }, h('span', {}, 'Months to add'), monthsSel),
     rows.length ? rows.map(a => h('div', { class: 'card bcard badm', 'data-user': a.user_id },
       h('h3', { style: 'margin-top:18px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)' }, a.email || 'No email'),
-      h('p', { class: 'note', style: 'margin:0 0 8px' }, ({ exempt: 'Free account', free: 'Free month, until ' + billDate(a.service_until, true), active: 'Active, until ' + billDate(a.service_until, true), ended: 'Ended ' + billDate(a.service_until, true) }[a.status] || a.status) + (a.rate && a.rate < 100 ? ' \u00b7 ' + RATE_NAME[a.rate] : '')),
+      h('p', { class: 'note', style: 'margin:0 0 8px' }, ({ exempt: 'Free account', free: 'Free month, until ' + billDate(a.service_until, true), active: 'Active, until ' + billDate(a.service_until, true), ended: 'Ended ' + billDate(a.service_until, true) }[a.status] || a.status) + (a.rate && a.rate < 100 ? ' \u00b7 ' + RATE_NAME[a.rate] : '') + (a.country_name ? ' \u00b7 ' + a.country_name + ' \u00b7 ' + a.currency : ' \u00b7 no country yet')),
       ...a.companies.map(c => h('div', { class: 'brow' }, h('span', {}, c.name),
-        c.fee_paid ? h('span', { class: 'bval' }, 'KES ' + fmtNum(c.fee) + ' paid ', confirm2('u' + c.id, 'Undo', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: false }), 'Fee marked unpaid.')))
-          : confirm2('f' + c.id, 'Mark KES ' + fmtNum(c.fee) + ' paid', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: true }), 'Fee marked paid.')))),
+        c.fee_paid ? h('span', { class: 'bval' }, bm(c.fee, c.fee_currency) + ' paid ', confirm2('u' + c.id, 'Undo', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: false }), 'Fee marked unpaid.')))
+          : c.fee == null ? h('span', { class: 'bval' }, 'No fee set yet') : confirm2('f' + c.id, 'Mark ' + bm(c.fee, c.fee_currency) + ' paid', () => badmAct(() => sb.rpc('admin_mark_fee_paid', { p_company: c.id, p_paid: true }), 'Fee marked paid.')))),
+      r30() ? (() => { const ci = h('input', { class: 'acty', type: 'text', list: 'clistA', autocomplete: 'off', 'aria-label': 'Country for ' + (a.email || 'this account'), placeholder: 'Country' });
+        ci.value = (S.bcty && S.bcty[a.user_id] != null) ? S.bcty[a.user_id] : (a.country_name || ''); ci.addEventListener('input', () => { S.bcty[a.user_id] = ci.value; });
+        return h('div', { class: 'brow' }, ci, confirm2('k' + a.user_id, 'Change country', () => { const cc = codeOf(ci.value); if (!cc) { say('Choose the country from the list.', 'err'); render(); return; }
+          badmAct(() => sb.rpc('admin_set_user_country', { p_user: a.user_id, p_country: cc }), 'Country changed.'); })); })() : null,
       h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px' },
         confirm2('m' + a.user_id, 'Mark month paid', () => badmAct(() => sb.rpc('admin_mark_paid', { p_user: a.user_id, p_months: Number(monthsSel.value) }), 'Payment recorded.')),
         confirm2('x' + a.user_id, a.exempt ? 'Make it a paying account' : 'Make it free', () => badmAct(() => sb.rpc('admin_set_exempt', { p_user: a.user_id, p_on: !a.exempt }), a.exempt ? 'Now a paying account.' : 'Now a free account.')))))
       : h('p', { class: 'note' }, 'No accounts own a company yet.'));
+}
+
+/* ----- round 30: prices and countries, and the payment country check (billing admin only) ----- */
+function goBtiers(){ S.view = 'btiers'; S.btier = null; S.bconf = null; say(null); render(); window.scrollTo(0, 0); loadBtiers(); }
+async function loadBtiers(){
+  const t = await sb.rpc('admin_tiers'), c = await sb.rpc('admin_countries');
+  S.btier = (t.error || c.error) ? { err: friendly(t.error || c.error) } : { tiers: t.data || [], countries: c.data || [] };
+  if (S.view === 'btiers') render();
+}
+function goBpcheck(){ S.view = 'bpcheck'; S.bpc = null; S.bpOnly = false; say(null); render(); window.scrollTo(0, 0); loadBpcheck(); }
+async function loadBpcheck(){
+  const r = await sb.rpc('admin_payment_countries');
+  S.bpc = r.error ? { err: friendly(r.error) } : { rows: r.data || [] };
+  if (S.view === 'bpcheck') render();
+}
+function btiersView(){
+  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBadmin }, '\u2039 Back');
+  const head = [back, msgBox()];
+  if (!S.bill || !S.bill.admin) return h('section', { class: 'detail', 'aria-label': 'Prices and countries' }, ...head, h('p', { class: 'note' }, 'This page is for the billing admin only.'));
+  if (!S.btier) return h('section', { class: 'detail', 'aria-label': 'Prices and countries' }, ...head, h('p', { class: 'note' }, 'Loading\u2026'));
+  if (S.btier.err) return h('section', { class: 'detail', 'aria-label': 'Prices and countries' }, ...head, h('p', { class: 'msg err' }, S.btier.err));
+  const T = S.btier.tiers, C = S.btier.countries;
+  const tierCard = t => {
+    const f = (id, lab, v) => { const i = h('input', { id: id + '-' + t.code, type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'not set' }); i.value = v == null ? '' : String(v); return [h('div', {}, h('label', { for: id + '-' + t.code }, lab), i), i]; };
+    const m = f('pm', 'Each month', t.month), q = f('pq', 'Every 3 months', t.quarter), y = f('py', 'Every year', t.year), fe = f('pf', 'Each company, once', t.fee);
+    const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+    const num = i => { const v = i.value.trim(); if (!v) return { ok: true, v: null }; const n = numOf(v); return (isFinite(n) && n >= 0) ? { ok: true, v: n } : { ok: false }; };
+    return h('div', { class: 'card bcard tiercard', 'data-tier': t.code },
+      h('h3', { style: 'margin-top:18px' }, t.label),
+      h('p', { class: 'note', style: 'margin:0' }, 'Prices in ' + t.currency + ' \u00b7 ' + t.countries + (t.countries === 1 ? ' country' : ' countries') + '. Leave a price empty if it is not set yet.'),
+      h('div', { class: 'tgrid' }, m[0], q[0], y[0], fe[0]), fm,
+      h('button', { type: 'button', class: 'quiet', style: 'width:100%;margin-top:14px', id: 'save-' + t.code, onclick: async () => {
+        const vals = [m[1], q[1], y[1], fe[1]].map(num);
+        if (vals.some(x => !x.ok)) { fm.textContent = 'Prices must be numbers, or empty.'; fm.className = 'msg err'; return; }
+        const r = await sb.rpc('admin_set_tier', { p_code: t.code, p_month: vals[0].v, p_quarter: vals[1].v, p_year: vals[2].v, p_fee: vals[3].v });
+        if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
+        say('Prices saved for ' + t.label + '.'); await loadBtiers(); await refreshBill(); render();
+      } }, 'Save prices'));
+  };
+  const nm = h('input', { id: 'newtier-name', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'Tier 5 \u00b7 Example' });
+  const nc = h('select', { id: 'newtier-cur', 'aria-label': 'Currency' }, h('option', { value: 'USD' }, 'USD'), h('option', { value: 'KES' }, 'KES'));
+  const list = h('div', { id: 'ctylist' });
+  const q = h('input', { id: 'ctysearch', type: 'search', autocomplete: 'off', placeholder: 'Search a country', 'aria-label': 'Search a country' });
+  const tierName = c => (T.find(t => t.code === c) || {}).label || c;
+  const paint = () => {
+    const w = q.value.trim().toLowerCase();
+    const hit = C.filter(c => !w || c.name.toLowerCase().includes(w));
+    const shown = hit.slice(0, 60);
+    list.replaceChildren(...shown.map(c => h('div', { class: 'crow', 'data-cc': c.code },
+      h('span', {}, c.name, c.people ? h('small', { style: 'color:var(--muted)' }, ' \u00b7 ' + c.people + (c.people === 1 ? ' person' : ' people')) : null),
+      (() => { const sel = h('select', { 'aria-label': 'Price list for ' + c.name }, T.map(t => h('option', { value: t.code }, t.label))); sel.value = c.tier;
+        sel.addEventListener('change', async () => { const r = await sb.rpc('admin_set_country_tier', { p_country: c.code, p_tier: sel.value });
+          if (r.error) { say(friendly(r.error), 'err'); sel.value = c.tier; render(); return; } c.tier = sel.value; say(c.name + ' now uses ' + tierName(c.tier) + '.'); const mm = document.getElementById('mainmsg'); if (mm) { mm.textContent = S.msg ? S.msg.text : ''; mm.className = 'msg'; } }); return sel; })())),
+      ...[hit.length > shown.length ? h('p', { class: 'note' }, 'Showing the first ' + shown.length + ' of ' + hit.length + '. Type more of the name to narrow it down.') : null,
+      hit.length ? null : h('p', { class: 'note' }, 'No country matches that.')].filter(x => x));
+  };
+  q.addEventListener('input', paint); paint();
+  return h('section', { class: 'detail', 'aria-label': 'Prices and countries' }, ...head,
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Each country uses one price list. People see only their own prices. A new price applies to the next payment. Payments already made are not changed.'),
+    ...T.map(tierCard),
+    h('div', { class: 'card bcard', id: 'addtier' }, h('h3', { style: 'margin-top:18px' }, 'Add a price list'),
+      h('label', { for: 'newtier-name' }, 'Name'), nm, h('label', { for: 'newtier-cur', style: 'margin-top:12px' }, 'Currency'), nc,
+      h('button', { type: 'button', class: 'quiet', id: 'addtier-go', style: 'width:100%;margin-top:14px', onclick: async () => {
+        const r = await sb.rpc('admin_add_tier', { p_label: nm.value, p_currency: nc.value });
+        if (r.error) { say(friendly(r.error), 'err'); render(); return; }
+        say('Price list added. Set its prices, then move countries onto it.'); await loadBtiers();
+      } }, 'Add price list')),
+    h('div', { class: 'card bcard', id: 'ctycard' }, h('h3', { style: 'margin-top:18px' }, 'Countries'),
+      h('p', { class: 'note', style: 'margin:0 0 10px' }, 'The list follows the World Bank income groups (FY2027). A country that is not listed uses Tier 1. Move any country onto another price list here.'), q, list));
+}
+function bpcheckView(){
+  const back = h('button', { class: 'link back', type: 'button', style: 'display:inline-block', onclick: goBadmin }, '\u2039 Back');
+  const head = [back, msgBox()];
+  if (!S.bill || !S.bill.admin) return h('section', { class: 'detail', 'aria-label': 'Payment countries' }, ...head, h('p', { class: 'note' }, 'This page is for the billing admin only.'));
+  if (!S.bpc) return h('section', { class: 'detail', 'aria-label': 'Payment countries' }, ...head, h('p', { class: 'note' }, 'Loading\u2026'));
+  if (S.bpc.err) return h('section', { class: 'detail', 'aria-label': 'Payment countries' }, ...head, h('p', { class: 'msg err' }, S.bpc.err));
+  const rows = S.bpc.rows.filter(r => !S.bpOnly || r.result === 'check');
+  const KIND = { fee: 'Company fee', quarter: '3 months', year: 'Year', month: 'Month' };
+  return h('section', { class: 'detail', 'aria-label': 'Payment countries' }, ...head,
+    h('p', { class: 'note', style: 'margin-top:0' }, 'This compares each online payment\u2019s card country with the country on the account. It only records. Nobody is warned or blocked. M-Pesa payments have no card, so they show No card.'),
+    h('button', { type: 'button', class: S.bpOnly ? 'primary' : 'quiet', id: 'bponly', style: 'margin:0 0 12px', onclick: () => { S.bpOnly = !S.bpOnly; render(); } }, S.bpOnly ? 'Showing only the ones to check' : 'Show only the ones to check'),
+    h('div', { class: 'card bcard', id: 'bplist' },
+      rows.length ? rows.map(r => h('div', { class: 'brow', 'data-result': r.result },
+        h('span', {}, h('b', {}, r.email || 'No email'), h('br'), h('small', { style: 'color:var(--muted)' }, (r.at ? billDate(r.at, true) + ' \u00b7 ' : '') + (KIND[r.kind] || 'Month') + ' \u00b7 ' + bm(r.amount, r.currency) + ' \u00b7 account: ' + (r.account_name || r.account_country || 'none') + ' \u00b7 card: ' + (r.card_country || 'none'))),
+        h('span', { class: 'pill' + (r.result === 'check' ? ' chk' : '') }, r.result === 'match' ? 'Match' : r.result === 'check' ? 'Check' : 'No card')))
+        : [h('p', { class: 'note', style: 'margin:14px 0 0' }, S.bpOnly ? 'Nothing to check.' : 'No online payments yet.')]));
 }
 
 /* ----- menu and about ----- */
@@ -4257,7 +4415,7 @@ function vineList(rows, extra){
 const inCompany = () => !!(S.sel && cur() && (!S.view || S.view === 'print'));
 function pageTitle(){
   const v = S.view;
-  if (S.needNames) return 'Twimali Enterprise';
+  if (S.needNames || needCountry()) return 'Twimali Enterprise';
   if (v === 'review') return 'Reviews';
   if (v === 'quick') return 'Entries';
   if (v === 'companies') return 'Companies and Practice';
@@ -4265,6 +4423,8 @@ function pageTitle(){
   if (v === 'reports') return 'Reports and summaries';
   if (v === 'billing') return 'Plan and billing';
   if (v === 'badmin') return 'Billing admin';
+  if (v === 'btiers') return 'Prices and countries';
+  if (v === 'bpcheck') return 'Payment countries';
   if (v === 'about') return 'About Twimali';
   if (v === 'you' || v === 'names') return 'You';
   if (v === 'appearance') return 'Appearance';
@@ -4373,7 +4533,7 @@ function menuView(){
   }
   if (S.r15 && realCos().some(x => canSee(x))) sect.push(h('button', { id: 'g-perf', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'perf'), onclick: go(() => { S.sel = null; S.view = 'perf'; S.perfD = null; say(null); }) }, h('span', {}, 'Performance')));
   if (S.r13 && realCos().some(x => x.myRole === 'owner')) sect.push(h('button', { id: 'g-brain', class: 'mrow', type: 'button', 'aria-current': String(S.view === 'brain'), onclick: go(() => { S.sel = null; S.view = 'brain'; S.bs = null; S.bform = null; say(null); }) }, h('span', {}, 'Brainstorm')));
-  if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(S.view === 'billing' || S.view === 'badmin'), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
+  if (S.r11 && S.bill) sect.push(h('button', { class: 'mrow', type: 'button', 'aria-current': String(['billing', 'badmin', 'btiers', 'bpcheck'].includes(S.view)), onclick: goBilling }, h('span', { class: 'sp' }, 'Plan and billing', goSvg())));
   const goSet = v => go(() => { S.sel = null; S.view = v; S.grpSet = true; say(null); });
   return h('aside', menuProps(null),
     h('div', { class: 'drhr' }, h('div', { class: 'wm' }, h('img', { class: 'wmimg', src: WORDMARK, alt: 'Twimali', width: '156', height: '62' }), h('span', { class: 'wmtag' }, 'ENTERPRISE'))),
@@ -4400,7 +4560,7 @@ function coSub(x, plain){
   let t = roleName(x.myRole);
   const pp = !plain && parentOf(x); if (pp) t += ' \u00b7 part of ' + pp.name;
   const b = billCo(x);
-  if (b && b.writable === false && ['owner', 'manager'].includes(x.myRole)) t += ' \u00b7 read-only (' + (b.reason === 'fee' ? 'KES ' + fmtNum(b.fee) + ' due' : 'plan ended') + ')';
+  if (b && b.writable === false && ['owner', 'manager'].includes(x.myRole)) t += ' \u00b7 read-only (' + (b.reason === 'fee' ? bm(b.fee, b.fee_currency || bcur(S.bill)) + ' due' : 'plan ended') + ')';
   return t;
 }
 function companiesView(){
@@ -4551,7 +4711,7 @@ const MANUAL = [
   { id: 'billing', title: 'Plan and billing', mins: '',
     intro: 'Your plan, what is due, and what happens if it is not paid.',
     secs: [
-      { t: 'Your plan', p: ['Plan and billing shows your plan, what is due and when. You can pay for a month, three months or a year at a time. The first month is free, and Practice is always free. Prices are shown on that page before you pay.'] },
+      { t: 'Your plan', p: ['Plan and billing shows your plan, what is due and when. You can pay for a month, three months or a year at a time. The first month is free, and Practice is always free. Prices are shown on that page before you pay. They depend on the country you chose when you signed up, and you pay in that country\u2019s currency.'] },
       { t: 'Reminders and read-only', p: ['A warning shows seven days before a plan runs out. If it runs out, the company becomes read-only: you can still see and print everything, but cannot add to it until it is paid.'] },
       { t: 'Paying', p: ['Payments go through Paystack. Twimali Enterprise never sees your card details.'] }
     ] }
@@ -4642,6 +4802,7 @@ function addView(){
 
 function mainView(){
   if (S.needNames) return namesView(true);
+  if (needCountry()) return countryView();
   if (S.view === 'about') return aboutView();
   if (S.view === 'brain' && S.r13) return brainEntView();
   if (S.view === 'perf' && S.r15) return perfEntView();
@@ -4654,6 +4815,8 @@ function mainView(){
   if (S.view === 'companies') return companiesView();
   if (S.view === 'billing' && S.r11) return billingView();
   if (S.view === 'badmin' && S.r11) return badminView();
+  if (S.view === 'btiers' && S.r11) return btiersView();
+  if (S.view === 'bpcheck' && S.r11) return bpcheckView();
   if (S.view === 'names') return youView();
   if (S.view === 'print') return printView();
   if (S.view === 'quick' && S.r6) return quickView();
@@ -7189,7 +7352,7 @@ function homeView(){
       h('header', { class: 'bar' + ((hc && S.r8 && S.cmode !== 'off' && showColour(hc.colour)) ? ' tinted' : '') }, h('div', { class: 'bar-in' },
         h('button', { id: 'burger', class: 'burger', type: 'button', 'aria-label': 'Menu', 'aria-controls': 'menu', 'aria-expanded': String(document.body.classList.contains('menu-open')), onclick: () => (document.body.classList.contains('menu-open') ? closeMenu(true) : openMenu()) }, h('i')),
         h('div', { class: 'brand' }, ...(hc ? brandMid(hc, dispOf(hc)) : [(() => { const t = pageTitle(); return t.length > 20 ? h('h1', { class: 'long' }, t) : h('h1', {}, t); })()])),
-        h('div', { class: 'bar-r' }, (S.view === 'print' || S.needNames) ? null : bellEl(), (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
+        h('div', { class: 'bar-r' }, (S.view === 'print' || S.needNames || needCountry()) ? null : bellEl(), (() => { const ec = inCompany() ? cur() : null; return (ec && canSee(ec))
           ? h('button', { id: 'dots', class: 'dots', type: 'button', 'aria-label': 'More options', 'aria-haspopup': 'menu', 'aria-expanded': 'false', onclick: ev => { ev.stopPropagation(); closeBell(); toggleDots(ec); } }, h('i'))
           : null; })()))),
       S.notice ? h('div', { class: 'wrap', style: 'padding-top:12px' }, h('div', { id: 'notice', class: 'msg', role: 'status' }, S.notice)) : null,
@@ -7216,7 +7379,7 @@ function goBack(){
     if (x.key === S._navKey) continue;
     if (x.view === 'add') continue;
     if (x.sel && !S.companies.some(c => c.id === x.sel)) continue;
-    if ((x.view === 'billing' || x.view === 'badmin') && !S.r11) continue;
+    if (['billing', 'badmin', 'btiers', 'bpcheck'].includes(x.view) && !S.r11) continue;
     p = x;
   }
   S._goingBack = true;
