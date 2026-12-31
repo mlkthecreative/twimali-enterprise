@@ -455,6 +455,57 @@ button:disabled{opacity:.45;cursor:default}
 .sheet .ln{border-top:1px solid #111;margin-top:30px;padding-top:4px;font-size:11px;color:#333}
 .sheet .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3;overflow:hidden}
 .sheet .wm span{transform:rotate(-34deg);font:600 120px/1 'SS4',Georgia,serif;letter-spacing:.1em;color:rgba(0,0,0,.075);white-space:nowrap;margin-left:.1em}
+.rn-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.rn-nav b{font-size:18px}
+.rn-nav button{min-width:48px;min-height:44px;font-size:22px}
+.tag.rn-ok{border-color:#5fae82;color:#8fd3ac}
+.tag.rn-late{border-color:#d86a6a;color:#f19a9a}
+.tag.rn-warn{border-color:#e0a43a;color:#f0c46a}
+.kv.rn-owe b{color:#f19a9a}
+.rn-hist{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:14px;color:var(--muted)}
+.rn-rem,.rn-sub{margin:10px 0 4px;padding:10px 0 0;border-top:1px solid var(--line)}
+.rn-rem textarea{width:100%;min-height:110px}
+.rn-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rn-links .quiet,.rn-links .rn-a{margin:0;width:auto;flex:0 0 auto;min-height:44px;padding:0 16px}
+.rn-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rn-a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:16px}
+.rn-name{font-size:17px;font-weight:600;text-align:left;padding:0}
+.st-sheet .st-head h1{font:600 22px/1.2 var(--serif);margin:14px 0 6px}
+.st-sheet .st-head p{margin:2px 0;font-size:13px}
+.st-sheet .st-owe{font-weight:600;margin-top:8px}
+.st-sheet .st-body{flex:1;margin-top:12px;overflow:hidden}
+.st-sheet .st-h{font:600 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#555;margin:14px 0 4px}
+.st-sheet .st-r{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #ddd;font-size:12.5px}
+.st-sheet .st-r span:not(:first-child){text-align:right}
+.st-sheet .st-th{font-weight:600;color:#444}
+.st-sheet .st-tot{font-weight:600;border-top:1.5px solid #111}
+.st-sheet .st-foot{flex:none;font-size:10.5px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+.iv-line{margin:8px 0;padding:10px}
+.iv-line .iv-d,.iv-line .iv-pick{width:100%;margin-top:6px}
+.iv-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;align-items:end}
+.iv-nums small{display:block;color:var(--muted);font-size:13px}
+.iv-nums input{width:100%}
+.iv-amt{display:block;padding:10px 0;font-weight:600}
+.iv-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iv-x{margin-top:8px}
+.iv-lines-view{margin:8px 0 0}
+.iv-sheet .iv-top{display:flex;justify-content:space-between;gap:16px}
+.iv-sheet .iv-top h1{font:600 22px/1.2 var(--serif);margin:0 0 4px}
+.iv-sheet .iv-top p{margin:2px 0;font-size:12.5px}
+.iv-sheet .iv-title{text-align:right}
+.iv-sheet .iv-title b{font:600 20px/1.2 var(--serif);letter-spacing:.06em}
+.iv-sheet .iv-bill{margin-top:22px}
+.iv-sheet .iv-bill small{font:600 10px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555}
+.iv-sheet .iv-bill p{margin:4px 0;font-size:14px}
+.iv-sheet .iv-cont{font-size:11px;color:#555}
+.iv-sheet .iv-body{flex:1;margin-top:18px;overflow:hidden}
+.iv-sheet .iv-r{display:grid;grid-template-columns:3fr .8fr 1fr 1.2fr;gap:6px;padding:6px 0;border-bottom:1px solid #ddd;font-size:12.5px}
+.iv-sheet .iv-r span:not(:first-child){text-align:right}
+.iv-sheet .iv-th{font-weight:600;color:#444;border-bottom:1.5px solid #111}
+.iv-sheet .iv-tot{font-weight:600;border-top:1.5px solid #111}
+.iv-sheet .iv-pay{margin-top:14px;font-size:12.5px}
+.iv-sheet .iv-pay p{margin:3px 0;white-space:pre-wrap}
+.iv-sheet .iv-thanks{margin-top:16px;font-size:12.5px}
+.iv-sheet .iv-foot{flex:none;font-size:10.5px;color:#555;border-top:1px solid #ccc;padding-top:6px}
 @media print{
   @page{size:A4 portrait;margin:0}
   html.printing,html.printing body{background:#fff!important;margin:0!important}
@@ -800,6 +851,21 @@ body.gsheetchip .sheetpanel{top:calc(var(--vvt,0px) + max(8px,min(var(--gch,176p
 .bs-body .bs-b::before{content:"\2022";position:absolute;left:2px}
 .bs-body .bs-h{font-weight:600;margin-top:4px}
 .bs-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sh-title{font-weight:600;font-size:16px;margin-bottom:6px;overflow-wrap:anywhere}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sh-row select{width:auto;min-width:130px;flex:0 0 auto}
+.sh-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sh-btns a.btnlink,.sh-btns button{min-height:42px;padding:0 14px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+.sh-btns a.btnlink{border:1px solid var(--line);color:var(--ink);background:none}
+.sh-body{padding-top:4px}
+#sh-url{margin-top:8px;width:100%}
+.bs-by{font-size:12px;color:var(--muted);margin-top:6px}
+.bs-pill.shd{background:rgba(125,140,245,.18);color:#a9b4ff}
+.linkpage{min-height:100vh;padding:18px 14px}
+.ln-page{max-width:720px;margin:0 auto}
+.ln-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ln-card{cursor:default}
+.bs-read{padding-top:4px}
 .bs-pill{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
 .bs-pill.trying{background:rgba(217,164,65,.2);color:#e9c46a}
 .bs-pill.done{background:rgba(43,179,140,.2);color:#5fd6b4}
@@ -1178,7 +1244,7 @@ const ROLES = [['owner','Owner'],['manager','Manager'],['staff','Staff'],['accou
 const CURRENCIES = ['KES','USD','GBP','EUR','UGX','TZS'];
 const IN_TYPES = ['Sale','Donation','Invoice paid','Transfer in','Other'];
 const IN_TYPES5 = ['Sale','Donation','Invoice paid','Transfer in','Investment','Other'];
-const inTypes = c => { const b = S.r5 ? IN_TYPES5 : IN_TYPES; return (c && isSvc(c)) ? ['Payment', ...b] : b; };
+const inTypes = c => { const b = S.r5 ? IN_TYPES5 : IN_TYPES; const l = (c && isSvc(c)) ? ['Payment', ...b] : b; return (c && isRental(c)) ? ['Rent', 'Deposit received', ...b] : l; };
 function outTypes(c){
   const l = c.categories.slice();
   const add = x => {
@@ -1188,6 +1254,7 @@ function outTypes(c){
   };
   if (S.r5) add('Loan repayment');
   if (isShop(c)) add('Stock');
+  if (isRental(c)) add('Deposit returned');
   if (S.r7 && taxRules(c).length) add('Tax payment');
   return l;
 }
@@ -1207,6 +1274,7 @@ const PALETTE = ['#E2724A','#E5594F','#E56FA8','#A77BE8','#7C8CF5','#4DA3F0','#2
 const APP_BASE = 'https://enterprise.twimali.com/';
 const RESET_URL = APP_BASE;
 const HASH = location.hash || '';
+const LINK_TOK = (() => { try { const v = new URLSearchParams(location.search).get('n') || ''; return /^[a-f0-9]{40,80}$/.test(v) ? v : ''; } catch (e) { return ''; } })();
 const HASH_ERR = /error_code=|error=access_denied/.test(HASH);
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const app = document.getElementById('app');
@@ -1294,6 +1362,9 @@ function friendly(err){
   if (/attach_receipt/i.test(m)) return 'Adding a receipt later needs one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(add_investment|add_loan|attach_agreement|loans|investments|loan_repayments)/i.test(m)) return 'Investments and loans need one more setup step. Run setup-round5.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(my_investments|save_my_investment|edit_tax_rule|tax_rule_edits)/i.test(m)) return 'This needs one more setup step. Run setup-round16.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation|column).*(share_note|set_note_link|note_share_info|shared_notes|edit_shared_note|get_link_note|edit_link_note|note_shares|note_links|edited_by_name|edited_at)/i.test(m) || /permission denied.*(note_shares|note_links)/i.test(m)) return 'Sharing notes needs one more setup step. Run setup-round29.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(invoices|invoice_lines|invoice_payments|company_details|create_invoice|cancel_invoice|save_company_details|record_invoice_payment)/i.test(m) || /permission denied.*(invoices|invoice_lines|invoice_payments|company_details)/i.test(m)) return 'Invoices need one more setup step. Run setup-round28.sql in Supabase (SQL Editor), then reload this page.';
+  if (/(could not find the (function|table)|relation).*(tenants|tenant_rents|rent_links|save_tenant|change_rent|end_tenancy|delete_tenant|record_rent_link)/i.test(m) || /permission denied.*(tenants|rent_links|tenant_rents)/i.test(m)) return 'Rental needs one more setup step. Run setup-round27.sql in Supabase (SQL Editor), then reload this page.';
   if (/(could not find the (function|table)|relation).*(running_costs|save_running_cost|delete_running_cost|record_cost_payment|running_cost_payments)/i.test(m) || /permission denied.*running_cost/i.test(m)) return 'Running costs need one more setup step. Run setup-round17.sql in Supabase (SQL Editor), then reload this page.';
   if (/open_books|create_practice|reset_practice|set_profile|profiles|is_practice|books_opened/i.test(m)) return 'The database needs the round 4 setup. Run setup-round4.sql in Supabase (SQL Editor), then reload this page.';
   if (/mime type/i.test(m)) return 'PDF receipts need one more setup step. Run setup-receipts.sql in Supabase (SQL Editor), or use a photo or screenshot instead.';
@@ -1313,7 +1384,7 @@ function dayLabel(iso){ const [, mo, d] = iso.split('-').map(Number); return d +
 const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 const cur = () => S.companies.find(x => x.id === S.sel) || null;
 const curTab = c => {
-  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && c.myRole === 'owner') || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c)) || (S.r23 && (t === 'prices' || t === 'proj') && isSvc(c) && canSee(c)) || (isShop(c) && (t === 'prices' || t === 'proj' || t === 'shop') && canSee(c));
+  const t = S.tab, il = (S.r5 && (t === 'inv' || t === 'loans')) || (S.r7 && t === 'tax') || (S.r12 && t === 'pots' && canSee(c)) || (S.r8 && t === 'brand' && c.myRole === 'owner') || (S.r13 && t === 'brain' && (c.myRole === 'owner' || (S.r29 && canSee(c)))) || (S.r15 && (t === 'perf' || t === 'targets') && canSee(c)) || (S.r16 && t === 'myinv' && canSee(c)) || (S.r17 && t === 'costs' && canSee(c)) || (S.r23 && (t === 'prices' || t === 'proj') && isSvc(c) && canSee(c)) || (isShop(c) && (t === 'prices' || t === 'proj' || t === 'shop') && canSee(c)) || (isRental(c) && (t === 'rent' || t === 'tenants') && canSee(c)) || (isIvc(c) && (t === 'owed' || t === 'invoices') && canSee(c));
   if (c.is_practice) return il ? t : 'money';
   if (!canSee(c)) return 'people';
   if (t === 'people') return 'people';
@@ -1332,7 +1403,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.r26 = false; S.addm = null; S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.r29 = false; S.bshare = null; S.r28 = false; S.ivc = null; S.ivcStale = false; S.ivcOnLoad = null; S.r27 = false; S.rn = null; S.rnStale = false; S.rnOnLoad = null; S.r26 = false; S.addm = null; S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1374,7 +1445,8 @@ function readMessage(raw){
   let m = t.match(/\b([A-Z][A-Z0-9]{9})\s+Confirmed/) || t.match(/M-?PESA\s+Ref\s+([A-Z0-9]{8,12})/i) || t.match(/LOOP\s+Ref\s+([A-Z0-9]{6,20})/i);
   if (m) out.reference = m[1].toUpperCase();
 
-  m = t.match(new RegExp(AMT, 'i'));
+  const tAmt = t.replace(/(?:transaction cost|fee charged(?: is)?|forex adjustment(?: fee)?)[,:]?\s*(?:KSH|KES)\.?\s*[\d,]*\d(?:\.\d{1,2})?/ig, ' ');
+  m = tAmt.match(new RegExp(AMT, 'i'));
   if (m) { out.amount = num(m[1]); if (!(out.amount > 0)) out.amount = null; }
 
   m = t.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
@@ -1397,7 +1469,7 @@ function readMessage(raw){
   if ((m = t.match(new RegExp('\\b(sent|paid|transferred)\\s+to\\s+(.+?)(?:\\s+for account\\s+(.+?))?' + DATE, 'i')))) {
     out.note = (m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()) + ' to ' + person(m[2]) + (m[3] ? ' for account ' + m[3].replace(/[.\s]+$/, '') : '');
   } else if ((m = t.match(/card ending\s+\S+\s+at\s+(.+?)(?:\.\s+Forex|\s+on\s+\d{1,2}\/)/i))) {
-    out.note = 'Card payment at ' + person(m[1]);
+    out.note = 'Card payment at ' + person(m[1]).replace(/\s*\*\s*\S+$/, '').trim();
   } else if ((m = t.match(/transfer of\s+(?:KSH|KES)\.?\s*[\d,.]+\s+to\s+(\+?\d[\d*]{6,})/i))) {
     out.note = 'M-Pesa transfer to ' + m[1];
   } else if ((m = t.match(new RegExp('received\\s+(?:' + AMT + '\\s+)?from\\s+(.+?)' + DATE, 'i')))) {
@@ -1840,6 +1912,8 @@ async function fetchEntries(force){
   try { await loadFx(c); } catch (e) {}
   try { if (isSvc(c)) await loadTags(c); } catch (e) {}
   try { if (isShop(c)) { await loadPL(c); await loadTags(c); await loadStock(c); } } catch (e) {}
+  try { if (isRental(c)) { const fr = !!S.rnStale; S.rnStale = false; await loadRent(c, fr); } } catch (e) {}
+  try { if (isIvc(c)) { const fr = !!S.ivcStale; S.ivcStale = false; await loadIvc(c, fr); } } catch (e) {}
   if (S.ek !== k) return;
   if (S.r7 && canSee(c)) {
     try {
@@ -2251,6 +2325,8 @@ function entryRow(c, e){
     (S.rcp && S.rcp[e.id]) ? kvRow('Running cost', S.rcp[e.id]) : null,
     e.reference ? kvRow('Reference', e.reference) : null,
     fxOf('entry', e.id) ? kvRow('Other currency', fxLine(fxOf('entry', e.id), c.currency)) : null,
+    (isRental(c) && rnLink(S.rn, e.id)) ? kvRow('Tenant', rnLinkLine(S.rn, rnLink(S.rn, e.id))) : null,
+    (isIvc(c) && ivcLink(S.ivc, e.id)) ? kvRow('Invoice', ivcLinkLine(ivcLink(S.ivc, e.id))) : null,
     (S.r23 && tagOf(e.id) && !isShop(c)) ? kvRow('Payment', tagKind(tagOf(e.id)) + (tagOf(e.id).customer ? ' · ' + tagOf(e.id).customer : '')) : null,
     (isShop(c) && tagOf(e.id)) ? kvRow('Sold', saleLine(c, tagOf(e.id)).replace('Sold · ', '')) : null,
     (isShop(c) && stockOf(e.id)) ? kvRow('Stock', stockLine(c, stockOf(e.id)).replace('Stock · ', '')) : null,
@@ -2275,6 +2351,8 @@ function entryRow(c, e){
         h('span', { class: 'ent-sub' }, e.category + (e.reference ? ' · ' + e.reference : '') + ((S.xe && S.xe.has(e.id)) ? ' · Exempt' : '')),
         fxOf('entry', e.id) ? h('span', { class: 'ent-sub fxsub' }, fxLine(fxOf('entry', e.id), c.currency)) : null,
         (S.r23 && tagOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-tag': '1' }, isShop(c) ? saleLine(c, tagOf(e.id)) : tagLine(tagOf(e.id))) : null,
+        (isRental(c) && rnLink(S.rn, e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-rent': '1' }, rnLinkLine(S.rn, rnLink(S.rn, e.id))) : null,
+        (isIvc(c) && ivcLink(S.ivc, e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-inv': '1' }, ivcLinkLine(ivcLink(S.ivc, e.id))) : null,
         (isShop(c) && stockOf(e.id)) ? h('span', { class: 'ent-sub fxsub', 'data-stock': '1' }, stockLine(c, stockOf(e.id))) : null,
         v ? h('span', { class: 'ent-sub' }, 'Voided: ' + e.void_reason) : null),
       h('span', { class: 'ent-r' }, h('b', { class: 'amt' + (e.direction === 'in' ? ' inc' : '') }, (e.direction === 'in' ? '+ ' : '− ') + fmtNum(e.amount)), chevSvg(isOpen))),
@@ -2422,8 +2500,8 @@ function moneyForm(c){
   return h('div', { id: 'm-form', class: 'm-form sheeton' },
     h('div', { class: 'sheetbk', 'aria-hidden': 'true' }),
     h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl },
-      h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { const rcb = !!f.cost; S.form = null; if (rcb) { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; render(); window.scrollTo(0, 0); } else paintForm(); } }, '✕')),
-      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : [f.cost ? costPaste(c, f) : null, entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot, source: f.src || null, reference: f.ref || null, dup: f.dup || null, fx: f.fx || null }, false)]));
+      h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { const rcb = !!f.cost, rbk = f.rback || null; S.form = null; if (rcb) { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; render(); window.scrollTo(0, 0); } else if (rbk) { S.tab = rbk; render(); window.scrollTo(0, 0); } else paintForm(); } }, '✕')),
+      f.mode === 'paste' ? pasteCard(c, f) : f.mode === 'loan' ? loanForm(c) : [f.cost ? costPaste(c, f) : null, entryForm(c, f.mode, { cat: f.cat, loan: f.loan, taxRule: f.taxRule, amount: f.amount, note: f.note, date: f.date, cost: f.cost, costName: f.costName, pot: f.pot, tenant: f.tenant || null, rmonth: f.rmonth || null, invoice: f.invoice || null, rback: f.rback || null, source: f.src || null, reference: f.ref || null, dup: f.dup || null, fx: f.fx || null }, false)]));
 }
 function syncSheet(){
   const el = document.querySelector('#m-form.sheeton'), on = !!el;
@@ -2495,6 +2573,27 @@ function entryForm(c, dir0, pre, paste){
   const holderX = { items: [], max: MAX_EXTRA };
   const srcTa = pre.source ? null : h('textarea', { id: 'em', rows: '3', maxlength: '2000', placeholder: 'Paste the M-Pesa or bank message here. Optional.', 'aria-label': 'Message', style: 'min-height:84px' });
   const srcVal = () => pre.source || (srcTa && srcTa.value.trim()) || null;
+  const rdNote = h('div', { class: 'msg', id: 'em-note', role: 'status', 'aria-live': 'polite' });
+  const rdSay = (t, bad) => { rdNote.textContent = t; rdNote.className = 'msg' + (bad ? ' err' : ''); };
+  const rdBtn = srcTa ? h('button', { type: 'button', id: 'em-read', class: 'quiet', style: 'width:100%;margin-top:10px', onclick: async () => {
+      const txt = srcTa.value.trim();
+      if (!txt) { rdSay('Paste a message first.', true); return; }
+      const r = readMessage(txt), fx = (S.r22 && fxb) ? fxDetect(txt, c.currency) : null;
+      if (fx) fxb.set(true, fx.cur, fx.amt);
+      if (r.amount != null) amt.value = String(r.amount);
+      if (r.date) date.value = r.date;
+      if (r.note && !note.value.trim()) note.value = r.note;
+      pre.reference = r.reference || null; pre.fee = r.fee || 0;
+      if (feeWrap.lastChild) feeWrap.lastChild.textContent = 'Also save the fee (' + fmt(pre.fee || 0, c.currency) + ') as a separate Fees entry';
+      sync(); amt.dispatchEvent(new Event('input'));
+      const bits = [];
+      if (fx && r.amount == null) bits.push('This is a payment of ' + fx.cur + ' ' + fmtNum(fx.amt) + '. I filled that in. The message does not say what it came to in ' + c.currency + ', so type that in the amount above.');
+      else if (r.amount != null || r.date) bits.push('Filled in the ' + [r.amount != null ? 'amount' : '', r.date ? 'date' : ''].filter(Boolean).join(' and ') + (fx ? ' and the ' + fx.cur + ' amount' : '') + '. Check it, then save.');
+      else bits.push('I could not find the amount or the date. Please fill them in.');
+      if (r.dir && dir && r.dir !== dir) bits.push('This message looks like money ' + r.dir + ', but you are on Money ' + dir + '. Please check.');
+      rdSay(bits.join(' '), !!(r.dir && dir && r.dir !== dir) || (r.amount == null && !fx && !r.date));
+      if (r.reference) { try { const d = await findRef(c.id, r.reference); if (d) rdSay(rdNote.textContent + ' This reference is already saved (' + dayLabel(d.entry_date) + ', ' + fmt(d.amount, c.currency) + '). Saving it again will be refused.', true); } catch (e) {} }
+    } }, 'Read message') : null;
   const xWrap = S.r7 ? extraPicker(holderX, 'exf') : null;
   let exempt = false, taxId = pre.taxRule || null;
   const shopOn = isShop(c);
@@ -2552,6 +2651,49 @@ function entryForm(c, dir0, pre, paste){
   const loanWrap = h('div', {});
   const isInv = () => dir === 'in' && cat.value === 'Investment';
   const isRep = () => dir === 'out' && String(cat.value || '').trim().toLowerCase() === 'loan repayment';
+  let tenantId = pre.tenant || null, rentMonth = pre.rmonth || null;
+  const rentWrap = h('div', { id: 'rentwrap', hidden: true });
+  let ivcId = pre.invoice || null;
+  const ivcWrap = h('div', { id: 'ivcwrap', hidden: true });
+  const ivcOn = () => isIvc(c) && dir === 'in' && cat.value === 'Invoice paid';
+  function paintIvcBits(){
+    if (!ivcOn()) { ivcWrap.hidden = true; return; }
+    ivcWrap.hidden = false;
+    const M = (S.ivc && S.ivc.cid === c.id && !S.ivc.loading) ? S.ivc : null;
+    if (!M) { S.ivcOnLoad = paintIvcBits; if (!S.ivc || S.ivc.cid !== c.id) loadIvc(c); ivcWrap.replaceChildren(h('label', {}, 'Invoice'), h('p', { class: 'note', style: 'margin:6px 0' }, 'Loading your invoices\u2026')); return; }
+    const list = ivcOpenList(M);
+    if (!list.length) { ivcWrap.replaceChildren(h('label', {}, 'Which invoice? (optional)'), h('p', { class: 'note', style: 'margin:6px 0' }, 'No unpaid invoices. This will be saved as an ordinary payment.')); return; }
+    const cur1 = list.find(x => x.inv.id === ivcId) || null;
+    const kids = [h('label', { id: 'iv-l' }, 'Which invoice? (optional)'), h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'iv-l' },
+      h('button', { type: 'button', class: 'tc' + (!ivcId ? ' on' : ''), role: 'radio', 'aria-checked': String(!ivcId), 'data-inv': '', onclick: () => { ivcId = null; paintIvcBits(); } }, 'No invoice'),
+      list.map(x => h('button', { type: 'button', class: 'tc' + (ivcId === x.inv.id ? ' on' : ''), role: 'radio', 'aria-checked': String(ivcId === x.inv.id), 'data-inv': ivNo(x.inv.number),
+        onclick: () => { ivcId = x.inv.id; if (String(amt.value).trim() === '') amt.value = String(x.k.left); paintIvcBits(); } }, ivNo(x.inv.number) + ' \u00b7 ' + x.inv.client_name + ' \u00b7 ' + fmtNum(x.k.left) + ' left')))];
+    if (cur1) kids.push(h('p', { class: 'note', id: 'iv-hint', style: 'margin:6px 0 0' }, ivNo(cur1.inv.number) + ' total ' + fmt(cur1.k.total, c.currency) + ', paid so far ' + fmtNum(cur1.k.paid) + ', left ' + fmtNum(cur1.k.left) + '.'));
+    ivcWrap.replaceChildren(...kids);
+  }
+  const rnKind = () => !isRental(c) ? null : (dir === 'in' && cat.value === 'Rent') ? 'rent' : (dir === 'in' && cat.value === 'Deposit received') ? 'deposit' : (dir === 'out' && cat.value === 'Deposit returned') ? 'deposit_return' : null;
+  function paintRentBits(){
+    const kd = rnKind();
+    if (!kd) { rentWrap.hidden = true; return; }
+    rentWrap.hidden = false;
+    const M = (S.rn && S.rn.cid === c.id && !S.rn.loading) ? S.rn : null;
+    if (!M) { S.rnOnLoad = paintRentBits; if (!S.rn || S.rn.cid !== c.id) loadRent(c); rentWrap.replaceChildren(h('label', {}, 'Tenant'), h('p', { class: 'note', style: 'margin:6px 0' }, 'Loading your tenants\u2026')); return; }
+    const list = M.tenants.filter(t => t.status === 'active' || t.id === tenantId);
+    if (!list.length) { rentWrap.replaceChildren(h('label', {}, 'Tenant'), h('p', { class: 'note', style: 'margin:6px 0' }, 'No tenants yet. Add one on the Tenants page first.')); return; }
+    if (!tenantId && list.length === 1) tenantId = list[0].id;
+    const t = list.find(x => x.id === tenantId) || null, ym0 = todayISO().slice(0, 7);
+    const kids = [h('label', { id: 'rt-l' }, 'Which tenant?'), h('div', { class: 'tchips', role: 'radiogroup', 'aria-labelledby': 'rt-l' }, list.map(x => h('button', { type: 'button', class: 'tc' + (tenantId === x.id ? ' on' : ''), role: 'radio', 'aria-checked': String(tenantId === x.id),
+      onclick: () => { tenantId = x.id; rentMonth = null; if (kd === 'rent') { const o = rnOldest(M, x, ym0); rentMonth = o.month; if (String(amt.value).trim() === '' && o.left > 0) amt.value = String(o.left); } paintRentBits(); } }, x.name + (x.unit ? ' \u00b7 ' + x.unit : ''))))];
+    if (kd === 'rent' && t) {
+      if (!rentMonth) rentMonth = rnOldest(M, t, ym0).month;
+      const months = rnMonths(rnYM(t.moved_in), shiftMonth(ym0, 3)); if (!months.includes(rentMonth)) months.push(rentMonth);
+      const sel = h('select', { id: 'rt-m', onchange: () => { rentMonth = sel.value; paintRentBits(); } }, months.map(m => h('option', { value: m }, monthLabel(m))));
+      sel.value = rentMonth;
+      const k = rnTenant(M, t, rentMonth);
+      kids.push(h('label', { for: 'rt-m' }, 'Rent for'), sel, h('p', { class: 'note', id: 'rt-hint', style: 'margin:6px 0 0' }, k.exp > 0 ? 'Rent ' + fmt(k.exp, c.currency) + ', paid so far ' + fmtNum(k.paid) + ', left ' + fmtNum(k.left) + '.' : 'No rent is due for that month.'));
+    }
+    rentWrap.replaceChildren(...kids);
+  }
   function paintLoanChips(){
     const il = (S.il && S.il.cid === c.id && !S.il.err) ? S.il : null;
     const open = il ? il.loans.map(L => ({ L, k: loanCalc(L, il) })).filter(x => !x.k.void_) : [];
@@ -2581,7 +2723,7 @@ function entryForm(c, dir0, pre, paste){
     invWrap.hidden = !isInv(); loanWrap.hidden = !isRep(); tagWrap.hidden = !(tb && tagOnFn()); stkWrap.hidden = !(stk && stkOnFn());
     exWrap.hidden = !(S.r7 && isSaleT() && taxRules(c).length); taxWrap.hidden = !isTaxPay(); if (!exWrap.hidden || !taxWrap.hidden) paintTaxBits();
     if (isRep()) { if (!S.il || S.il.cid !== c.id) loadIL(c).then(paintLoanChips); paintLoanChips(); }
-    paintPot();
+    paintPot(); paintRentBits(); paintIvcBits();
     noteLabel.textContent = isOther() ? 'Reason (required)' : 'Note';
     note.placeholder = isOther() ? 'Why? Even one word, like private' : 'What was it for?';
   }
@@ -2596,8 +2738,10 @@ function entryForm(c, dir0, pre, paste){
   if (!paste && pre.dup) hints.push(h('div', { class: 'msg err', id: 'dup-hint' }, 'This reference is already saved (' + dayLabel(pre.dup.entry_date) + ', ' + fmt(pre.dup.amount, c.currency) + '). Saving it again will be refused.'));
   if (paste) {
     if (pre.dup) hints.push(h('div', { class: 'msg err' }, 'This reference is already saved (' + dayLabel(pre.dup.entry_date) + ', ' + fmt(pre.dup.amount, c.currency) + '). Saving it again will be refused.'));
-    if (pre.missing && pre.missing.length) hints.push(h('div', { class: 'msg' }, 'I could not find ' + pre.missing.join(', ') + '. Please fill ' + (pre.missing.length > 1 ? 'them' : 'it') + ' in.'));
-    else hints.push(h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Filled in for you. Check it, then save.'));
+    const miss = (pre.missing || []).filter(x => !(pre.fx && x === 'the amount'));
+    if (pre.fx && (pre.missing || []).includes('the amount')) hints.push(h('div', { class: 'msg', id: 'fx-read-hint' }, 'This is a payment of ' + pre.fx.cur + ' ' + fmtNum(pre.fx.amt) + '. The message does not say what it came to in ' + c.currency + ', so type that in the amount above.' + (miss.length ? ' I also could not find ' + miss.join(', ') + '.' : '')));
+    else if (miss.length) hints.push(h('div', { class: 'msg' }, 'I could not find ' + miss.join(', ') + '. Please fill ' + (miss.length > 1 ? 'them' : 'it') + ' in.'));
+    else if (!(pre.missing || []).length) hints.push(h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Filled in for you. Check it, then save.'));
   }
   return h('form', { novalidate: true, class: paste ? '' : 'card formcard', style: paste ? 'margin-top:12px;border-top:1px solid var(--line);padding-top:8px' : null, onsubmit: async ev => {
       ev.preventDefault();
@@ -2607,6 +2751,9 @@ function entryForm(c, dir0, pre, paste){
       if (!(a > 0)) return fail(/[A-Za-z$\u20ac\u00a3]/.test(String(amt.value)) && fxb ? 'Type the number only. For USD or another currency, switch on "In another currency" above.' : 'Enter an amount above zero.');
       { const fe = fxb ? fxb.check() : null; if (fe) return fail(fe); }
       if (!cat.value) return fail('Choose a ' + (dir === 'in' ? 'type' : 'category') + '.');
+      if (rnKind() && !tenantId) return fail('Choose which tenant this is for.');
+      if (ivcOn() && ivcId && S.ivc && S.ivc.cid === c.id && !S.ivc.loading) { const iv1 = ivcOpenList(S.ivc).find(x => x.inv.id === ivcId); if (!iv1) return fail('That invoice is no longer open. Choose another or No invoice.'); if (a > iv1.k.left + 0.004) return fail('That is more than the invoice still owes (' + fmt(iv1.k.left, c.currency) + ').'); }
+      if (rnKind() === 'rent' && !rentMonth) return fail('Choose the month this rent is for.');
       if (isOther() && note.value.trim().length < 3) return fail('Please give a reason for Other, even one word such as "private".');
       if (!isoDate(date.value)) return fail('Choose a date.');
       let sk = null;
@@ -2643,6 +2790,14 @@ function entryForm(c, dir0, pre, paste){
         const newId = entryIdOf(r);
         if (fxb && newId) extra += await fxApply('entry', newId, fxb, false);
         if (S.r23) S.proj = null;
+        if (isRental(c) && rnKind() && newId) {
+          const lr = await sb.rpc('record_rent_link', { p_entry: newId, p_tenant: tenantId, p_kind: rnKind(), p_month: rnKind() === 'rent' ? rentMonth + '-01' : null });
+          if (lr.error) extra += ' The entry is saved, but it was not linked to the tenant: ' + friendly(lr.error); else { S.rnStale = true; extra += ' Linked to the tenant.'; }
+        }
+        if (ivcOn() && ivcId && newId) {
+          const lr = await sb.rpc('record_invoice_payment', { p_entry: newId, p_invoice: ivcId });
+          if (lr.error) extra += ' The entry is saved, but it was not linked to the invoice: ' + friendly(lr.error); else { S.ivcStale = true; extra += ' Linked to the invoice.'; }
+        }
         if (tb && tagOnFn() && newId) { const tv = tb.val(); if (shopOn) { if (tv.price) extra += await tagApply(newId, 'per_unit', '', tv.price, tv.quantity, tv.unit); } else extra += await tagApply(newId, tv.period, tv.customer, tv.price, tv.quantity, tv.unit); }
         if (stk && stkOnFn() && newId) { const sv = stk.val(); if (sv.price || sv.supplier) extra += await stockApply(newId, sv.price, sv.quantity, sv.supplier); }
         if (S.r7 && newId && exempt && isSaleT() && !exWrap.hidden) { const mx = await sb.rpc('mark_exempt', { p_entry: newId }); if (mx.error) extra += ' It could not be marked exempt: ' + friendly(mx.error); }
@@ -2661,6 +2816,7 @@ function entryForm(c, dir0, pre, paste){
         S.form = null; S.month = date.value.slice(0, 7); S.open = null;
         flash('Saved.' + extra);
         if (pre.cost) { S.tab = 'costs'; S.grpOb = true; S.rcStale = true; S.ek = null; S.il = null; render(); window.scrollTo(0, 0); return; }
+        if (pre.rback) { S.tab = pre.rback; S.rnStale = true; S.ivcStale = true; S.ek = null; S.il = null; render(); window.scrollTo(0, 0); return; }
         const fh = document.getElementById('m-form'); if (fh) fh.replaceWith(moneyForm(c)); syncSheet();
         S.il = null;
         if (curTab(c) === 'money') { S.ek = null; await fetchEntries(true); } else await loadIL(c, true);
@@ -2673,8 +2829,8 @@ function entryForm(c, dir0, pre, paste){
       h('div', {}, h('label', { for: 'ed' }, 'Date'), date),
       h('div', {}, amtLab, amtBox(amt))),
     fxb ? fxb.node : null,
-    catLabel, tchips, cat, invWrap, loanWrap, potWrap, noteLabel, note,
-    srcTa ? h('label', { for: 'em' }, 'Message (optional)') : null, srcTa, srcTa ? h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Paste the M-Pesa or bank message. It is kept with the entry for good.') : null,
+    catLabel, tchips, cat, invWrap, loanWrap, rentWrap, ivcWrap, potWrap, noteLabel, note,
+    srcTa ? h('label', { for: 'em' }, 'Message (optional)') : null, srcTa, rdBtn, rdNote, srcTa ? h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Read message fills the amount, date and note for you to check. The message is kept with the entry for good.') : null,
     exWrap, taxWrap, tagWrap, stkWrap, recWrap, xWrap, feeWrap, fm, saveBtn);
 }
 
@@ -2947,7 +3103,7 @@ function detailPane(){
     h('p', { class: 'meta' }, 'Currency ' + c.currency),
     msgBox(),
     roNote(c),
-    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : tab === 'prices' ? pricesPanel(c) : tab === 'shop' ? shopPanel(c) : tab === 'proj' ? projPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
+    tab === 'money' ? h('div', {}, h('div', { id: 'nf-slot' }, nfCard(c)), moneyPanel(c)) : (tab === 'inv' || tab === 'loans') ? ilPanel(c, tab) : tab === 'tax' ? taxPanel(c) : tab === 'myinv' ? myInvPanel(c) : tab === 'costs' ? rcPanel(c) : tab === 'pots' ? potsPanel(c) : tab === 'perf' ? perfPanel(c) : tab === 'targets' ? targetsPanel(c) : (tab === 'rent' || tab === 'tenants') ? rnPanel(c, tab) : (tab === 'owed' || tab === 'invoices') ? ivcPanel(c, tab) : tab === 'prices' ? pricesPanel(c) : tab === 'shop' ? shopPanel(c) : tab === 'proj' ? projPanel(c) : tab === 'brand' ? brandPanel(c) : tab === 'brain' ? brainPanel(c) : peoplePanel(c));
 }
 
 
@@ -3669,6 +3825,9 @@ async function facAfterLoad(){
   try { if (S.r23) { const t = await sb.from('price_list').select('unit').limit(1); S.r24 = !t.error; } else S.r24 = false; } catch (e) { S.r24 = false; }
   try { if (S.r24) { const t = await sb.from('stock_tags').select('id').limit(1); S.r25 = !t.error; } else S.r25 = false; } catch (e) { S.r25 = false; }
   try { const t = await sb.from('entries').select('source_added_at').limit(1); S.r26 = !t.error; } catch (e) { S.r26 = false; }
+  try { const t = await sb.from('tenants').select('id').limit(1); S.r27 = !t.error; } catch (e) { S.r27 = false; }
+  try { if (window.__noRound28) S.r28 = false; else { const t = await sb.from('invoices').select('id').limit(1); S.r28 = !t.error; } } catch (e) { S.r28 = false; }
+  try { if (window.__noRound29) S.r29 = false; else { const t = await sb.from('note_links').select('note_id').limit(1); S.r29 = !t.error; } } catch (e) { S.r29 = false; }
   let pend = ''; try { pend = sessionStorage.getItem('twmfac') || ''; } catch (e) {}
   if (pend && S.r20 && !S.bill.exempt && !S.needNames && !S.recovering) {
     try { sessionStorage.removeItem('twmfac'); } catch (e) {}
@@ -4155,13 +4314,15 @@ function companyMenu(c){
   const rcN = (S.r17 && canSee(c) && rcFor(c)) ? rcTotals(rcFor(c).rows).soon : 0;
   const rcBadge = rcN ? h('span', { class: 'cnt', 'aria-label': rcN + ' due soon' }, String(rcN)) : null;
   const clear = () => { S.bform = null; S.bs = null; S.il = null; S.aopen = null; S.aadd = null; S.form = null; S.open = null; S.voiding = null; S.adding = null; S.tax = null; S.taxF = null; S.mi = null; S.look = null; S.potEdit = null; closePotCheck(); S.perfD = null; if (S.tab === 'pots') S.pots = null; say(null); };
-  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'shop') S.shop = null; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
+  const row = (id, label) => h('button', { class: 'mrow', type: 'button', 'aria-current': String(!S.view && tab === id), onclick: () => { closeMenu(); S.view = null; S.tab = id; clear(); if (id === 'proj') S.proj = null; if (id === 'shop') S.shop = null; if (id === 'rent' || id === 'tenants') S.rnStale = true; if (id === 'owed' || id === 'invoices') S.ivcStale = true; if (id === 'loans' || id === 'tax' || id === 'inv' || id === 'costs') S.grpOb = true; render(); window.scrollTo(0, 0); } }, h('span', {}, label));
   if (canSee(c)) sect.push(row('money', 'Money'));
+  if (isRental(c) && canSee(c)) { sect.push(row('rent', 'Rent')); sect.push(row('tenants', 'Tenants')); }
+  if (isIvc(c) && canSee(c)) { sect.push(row('owed', 'Balances due')); sect.push(row('invoices', 'Invoices')); }
   if (S.r12 && canSee(c)) sect.push(row('pots', 'Pots'));
   if (S.r15 && canSee(c)) { sect.push(row('perf', 'Performance')); sect.push(row('targets', 'Targets')); }
   if (isSvc(c) && canSee(c)) { sect.push(row('prices', 'Price list')); sect.push(row('proj', 'Projections')); }
   if (isShop(c) && canSee(c)) { sect.push(row('prices', 'Items')); sect.push(row('shop', 'Shop report')); sect.push(row('proj', 'Projections')); }
-  if (S.r13 && c.myRole === 'owner') sect.push(row('brain', 'Brainstorm'));
+  if (S.r13 && (c.myRole === 'owner' || (S.r29 && canSee(c)))) sect.push(row('brain', 'Brainstorm'));
   if (S.r5 && canSee(c)) {
     if (S.r16) sect.push(row('myinv', 'My investments'));
     sect.push(h('button', { id: 'g-ob', class: 'mrow', type: 'button', 'aria-expanded': String(S.grpOb), onclick: () => { S.grpOb = !S.grpOb; repaintMenu('g-ob'); } },
@@ -4310,7 +4471,7 @@ const MANUAL = [
     intro: 'How companies are listed, typed, coloured and nested.',
     secs: [
       { t: 'The Companies page', p: ['Companies and Practice lists every company you belong to. Open one to see its Money, Pots, Performance, Targets, My investments, Obligations (Running costs, Investors, Loans and Tax), People, and Logo and colour.'] },
-      { t: 'Company types', p: ['Service or subscription: customers pay you monthly, quarterly, yearly or once. You get a price list, payment tags and Projections.', 'Shop: items sold by the kilo or piece, stock from named suppliers, and a Shop report.', 'Rental: tenants and rent due. Those pages are coming; until then it works like General.', 'General: the core pages only.'] },
+      { t: 'Company types', p: ['Service or subscription: customers pay you monthly, quarterly, yearly or once. You get a price list, payment tags, Projections, invoices and balances due. See Invoices and balances due.', 'Shop: items sold by the kilo or piece, stock from named suppliers, and a Shop report.', 'Rental: tenants, rent by month, deposits, reminders and a statement for each tenant. See Rental: tenants and rent.', 'General: the core pages only.'] },
       { t: 'Sub-companies', p: ['A company can have sub-companies. Each keeps its own books, people and colour, and has its own sign-up fee. The parent company\u2019s Performance page adds them all together, and the reinvestment pot can send money to a sub-company.', 'On the Companies page, tap + Add a sub-company under a company you own.'] },
       { t: 'Logo and colour', p: ['Each company can have a logo, a choice of how it shows in the top bar, and a colour. Under Appearance, Company colour (Off, Light or Bold) tints menus and cards so you can tell companies apart. Practice stays plain.'] }
     ] },
@@ -4335,6 +4496,25 @@ const MANUAL = [
       { t: 'Price list (Service companies)', p: ['A Service company has a price list with monthly, quarterly, yearly, one-off or per-unit prices. In Money in, a payment tag says which price a customer paid for. Per-unit prices also take a quantity.'] },
       { t: 'Things to know', p: ['Each sale or stock entry covers one item. There are no stock counts, and margin does not know about stock that went off or was not sold.'] }
     ] },
+  { id: 'rental', title: 'Rental: tenants and rent', mins: '',
+    intro: 'For Rental companies: who rents, what they pay, who has paid and who owes.',
+    secs: [
+      { t: 'Tenants', p: ['Tenants lists everyone who rents from the company. Add a name, unit, the rent each month, the day it is due (each tenant has their own), the move-in date, a deposit if one was agreed and a phone number for reminders. It is a record only. It never collects rent.'] },
+      { t: 'The Rent page', p: ['Pick a month. It shows what is expected, what was received and what is still owed, with Paid, Part or Late beside each tenant. Anything a tenant has not paid carries forward as owed from earlier months until it is paid.'] },
+      { t: 'Recording rent', p: ['Tap Record rent. It opens Money in with the type Rent, the tenant chosen and the oldest unpaid month filled in. Change the month or the amount if the tenant paid ahead or paid part. Read message fills the amount and date from the M-Pesa message.', 'Part payments add up. A voided entry stops counting.'] },
+      { t: 'Deposits', p: ['Deposit in records a deposit as Money in. Pay deposit back records it as Money out. The tenant\u2019s card shows how much is held. A deposit is cash in and out like any other money, so it shows in your totals.'] },
+      { t: 'Change rent, end a tenancy', p: ['Change rent applies from the month you choose, and earlier months keep the old rent. End tenancy stops rent counting after that month. Everything stays on record and anything still owed stays on the list. You can reopen it later.'] },
+      { t: 'Remind and Statement', p: ['Remind writes a message you can edit, then opens WhatsApp or your messages app. You press send yourself. Nothing is sent from here. Statement prints the tenant\u2019s rent by month and payments received on A4, or saves it as a PDF.'] }
+    ] },
+  { id: 'invoices', title: 'Invoices and balances due', mins: '',
+    intro: 'For Service companies: make an invoice, print or send it, and see who still owes you.',
+    secs: [
+      { t: 'Company details', p: ['On the Invoices page, tap Company details and add your address, phone, email and how clients pay (bank or M-Pesa details). They print at the top of every invoice. Leave out anything you do not want shown.'] },
+      { t: 'Making an invoice', p: ['Tap + New invoice. Choose or type the client, set the invoice date and due date, then add lines. Each line can be picked from your price list, which fills in the name and price, or typed freely. You can change a picked line. Invoice numbers run INV-0001, INV-0002 and so on, one series for each company. There is no VAT or tax on invoices.', 'Once saved, an invoice cannot be edited. If it is wrong, cancel it and make a new one. An invoice with money recorded against it cannot be cancelled until that payment is voided.'] },
+      { t: 'Print, save as PDF or share', p: ['Print opens an A4 page with your company details, the client, the lines, the total and how to pay. Choose Save as PDF in the print window to keep a copy. Share opens a message you can edit, then WhatsApp or your messages app. You press send yourself. Nothing is sent from here.'] },
+      { t: 'Recording a payment', p: ['Record payment opens Money in with the type Invoice paid and the invoice chosen, with what is still owed filled in. Part payments are fine. If you record a payment from Money in yourself, choose the invoice there. It cannot be more than the invoice still owes.'] },
+      { t: 'Balances due', p: ['Balances due lists each client who owes money, with the invoices that are unpaid, the oldest due date, and Paid, Part or Late. Use Remind to message them, Record payment when they pay, or New invoice to bill them again. A voided payment stops counting.'] }
+    ] },
   { id: 'plan', title: 'Pots, Targets and Projections', mins: '',
     intro: 'Sharing money in by purpose, aiming for figures, and looking ahead.',
     secs: [
@@ -4351,7 +4531,7 @@ const MANUAL = [
       { t: 'Loans', p: ['Loans keeps each loan, who it is with, its agreement file and the repayments you record, so you can see what is still owed.'] },
       { t: 'Investors and My investments', p: ['Investors lists money people have put into a company. My investments lists what you have invested yourself, with your targets and reasons.'] },
       { t: 'Tax', p: ['Add a tax rule with its rate and how often it is due. The Tax page shows what has built up and what you have paid. Sales can be marked exempt, and paying tax is its own type of Money out. It is a record. It does not file or pay anything.'], tip: 'Check rates and dates with your tax adviser.' },
-      { t: 'Brainstorm', p: ['A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. Only the owner sees it, for now.', 'Each note has a status (New, Trying or Done). Estimated cost is for planning only and never reaches the books. Turn into a pot and Turn into a loan open the normal form with the title filled in, and you still check it and save.'] },
+      { t: 'Brainstorm', p: ['A private notepad for thinking things through before they become plans. Every company has one, and so does the Enterprise menu. A note is private to the person who wrote it until they choose to share it.', 'Each note has a status (New, Trying or Done). Estimated cost is for planning only and never reaches the books. Turn into a pot and Turn into a loan open the normal form with the title filled in, and you still check it and save.', 'Share opens from a saved note. You can share it with people already in the company (Can view or Can edit), or turn on a link that anyone can open, with or without an account. A link opens that one note and nothing else, it is off until you turn it on, and Turn link off stops it at once. Only the writer can share a note, and the note shows who edited it last. If two people save at the same time, the last save stays.'] },
       { t: 'Calculator', p: ['The three dots hold a Calculator. A small calculator button also sits beside the amount boxes. Use puts the answer in the box.'] }
     ] },
   { id: 'reports', title: 'Reports, Print and Export', mins: '',
@@ -5262,6 +5442,631 @@ function rcPanel(c, noLoad){
   return h('div', { id: 'rc-panel', role: 'tabpanel' }, h('div', { class: 'money' }, ...body));
 }
 
+/* ---------- Rental: tenants, rent and deposits (round 27) ---------- */
+function isRental(c){ return !!(S.r27 && c && !c.is_practice && kindOf(c) === 'rental'); }
+const rnPad = n => String(n).padStart(2, '0');
+const rnOrd = n => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+function rnDueISO(ym, day){ const [y, m] = ym.split('-').map(Number); const last = new Date(y, m, 0).getDate(); return ym + '-' + rnPad(Math.min(day, last)); }
+function rnDays(a, b){ return Math.round((Date.parse(b + 'T00:00:00') - Date.parse(a + 'T00:00:00')) / 86400000); }
+function rnMonths(a, b){ const o = []; let m = a; for (let i = 0; i < 600 && m <= b; i++) { o.push(m); m = shiftMonth(m, 1); } return o; }
+const rnYM = v => String(v).slice(0, 7);
+async function loadRent(c, force){
+  if (!isRental(c) || !canSee(c)) return;
+  if (!force && S.rn && S.rn.cid === c.id) return;
+  const my = ++S.rnSeq || (S.rnSeq = 1);
+  const keep = (S.rn && S.rn.cid === c.id) ? S.rn : null;
+  S.rn = { cid: c.id, loading: true, tenants: [], rents: {}, links: [], ents: {}, month: keep ? keep.month : todayISO().slice(0, 7), open: keep ? keep.open : null, f: null, cr: null, rem: null, err: null };
+  paintRent();
+  try {
+    const [t, r, l] = await Promise.all([
+      sb.from('tenants').select('*').eq('company_id', c.id).order('created_at', { ascending: true }),
+      sb.from('tenant_rents').select('*').eq('company_id', c.id).order('from_month', { ascending: true }),
+      sb.from('rent_links').select('*').eq('company_id', c.id)]);
+    const err = t.error || r.error || l.error; if (err) throw err;
+    const ids = (l.data || []).map(x => x.entry_id), ents = {};
+    for (let i = 0; i < ids.length; i += 100) {
+      const v = await sb.from('entries').select('id,entry_date,voided_at,reference,note').in('id', ids.slice(i, i + 100));
+      if (v.error) throw v.error;
+      for (const e of (v.data || [])) ents[e.id] = e;
+    }
+    if (my !== S.rnSeq) return;
+    const rents = {}; for (const x of (r.data || [])) (rents[x.tenant_id] = rents[x.tenant_id] || []).push(x);
+    S.rn = { cid: c.id, loading: false, tenants: t.data || [], rents, links: l.data || [], ents, month: keep ? keep.month : todayISO().slice(0, 7), open: keep ? keep.open : null, f: null, cr: null, rem: null, err: null };
+  } catch (e) {
+    if (my !== S.rnSeq) return;
+    S.rn = { cid: c.id, loading: false, tenants: [], rents: {}, links: [], ents: {}, month: todayISO().slice(0, 7), open: null, f: null, cr: null, rem: null, err: friendly(e) };
+  }
+  paintRent();
+  if (S.rnOnLoad) { const f = S.rnOnLoad; S.rnOnLoad = null; try { f(); } catch (e) {} }
+}
+function paintRent(){ const el = document.getElementById('rn-panel'), c = cur(); if (el && c) el.replaceWith(rnPanel(c, el.dataset.tab || 'rent', true)); }
+function rnPaid(M, tid){
+  const by = {}; let depIn = 0, depOut = 0;
+  for (const l of M.links) {
+    if (l.tenant_id !== tid) continue;
+    const e = M.ents[l.entry_id]; if (!e || e.voided_at) continue;
+    if (l.kind === 'rent') by[rnYM(l.for_month)] = r2((by[rnYM(l.for_month)] || 0) + Number(l.amount));
+    else if (l.kind === 'deposit') depIn += Number(l.amount); else depOut += Number(l.amount);
+  }
+  return { by, depIn: r2(depIn), depOut: r2(depOut) };
+}
+function rnRent(M, tid, ym){ let a = 0; for (const r of (M.rents[tid] || [])) if (rnYM(r.from_month) <= ym) a = Number(r.amount); return a; }
+function rnExp(M, t, ym){
+  const s = rnYM(t.moved_in), e = (t.status === 'ended' && t.ended_on) ? rnYM(t.ended_on) : null;
+  if (ym < s || (e && ym > e)) return 0;
+  return rnRent(M, t.id, ym);
+}
+function rnTenant(M, t, ym){
+  const P = rnPaid(M, t.id), s = rnYM(t.moved_in);
+  let earlier = 0; for (const m of rnMonths(s, shiftMonth(ym, -1))) earlier += rnExp(M, t, m) - (P.by[m] || 0);
+  earlier = r2(earlier);
+  const exp = rnExp(M, t, ym), paid = P.by[ym] || 0, due = rnDueISO(ym, t.due_day);
+  return { P, exp, paid, left: r2(Math.max(0, exp - paid)), earlier, owed: r2(earlier + (todayISO() >= due ? exp : 0) - paid), due };
+}
+function rnStatus(k, today){
+  if (k.exp === 0 && k.paid === 0) return k.earlier > 0 ? { cls: 'late', text: 'Owes' } : null;
+  if (k.paid >= k.exp) return { cls: 'ok', text: 'Paid' };
+  const late = today > k.due;
+  if (k.paid > 0) return { cls: late ? 'late' : 'warn', text: 'Part, ' + fmtNum(k.left) + ' left' };
+  return late ? { cls: 'late', text: 'Late' } : { cls: '', text: 'Due ' + dayLabel(k.due) };
+}
+function rnOldest(M, t, ym){
+  const P = rnPaid(M, t.id);
+  for (const m of rnMonths(rnYM(t.moved_in), ym)) { const left = r2(rnExp(M, t, m) - (P.by[m] || 0)); if (left > 0) return { month: m, left }; }
+  return { month: ym, left: rnExp(M, t, ym) || rnRent(M, t.id, ym) };
+}
+const rnChip = (st, extra) => h('span', { class: 'tag rn-' + (st.cls || 'plain'), 'data-st': st.text }, st.text);
+function rnLink(M, entryId){ return M && !M.loading ? (M.links.find(l => l.entry_id === entryId) || null) : null; }
+function rnLinkLine(M, l){
+  if (!l) return '';
+  const t = M.tenants.find(x => x.id === l.tenant_id), nm = t ? t.name + (t.unit ? ' · ' + t.unit : '') : 'Tenant';
+  return l.kind === 'rent' ? 'Rent for ' + nm + ', ' + monthLabel(rnYM(l.for_month)) : l.kind === 'deposit' ? 'Deposit from ' + nm : 'Deposit paid back to ' + nm;
+}
+function rnGoForm(c, t, k, ym, kind, amtOver){
+  const back = curTab(c) === 'tenants' ? 'tenants' : 'rent';
+  S.tab = 'money'; S.view = null; S.mf = null;
+  const o = kind === 'rent' ? rnOldest(S.rn, t, ym) : null;
+  S.form = { mode: kind === 'deposit_return' ? 'out' : 'in', cat: kind === 'rent' ? 'Rent' : kind === 'deposit' ? 'Deposit received' : 'Deposit returned', tenant: t.id,
+    rmonth: o ? o.month : null, amount: o && o.left > 0 ? String(o.left) : (kind === 'deposit' && Number(t.deposit_agreed) > 0 ? String(Number(t.deposit_agreed)) : ''), date: todayISO(), rback: back };
+  if (amtOver != null) S.form.amount = String(amtOver);
+  say(null); render(); window.scrollTo(0, 0);
+}
+function rnPhone(p){
+  const raw = String(p || '').trim(); let d = raw.replace(/\D/g, '');
+  if (raw.startsWith('+')) return d;
+  if (d.startsWith('254')) return d;
+  if (d.startsWith('0')) return '254' + d.slice(1);
+  if (/^[71]\d{8}$/.test(d)) return '254' + d;
+  return d;
+}
+function rnRemindText(c, t, k, ym){
+  const first = String(t.name).trim().split(/\s+/)[0], cu = c.currency, today = todayISO(), parts = ['Hello ' + first + ', a friendly reminder from ' + c.name + '.'];
+  if (k.exp > 0 && k.left > 0) parts.push('Rent of ' + fmt(k.left, cu) + ' for ' + monthLabel(ym) + ' is ' + (today > k.due ? 'overdue (it was due on ' + dateLabel(k.due) + ')' : 'due on ' + dateLabel(k.due)) + '.');
+  if (k.earlier > 0) parts.push(fmt(k.earlier, cu) + ' is also owed from earlier months.');
+  if (k.owed > 0 && (k.earlier > 0 || k.left > 0)) parts.push('Total owed: ' + fmt(k.owed, cu) + '.');
+  parts.push('Thank you.');
+  return parts.join(' ');
+}
+function rnRemindBox(c, t, k, ym){
+  const ta = h('textarea', { id: 'rn-msg', rows: '5', maxlength: '800', 'aria-label': 'Reminder message' });
+  ta.value = S.rn.remText != null ? S.rn.remText : rnRemindText(c, t, k, ym);
+  const ph = rnPhone(t.phone);
+  const wa = h('a', { id: 'rn-wa', class: 'rn-a', target: '_blank', rel: 'noopener' }, 'WhatsApp');
+  const sm = h('a', { id: 'rn-sms', class: 'rn-a' }, 'Text message');
+  const hrefs = () => { const q = encodeURIComponent(ta.value); wa.href = 'https://wa.me/' + ph + '?text=' + q; sm.href = 'sms:' + (ph ? '+' + ph : '') + '?body=' + q; S.rn.remText = ta.value; };
+  ta.addEventListener('input', hrefs); hrefs();
+  const cp = h('button', { type: 'button', id: 'rn-copy', class: 'quiet', onclick: async () => {
+    try { await navigator.clipboard.writeText(ta.value); flash('Message copied.'); } catch (e) { ta.select(); try { document.execCommand('copy'); flash('Message copied.'); } catch (e2) { flash('Press and hold the message to copy it.', 'err'); } }
+  } }, 'Copy');
+  return h('div', { class: 'rn-rem', id: 'rn-rem' },
+    h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Check the message, then choose how to send it. It opens in WhatsApp or your messages app and you press send yourself. Nothing is sent from here.'),
+    ta, h('div', { class: 'btnrow rn-links' }, wa, sm, cp,
+      h('button', { type: 'button', class: 'quiet', id: 'rn-rem-x', onclick: () => { S.rn.rem = null; S.rn.remText = null; paintRent(); } }, 'Close')));
+}
+function rnOpenRemind(t){ S.rn.rem = t.id; S.rn.remText = null; paintRent(); setTimeout(() => { const e = document.getElementById('rn-rem'); if (e) e.scrollIntoView({ block: 'nearest' }); }, 0); }
+
+/* statement for one tenant, printed on A4 */
+function rnStatement(c, t){
+  const M = S.rn, cu = c.currency, ym0 = todayISO().slice(0, 7), s = rnYM(t.moved_in);
+  const endYM = (t.status === 'ended' && t.ended_on) ? rnYM(t.ended_on) : ym0, last = endYM < ym0 ? endYM : ym0, P = rnPaid(M, t.id);
+  let run = 0, totExp = 0, totPaid = 0;
+  const items = [h('div', { class: 'st-h' }, 'Rent by month'), h('div', { class: 'st-r st-th' }, h('span', {}, 'Month'), h('span', {}, 'Rent due'), h('span', {}, 'Paid'), h('span', {}, 'Balance'))];
+  for (const m of rnMonths(s, last)) {
+    const e = rnExp(M, t, m), p = P.by[m] || 0; run = r2(run + e - p); totExp += e; totPaid += p;
+    items.push(h('div', { class: 'st-r' }, h('span', {}, monthLabel(m)), h('span', {}, fmtNum(e)), h('span', {}, fmtNum(p)), h('span', {}, fmtNum(run))));
+  }
+  items.push(h('div', { class: 'st-r st-tot' }, h('span', {}, 'Total'), h('span', {}, fmtNum(r2(totExp))), h('span', {}, fmtNum(r2(totPaid))), h('span', {}, fmtNum(run))));
+  const pays = M.links.filter(l => l.tenant_id === t.id && l.kind === 'rent' && M.ents[l.entry_id] && !M.ents[l.entry_id].voided_at)
+    .map(l => ({ d: M.ents[l.entry_id].entry_date, m: rnYM(l.for_month), a: Number(l.amount), ref: M.ents[l.entry_id].reference || '' })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  if (pays.length) {
+    items.push(h('div', { class: 'st-h' }, 'Payments received'), h('div', { class: 'st-r st-th' }, h('span', {}, 'Date'), h('span', {}, 'For'), h('span', {}, 'Amount'), h('span', {}, 'Reference')));
+    for (const p of pays) items.push(h('div', { class: 'st-r' }, h('span', {}, dateLabel(p.d)), h('span', {}, monthLabel(p.m)), h('span', {}, fmtNum(p.a)), h('span', {}, p.ref || '')));
+  }
+  if (P.depIn || P.depOut || Number(t.deposit_agreed) > 0) items.push(h('div', { class: 'st-h' }, 'Deposit'), h('div', { class: 'st-r st-d' }, h('span', {}, 'Held'), h('span', {}, fmtNum(r2(P.depIn - P.depOut))), h('span', {}, Number(t.deposit_agreed) > 0 ? 'Agreed ' + fmtNum(Number(t.deposit_agreed)) : ''), h('span', {}, '')));
+  const first = 22, per = 34, chunks = []; let i = 0;
+  chunks.push(items.slice(0, first)); i = first; while (i < items.length) { chunks.push(items.slice(i, i + per)); i += per; }
+  const nm = t.name + (t.unit ? ', ' + t.unit : '');
+  return chunks.map((ch, n) => h('div', { class: 'sheet st-sheet' },
+    h('div', { class: 'sh-top' }, 'Twimali Enterprise \u00b7 Rent statement'),
+    n === 0 ? h('div', { class: 'st-head' }, h('h1', {}, 'Rent statement'), h('p', {}, h('b', {}, nm)), h('p', {}, c.name), h('p', {}, 'Rent ' + fmt(rnRent(M, t.id, last), cu) + ' a month, due on the ' + rnOrd(t.due_day) + '. Moved in ' + dateLabel(String(t.moved_in).slice(0, 10)) + (t.status === 'ended' && t.ended_on ? '. Ended ' + dateLabel(String(t.ended_on).slice(0, 10)) : '') + '.'),
+      h('p', { class: 'st-owe' }, run > 0 ? 'Owed: ' + fmt(run, cu) : run < 0 ? 'Paid ahead: ' + fmt(-run, cu) : 'Nothing owed.')) : null,
+    h('div', { class: 'st-body' }, ch),
+    h('div', { class: 'st-foot' }, 'Prepared ' + dateLabel(todayISO()) + '. A record of rent due and received, kept in Twimali Enterprise. Page ' + (n + 1) + ' of ' + chunks.length + '.')));
+}
+async function rnPrint(c, t){
+  const sheets = rnStatement(c, t);
+  dropPrintLayer();
+  const layer = h('div', { id: 'printlayer', 'aria-hidden': 'true' }, sheets);
+  document.body.append(layer);
+  PR_OLD_TITLE = document.title; document.title = 'Rent statement ' + t.name;
+  const done = () => { window.removeEventListener('afterprint', done); if (!window.__keepPrintLayer) dropPrintLayer(); };
+  window.addEventListener('afterprint', done);
+  document.documentElement.classList.add('printing');
+  window.print();
+}
+
+function rnTenantForm(c, M, row){
+  const name = h('input', { id: 'rn-n', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Marcus Otieno' });
+  const unit = h('input', { id: 'rn-u', type: 'text', maxlength: '40', autocomplete: 'off', placeholder: 'For example A2' });
+  const rent = h('input', { id: 'rn-a', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Rent each month' });
+  const dd = h('select', { id: 'rn-dd' }, ...Array.from({ length: 31 }, (_, i) => h('option', { value: String(i + 1) }, 'the ' + rnOrd(i + 1))));
+  const moved = dateInput({ id: 'rn-d' }); moved.value = row ? String(row.moved_in).slice(0, 10) : todayISO();
+  const dep = h('input', { id: 'rn-dep', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Optional' });
+  const ph = h('input', { id: 'rn-ph', type: 'tel', maxlength: '25', autocomplete: 'off', placeholder: 'Optional, for example 0712 345 678' });
+  const note = h('textarea', { id: 'rn-t', rows: '2', maxlength: '300', placeholder: 'Optional' });
+  dd.value = row ? String(row.due_day) : '5';
+  if (row) { name.value = row.name; unit.value = row.unit || ''; dep.value = Number(row.deposit_agreed) > 0 ? fmtNum(Number(row.deposit_agreed)) : ''; ph.value = row.phone || ''; note.value = row.note || ''; }
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const save = h('button', { class: 'primary', type: 'submit', style: 'width:100%;margin-top:14px' }, row ? 'Save changes' : 'Save tenant');
+  return h('form', { id: 'rn-form', novalidate: true, class: 'card formcard', onsubmit: async ev => {
+      ev.preventDefault(); if (S.saving) return;
+      if (name.value.trim().length < 2) return fail('Enter the tenant\u2019s name.');
+      let a = null;
+      if (!row) { a = numOf(rent.value); if (!(a > 0)) return fail('Enter the rent for each month.'); }
+      if (!isoDate(moved.value)) return fail('Choose the move-in date.');
+      const dp = dep.value.trim() === '' ? 0 : numOf(dep.value); if (!(dp >= 0)) return fail('The deposit must be a number, or left empty.');
+      S.saving = true; save.textContent = 'Saving\u2026'; fm.textContent = ''; fm.className = 'msg';
+      try {
+        const r = await sb.rpc('save_tenant', { p_company: c.id, p_id: row ? row.id : null, p_name: name.value.trim(), p_unit: unit.value.trim(), p_rent: a, p_due_day: Number(dd.value),
+          p_deposit: dp, p_moved_in: moved.value, p_phone: ph.value.trim(), p_note: note.value.trim() });
+        if (r.error) throw r.error;
+        flash(row ? 'Tenant changed.' : 'Tenant saved.'); loadRent(c, true);
+      } catch (e) { fail(friendly(e)); }
+      finally { S.saving = false; save.textContent = row ? 'Save changes' : 'Save tenant'; }
+    } },
+    h('h3', { style: 'margin-top:0' }, row ? 'Edit tenant' : 'Add a tenant'),
+    h('p', { class: 'note', style: 'margin:0' }, 'A record only. It does not collect rent and it does not add money by itself.'),
+    h('label', { for: 'rn-n' }, 'Tenant\u2019s name'), name,
+    h('label', { for: 'rn-u' }, 'Unit or house'), unit,
+    row ? h('p', { class: 'note', style: 'margin:12px 0 0' }, 'To change the rent, use Change rent on the tenant\u2019s card. Earlier months keep the old rent.') : [h('label', { for: 'rn-a' }, 'Rent each month (' + c.currency + ')'), amtBox(rent)],
+    h('label', { for: 'rn-dd' }, 'Rent is due on'), dd,
+    h('label', { for: 'rn-d' }, 'Moved in'), moved,
+    h('label', { for: 'rn-dep' }, 'Deposit agreed (' + c.currency + ')'), dep,
+    h('label', { for: 'rn-ph' }, 'Phone (for reminders)'), ph,
+    h('label', { for: 'rn-t' }, 'Note'), note,
+    fm, save,
+    h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.rn.f = null; paintRent(); } }, 'Cancel'));
+}
+function rnChangeRent(c, M, t){
+  const amt = h('input', { id: 'rn-cr-a', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'New rent each month' });
+  const ym0 = todayISO().slice(0, 7), s = rnYM(t.moved_in);
+  const mo = h('select', { id: 'rn-cr-m' }, ...rnMonths(s > ym0 ? s : ym0, shiftMonth(ym0, 12)).map(m => h('option', { value: m }, monthLabel(m))));
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  return h('form', { class: 'rn-sub', id: 'rn-cr', novalidate: true, onsubmit: async ev => {
+      ev.preventDefault(); const a = numOf(amt.value);
+      if (!(a > 0)) { fm.textContent = 'Enter the new rent.'; fm.className = 'msg err'; return; }
+      const r = await sb.rpc('change_rent', { p_tenant: t.id, p_from: mo.value + '-01', p_amount: a });
+      if (r.error) { fm.textContent = friendly(r.error); fm.className = 'msg err'; return; }
+      flash('Rent changed from ' + monthLabel(mo.value) + '.'); loadRent(c, true);
+    } },
+    h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Earlier months keep the old rent. The new rent applies from the month you choose.'),
+    h('label', { for: 'rn-cr-a' }, 'New rent (' + c.currency + ')'), amtBox(amt),
+    h('label', { for: 'rn-cr-m' }, 'From'), mo, fm,
+    h('div', { class: 'btnrow' }, h('button', { type: 'submit', class: 'primary' }, 'Change rent'), h('button', { type: 'button', class: 'quiet', onclick: () => { S.rn.cr = null; paintRent(); } }, 'Cancel')));
+}
+function rnCard(c, M, t, ym, k){
+  const cu = c.currency, write = canWrite(c), today = todayISO(), ended = t.status === 'ended', ym0 = todayISO().slice(0, 7);
+  const k0 = rnTenant(M, t, ym0), P = k0.P, st = rnStatus(k0, today);
+  const rentNow = rnRent(M, t.id, ym0 < rnYM(t.moved_in) ? rnYM(t.moved_in) : ym0);
+  const hist = rnMonths(rnYM(t.moved_in) > shiftMonth(ym0, -5) ? rnYM(t.moved_in) : shiftMonth(ym0, -5), ended && t.ended_on && rnYM(t.ended_on) < ym0 ? rnYM(t.ended_on) : ym0).reverse();
+  const hasLinks = M.links.some(l => l.tenant_id === t.id);
+  const owed = k0.owed;
+  return h('section', { class: 'card ilc' + (ended ? ' void' : ''), 'aria-label': t.name, 'data-tenant': t.name },
+    h('div', { class: 'il-top' }, h('div', { class: 'il-name' }, t.name + (t.unit ? ' \u00b7 ' + t.unit : '')), ended ? h('span', { class: 'tag warn' }, 'Ended') : (st ? rnChip(st) : h('span', { class: 'tag' }, 'Active'))),
+    kvRow('Rent', fmt(rentNow, cu) + ' a month, due on the ' + rnOrd(t.due_day)),
+    kvRow('Moved in', dateLabel(String(t.moved_in).slice(0, 10))),
+    ended && t.ended_on ? kvRow('Ended', dateLabel(String(t.ended_on).slice(0, 10))) : null,
+    (Number(t.deposit_agreed) > 0 || P.depIn || P.depOut) ? kvRow('Deposit held', fmt(r2(P.depIn - P.depOut), cu) + (Number(t.deposit_agreed) > 0 ? ' of ' + fmt(Number(t.deposit_agreed), cu) + ' agreed' : '')) : null,
+    kvRow(owed < 0 ? 'Paid ahead' : 'Owes in total', fmt(Math.abs(owed), cu), owed > 0 ? 'rn-owe' : ''),
+    t.phone ? kvRow('Phone', t.phone) : null,
+    t.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, t.note) : null,
+    h('p', { class: 'note', style: 'margin:10px 0 2px;font-weight:600' }, 'History'),
+    ...hist.map(m => { const kk = rnTenant(M, t, m), s2 = rnStatus(kk, today) || { cls: '', text: '\u2014' };
+      return h('div', { class: 'rn-hist', 'data-m': m }, h('span', {}, monthLabel(m) + ': ' + fmtNum(kk.paid) + ' of ' + fmtNum(kk.exp)), rnChip(s2)); }),
+    M.rem === t.id ? rnRemindBox(c, t, rnTenant(M, t, ym0), ym0) : null,
+    M.cr === t.id ? rnChangeRent(c, M, t) : null,
+    write ? h('div', { class: 'tx-acts' },
+      ended ? null : h('button', { class: 'primary', type: 'button', 'data-rec': t.name, onclick: () => rnGoForm(c, t, k0, ym0, 'rent') }, 'Record rent'),
+      (owed > 0) ? h('button', { class: 'quiet', type: 'button', 'data-remind': t.name, onclick: () => rnOpenRemind(t) }, 'Remind') : null,
+      h('button', { class: 'quiet', type: 'button', 'data-stmt': t.name, onclick: () => rnPrint(c, t) }, 'Statement'),
+      ib('edit', { onclick: () => { S.rn.f = { id: t.id }; paintRent(); window.scrollTo(0, 0); } }, 'Edit'),
+      ended ? null : h('button', { class: 'quiet', type: 'button', 'data-chg': t.name, onclick: () => { S.rn.cr = S.rn.cr === t.id ? null : t.id; paintRent(); } }, 'Change rent'),
+      h('button', { class: 'quiet', type: 'button', 'data-dep': t.name, onclick: () => rnGoForm(c, t, k0, ym0, 'deposit') }, 'Deposit in'),
+      (P.depIn - P.depOut > 0) ? h('button', { class: 'quiet', type: 'button', 'data-depout': t.name, onclick: () => rnGoForm(c, t, k0, ym0, 'deposit_return', r2(P.depIn - P.depOut)) }, 'Pay deposit back') : null,
+      h('button', { class: 'quiet', type: 'button', 'data-end': t.name, onclick: async () => {
+        if (ended) { const r = await sb.rpc('end_tenancy', { p_tenant: t.id, p_date: null }); if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Tenancy reopened.'); loadRent(c, true); return; }
+        if (!await askOk('End this tenancy?', 'Rent stops counting after this month. Everything recorded stays, and anything still owed stays on the list. You can reopen it later.', 'End tenancy', true)) return;
+        const r = await sb.rpc('end_tenancy', { p_tenant: t.id, p_date: todayISO() });
+        if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Tenancy ended.'); loadRent(c, true); } }, ended ? 'Reopen' : 'End tenancy'),
+      hasLinks ? null : ib('del', { onclick: async () => {
+        if (!await askOk('Delete this tenant?', 'Nothing is recorded for them, so nothing else changes. This cannot be undone.', 'Delete')) return;
+        const r = await sb.rpc('delete_tenant', { p_tenant: t.id });
+        if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Deleted.'); loadRent(c, true); } }, 'Delete')) : null);
+}
+function rnPanel(c, tab, noLoad){
+  if (S.rnStale && !noLoad) { S.rnStale = false; loadRent(c, true); }
+  const M = (S.rn && S.rn.cid === c.id) ? S.rn : null;
+  if (!M && !noLoad) loadRent(c);
+  const ttl = tab === 'tenants' ? 'Tenants' : 'Rent', wrap = kids => h('div', { id: 'rn-panel', role: 'tabpanel', 'data-tab': tab }, h('div', { class: 'money' }, ...kids));
+  if (!M || M.loading) return wrap([h('h2', { class: 'il-h' }, ttl), h('p', { class: 'note' }, 'Loading\u2026')]);
+  if (M.err) return wrap([h('h2', { class: 'il-h' }, ttl), h('div', { class: 'msg err' }, M.err)]);
+  const write = canWrite(c), cu = c.currency, today = todayISO(), body = [];
+  if (tab === 'tenants') {
+    const live = M.tenants.filter(t => t.status === 'active'), gone = M.tenants.filter(t => t.status !== 'active');
+    body.push(h('h2', { class: 'il-h' }, 'Tenants'));
+    body.push(h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Who rents from this company, what they pay and when. It is a record only. It never collects rent, and rent you receive is recorded as Money in.'));
+    if (write && !M.f) body.push(h('div', { class: 'btnrow' }, h('button', { type: 'button', id: 'rn-add', class: 'primary', onclick: () => { S.rn.f = { id: null }; paintRent(); } }, '+ Add a tenant')));
+    else if (!write) body.push(h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
+    if (M.f) body.push(rnTenantForm(c, M, M.f.id ? M.tenants.find(x => x.id === M.f.id) : null));
+    if (!M.tenants.length) body.push(h('p', { class: 'note' }, 'No tenants yet. Add the first one, then record rent against them from the Rent page.'));
+    const ym0 = today.slice(0, 7);
+    for (const t of live) body.push(rnCard(c, M, t, ym0, null));
+    if (gone.length) { body.push(h('h3', { class: 'il-h', style: 'margin:18px 0 6px', id: 'rn-ended-h' }, 'Ended')); for (const t of gone) body.push(rnCard(c, M, t, ym0, null)); }
+    return wrap(body);
+  }
+  const ym = M.month, rows = M.tenants.map(t => ({ t, k: rnTenant(M, t, ym) })).filter(x => x.k.exp > 0 || x.k.paid > 0 || x.k.earlier > 0);
+  const tot = { exp: 0, paid: 0, left: 0, earlier: 0 };
+  for (const x of rows) { tot.exp += x.k.exp; tot.paid += x.k.paid; tot.left += x.k.left; tot.earlier += Math.max(0, x.k.earlier); }
+  const minM = M.tenants.length ? M.tenants.map(t => rnYM(t.moved_in)).sort()[0] : ym, maxM = shiftMonth(today.slice(0, 7), 12);
+  const go = d => () => { const n = shiftMonth(M.month, d); if (n < minM || n > maxM) return; M.month = n; M.rem = null; paintRent(); };
+  body.push(h('h2', { class: 'il-h' }, 'Rent'));
+  body.push(h('div', { class: 'rn-nav' },
+    h('button', { type: 'button', id: 'rn-prev', class: 'quiet', 'aria-label': 'Previous month', onclick: go(-1) }, '\u2039'),
+    h('b', { id: 'rn-month' }, monthLabel(ym)),
+    h('button', { type: 'button', id: 'rn-next', class: 'quiet', 'aria-label': 'Next month', onclick: go(1) }, '\u203a')));
+  body.push(h('div', { class: 'metrics', id: 'rn-tot' },
+    h('div', { class: 'metric' }, h('small', {}, 'Expected'), h('b', { id: 'rn-exp' }, fmt(r2(tot.exp), cu))),
+    h('div', { class: 'metric' }, h('small', {}, 'Received'), h('b', { id: 'rn-rec' }, fmt(r2(tot.paid), cu)))));
+  body.push(h('section', { class: 'card ilc', id: 'rn-owed' }, kvRow('Still owed this month', fmt(r2(tot.left), cu), tot.left > 0 ? 'rn-owe' : ''),
+    tot.earlier > 0 ? kvRow('From earlier months', fmt(r2(tot.earlier), cu), 'rn-owe') : null));
+  if (!M.tenants.length) body.push(h('p', { class: 'note' }, 'No tenants yet. ', h('button', { class: 'link', type: 'button', id: 'rn-to-t', onclick: () => { S.tab = 'tenants'; S.rnStale = false; render(); window.scrollTo(0, 0); } }, 'Add your first tenant'), ' on the Tenants page.'));
+  else if (!rows.length) body.push(h('p', { class: 'note' }, 'No rent is due this month.'));
+  for (const { t, k } of rows) {
+    const st = rnStatus(k, today), late = k.left > 0 && today > k.due ? rnDays(k.due, today) : 0;
+    const sub = k.exp === 0 ? 'No rent this month' : fmt(k.exp, cu) + (k.paid > 0 && k.paid < k.exp ? ', paid ' + fmtNum(k.paid) : k.paid >= k.exp ? ', paid ' + fmtNum(k.paid) : ', due ' + dayLabel(k.due)) + (late ? ', ' + late + (late === 1 ? ' day late' : ' days late') : '');
+    body.push(h('section', { class: 'card ilc rn-row', 'aria-label': t.name, 'data-tenant': t.name },
+      h('div', { class: 'il-top' }, h('button', { type: 'button', class: 'link rn-name', onclick: () => { S.tab = 'tenants'; render(); window.scrollTo(0, 0); } }, t.name + (t.unit ? ' \u00b7 ' + t.unit : '')), st ? rnChip(st) : null),
+      h('p', { class: 'note rn-sub1', style: 'margin:2px 0 0' }, sub),
+      k.earlier > 0 ? h('p', { class: 'note rn-earlier', style: 'margin:4px 0 0;color:#f0c46a' }, 'Plus ' + fmt(k.earlier, cu) + ' from earlier months') : null,
+      k.earlier < 0 ? h('p', { class: 'note', style: 'margin:4px 0 0' }, 'Paid ahead ' + fmt(-k.earlier, cu)) : null,
+      M.rem === t.id ? rnRemindBox(c, t, k, ym) : null,
+      write ? h('div', { class: 'tx-acts' },
+        t.status === 'active' ? h('button', { class: 'primary', type: 'button', 'data-rec': t.name, onclick: () => rnGoForm(c, t, k, ym, 'rent') }, 'Record rent') : null,
+        k.owed > 0 ? h('button', { class: 'quiet', type: 'button', 'data-remind': t.name, onclick: () => rnOpenRemind(t) }, 'Remind') : null) : null));
+  }
+  return wrap(body);
+}
+
+/* ----- invoices and balances due (round 28, Service companies) ----- */
+function isIvc(c){ return !!(S.r28 && c && !c.is_practice && kindOf(c) === 'service'); }
+const ivNo = n => 'INV-' + String(n).padStart(4, '0');
+const ivAdd = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const ivKey = nm => String(nm || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const ivD = v => String(v).slice(0, 10);
+async function loadIvc(c, force){
+  if (!isIvc(c) || !canSee(c)) return;
+  if (!force && S.ivc && S.ivc.cid === c.id) return;
+  const my = ++S.ivcSeq || (S.ivcSeq = 1);
+  const keep = (S.ivc && S.ivc.cid === c.id) ? S.ivc : null;
+  S.ivc = { cid: c.id, loading: true, det: false, f: null, open: keep ? keep.open : null, rem: null, remText: null, err: null, details: keep ? keep.details : null, invoices: [], lines: {}, pays: [], ents: {}, dform: false };
+  paintIvc();
+  try {
+    const [d, inv, ln, py] = await Promise.all([
+      sb.from('company_details').select('*').eq('company_id', c.id),
+      fetchAll('invoices', q => q.select('*').eq('company_id', c.id).order('number', { ascending: true })),
+      fetchAll('invoice_lines', q => q.select('*').eq('company_id', c.id).order('invoice_id', { ascending: true }).order('position', { ascending: true })),
+      sb.from('invoice_payments').select('*').eq('company_id', c.id)]);
+    if (d.error) throw d.error; if (py.error) throw py.error;
+    const ids = (py.data || []).map(x => x.entry_id), ents = {};
+    for (let i = 0; i < ids.length; i += 100) {
+      const v = await sb.from('entries').select('id,entry_date,voided_at,reference,note').in('id', ids.slice(i, i + 100));
+      if (v.error) throw v.error;
+      for (const e of (v.data || [])) ents[e.id] = e;
+    }
+    if (my !== S.ivcSeq) return;
+    const lines = {}; for (const x of ln) (lines[x.invoice_id] = lines[x.invoice_id] || []).push(x);
+    S.ivc = { cid: c.id, loading: false, det: false, f: null, open: keep ? keep.open : null, rem: null, remText: null, err: null, details: (d.data && d.data[0]) || null, invoices: inv, lines, pays: py.data || [], ents, dform: false };
+  } catch (e) {
+    if (my !== S.ivcSeq) return;
+    S.ivc = { cid: c.id, loading: false, det: false, f: null, open: null, rem: null, remText: null, err: friendly(e), details: null, invoices: [], lines: {}, pays: [], ents: {}, dform: false };
+  }
+  paintIvc();
+  if (S.ivcOnLoad) { const f = S.ivcOnLoad; S.ivcOnLoad = null; try { f(); } catch (e) {} }
+}
+function paintIvc(){ const el = document.getElementById('iv-panel'), c = cur(); if (el && c) el.replaceWith(ivcPanel(c, el.dataset.tab || 'owed', true)); }
+function ivcPaid(M, id){ let p = 0; for (const x of M.pays) { if (x.invoice_id !== id) continue; const e = M.ents[x.entry_id]; if (e && !e.voided_at) p += Number(x.amount); } return r2(p); }
+function ivcInfo(M, inv){
+  const paid = ivcPaid(M, inv.id), total = Number(inv.total), cancelled = inv.status !== 'active';
+  return { paid, total, left: cancelled ? 0 : r2(Math.max(0, total - paid)), due: ivD(inv.due_date), cancelled };
+}
+function ivcStatus(k, today){
+  if (k.cancelled) return { cls: '', text: 'Cancelled' };
+  if (k.left <= 0) return { cls: 'ok', text: 'Paid' };
+  const late = today > k.due;
+  if (k.paid > 0) return { cls: late ? 'late' : 'warn', text: 'Part, ' + fmtNum(k.left) + ' left' };
+  return late ? { cls: 'late', text: 'Late' } : { cls: '', text: 'Due ' + dayLabel(k.due) };
+}
+function ivcClients(M){
+  const by = new Map();
+  for (const inv of M.invoices) {
+    const k = ivcInfo(M, inv), key = ivKey(inv.client_name);
+    if (!by.has(key)) by.set(key, { key, name: inv.client_name, phone: '', list: [] });
+    const g = by.get(key); g.name = inv.client_name; if (inv.client_phone) g.phone = inv.client_phone; g.list.push({ inv, k });
+  }
+  return [...by.values()];
+}
+function ivcOpenList(M){ return M.invoices.map(inv => ({ inv, k: ivcInfo(M, inv) })).filter(x => !x.k.cancelled && x.k.left > 0); }
+function ivcLink(M, entryId){ if (!M || M.loading) return null; const p = M.pays.find(x => x.entry_id === entryId); return p ? (M.invoices.find(i => i.id === p.invoice_id) || null) : null; }
+const ivcLinkLine = inv => inv ? 'Payment for ' + ivNo(inv.number) + ', ' + inv.client_name : '';
+
+/* the words that go in a share or reminder message */
+function ivcMsg(c, M, items){
+  const cu = c.currency, today = todayISO(), first = String(items[0].inv.client_name).trim().split(/\s+/)[0], pay = (M.details && M.details.pay_info) ? ' ' + M.details.pay_info + '.' : '';
+  if (items.length === 1 && items[0].k.paid === 0 && today <= items[0].k.due) {
+    const x = items[0];
+    return 'Hello ' + first + ', here is invoice ' + ivNo(x.inv.number) + ' from ' + c.name + ' for ' + fmt(x.k.total, cu) + ', due on ' + dateLabel(x.k.due) + '.' + (pay ? ' Payment details:' + pay : '') + ' Thank you.';
+  }
+  const parts = ['Hello ' + first + ', a friendly reminder from ' + c.name + '.'];
+  let tot = 0;
+  for (const x of items) { tot += x.k.left; parts.push(ivNo(x.inv.number) + ': ' + fmt(x.k.left, cu) + ' ' + (today > x.k.due ? 'is overdue (it was due on ' + dateLabel(x.k.due) + ').' : 'is due on ' + dateLabel(x.k.due) + '.')); }
+  if (items.length > 1) parts.push('Total owed: ' + fmt(r2(tot), cu) + '.');
+  if (pay) parts.push('Payment details:' + pay);
+  parts.push('Thank you.');
+  return parts.join(' ');
+}
+function ivcRemindBox(c, M, key, items){
+  const ta = h('textarea', { id: 'iv-msg', rows: '5', maxlength: '900', 'aria-label': 'Message' });
+  ta.value = M.remText != null ? M.remText : ivcMsg(c, M, items);
+  const ph = rnPhone((items.find(x => x.inv.client_phone) || { inv: {} }).inv.client_phone || '');
+  const wa = h('a', { id: 'iv-wa', class: 'rn-a', target: '_blank', rel: 'noopener' }, 'WhatsApp');
+  const sm = h('a', { id: 'iv-sms', class: 'rn-a' }, 'Text message');
+  const hrefs = () => { const q = encodeURIComponent(ta.value); wa.href = 'https://wa.me/' + ph + '?text=' + q; sm.href = 'sms:' + (ph ? '+' + ph : '') + '?body=' + q; M.remText = ta.value; };
+  ta.addEventListener('input', hrefs); hrefs();
+  const cp = h('button', { type: 'button', id: 'iv-copy', class: 'quiet', onclick: async () => {
+    try { await navigator.clipboard.writeText(ta.value); flash('Message copied.'); } catch (e) { ta.select(); try { document.execCommand('copy'); flash('Message copied.'); } catch (e2) { flash('Press and hold the message to copy it.', 'err'); } }
+  } }, 'Copy');
+  return h('div', { class: 'rn-rem', id: 'iv-rem' },
+    h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Check the message, then choose how to send it. It opens in WhatsApp or your messages app and you press send yourself. Nothing is sent from here.'),
+    ta, h('div', { class: 'btnrow rn-links' }, wa, sm, cp,
+      h('button', { type: 'button', class: 'quiet', id: 'iv-rem-x', onclick: () => { M.rem = null; M.remText = null; paintIvc(); } }, 'Close')));
+}
+function ivcOpenRemind(key){ S.ivc.rem = key; S.ivc.remText = null; paintIvc(); setTimeout(() => { const e = document.getElementById('iv-rem'); if (e) e.scrollIntoView({ block: 'nearest' }); }, 0); }
+
+/* the invoice on A4 */
+function ivcSheets(c, M, inv){
+  const cu = c.currency, D = M.details || {}, k = ivcInfo(M, inv), L = M.lines[inv.id] || [];
+  const rows = [h('div', { class: 'iv-r iv-th' }, h('span', {}, 'Description'), h('span', {}, 'Qty'), h('span', {}, 'Price'), h('span', {}, 'Amount'))];
+  for (const l of L) rows.push(h('div', { class: 'iv-r' }, h('span', {}, l.description), h('span', {}, fmtNum(Number(l.quantity))), h('span', {}, fmtNum(Number(l.unit_price))), h('span', {}, fmtNum(Number(l.amount)))));
+  const tail = [h('div', { class: 'iv-r iv-tot' }, h('span', {}, 'Total'), h('span', {}), h('span', {}), h('span', {}, fmt(k.total, cu)))];
+  if (k.paid > 0) tail.push(h('div', { class: 'iv-r' }, h('span', {}, 'Paid so far'), h('span', {}), h('span', {}), h('span', {}, fmt(k.paid, cu))), h('div', { class: 'iv-r iv-tot' }, h('span', {}, 'Balance due'), h('span', {}), h('span', {}), h('span', {}, fmt(k.left, cu))));
+  if (D.pay_info) tail.push(h('div', { class: 'iv-pay' }, h('b', {}, 'How to pay'), h('p', {}, D.pay_info)));
+  if (inv.note) tail.push(h('div', { class: 'iv-pay' }, h('p', {}, inv.note)));
+  tail.push(h('p', { class: 'iv-thanks' }, 'Thank you.'));
+  const first = 16, per = 30, chunks = [rows.slice(0, first)]; let i = first;
+  while (i < rows.length) { chunks.push(rows.slice(i, i + per)); i += per; }
+  chunks[chunks.length - 1].push(...tail);
+  return chunks.map((ch, n) => h('div', { class: 'sheet iv-sheet' },
+    n === 0 ? h('div', { class: 'iv-top' },
+      h('div', {}, h('h1', {}, c.name), D.address ? h('p', {}, D.address) : null, D.phone ? h('p', {}, D.phone) : null, D.email ? h('p', {}, D.email) : null),
+      h('div', { class: 'iv-title' }, h('b', {}, k.cancelled ? 'INVOICE (CANCELLED)' : 'INVOICE'), h('p', {}, 'No. ' + ivNo(inv.number)), h('p', {}, 'Date: ' + dateLabel(ivD(inv.issue_date))), h('p', {}, 'Due: ' + dateLabel(k.due)))) : h('div', { class: 'iv-cont' }, c.name + ' \u00b7 ' + ivNo(inv.number) + ' (continued)'),
+    n === 0 ? h('div', { class: 'iv-bill' }, h('small', {}, 'Bill to'), h('p', {}, h('b', {}, inv.client_name)), inv.client_phone ? h('p', {}, inv.client_phone) : null) : null,
+    h('div', { class: 'iv-body' }, ch),
+    chunks.length > 1 ? h('div', { class: 'iv-foot' }, 'Page ' + (n + 1) + ' of ' + chunks.length) : null));
+}
+async function ivcPrint(c, inv){
+  const M = S.ivc, sheets = ivcSheets(c, M, inv);
+  dropPrintLayer();
+  const layer = h('div', { id: 'printlayer', 'aria-hidden': 'true' }, sheets);
+  document.body.append(layer);
+  PR_OLD_TITLE = document.title; document.title = ivNo(inv.number) + ' ' + inv.client_name;
+  const done = () => { window.removeEventListener('afterprint', done); if (!window.__keepPrintLayer) dropPrintLayer(); };
+  window.addEventListener('afterprint', done);
+  document.documentElement.classList.add('printing');
+  window.print();
+}
+
+/* record a payment for an invoice: opens the Money in form with the invoice chosen */
+function ivcGoForm(c, inv, left){
+  const back = curTab(c) === 'invoices' ? 'invoices' : 'owed';
+  S.tab = 'money'; S.view = null; S.mf = null;
+  S.form = { mode: 'in', cat: 'Invoice paid', invoice: inv.id, amount: String(left), date: todayISO(), rback: back };
+  say(null); render(); window.scrollTo(0, 0);
+}
+
+/* company details box */
+function ivcDetailsForm(c, M){
+  const D = M.details || {};
+  const ad = h('textarea', { id: 'iv-da', rows: '2', maxlength: '200', placeholder: 'Street, area, town' });
+  const ph = h('input', { id: 'iv-dp', type: 'tel', maxlength: '40', autocomplete: 'off', placeholder: 'For example 0712 345 678' });
+  const em = h('input', { id: 'iv-de', type: 'email', maxlength: '120', autocomplete: 'off', placeholder: 'For example hello@example.com' });
+  const py = h('textarea', { id: 'iv-dpay', rows: '3', maxlength: '300', placeholder: 'For example M-Pesa till 123456, or bank name and account' });
+  ad.value = D.address || ''; ph.value = D.phone || ''; em.value = D.email || ''; py.value = D.pay_info || '';
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  return h('form', { id: 'iv-dform', novalidate: true, class: 'card formcard', onsubmit: async ev => {
+      ev.preventDefault(); if (S.saving) return; S.saving = true; fm.textContent = ''; fm.className = 'msg';
+      try {
+        const r = await sb.rpc('save_company_details', { p_company: c.id, p_address: ad.value.trim(), p_phone: ph.value.trim(), p_email: em.value.trim(), p_pay_info: py.value.trim() });
+        if (r.error) throw r.error; flash('Company details saved.'); S.ivc.det = false; loadIvc(c, true);
+      } catch (e) { fm.textContent = friendly(e); fm.className = 'msg err'; } finally { S.saving = false; }
+    } },
+    h('h3', { style: 'margin-top:0' }, 'Company details'),
+    h('p', { class: 'note', style: 'margin:0' }, 'These print at the top of every invoice. Leave out anything you do not want shown.'),
+    h('label', { for: 'iv-da' }, 'Address'), ad, h('label', { for: 'iv-dp' }, 'Phone'), ph, h('label', { for: 'iv-de' }, 'Email'), em,
+    h('label', { for: 'iv-dpay' }, 'How clients pay (bank or M-Pesa details)'), py, fm,
+    h('button', { class: 'primary', type: 'submit', id: 'iv-dsave', style: 'width:100%;margin-top:14px' }, 'Save details'),
+    h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.ivc.det = false; paintIvc(); } }, 'Cancel'));
+}
+
+/* the new invoice form */
+function ivcForm(c, M, pre){
+  const next = M.invoices.reduce((m, x) => Math.max(m, x.number), 0) + 1;
+  const cl = h('input', { id: 'iv-c', type: 'text', maxlength: '80', autocomplete: 'off', placeholder: 'For example Rhoda Wanjiru' });
+  const ph = h('input', { id: 'iv-ph', type: 'tel', maxlength: '25', autocomplete: 'off', placeholder: 'Optional, for reminders' });
+  const d1 = dateInput({ id: 'iv-id' }); d1.value = todayISO();
+  const d2 = dateInput({ id: 'iv-dd' }); d2.value = ivAdd(todayISO(), 14);
+  const note = h('textarea', { id: 'iv-n', rows: '2', maxlength: '300', placeholder: 'Optional, printed on the invoice' });
+  cl.value = pre.client || ''; ph.value = pre.phone || '';
+  const lines = [{ d: '', q: '1', p: '', pid: null }];
+  const box = h('div', { id: 'iv-lines' }), tot = h('b', { id: 'iv-total' }, fmt(0, c.currency));
+  const plist = ((S.pl && S.pl.cid === c.id) ? S.pl.rows : []).filter(p => Number(p.amount) > 0);
+  const recalc = () => { let t = 0; for (const l of lines) { const a = r2((numOf(l.q) || 0) * (numOf(l.p) || 0)); l.a = a; t += a; } tot.textContent = fmt(r2(t), c.currency); box.querySelectorAll('.iv-amt').forEach((e, i) => { e.textContent = fmtNum(lines[i].a || 0); }); };
+  function paintLines(){
+    box.replaceChildren(...lines.map((l, i) => {
+      const d = h('input', { class: 'iv-d', type: 'text', maxlength: '120', autocomplete: 'off', placeholder: 'What is it for?', 'aria-label': 'Line ' + (i + 1) + ' description' }); d.value = l.d;
+      const q = h('input', { class: 'iv-q', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Line ' + (i + 1) + ' quantity' }); q.value = l.q;
+      const p = h('input', { class: 'iv-p', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-label': 'Line ' + (i + 1) + ' price' }); p.value = l.p;
+      d.addEventListener('input', () => { l.d = d.value; }); q.addEventListener('input', () => { l.q = q.value; recalc(); }); p.addEventListener('input', () => { l.p = p.value; recalc(); });
+      const pick = plist.length ? h('select', { class: 'iv-pick', 'aria-label': 'Line ' + (i + 1) + ' pick from price list', onchange: ev => {
+          const row = plist.find(x => x.id === ev.target.value); if (!row) return;
+          l.d = row.name; l.p = String(Number(row.amount)); l.pid = row.id; if (!numOf(l.q)) l.q = '1'; paintLines();
+        } }, h('option', { value: '' }, 'Pick from price list'), ...plist.map(x => h('option', { value: x.id }, x.name + ' \u00b7 ' + fmtNum(Number(x.amount))))) : null;
+      return h('div', { class: 'iv-line card', 'data-line': String(i + 1) },
+        pick, h('label', { class: 'sr' }, 'Description'), d,
+        h('div', { class: 'iv-nums' }, h('div', {}, h('small', {}, 'Qty'), q), h('div', {}, h('small', {}, 'Price'), p), h('div', {}, h('small', {}, 'Amount'), h('span', { class: 'iv-amt' }, fmtNum(l.a || 0)))),
+        lines.length > 1 ? h('button', { type: 'button', class: 'quiet iv-x', 'aria-label': 'Remove line ' + (i + 1), onclick: () => { lines.splice(i, 1); paintLines(); recalc(); } }, 'Remove line') : null);
+    }));
+    recalc();
+  }
+  paintLines();
+  if (!(S.pl && S.pl.cid === c.id)) loadPL(c).then(() => { if (document.getElementById('iv-form')) { const keep = lines.map(x => Object.assign({}, x)); const pl2 = (S.pl && S.pl.rows) || []; if (pl2.length) { plist.splice(0, plist.length, ...pl2.filter(p => Number(p.amount) > 0)); paintLines(); } } }).catch(() => {});
+  const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
+  const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
+  const prev = [...new Map(M.invoices.slice().reverse().map(x => [ivKey(x.client_name), x])).values()].slice(0, 8);
+  async function submit(andPrint){
+    if (S.saving) return;
+    if (cl.value.trim().length < 2) return fail('Enter the client\u2019s name.');
+    if (!isoDate(d1.value)) return fail('Choose the invoice date.');
+    if (!isoDate(d2.value)) return fail('Choose the due date.');
+    if (d2.value < d1.value) return fail('The due date cannot be before the invoice date.');
+    const out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i], empty = !l.d.trim() && !String(l.p).trim();
+      if (empty) continue;
+      if (!l.d.trim()) return fail('Line ' + (i + 1) + ': say what it is for.');
+      if (!(numOf(l.q) > 0)) return fail('Line ' + (i + 1) + ': the quantity must be above zero.');
+      if (!(numOf(l.p) > 0)) return fail('Line ' + (i + 1) + ': the price must be above zero.');
+      out.push({ description: l.d.trim(), quantity: numOf(l.q), unit_price: numOf(l.p), price_id: l.pid || null });
+    }
+    if (!out.length) return fail('Add at least one line.');
+    S.saving = true; fm.textContent = ''; fm.className = 'msg';
+    try {
+      const r = await sb.rpc('create_invoice', { p_company: c.id, p_client: cl.value.trim(), p_phone: ph.value.trim(), p_issue: d1.value, p_due: d2.value, p_note: note.value.trim(), p_lines: out });
+      if (r.error) throw r.error;
+      const inv = Array.isArray(r.data) ? r.data[0] : r.data;
+      flash('Invoice ' + ivNo(inv.number) + ' saved.');
+      S.ivcOnLoad = andPrint ? (() => { const nv = S.ivc.invoices.find(x => x.id === inv.id); if (nv) ivcPrint(c, nv); }) : null;
+      S.ivc.f = null; loadIvc(c, true);
+    } catch (e) { fail(friendly(e)); } finally { S.saving = false; }
+  }
+  return h('form', { id: 'iv-form', novalidate: true, class: 'card formcard', onsubmit: ev => { ev.preventDefault(); submit(false); } },
+    h('h3', { style: 'margin-top:0' }, 'New invoice'),
+    h('p', { class: 'note', style: 'margin:0' }, 'Invoice number ', h('b', { id: 'iv-no' }, ivNo(next)), '. Once saved, an invoice cannot be edited. If it is wrong, cancel it and make a new one.'),
+    h('label', { for: 'iv-c' }, 'Client'), cl,
+    prev.length ? h('div', { class: 'tchips', 'aria-label': 'Earlier clients' }, prev.map(x => h('button', { type: 'button', class: 'tc', 'data-client': x.client_name, onclick: () => { cl.value = x.client_name; if (x.client_phone) ph.value = x.client_phone; } }, x.client_name))) : null,
+    h('label', { for: 'iv-ph' }, 'Phone'), ph,
+    h('div', { class: 'iv-dates' }, h('div', {}, h('label', { for: 'iv-id' }, 'Invoice date'), d1), h('div', {}, h('label', { for: 'iv-dd' }, 'Due date'), d2)),
+    h('label', {}, 'What you are charging for'), box,
+    h('button', { type: 'button', id: 'iv-addline', class: 'quiet', style: 'margin-top:8px', onclick: () => { if (lines.length >= 30) return fail('An invoice can have up to 30 lines.'); lines.push({ d: '', q: '1', p: '', pid: null }); paintLines(); } }, '+ Add a line'),
+    h('div', { class: 'kv', style: 'margin-top:10px' }, h('span', {}, 'Total'), tot),
+    h('label', { for: 'iv-n' }, 'Note'), note, fm,
+    h('button', { class: 'primary', type: 'submit', id: 'iv-save', style: 'width:100%;margin-top:14px' }, 'Save invoice'),
+    h('button', { class: 'quiet', type: 'button', id: 'iv-savep', style: 'width:100%;margin-top:8px', onclick: () => submit(true) }, 'Save and print'),
+    h('button', { class: 'quiet', type: 'button', style: 'width:100%;margin-top:8px', onclick: () => { S.ivc.f = null; paintIvc(); } }, 'Cancel'));
+}
+
+function ivcInvCard(c, M, inv, today, write){
+  const k = ivcInfo(M, inv), st = ivcStatus(k, today), cu = c.currency, L = M.lines[inv.id] || [], key = 'i:' + inv.id, open = M.open === inv.id;
+  const items = [{ inv, k }];
+  return h('section', { class: 'card ilc iv-card', 'aria-label': ivNo(inv.number), 'data-no': ivNo(inv.number) },
+    h('div', { class: 'il-top' }, h('button', { type: 'button', class: 'link rn-name', 'aria-expanded': String(open), onclick: () => { M.open = open ? null : inv.id; paintIvc(); } }, ivNo(inv.number) + ' \u00b7 ' + inv.client_name), rnChip(st)),
+    h('p', { class: 'note iv-sub1', style: 'margin:2px 0 0' }, fmt(k.total, cu) + ' \u00b7 dated ' + dayLabel(ivD(inv.issue_date)) + ' \u00b7 due ' + dayLabel(k.due)),
+    (k.paid > 0 && !k.cancelled) ? h('p', { class: 'note iv-sub2', style: 'margin:2px 0 0' }, 'Paid ' + fmtNum(k.paid) + (k.left > 0 ? ', ' + fmtNum(k.left) + ' left' : '')) : null,
+    k.cancelled ? h('p', { class: 'note', style: 'margin:2px 0 0' }, 'Cancelled' + (inv.cancel_reason ? ': ' + inv.cancel_reason : '')) : null,
+    open ? h('div', { class: 'iv-lines-view' }, ...L.map(l => h('div', { class: 'kv iv-lv' }, h('span', {}, l.description + (Number(l.quantity) !== 1 ? ' \u00d7 ' + fmtNum(Number(l.quantity)) : '')), h('b', {}, fmtNum(Number(l.amount))))),
+      inv.note ? h('p', { class: 'note', style: 'margin:6px 0 0' }, inv.note) : null) : null,
+    M.rem === key ? ivcRemindBox(c, M, key, items) : null,
+    h('div', { class: 'tx-acts' },
+      (write && !k.cancelled && k.left > 0) ? h('button', { class: 'primary', type: 'button', 'data-pay': ivNo(inv.number), onclick: () => ivcGoForm(c, inv, k.left) }, 'Record payment') : null,
+      (!k.cancelled && k.left > 0) ? h('button', { class: 'quiet', type: 'button', 'data-remind': ivNo(inv.number), onclick: () => ivcOpenRemind(key) }, (today > k.due || k.paid > 0) ? 'Remind' : 'Share') : null,
+      h('button', { class: 'quiet', type: 'button', 'data-print': ivNo(inv.number), onclick: () => ivcPrint(c, inv) }, 'Print'),
+      (write && !k.cancelled && k.paid === 0) ? h('button', { class: 'quiet', type: 'button', 'data-cancel': ivNo(inv.number), onclick: async () => {
+        if (!await askOk('Cancel ' + ivNo(inv.number) + '?', 'It stays on record as cancelled and stops counting as money owed. You cannot undo this, but you can make a new invoice.', 'Cancel invoice', true)) return;
+        const r = await sb.rpc('cancel_invoice', { p_invoice: inv.id, p_reason: '' });
+        if (r.error) { flash(friendly(r.error), 'err'); return; } flash('Invoice cancelled.'); loadIvc(c, true); } }, 'Cancel invoice') : null));
+}
+
+function ivcPanel(c, tab, noLoad){
+  if (S.ivcStale && !noLoad) { S.ivcStale = false; loadIvc(c, true); }
+  const M = (S.ivc && S.ivc.cid === c.id) ? S.ivc : null;
+  if (!M && !noLoad) loadIvc(c);
+  const ttl = tab === 'invoices' ? 'Invoices' : 'Balances due', wrap = kids => h('div', { id: 'iv-panel', role: 'tabpanel', 'data-tab': tab }, h('div', { class: 'money' }, ...kids));
+  if (!M || M.loading) return wrap([h('h2', { class: 'il-h' }, ttl), h('p', { class: 'note' }, 'Loading\u2026')]);
+  if (M.err) return wrap([h('h2', { class: 'il-h' }, ttl), h('div', { class: 'msg err' }, M.err)]);
+  const write = canWrite(c), cu = c.currency, today = todayISO(), body = [];
+  if (tab === 'invoices') {
+    body.push(h('h2', { class: 'il-h' }, 'Invoices'));
+    body.push(h('p', { class: 'note', style: 'margin:0 0 8px' }, 'Make an invoice, print it or send it, and see who has paid. It is a record only. It never collects money, and payments you receive are recorded as Money in.'));
+    if (write && !M.f && !M.det) body.push(h('div', { class: 'btnrow' },
+      h('button', { type: 'button', id: 'iv-add', class: 'primary', onclick: () => { S.ivc.f = {}; paintIvc(); window.scrollTo(0, 0); } }, '+ New invoice'),
+      h('button', { type: 'button', id: 'iv-det', class: 'quiet', onclick: () => { S.ivc.det = true; paintIvc(); window.scrollTo(0, 0); } }, 'Company details')));
+    else if (!write) body.push(h('p', { class: 'note' }, c.myRole === 'accountant' ? 'You have read-only access to the books.' : ''));
+    if (write && !M.details && !M.f && !M.det) body.push(h('p', { class: 'note', id: 'iv-nodet' }, 'Tip: add your company details so your address, phone and payment details print on each invoice.'));
+    if (M.det) body.push(ivcDetailsForm(c, M));
+    if (M.f) body.push(ivcForm(c, M, M.f));
+    if (!M.invoices.length && !M.f) body.push(h('p', { class: 'note' }, 'No invoices yet.'));
+    for (const inv of M.invoices.slice().reverse()) body.push(ivcInvCard(c, M, inv, today, write));
+    return wrap(body);
+  }
+  const clients = ivcClients(M), open = ivcOpenList(M);
+  let billed = 0, recd = 0, left = 0, over = 0;
+  for (const inv of M.invoices) { const k = ivcInfo(M, inv); if (k.cancelled) continue; billed += k.total; recd += k.paid; left += k.left; if (k.left > 0 && today > k.due) over += k.left; }
+  body.push(h('h2', { class: 'il-h' }, 'Balances due'));
+  body.push(h('div', { class: 'metrics', id: 'iv-tot' },
+    h('div', { class: 'metric' }, h('small', {}, 'Billed'), h('b', { id: 'iv-billed' }, fmt(r2(billed), cu))),
+    h('div', { class: 'metric' }, h('small', {}, 'Received'), h('b', { id: 'iv-recd' }, fmt(r2(recd), cu)))));
+  body.push(h('section', { class: 'card ilc', id: 'iv-owed' }, kvRow('Still owed', fmt(r2(left), cu), left > 0 ? 'rn-owe' : ''), over > 0 ? kvRow('Already overdue', fmt(r2(over), cu), 'rn-owe') : null));
+  if (!M.invoices.length) body.push(h('p', { class: 'note' }, 'No invoices yet. ', h('button', { class: 'link', type: 'button', id: 'iv-to-i', onclick: () => { S.tab = 'invoices'; S.ivcStale = false; render(); window.scrollTo(0, 0); } }, 'Make your first invoice')));
+  else if (!open.length) body.push(h('p', { class: 'note', id: 'iv-none' }, 'Nothing is owed. Every invoice is paid or cancelled.'));
+  const owing = clients.map(g => ({ g, o: g.list.filter(x => !x.k.cancelled && x.k.left > 0) })).filter(x => x.o.length)
+    .sort((a, b) => (a.o.map(x => x.k.due).sort()[0] < b.o.map(x => x.k.due).sort()[0]) ? -1 : 1);
+  for (const { g, o } of owing) {
+    const owed = r2(o.reduce((s, x) => s + x.k.left, 0)), oldest = o.map(x => x.k.due).sort()[0], late = o.some(x => today > x.k.due), part = o.some(x => x.k.paid > 0);
+    const st = late ? { cls: 'late', text: 'Late' } : part ? { cls: 'warn', text: 'Part paid' } : { cls: '', text: 'Due ' + dayLabel(oldest) };
+    const key = 'c:' + g.key, sorted = o.slice().sort((a, b) => a.k.due < b.k.due ? -1 : a.k.due > b.k.due ? 1 : a.inv.number - b.inv.number), first = sorted[0];
+    body.push(h('section', { class: 'card ilc iv-row', 'aria-label': g.name, 'data-client': g.name },
+      h('div', { class: 'il-top' }, h('button', { type: 'button', class: 'link rn-name', onclick: () => { S.tab = 'invoices'; render(); window.scrollTo(0, 0); } }, g.name), rnChip(st)),
+      h('p', { class: 'note iv-sub1', style: 'margin:2px 0 0' }, o.length + (o.length === 1 ? ' invoice, ' : ' invoices, ') + fmt(owed, cu) + ' owed, oldest due ' + dayLabel(oldest)),
+      ...sorted.map(x => h('div', { class: 'kv iv-li', 'data-no': ivNo(x.inv.number) }, h('span', {}, ivNo(x.inv.number) + ' \u00b7 due ' + dayLabel(x.k.due)), h('b', { class: today > x.k.due ? 'rn-owe' : '' }, fmt(x.k.left, cu) + ' left'))),
+      M.rem === key ? ivcRemindBox(c, M, key, sorted) : null,
+      write ? h('div', { class: 'tx-acts' },
+        h('button', { class: 'primary', type: 'button', 'data-pay': g.name, onclick: () => ivcGoForm(c, first.inv, first.k.left) }, 'Record payment'),
+        h('button', { class: 'quiet', type: 'button', 'data-remind': g.name, onclick: () => ivcOpenRemind(key) }, (late || part) ? 'Remind' : 'Share'),
+        h('button', { class: 'quiet', type: 'button', 'data-new': g.name, onclick: () => { S.tab = 'invoices'; S.ivc.f = { client: g.name, phone: g.phone }; render(); window.scrollTo(0, 0); } }, 'New invoice')) : null));
+  }
+  return wrap(body);
+}
+
 /* ----- quick entry and review (round 6) ----- */
 const keyCos = () => S.companies.filter(c => ['owner', 'manager', 'staff'].includes(c.myRole));
 const coById = id => S.companies.find(x => x.id === id) || null;
@@ -5322,6 +6127,23 @@ function quickView(home){
   const date = dateInput({ id: 'qd' }); date.value = todayISO();
   const note = h('input', { id: 'qn', type: 'text', maxlength: '300', placeholder: 'What was it? Optional' });
   const msgTa = h('textarea', { id: 'qm', rows: '3', maxlength: '2000', placeholder: 'Paste the M-Pesa or bank message here. Optional.', 'aria-label': 'Message', style: 'min-height:84px' });
+  let refQ = null;
+  const qrNote = h('div', { class: 'msg', id: 'qm-note', role: 'status', 'aria-live': 'polite' });
+  const qrSay = (t, bad) => { qrNote.textContent = t; qrNote.className = 'msg' + (bad ? ' err' : ''); };
+  const qrBtn = h('button', { type: 'button', id: 'qm-read', class: 'quiet', style: 'width:100%;margin-top:10px', onclick: () => {
+      const txt = msgTa.value.trim();
+      if (!txt) { qrSay('Paste a message first.', true); return; }
+      const r = readMessage(txt), fx = fxDetect(txt, 'KES');
+      if (r.amount != null) amt.value = String(r.amount);
+      if (r.date) date.value = r.date;
+      if (r.dir) { f.dir = r.dir; paintDir(); }
+      if (r.note && !note.value.trim()) note.value = r.note + (fx && r.amount == null ? ' (' + fx.cur + ' ' + fmtNum(fx.amt) + ')' : '');
+      else if (fx && r.amount == null && !note.value.trim()) note.value = fx.cur + ' ' + fmtNum(fx.amt);
+      refQ = r.reference || null;
+      if (r.amount != null) qrSay('Filled in what I could read. Check it, then save.', false);
+      else if (fx) qrSay('This is a payment of ' + fx.cur + ' ' + fmtNum(fx.amt) + '. It is in the note. The message does not say what it came to in KES, so type that in the amount. You can add the other-currency details when you review it.', false);
+      else qrSay('I could not find the amount. Please type it in.', true);
+    } }, 'Read message');
   const fm = h('div', { class: 'msg', role: 'status', 'aria-live': 'polite' });
   const fail = t => { fm.textContent = t; fm.className = 'msg err'; };
   const dirBox = h('div', { class: 'tchips', role: 'radiogroup', 'aria-label': 'Money in or out' });
@@ -5346,10 +6168,10 @@ function quickView(home){
         S.saving = true; save.textContent = 'Saving…'; fm.textContent = ''; fm.className = 'msg';
         try {
           const r = await sb.rpc('save_draft', { p_id: null, p_company: f.co || null, p_direction: f.dir, p_amount: a, p_date: date.value, p_category: null,
-            p_note: note.value.trim(), p_reference: null, p_source_text: msgTa.value.trim() || null, p_receipt_path: null, p_extra: {} });
+            p_note: note.value.trim(), p_reference: refQ, p_source_text: msgTa.value.trim() || null, p_receipt_path: null, p_extra: {} });
           if (r.error) throw r.error;
           await fetchDrafts(); repaintMenu();
-          amt.value = ''; note.value = ''; msgTa.value = '';
+          amt.value = ''; note.value = ''; msgTa.value = ''; refQ = null; qrNote.textContent = ''; qrNote.className = 'msg';
           const c2 = f.co ? coById(f.co) : null;
           fm.className = 'msg'; fm.replaceChildren('Saved to review' + (c2 ? ' for ' + (c2.is_practice ? 'Practice' : c2.name) : '') + '. ',
             h('button', { class: 'link', type: 'button', style: 'padding:0', onclick: () => { S.sel = null; S.view = 'review'; render(); window.scrollTo(0, 0); } }, 'Reviews (' + (S.drafts || []).length + ')'));
@@ -5359,7 +6181,7 @@ function quickView(home){
       } },
       dirBox,
       h('div', { class: 'two' }, h('div', {}, h('label', { for: 'qd' }, 'Date'), date), h('div', {}, h('label', { for: 'qa', id: 'qa-c' }, 'Amount'), amtBox(amt)), h('div', { class: 'qnote' }, h('label', { for: 'qn' }, 'Note'), note)),
-      h('label', { for: 'qm' }, 'Message (optional)'), msgTa, h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Paste the M-Pesa or bank message. It is kept with the entry for good.'),
+      h('label', { for: 'qm' }, 'Message (optional)'), msgTa, qrBtn, qrNote, h('p', { class: 'note', style: 'margin:6px 0 0' }, 'Read message fills the amount, date and direction for you to check. The message is kept with the entry for good.'),
       h('label', { id: 'qco-l' }, 'Where does it belong?'), co,
       fm, save),
     (home && !S.loading && !real.length) ? h('div', { style: 'margin-top:26px' }, companyForm()) : null,
@@ -6143,6 +6965,38 @@ async function buildExport(c, withFiles, say){
   if (S.r22 && canSee(c)) {
     try { for (const x of await fetchAll('fx_notes', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) { if (x.entry_id) fxEx.entry[x.entry_id] = x; else if (x.cost_id) fxEx.cost[x.cost_id] = x; else if (x.invest_id) fxEx.invest[x.invest_id] = x; } } catch (e) {}
   }
+  let plist = [], ptag = {}, stag = {};
+  if (S.r23 && canSee(c)) {
+    say('Collecting prices and tags…');
+    try {
+      plist = await fetchAll('price_list', q => q.select('*').eq('company_id', c.id).order('created_at', { ascending: true }).order('id', { ascending: true }));
+      for (const t of await fetchAll('payment_tags', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) ptag[t.entry_id] = t;
+    } catch (e) {}
+    if (S.r25) { try { for (const t of await fetchAll('stock_tags', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) stag[t.entry_id] = t; } catch (e) {} }
+  }
+  const priceNm = id => { const x = plist.find(y => y.id === id); return x ? x.name : ''; };
+  const PER_T = { monthly: 'Monthly', quarterly: 'Quarterly', yearly: 'Yearly', one_off: 'One-off', per_unit: 'Per unit' };
+  let rnTen = [], rnRts = [], rnLk = {};
+  if (isRental(c) && canSee(c)) {
+    say('Collecting tenants and rent…');
+    try {
+      rnTen = await fetchAll('tenants', q => q.select('*').eq('company_id', c.id).order('created_at', { ascending: true }).order('id', { ascending: true }));
+      rnRts = await fetchAll('tenant_rents', q => q.select('*').eq('company_id', c.id).order('from_month', { ascending: true }).order('id', { ascending: true }));
+      for (const l of await fetchAll('rent_links', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) rnLk[l.entry_id] = l;
+    } catch (e) { rnTen = []; rnRts = []; rnLk = {}; }
+  }
+  const rnNm = {}; for (const t of rnTen) rnNm[t.id] = t.name + (t.unit ? ' (' + t.unit + ')' : '');
+  let ivInv = [], ivLn = [], ivPy = {}, ivDet = null;
+  if (isIvc(c) && canSee(c)) {
+    say('Collecting invoices\u2026');
+    try {
+      ivInv = await fetchAll('invoices', q => q.select('*').eq('company_id', c.id).order('number', { ascending: true }));
+      ivLn = await fetchAll('invoice_lines', q => q.select('*').eq('company_id', c.id).order('invoice_id', { ascending: true }).order('position', { ascending: true }));
+      for (const l of await fetchAll('invoice_payments', q => q.select('*').eq('company_id', c.id).order('id', { ascending: true }))) ivPy[l.entry_id] = l;
+      const d = await sb.from('company_details').select('*').eq('company_id', c.id); ivDet = (d.data && d.data[0]) || null;
+    } catch (e) { ivInv = []; ivLn = []; ivPy = {}; ivDet = null; }
+  }
+  const ivBy = {}; for (const i of ivInv) ivBy[i.id] = i;
   const coNm = id => { const x = S.companies.find(y => y.id === id); return x ? x.name : (id ? 'Another company' : ''); };
 
   const paths = []; // {path, zipPath}
@@ -6162,10 +7016,34 @@ async function buildExport(c, withFiles, say){
     ['Tax status', r => exSet.has(r.e.id) ? 'Exempt' : ''], ['Tax paid for', r => payRule[r.e.id] && ruleBy[payRule[r.e.id]] ? ruleBy[payRule[r.e.id]].name + ' from ' + ruleBy[payRule[r.e.id]].starts_on : ''],
     ['Pot', r => potLinks[r.e.id] && potBy[potLinks[r.e.id].pot_id] ? potBy[potLinks[r.e.id].pot_id].name : ''], ['Reinvested into', r => potLinks[r.e.id] ? coNm(potLinks[r.e.id].to_company) : ''],
     ['Running cost', r => rcOf[r.e.id] ? (rcName[rcOf[r.e.id]] || 'A running cost') : ''],
-    ['Message pasted', r => r.e.source_text], ['Status', r => live(r.e)],
+    ['Message pasted', r => r.e.source_text], ['Message added later by', r => who(r.e.source_added_by)], ['Message added later at', r => r.e.source_added_at || ''], ['Status', r => live(r.e)],
     ['Confirmed by', r => who(r.e.confirmed_by)], ['Confirmed at', r => r.e.confirmed_at],
     ['Voided by', r => who(r.e.voided_by)], ['Voided at', r => r.e.voided_at], ['Reason for voiding', r => r.e.void_reason],
+    ['Payment period', r => ptag[r.e.id] ? (PER_T[ptag[r.e.id].period] || ptag[r.e.id].period) : ''], ['Customer', r => ptag[r.e.id] ? ptag[r.e.id].customer : ''],
+    ['Quantity', r => ptag[r.e.id] && ptag[r.e.id].quantity != null ? Number(ptag[r.e.id].quantity) : stag[r.e.id] && stag[r.e.id].quantity != null ? Number(stag[r.e.id].quantity) : ''],
+    ['Unit', r => (ptag[r.e.id] && ptag[r.e.id].unit) || (stag[r.e.id] && stag[r.e.id].unit) || ''],
+    ['Item or price', r => priceNm((ptag[r.e.id] && ptag[r.e.id].price_id) || (stag[r.e.id] && stag[r.e.id].price_id))], ['Stock supplier', r => stag[r.e.id] ? stag[r.e.id].supplier : ''],
+    ['Tenant', r => rnLk[r.e.id] ? (rnNm[rnLk[r.e.id].tenant_id] || 'A tenant') : ''],
+    ['Tenant payment', r => rnLk[r.e.id] ? ({ rent: 'Rent', deposit: 'Deposit', deposit_return: 'Deposit paid back' }[rnLk[r.e.id].kind] || '') : ''],
+    ['Rent for month', r => rnLk[r.e.id] && rnLk[r.e.id].for_month ? String(rnLk[r.e.id].for_month).slice(0, 7) : ''],
+    ['Invoice', r => ivPy[r.e.id] && ivBy[ivPy[r.e.id].invoice_id] ? ivNo(ivBy[ivPy[r.e.id].invoice_id].number) : ''],
     ['Entry ID', r => r.e.id]], eRows));
+  if (plist.length) zip.file('price-list.csv', toCsv([['Name', r => r.name], ['Kind', r => PER_T[r.period] || r.period], ['Amount', r => Number(r.amount)], ['Unit', r => r.unit || ''], ['Price ID', r => r.id]], plist));
+  if (rnTen.length) {
+    const rentNow = id => { let a = ''; for (const x of rnRts) if (x.tenant_id === id && String(x.from_month).slice(0, 7) <= new Date().toLocaleDateString('en-CA').slice(0, 7)) a = Number(x.amount); return a; };
+    zip.file('tenants.csv', toCsv([['Tenant', r => r.name], ['Unit', r => r.unit], ['Rent now', r => rentNow(r.id)], ['Due day', r => r.due_day], ['Deposit agreed', r => Number(r.deposit_agreed)], ['Moved in', r => r.moved_in],
+      ['Phone', r => r.phone], ['Note', r => r.note], ['Status', r => r.status === 'active' ? 'Active' : 'Ended'], ['Ended on', r => r.ended_on || ''], ['Tenant ID', r => r.id]], rnTen));
+    zip.file('tenant-rents.csv', toCsv([['Tenant', r => rnNm[r.tenant_id] || ''], ['Rent from month', r => String(r.from_month).slice(0, 7)], ['Rent each month', r => Number(r.amount)]], rnRts));
+  }
+  if (ivInv.length) {
+    const paidOf = id => { let t = 0; for (const e of entries) { const l = ivPy[e.id]; if (l && l.invoice_id === id && !e.voided_at) t += Number(l.amount); } return Math.round(t * 100) / 100; };
+    zip.file('invoices.csv', toCsv([['Invoice', r => ivNo(r.number)], ['Client', r => r.client_name], ['Phone', r => r.client_phone], ['Invoice date', r => r.issue_date], ['Due date', r => r.due_date],
+      ['Total', r => Number(r.total)], ['Paid', r => r.status === 'active' ? paidOf(r.id) : ''], ['Balance', r => r.status === 'active' ? Math.round((Number(r.total) - paidOf(r.id)) * 100) / 100 : ''],
+      ['Status', r => r.status === 'active' ? 'Active' : 'Cancelled'], ['Cancelled at', r => r.cancelled_at || ''], ['Reason', r => r.cancel_reason || ''], ['Note', r => r.note], ['Invoice ID', r => r.id]], ivInv));
+    zip.file('invoice-lines.csv', toCsv([['Invoice', r => ivBy[r.invoice_id] ? ivNo(ivBy[r.invoice_id].number) : ''], ['Line', r => r.position], ['Description', r => r.description], ['Quantity', r => Number(r.quantity)],
+      ['Price', r => Number(r.unit_price)], ['Amount', r => Number(r.amount)], ['From price list', r => priceNm(r.price_id)]], ivLn));
+  }
+  if (ivDet) zip.file('company-details.csv', toCsv([['Address', r => r.address], ['Phone', r => r.phone], ['Email', r => r.email], ['How clients pay', r => r.pay_info]], [ivDet]));
   zip.file('people.csv', toCsv([['Name', p => p.display_name], ['Role', p => plainRole(p.role)]], S.members[c.id] || []));
   const agFile = (kind, row) => fileFor(row.agreement_path, 'files/agreements/' + kind + '_' + row.id.slice(0, 8) + '.' + extOf(row.agreement_path));
   if (S.r5) {
@@ -6220,6 +7098,9 @@ async function buildExport(c, withFiles, say){
     'people.csv: who is in this company and their role.']
     .concat(S.r5 ? ['investments.csv, loans.csv, loan-repayments.csv: the investments and loans, with what has been repaid so far (interest is not worked out in this file).'] : [])
     .concat(S.r17 && canSee(c) ? ['running-costs.csv: what the company pays again and again, with the next due date. The "Running cost" column in entries.csv shows which entries were recorded against one.'] : [])
+    .concat(S.r23 && canSee(c) ? ['entries.csv also shows each entry\'s payment tag (period, customer, quantity, unit, item) and stock supplier, and who added a message later and when. price-list.csv lists the prices and items.'] : [])
+    .concat(isIvc(c) && canSee(c) ? ['invoices.csv and invoice-lines.csv: every invoice, what has been paid and what is left, and its lines. company-details.csv: the details printed on invoices. The "Invoice" column in entries.csv shows which entries paid an invoice.'] : [])
+    .concat(isRental(c) && canSee(c) ? ['tenants.csv and tenant-rents.csv: the tenants and the rent they pay from each month. The "Tenant", "Tenant payment" and "Rent for month" columns in entries.csv show which entries were rent or deposits.'] : [])
     .concat(S.r7 ? ['tax-rules.csv: the tax rules you typed in. entries.csv shows each sale\'s tax status, tax payments and extra files.'] : [])
     .concat(withFiles ? ['files/: the receipts, extra files and agreements, named in the "Receipt file", "Extra file names" and "Agreement file" columns.'] : ['Receipt and agreement files are not included in this export; the columns only say Yes or No.'])
     .concat(['', 'Voided entries are kept and marked Voided, with who voided them, when and why. Nothing is ever deleted.'])
@@ -6360,7 +7241,7 @@ function render(){
   trackNav();
   try { if (S.sel && S.userId) { const lc = S.companies.find(x => x.id === S.sel); if (lc && !lc.is_practice && S._lastco !== S.sel) { S._lastco = S.sel; localStorage.setItem('twe_lastco_' + S.userId, S.sel); } } } catch (e) {}
   if (S.view !== 'print') dropPrintLayer();
-  app.replaceChildren(!S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
+  app.replaceChildren(S.linkTok ? h('div', { class: 'linkpage' }, linkPanel()) : !S.ready ? h('p', { class: 'auth note' }, 'Loading…') : (S.session && !S.recovering) ? homeView() : authView());
   applyTint();
   if (S.session && S.ready && !S.recovering && !S.loading && S.companies.length && S.r11 && S.bill && S.payProbed !== S.userId) { S.payProbed = S.userId; setTimeout(payProbe, 0); }
   if (S.payRef && S.session && S.ready && !S.recovering && !S.loading && S.bill) setTimeout(payReturn, 0);
@@ -6485,12 +7366,30 @@ async function loadBS(cid, force){
   const key = cid || 'ent';
   if (!force && S.bs && S.bs.key === key) return S.bs;
   S.bs = { key, notes: [], loading: true }; paintBS();
-  let q = sb.from('brainstorm_notes').select('id,title,body,status,cost,pinned,tint,created_at,updated_at');
-  q = cid ? q.eq('company_id', cid) : q.is('company_id', null);
-  const r = await q.order('created_at', { ascending: false });
+  const co = cid ? S.companies.find(x => x.id === cid) : null;
+  const own = !cid || (co && co.myRole === 'owner');
+  let r = { data: [], error: null };
+  if (own) {
+    let q = sb.from('brainstorm_notes').select('id,title,body,status,cost,pinned,tint,created_at,updated_at' + (S.r29 ? ',edited_at,edited_by_name' : ''));
+    q = cid ? q.eq('company_id', cid) : q.is('company_id', null);
+    r = await q.order('created_at', { ascending: false });
+  }
   if (!S.bs || S.bs.key !== key) return null;
-  S.bs = r.error ? { key, notes: [], err: friendly(r.error) } : { key, notes: r.data || [] };
-  paintBS(); return S.bs;
+  if (r.error) { S.bs = { key, notes: [], err: friendly(r.error) }; paintBS(); return S.bs; }
+  const B = { key, notes: r.data || [], shared: [], marks: {} };
+  if (S.r29) {
+    try {
+      const ids = new Set(B.notes.map(n => n.id));
+      if (ids.size) {
+        const a = await sb.from('note_shares').select('note_id,can_edit'), b = await sb.from('note_links').select('note_id,can_edit');
+        (a.data || []).forEach(x => { if (ids.has(x.note_id)) { const m = B.marks[x.note_id] || (B.marks[x.note_id] = { people: 0, link: null }); m.people++; } });
+        (b.data || []).forEach(x => { if (ids.has(x.note_id)) { const m = B.marks[x.note_id] || (B.marks[x.note_id] = { people: 0, link: null }); m.link = x.can_edit ? 'edit' : 'view'; } });
+      }
+      if (cid) { const sh = await sb.rpc('shared_notes', { p_company: cid }); if (!sh.error) B.shared = sh.data || []; }
+    } catch (e) {}
+  }
+  if (!S.bs || S.bs.key !== key) return null;
+  S.bs = B; paintBS(); return S.bs;
 }
 const BS_HL = { hg: 'hl-g', hp: 'hl-p', hb: 'hl-b' };
 function bsInline(parent, text){
@@ -6564,36 +7463,43 @@ function bsOut(ed){
 function bsCard(c, n){
   const meta = [h('span', { class: 'bs-pill ' + n.status }, (BS_STATUS.find(x => x[0] === n.status) || ['new', 'New'])[1])];
   if (n.cost != null && Number(n.cost) > 0) meta.push(h('span', { class: 'bs-pill' }, fmt(Number(n.cost), bsCur(c))));
+  const mk = S.bs && S.bs.marks && S.bs.marks[n.id];
+  if (mk && mk.people) meta.push(h('span', { class: 'bs-pill shd' }, 'Shared'));
+  if (mk && mk.link) meta.push(h('span', { class: 'bs-pill shd' }, 'Link on'));
   return h('button', { type: 'button', class: 'bs-card' + (n.tint ? ' bs-t-' + n.tint : ''), 'data-note': n.id, onclick: () => bsOpen(c, n) },
     n.title ? h('div', { class: 'bs-ti' }, n.title) : null,
     n.body ? bsBody(n.body, 'bs-body') : null,
     h('div', { class: 'bs-meta' }, ...meta));
 }
 function bsOpen(c, n){
-  S.bform = n ? { id: n.id, title: n.title || '', body: n.body || '', status: n.status || 'new', cost: n.cost == null ? '' : String(Number(n.cost)), pin: !!n.pinned, tint: n.tint || '', msg: '' }
+  S.bform = n ? { edited: n.edited_at ? { by: n.edited_by_name, at: n.edited_at } : null, id: n.id, title: n.title || '', body: n.body || '', status: n.status || 'new', cost: n.cost == null ? '' : String(Number(n.cost)), pin: !!n.pinned, tint: n.tint || '', msg: '' }
     : { id: null, title: '', body: '', status: 'new', cost: '', pin: false, tint: '', msg: '' };
   paintBS();
 }
 function paintBS(){
   const el = document.getElementById('bs-panel'); if (!el) return;
-  el.replaceWith(brainPanel(S.view === 'brain' ? null : cur())); syncSheet();
+  el.replaceWith(S.linkTok ? linkPanel() : brainPanel(S.view === 'brain' ? null : cur())); syncSheet();
 }
 function brainPanel(c){
   const key = c ? c.id : 'ent', B = (S.bs && S.bs.key === key) ? S.bs : null;
+  const own = !c || c.myRole === 'owner';
   let qopen = false; try { qopen = localStorage.getItem('twe-bs-q') === '1'; } catch (e) {}
-  const kids = [
+  const kids = own ? [
     h('button', { id: 'bs-add', type: 'button', class: 'bs-take', onclick: () => bsOpen(c, null) }, 'Take a note…'),
     h('details', { class: 'guide', open: qopen, ontoggle: ev => { try { localStorage.setItem('twe-bs-q', ev.target.open ? '1' : '0'); } catch (e) {} } },
-      h('summary', {}, 'Questions to help structure your thoughts'), h('ul', {}, ...BS_QS.map(q => h('li', {}, q))))];
+      h('summary', {}, 'Questions to help structure your thoughts'), h('ul', {}, ...BS_QS.map(q => h('li', {}, q))))] : [];
   if (!B || B.loading) kids.push(h('p', { class: 'note' }, 'Loading…'));
   else if (B.err) kids.push(h('div', { class: 'msg err' }, B.err));
-  else if (!B.notes.length) kids.push(h('p', { class: 'note bs-empty' }, 'No notes yet. Write down an idea, a plan or a worry. Only you can see it.'));
+  else if (!B.notes.length && !(B.shared && B.shared.length)) kids.push(h('p', { class: 'note bs-empty' }, own ? 'No notes yet. Write down an idea, a plan or a worry. Only you can see it, until you choose to share it.' : 'Nothing has been shared with you yet. When an owner shares a note with you, it appears here.'));
   else {
+    if (B.shared && B.shared.length) kids.push(h('div', { class: 'bs-sec' }, 'Shared with you'), h('div', { class: 'bs-grid', id: 'bs-shared' }, ...B.shared.map(n => bsSharedCard(c, n))));
     const pins = B.notes.filter(n => n.pinned), rest = B.notes.filter(n => !n.pinned);
+    if (B.notes.length && B.shared && B.shared.length) kids.push(h('div', { class: 'bs-sec' }, 'Your notes'));
     if (pins.length) kids.push(h('div', { class: 'bs-sec' }, 'Pinned'), h('div', { class: 'bs-grid' }, ...pins.map(n => bsCard(c, n))));
     if (rest.length) kids.push(pins.length ? h('div', { class: 'bs-sec' }, 'Notes') : null, h('div', { class: 'bs-grid' }, ...rest.map(n => bsCard(c, n))));
   }
   if (S.bform) kids.push(bsSheet(c));
+  if (S.bshare) kids.push(shareSheet(c));
   return h('div', { id: 'bs-panel', class: 'bs', role: 'tabpanel' }, ...kids);
 }
 function brainEntView(){
@@ -6601,6 +7507,8 @@ function brainEntView(){
 }
 function bsSheet(c){
   const F = S.bform;
+  if (F.shared && !F.shared.can_edit) return bsReadSheet(c);
+  const lim = !!(F.shared || F.link);
   if (F.list === undefined) { const first = String(F.body || '').split('\n').find(l => l.trim()); F.list = !!first && /^\[( |x)\] /.test(first); }
   if (F.list && !F.items) F.items = String(F.body || '').split('\n').filter(l => l.trim()).map(l => { const [k, t] = bsKind(l); return { t: bsPlain(t), d: k === 'cx' }; });
   if (F.list && !F.items.length) F.items = [{ t: '', d: false }];
@@ -6761,7 +7669,7 @@ function bsSheet(c){
   paintTn();
   const expSvg = () => { const sv = svgEl('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); sv.append(svgEl('path', { d: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return sv; };
   const can = c && canWrite(c);
-  const ttl = F.id ? 'Note' : 'New note';
+  const ttl = F.link ? 'Shared note' : F.id ? 'Note' : 'New note';
   const panel = h('div', { class: 'sheetpanel' + (F.full ? ' nfull' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': ttl });
   nbox.append(h('button', { type: 'button', id: 'bs-exp', class: 'nexp', 'aria-label': 'Expand note', 'aria-pressed': String(!!F.full), onclick: () => { F.full = !F.full; panel.classList.toggle('nfull', !!F.full); } }, expSvg()), title, bodyWrap);
   drawBody();
@@ -6769,11 +7677,14 @@ function bsSheet(c){
     h('div', { class: 'sheethd' }, h('b', {}, ttl), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
     h('form', { class: 'bs-ed', novalidate: true, onsubmit: ev => { ev.preventDefault(); bsSave(c, false); } },
       nbox, fmt, hlr,
-      h('div', { class: 'ntool' }, h('button', { type: 'button', id: 'bs-list', class: 'quiet', 'aria-pressed': String(!!F.list), onclick: toggleList }, h('i', { class: 'nbx' }), 'Checklist'), pin, tints, F.id ? ib('del', { id: 'bs-del', class: 'bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
-      h('label', {}, 'Status'), stChips,
-      h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), amtBox(cost),
-      h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
-      can ? h('div', { class: 'bs-money' },
+      h('div', { class: 'ntool' }, h('button', { type: 'button', id: 'bs-list', class: 'quiet', 'aria-pressed': String(!!F.list), onclick: toggleList }, h('i', { class: 'nbx' }), 'Checklist'), lim ? null : pin, lim ? null : tints, (!lim && F.id && S.r29) ? h('button', { type: 'button', id: 'bs-share', class: 'quiet', onclick: () => bsShareOpen(c) }, 'Share') : null, (!lim && F.id) ? ib('del', { id: 'bs-del', class: 'bs-del', onclick: () => bsDelete(c) }, 'Delete') : null),
+      F.link ? null : h('label', {}, 'Status'), F.link ? null : stChips,
+      lim ? null : h('label', { for: 'bs-c' }, 'Estimated cost (' + bsCur(c) + ', for planning only)'), lim ? null : amtBox(cost),
+      lim ? null : h('p', { class: 'note', style: 'margin:6px 0 0' }, 'It never appears in the books.'),
+      F.shared ? h('p', { class: 'note bs-by' }, 'Shared by ' + (F.shared.owner || 'someone') + '. You can change the title, text and status.') : null,
+      F.link ? h('p', { class: 'note bs-by' }, 'You can change the title and text. Anyone with this link can do the same.') : null,
+      F.edited ? h('p', { class: 'note bs-by', id: 'bs-edited' }, bsEditedLine(F.edited.by, F.edited.at)) : null,
+      (can && !lim) ? h('div', { class: 'bs-money' },
         h('button', { type: 'button', id: 'bs-pot', onclick: () => bsTurn(c, 'pot') }, 'Turn into a pot'),
         h('button', { type: 'button', id: 'bs-loan', onclick: () => bsTurn(c, 'loan') }, 'Turn into a loan')) : null,
       h('div', { id: 'bs-msg', class: 'msg' + (F.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, F.msg || ''),
@@ -6791,6 +7702,14 @@ async function bsSave(c, keep){
   S.saving = true;
   const row = { title, body, status: F.status, cost, pinned: !!F.pin, tint: F.tint || null };
   let r;
+  if (F.shared || F.link) {
+    try { r = F.link ? await sb.rpc('edit_link_note', { p_token: F.link, p_title: title, p_body: body }) : await sb.rpc('edit_shared_note', { p_note: F.id, p_title: title, p_body: body, p_status: F.status }); } catch (e) { S.saving = false; return fail(friendly(e)); }
+    S.saving = false;
+    if (r.error) return fail(friendly(r.error));
+    if (!keep) { S.bform = null; flash('Note saved.'); }
+    if (F.link) await loadLinkNote(true); else await loadBS(c ? c.id : null, true);
+    return { id: F.id };
+  }
   try {
     r = F.id ? await sb.from('brainstorm_notes').update({ ...row, updated_at: new Date().toISOString() }).eq('id', F.id).select().single()
       : await sb.from('brainstorm_notes').insert({ ...row, company_id: c ? c.id : null }).select().single();
@@ -6800,6 +7719,141 @@ async function bsSave(c, keep){
   if (!keep) { S.bform = null; flash('Note saved.'); }
   await loadBS(c ? c.id : null, true);
   return r.data;
+}
+
+/* ----- sharing notes (round 29) ----- */
+function bsEditedLine(by, at){
+  if (!at) return '';
+  const d = new Date(at); if (isNaN(d)) return '';
+  const t = pad2(d.getHours()) + ':' + pad2(d.getMinutes()), same = d.toDateString() === new Date().toDateString();
+  return 'Edited by ' + (by || 'someone') + ', ' + (same ? t : d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + t);
+}
+function bsSharedCard(c, n){
+  const meta = [h('span', { class: 'bs-pill ' + n.status }, (BS_STATUS.find(x => x[0] === n.status) || ['new', 'New'])[1]), h('span', { class: 'bs-pill shd' }, n.can_edit ? 'Can edit' : 'View only')];
+  return h('button', { type: 'button', class: 'bs-card', 'data-note': n.id, onclick: () => bsOpenShared(c, n) },
+    n.title ? h('div', { class: 'bs-ti' }, n.title) : null,
+    n.body ? bsBody(n.body, 'bs-body') : null,
+    h('div', { class: 'bs-by' }, 'Shared by ' + (n.owner_name || 'someone')),
+    h('div', { class: 'bs-meta' }, ...meta));
+}
+function bsOpenShared(c, n){
+  S.bform = { id: n.id, title: n.title || '', body: n.body || '', status: n.status || 'new', cost: '', pin: false, tint: '', msg: '',
+    shared: { owner: n.owner_name, can_edit: !!n.can_edit }, edited: n.edited_at ? { by: n.edited_by_name, at: n.edited_at } : null };
+  paintBS();
+}
+function bsReadSheet(c){
+  const F = S.bform, ro = !!F.link;
+  const panel = h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Shared note' },
+    h('div', { class: 'sheethd' }, h('b', {}, 'Shared note'), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: () => { S.bform = null; paintBS(); } }, '✕')),
+    h('div', { class: 'bs-read', id: 'bs-read' },
+      F.title ? h('div', { class: 'bs-ti' }, F.title) : null,
+      F.body ? bsBody(F.body, 'bs-body') : null,
+      h('div', { class: 'bs-meta' }, h('span', { class: 'bs-pill ' + F.status }, (BS_STATUS.find(x => x[0] === F.status) || ['new', 'New'])[1])),
+      h('p', { class: 'note bs-by' }, 'Shared by ' + ((F.shared && F.shared.owner) || 'someone') + '. You can read it but not change it.'),
+      F.edited ? h('p', { class: 'note bs-by', id: 'bs-edited' }, bsEditedLine(F.edited.by, F.edited.at)) : null,
+      h('button', { type: 'button', id: 'bs-read-close', class: 'primary', style: 'width:100%;margin-top:10px', onclick: () => { S.bform = null; paintBS(); } }, 'Close')));
+  return h('div', { id: 'm-form', class: 'm-form sheeton' }, h('div', { class: 'sheetbk', 'aria-hidden': 'true' }), panel);
+}
+async function bsShareOpen(c){
+  const F = S.bform; if (!F || !F.id) return;
+  const saved = await bsSave(c, true); if (!saved) return;
+  S.bshare = { id: F.id, title: F.title || bsPlain(String(F.body || '').split('\n')[0]) || 'Note', info: null, loading: true, msg: '' };
+  S.bform = null; paintBS();
+  await shareLoad(c);
+}
+async function shareLoad(c){
+  const Sh = S.bshare; if (!Sh) return;
+  const r = await sb.rpc('note_share_info', { p_note: Sh.id });
+  if (!S.bshare || S.bshare !== Sh) return;
+  Sh.loading = false;
+  if (r.error) Sh.msg = friendly(r.error); else Sh.info = r.data;
+  paintBS();
+}
+function shareUrl(tok){ return location.origin + location.pathname + '?n=' + tok; }
+async function shareSetPerson(c, uid2, mode){
+  const Sh = S.bshare; if (!Sh) return;
+  const r = await sb.rpc('share_note', { p_note: Sh.id, p_user: uid2, p_mode: mode });
+  if (r.error) { Sh.msg = friendly(r.error); await shareLoad(c); return; }
+  Sh.msg = ''; await shareLoad(c);
+}
+async function shareSetLink(c, mode){
+  const Sh = S.bshare; if (!Sh) return;
+  if (mode === 'edit' && !await askOk('Let anyone with the link edit?', 'Anyone who has this link will be able to change the title and text of this note. Choose Can view if you only want people to read it.', 'Allow editing', true)) { paintBS(); return; }
+  const r = await sb.rpc('set_note_link', { p_note: Sh.id, p_mode: mode });
+  if (r.error) { Sh.msg = friendly(r.error); await shareLoad(c); return; }
+  Sh.msg = ''; await shareLoad(c);
+}
+function shareSheet(c){
+  const Sh = S.bshare, I = Sh.info;
+  const close = async () => { S.bshare = null; paintBS(); await loadBS(c ? c.id : null, true); };
+  const kids = [h('div', { class: 'sh-title' }, Sh.title)];
+  if (Sh.loading) kids.push(h('p', { class: 'note' }, 'Loading…'));
+  if (I) {
+    if (I.has_company) {
+      const ppl = (I.people || []).filter(x => x.role !== 'staff');
+      kids.push(h('div', { class: 'bs-sec' }, 'People in this company'));
+      if (!ppl.length) kids.push(h('p', { class: 'note', id: 'sh-none' }, 'There is nobody else in this company yet. Add people from the People page first.'));
+      ppl.forEach(x => {
+        const sel = h('select', { id: 'sh-p-' + x.user_id, 'aria-label': 'Sharing with ' + x.name, onchange: ev => shareSetPerson(c, x.user_id, ev.target.value) },
+          ...[['none', 'Not shared'], ['view', 'Can view'], ['edit', 'Can edit']].map(([k, t]) => h('option', { value: k, selected: x.mode === k }, t)));
+        sel.value = x.mode;
+        kids.push(h('div', { class: 'sh-row' }, h('div', {}, h('b', {}, x.name), h('div', { class: 'note', style: 'margin:0' }, x.role.charAt(0).toUpperCase() + x.role.slice(1))), sel));
+      });
+      kids.push(h('p', { class: 'note' }, 'Staff members cannot open notes, so they are not listed.'));
+    } else kids.push(h('p', { class: 'note' }, 'This note is not inside a company, so it can only be shared with a link.'));
+    kids.push(h('div', { class: 'bs-sec' }, 'Anyone with the link'));
+    if (!I.link) {
+      kids.push(h('p', { class: 'note' }, 'The link is off. Turn it on to get a link you can send to anyone, even someone without an account.'),
+        h('div', { class: 'sh-btns' }, h('button', { type: 'button', id: 'sh-link-on', class: 'primary', onclick: () => shareSetLink(c, 'view') }, 'Turn link on')));
+    } else {
+      const url = shareUrl(I.link.token), mode = I.link.can_edit ? 'edit' : 'view';
+      const inp = h('input', { id: 'sh-url', type: 'text', readonly: true, value: url, 'aria-label': 'Link to this note', onfocus: ev => ev.target.select() });
+      const msg = 'A note from Twimali Enterprise: ' + url;
+      const sel = h('select', { id: 'sh-link-mode', 'aria-label': 'What the link allows', onchange: ev => shareSetLink(c, ev.target.value) },
+        h('option', { value: 'view' }, 'Can view'), h('option', { value: 'edit' }, 'Can edit'));
+      sel.value = mode;
+      kids.push(h('div', { class: 'sh-row' }, h('b', {}, 'Link is on'), sel), inp,
+        h('div', { class: 'sh-btns' },
+          h('button', { type: 'button', id: 'sh-copy', onclick: async () => { try { await navigator.clipboard.writeText(url); flash('Link copied.'); } catch (e) { inp.focus(); inp.select(); flash('Select the link and copy it.'); } } }, 'Copy link'),
+          h('a', { id: 'sh-wa', class: 'btnlink', href: 'https://wa.me/?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
+          h('button', { type: 'button', id: 'sh-off', class: 'quiet', onclick: () => shareSetLink(c, 'off') }, 'Turn link off')),
+        h('p', { class: 'note' }, mode === 'edit' ? 'Anyone who has this link can read and change this note. Only send it to people you trust.' : 'Anyone who has this link can read this note, but not change it.'));
+    }
+    kids.push(h('p', { class: 'note' }, 'A link only opens this one note. It shows nothing else in the company. Turning it off stops it at once.'));
+  }
+  kids.push(h('div', { id: 'sh-msg', class: 'msg' + (Sh.msg ? ' err' : ''), role: 'status', 'aria-live': 'polite' }, Sh.msg || ''));
+  const panel = h('div', { class: 'sheetpanel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Share note' },
+    h('div', { class: 'sheethd' }, h('b', {}, 'Share note'), h('button', { type: 'button', class: 'sheetx', id: 'sheetx', 'aria-label': 'Close', onclick: close }, '✕')),
+    h('div', { class: 'sh-body', id: 'sh-body' }, ...kids, h('button', { type: 'button', id: 'sh-done', class: 'primary', style: 'width:100%;margin-top:10px', onclick: close }, 'Done')));
+  return h('div', { id: 'm-form', class: 'm-form sheeton' }, h('div', { class: 'sheetbk', 'aria-hidden': 'true' }), panel);
+}
+/* the page a link opens: one note, nothing else */
+async function loadLinkNote(force){
+  if (!S.linkTok) return;
+  if (!force || !S.linkNote) S.linkNote = { loading: true };
+  paintBS();
+  let r;
+  try { r = await sb.rpc('get_link_note', { p_token: S.linkTok }); } catch (e) { r = { error: e }; }
+  const row = r && !r.error ? (Array.isArray(r.data) ? r.data[0] : r.data) : null;
+  S.linkNote = row ? row : { err: r && r.error && /not available/i.test(r.error.message || '') ? 'This link is not available.' : friendly(r && r.error) };
+  paintBS();
+}
+function linkPanel(){
+  const L = S.linkNote;
+  const kids = [h('div', { class: 'ln-hd' }, h('b', {}, 'A shared note'), h('span', { class: 'note', style: 'margin:0' }, 'Twimali Enterprise'))];
+  if (!L || L.loading) kids.push(h('p', { class: 'note' }, 'Loading…'));
+  else if (L.err) kids.push(h('div', { class: 'msg err', id: 'ln-err' }, L.err), h('p', { class: 'note' }, 'The link may have been turned off, or it may have been copied wrongly. Ask the person who sent it.'));
+  else {
+    kids.push(h('div', { class: 'bs-card ln-card', id: 'ln-note' },
+      L.title ? h('div', { class: 'bs-ti' }, L.title) : null,
+      L.body ? bsBody(L.body, 'bs-body ln-body') : null,
+      h('div', { class: 'bs-meta' }, h('span', { class: 'bs-pill ' + L.status }, (BS_STATUS.find(x => x[0] === L.status) || ['new', 'New'])[1]), h('span', { class: 'bs-pill shd' }, L.can_edit ? 'Can edit' : 'View only')),
+      L.edited_at ? h('p', { class: 'note bs-by', id: 'ln-edited' }, bsEditedLine(L.edited_by_name, L.edited_at)) : null));
+    if (L.can_edit) kids.push(h('button', { type: 'button', id: 'ln-edit', class: 'primary', style: 'width:100%', onclick: () => { S.bform = { link: S.linkTok, id: null, title: L.title || '', body: L.body || '', status: L.status || 'new', cost: '', pin: false, tint: '', msg: '', edited: L.edited_at ? { by: L.edited_by_name, at: L.edited_at } : null }; paintBS(); } }, 'Edit this note'));
+    kids.push(h('p', { class: 'note' }, 'This link opens this one note. It shows nothing else.'));
+  }
+  if (S.bform && S.bform.link) kids.push(bsSheet(null));
+  return h('div', { id: 'bs-panel', class: 'bs ln-page', role: 'main' }, ...kids);
 }
 async function bsDelete(c){
   const F = S.bform; if (!F || !F.id) return;
@@ -6849,9 +7903,9 @@ function fmtRate(r){ r = Number(r); if (!isFinite(r) || r <= 0) return ''; const
 function fxLine(f, cur){ return f.currency + ' ' + fmtNum(Number(f.orig_amount)) + ' \u00b7 ' + cur + ' ' + fmtRate(f.rate) + ' per ' + f.currency; }
 /* ---------- company types, price list, payment tags and Projections (round 23) ---------- */
 const KINDS = [
-  ['service', 'Service or subscription', 'Customers pay you monthly, quarterly, yearly or once. Gives you a price list, payment tags and Projections.'],
+  ['service', 'Service or subscription', 'Customers pay you monthly, quarterly, yearly or once. Gives you a price list, payment tags, Projections, invoices and balances due.'],
   ['shop', 'Shop', 'Items sold by the kilo or piece, stock bought from named suppliers, and a report of best sellers, margin per item and what each supplier charged.'],
-  ['rental', 'Rental', 'Tenants, rent due and who has paid. These pages are coming; until then it works like General.'],
+  ['rental', 'Rental', 'Tenants, rent due and who has paid, part payments and what is owed from earlier months, deposits, reminders and a statement for each tenant.'],
   ['general', 'General', 'Just the core: money in and out, pots, reports, running costs, targets, loans and tax.']
 ];
 function kindOf(c){ return (S.r23 && c && S.kinds && S.kinds[c.id]) || 'general'; }
@@ -7479,6 +8533,7 @@ const svgEl = (t, a) => { const e = document.createElementNS(NSV, t); for (const
 setInterval(() => { try { syncSheet(); } catch (e) {} }, 350);
 window.addEventListener('resize', () => { kbSync(); });
 
+S.linkTok = LINK_TOK; S.linkNote = null;
 sb.auth.onAuthStateChange((event, session) => {
   S.session = session; S.ready = true;
   if (event === 'PASSWORD_RECOVERY') S.recovering = true;
@@ -7495,7 +8550,9 @@ sb.auth.onAuthStateChange((event, session) => {
     if (S.userId !== session.user.id) { S.userId = session.user.id; setTimeout(load, 0); }
   } else { closePotCheck(); S.userId = null; S.hist = []; S._depth = 0; S._navKey = null; S._nav = null; resetExtra(); S.view = null; document.body.classList.remove('menu-open'); S.companies = []; S.members = {}; S.sel = null; S.rows = []; S.ek = null; S.form = null; S.tab = null; S.open = null; S.voiding = null; S.adding = null; S.month = todayISO().slice(0,7); render(); }
 });
+if (S.linkTok) S.linkNote = { loading: true };
 render();
+if (S.linkTok) loadLinkNote();
 </script>
 </body>
 </html>
