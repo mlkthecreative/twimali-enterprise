@@ -1422,7 +1422,7 @@ function officialQuoted(official, pref){
   const w = o.split(/\s+/);
   return w.length === 1 ? o + ' “' + p + '”' : w[0] + ' “' + p + '” ' + w.slice(1).join(' ');
 }
-function resetExtra(){ S.r29 = false; S.bshare = null; S.r28 = false; S.ivc = null; S.ivcStale = false; S.ivcOnLoad = null; S.r27 = false; S.rn = null; S.rnStale = false; S.rnOnLoad = null; S.r26 = false; S.addm = null; S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
+function resetExtra(){ S.grp = null; S.grpConf = null; S.grpBusy = false; S.grpEmail = ''; S.push = null; S.r29 = false; S.bshare = null; S.r28 = false; S.ivc = null; S.ivcStale = false; S.ivcOnLoad = null; S.r27 = false; S.rn = null; S.rnStale = false; S.rnOnLoad = null; S.r26 = false; S.addm = null; S.r25 = false; S.stock = null; S.shop = null; S.shopPer = null; S.r24 = false; S.r23 = false; S.kinds = null; S.pl = null; S.ptags = null; S.proj = null; S.prf = null; S.tagEd = null; S.nkind = null; S.r22 = false; S.fxm = null; S.fxProof = null; S.inv = null; S.r21 = false; S.shConf = null; S.shBusy = false; S.fac = null; S.facIn = ''; S.facTried = false; S.facWasPaid = false; S.pay = null; S.payProbed = null; S.payBusy = false; S.nf = null; S.nfKey = null; S.nfKnown = null; S.nfSeq = (S.nfSeq || 0) + 1; S.r16 = false; S.r17 = false; S.rc = null; S.rcp = {}; S.rcMenuN = null; S.rcMenuC = null; S.mi = null; S.taxF = null; S.perfD = null; S.xs = null; S.pots = null; S.potEdit = null; S.potList = null; S.xp = null; S.pmap = null; S.bill = null; S.badm = null; S.bconf = null; S.r11 = false; S.trules = null; S.tax = null; S.xf = null; S.xe = null; S.addx = null; S.drafts = null; S.quick = null; S.dmsg = null; S.dedit = null; S.ddel = null; S.profile = null; S.needNames = false; S.openBooks = false; S.grpCo = true; S.grpPr = false; S.pracTry = null; S.r4 = true; S.r5 = false; S.il = null; S.aopen = null; S.aadd = null; S.repOpen = null; S.grpOb = false; }
 
 /* shared text: read once, remove from the address bar, keep only in memory */
 let shareText = '';
@@ -1885,6 +1885,7 @@ async function load(){
   S.ek = null; S.il = null; S.trules = null; S.tax = null;
   await fetchDrafts();
   takeShare();
+  takeGo();
   render();
   showWelcome();
 }
@@ -2040,7 +2041,7 @@ function authView(){
   const cin = h('input', { id: 'cty', type: 'text', list: 'clist', autocomplete: 'off', placeholder: 'Start typing your country' });
   const clist = h('datalist', { id: 'clist' });
   const cbox = h('div', { id: 'ctybox' }, h('label', { for: 'cty' }, 'Where are you based?'), cin, clist,
-    h('p', { class: 'note', style: 'margin:8px 0 0' }, 'You choose this once. It sets your currency and your price. Only the owner of Twimali Enterprise can change it later.'));
+    h('p', { class: 'note', style: 'margin:8px 0 0' }, 'You choose this once. It sets your currency and your price.'));
   cbox.hidden = !S.countries;
   const fillC = () => { if (!S.countries) return; clist.replaceChildren(...S.countries.map(c => h('option', { value: c.name }))); cbox.hidden = false; };
   fillC(); if (up && !S.countries) loadCountries().then(fillC);
@@ -2187,7 +2188,7 @@ function countryView(){
   if (!S.countries && !S.cTried) { S.cTried = true; loadCountries().then(() => { if (needCountry()) render(); }); }
   return h('section', { class: 'detail', 'aria-label': 'Your country' },
     h('h2', {}, 'One last step'),
-    h('p', { class: 'note', style: 'margin-top:0' }, 'Choose the country you are based in. It sets your currency and your price. You choose it once. Only the owner of Twimali Enterprise can change it later.'),
+    h('p', { class: 'note', style: 'margin-top:0' }, 'Choose the country you are based in. It sets your currency and your price. You choose it once.'),
     h('form', { class: 'card', id: 'ctyform', onsubmit: async ev => {
         ev.preventDefault(); fm.textContent = ''; fm.className = 'msg';
         const cc = codeOf(inp.value); if (!cc) { fm.textContent = 'Please choose your country from the list.'; fm.className = 'msg err'; return; }
@@ -3946,7 +3947,7 @@ async function welcomeDone(){
   try { await sb.rpc('fac_welcome_done'); } catch (e) {}
 }
 async function refreshBill(){ const b = await sb.rpc('my_billing'); if (!b.error && b.data) { S.bill = b.data; S.r11 = true; } }
-function goBilling(){ closeMenu(); if (S.sel) { S.billFrom = S.sel; S.sel = null; } S.view = 'billing'; say(null); render(); window.scrollTo(0, 0); refreshBill().then(() => { if (S.view === 'billing') render(); }); }
+function goBilling(){ closeMenu(); if (S.sel) { S.billFrom = S.sel; S.sel = null; } S.view = 'billing'; say(null); render(); window.scrollTo(0, 0); refreshBill().then(() => { if (S.view === 'billing') render(); grpLoad(); pushLoad(); }); }
 function goBadmin(){ closeMenu(); S.view = 'badmin'; S.badm = null; S.bconf = null; S.bcty = {}; say(null); render(); window.scrollTo(0, 0); loadBadm(); loadCountries().then(() => { if (S.view === 'badmin') render(); }); }
 function roNote(c){
   const b = billCo(c);
@@ -4003,7 +4004,7 @@ async function payReturn(){
   await refreshBill(); render();
 }
 
-const planList = b => (b && b.plans && b.plans.length) ? b.plans : (b && b.tiered ? [] : [{ id: 'month', months: 1, price: (b && b.price) || 3000 }]);
+const planList = b => grpMember() ? [] : (b && b.plans && b.plans.length) ? b.plans : (b && b.tiered ? [] : [{ id: 'month', months: 1, price: (b && b.price) || 3000 }]);
 function billBanner(){
   const b = S.bill;
   if (!S.r11 || !b || b.exempt || !b.owns || S.view === 'billing' || S.view === 'print') return null;
@@ -4047,7 +4048,8 @@ function billingView(){
       b.priced === false ? h('p', { class: 'note', id: 'notready', style: 'margin:12px 0 0' }, 'Pricing for your region is not ready yet. Your free ' + (b.rate < 100 ? 'time' : 'month') + ' still applies.') : [
       ...planList(b).map(p => row(p.id === 'month' ? 'Each month' : p.id === 'quarter' ? 'Every 3 months' : 'Every year', M(p.price))),
       b.fee != null ? row('Each company, once', M(b.fee)) : null,
-      h('p', { class: 'note', style: 'margin:12px 0 0' }, (b.rate < 100 ? 'Your first ' + ({ 25: 12, 50: 6, 75: 3 }[b.rate] || 1) + ' months are free.' : 'Your first month is free.') + (b.fee != null ? ' The ' + M(b.fee) + ' for each company is not covered by the free ' + (b.rate < 100 ? 'time' : 'month') + ', and a sub-company pays its own ' + M(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s ' + M(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.' : ' Practice is always free. If the plan ends, your companies become read-only: you can still view and export.'))]),
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, (grpMember() ? 'Your plan is paid by the host of your group plan.' : b.rate < 100 ? 'Your first ' + ({ 25: 12, 50: 6, 75: 3 }[b.rate] || 1) + ' months are free.' : 'Your first month is free.') + (b.fee != null ? ' The ' + M(b.fee) + ' for each company is not covered by the free ' + (b.rate < 100 ? 'time' : 'month') + ', and a sub-company pays its own ' + M(b.fee) + '. Practice is always free. If the plan ends, or a company\u2019s ' + M(b.fee) + ' is unpaid, that company becomes read-only: you can still view and export.' : ' Practice is always free. If the plan ends, your companies become read-only: you can still view and export.'))]),
+    planGroupCard(),
     owned.length ? h('div', { class: 'card bcard', id: 'bcos' }, h('h3', { style: 'margin-top:18px' }, 'Your companies'),
       ...owned.map(c => row(c.name, b.exempt ? 'Free' : c.fee_paid ? bm(c.fee, c.fee_currency || cc) + ' paid' : c.fee == null ? 'No fee yet' : bm(c.fee, c.fee_currency || cc) + ' due', c.fee_paid || b.exempt || c.fee == null ? 'bval' : 'bval due'))) : null,
     (b.exempt || b.priced === false) ? null : (payOn() ? h('div', { class: 'card bcard', id: 'bpay' }, h('h3', { style: 'margin-top:18px' }, 'Pay'),
@@ -4061,13 +4063,169 @@ function billingView(){
     (b.payments || []).length ? h('div', { class: 'card bcard', id: 'bpays' }, h('h3', { style: 'margin-top:18px' }, 'Payments received'),
       ...b.payments.map(p => row(billDate(p.at, true) + ' \u00b7 ' + ({ fee: 'Company fee', quarter: '3 months', year: 'Year' }[p.kind] || 'Month'), bm(p.amount, p.currency)))) : null,
     shareCard(),
+    pushCard(),
     b.exempt || !S.r20 || b.rate < 100 ? null : facCard(),
     b.admin ? h('div', { style: 'margin-top:22px' }, h('button', { type: 'button', class: 'quiet', id: 'toadmin', onclick: goBadmin }, 'Billing admin')) : null);
 }
+
+/* ===== round 31: the group plan ===== */
+const grpMember = () => !!(S.grp && S.grp.in_group && !S.grp.is_host);
+async function grpLoad(){
+  if (!(S.r11 && S.bill) || S.bill.exempt) { S.grp = null; return; }
+  const r = await sb.rpc('my_group');
+  S.grp = (r.error || !r.data) ? null : r.data;
+  if (S.view === 'billing') render();
+}
+async function grpAct(fn, ok){
+  if (S.grpBusy) return;
+  S.grpBusy = true; S.grpConf = null; render();
+  const r = await fn(); S.grpBusy = false;
+  if (r.error) { say(friendly(r.error), 'err'); render(); return; }
+  S.grpEmail = ''; say(ok); await refreshBill(); await grpLoad(); render();
+}
+function planGroupCard(){
+  const g = S.grp, b = S.bill;
+  if (!g || !b || b.exempt || b.rate < 100) return null;
+  const cur = g.currency || bcur(b), M = n => bm(n, cur);
+  const row = (a, z) => h('div', { class: 'brow' }, h('span', {}, a), h('span', { class: 'bval' }, z));
+  const gc = (key, label, fn, cls) => h('button', { type: 'button', class: S.grpConf === key ? 'primary' : (cls || 'quiet'), 'data-key': key, disabled: !!S.grpBusy,
+    onclick: () => { if (S.grpConf === key) fn(); else { S.grpConf = key; render(); } } }, S.grpConf === key ? 'Tap again to confirm' : label);
+  const title = t => h('h3', { style: 'margin-top:18px' }, t);
+  const rules = h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Everyone has their own login and their own private books. Nobody in the group can see anyone else\u2019s companies. Each person can have 3 companies, with one sub-company under each' + (g.fee != null ? ', and each company\u2019s sign-up fee is ' + M(g.fee) + '.' : '.'));
+  if (g.invite) {
+    return h('div', { class: 'card bcard', id: 'bgroup', 'data-state': 'invite' }, title('Group plan invitation'),
+      h('p', { class: 'note', style: 'margin:0 0 6px' }, g.invite.host_email + ' has invited you to share their group plan.'),
+      h('p', { class: 'note', style: 'margin:0 0 6px' }, 'If you join, the host pays for your plan and your own plan time is replaced by theirs. If you leave later, you pay for yourself again.'),
+      rules,
+      h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;margin-top:14px' },
+        gc('gjoin', 'Join the group plan', () => grpAct(() => sb.rpc('group_join'), 'You have joined the group plan.'), 'quiet'),
+        gc('gdecl', 'Decline', () => grpAct(() => sb.rpc('group_decline'), 'The invitation was declined.'), 'quiet')));
+  }
+  if (g.in_group && !g.is_host) {
+    return h('div', { class: 'card bcard', id: 'bgroup', 'data-state': 'member' }, title('Group plan'),
+      row('Paid by', g.host_email), row('Seats taken', g.seats_taken + ' of ' + g.seats_total), rules,
+      h('div', { style: 'margin-top:14px' }, gc('gleave', 'Leave the group plan', () => grpAct(() => sb.rpc('group_leave'), 'You have left the group plan. You pay for your own plan again.'))),
+      h('p', { class: 'note', style: 'margin:10px 0 0' }, 'If you leave, your plan goes back to your own free time and you pay for yourself.'));
+  }
+  if (g.in_group && g.is_host) {
+    const open = g.seats_total - g.seats_taken;
+    const ei = h('input', { id: 'grpemail', type: 'email', autocomplete: 'off', 'aria-label': 'Email of the person to invite', placeholder: 'Their email address', value: S.grpEmail || '' });
+    ei.addEventListener('input', () => { S.grpEmail = ei.value; });
+    return h('div', { class: 'card bcard', id: 'bgroup', 'data-state': 'host' }, title('Group plan'),
+      row('Seats taken', g.seats_taken + ' of ' + g.seats_total),
+      g.month_total != null ? row('You pay, each month', M(g.month_total)) : null,
+      g.month_seat != null ? row('Each seat, each month', M(g.month_seat)) : null,
+      ...(g.seats || []).map(x => h('div', { class: 'brow gseat', 'data-state': x.state },
+        h('span', {}, x.email + (x.you ? ' (you)' : '')),
+        h('span', { class: 'bval' }, x.state === 'host' ? 'Host' : x.state === 'joined' ? 'Joined' : 'Invited',
+          x.state === 'joined' ? h('span', { style: 'margin-left:10px' }, gc('grm-' + x.user_id, 'Remove', () => grpAct(() => sb.rpc('group_remove', { p_user: x.user_id }), 'That person was taken out of the group.'))) : null,
+          x.state === 'invited' ? h('span', { style: 'margin-left:10px' }, gc('gci-' + x.email, 'Cancel', () => grpAct(() => sb.rpc('group_cancel_invite', { p_email: x.email }), 'The invitation was cancelled.'))) : null))),
+      open > 0 ? h('div', { style: 'margin-top:14px' }, ei, h('button', { type: 'button', class: 'quiet', id: 'grpinvite', disabled: !!S.grpBusy, style: 'width:100%;margin-top:10px',
+        onclick: () => grpAct(() => sb.rpc('group_invite', { p_email: S.grpEmail || '' }), 'Invitation saved. They will see it in Plan and billing when they sign in with that email.') }, 'Invite someone')) : null,
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'You pay for all 3 seats, even when one is empty. A seat that is left by someone stays paid for until you fill it again. Their plan time follows yours by itself.'),
+      rules,
+      h('p', { class: 'note', style: 'margin:12px 0 0' }, 'Sharing the cost between yourselves?'),
+      h('a', { class: 'quiet linkbtn', id: 'splitlink', href: 'https://twimali.com/', target: '_blank', rel: 'noopener noreferrer', style: 'display:inline-block;margin-top:6px' }, 'Split this cost in Twimali'));
+  }
+  if (!g.can_host || g.month_total == null) return null;
+  return h('div', { class: 'card bcard', id: 'bgroup', 'data-state': 'offer' }, title('Group plan'),
+    h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Three people share one plan. You are the host and pay for all 3 seats.'),
+    row('Each month, 3 seats', M(g.month_total)), g.quarter_total != null ? row('Every 3 months', M(g.quarter_total)) : null, g.year_total != null ? row('Every year', M(g.year_total)) : null,
+    g.month_seat != null ? row('Each seat, each month', M(g.month_seat)) : null,
+    rules,
+    h('div', { style: 'margin-top:14px' }, gc('gstart', 'Start a group plan', () => grpAct(() => sb.rpc('group_create'), 'Your group plan has started. Invite two people below.'))));
+}
+
+/* ===== round 32: alerts on this device ===== */
+const pushOk = () => !!(navigator.serviceWorker && window.PushManager && window.Notification);
+function b64ToU8(s){ const p = '='.repeat((4 - s.length % 4) % 4), raw = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, c => c.charCodeAt(0)); }
+const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('no worker')), 4000))]);
+async function pushLoad(){
+  if (!(S.session && S.r11)) { S.push = null; return; }
+  const r = await sb.rpc('my_push');
+  if (r.error || !r.data || !r.data.configured) { S.push = null; if (S.view === 'billing') render(); return; }
+  let here = false, perm = 'default';
+  if (pushOk()) {
+    perm = Notification.permission;
+    try { const reg = await swReady(); const sub = await reg.pushManager.getSubscription(); here = !!sub; } catch (e) {}
+  }
+  S.push = { ok: pushOk(), devices: r.data.devices, here, perm, busy: false, msg: null };
+  if (S.view === 'billing') render();
+}
+function pushSay(t, kind){ if (S.push) S.push.msg = t ? [t, kind || 'ok'] : null; }
+async function pushOn(){
+  const p = S.push; if (!p || p.busy) return;
+  p.busy = true; pushSay(null); render();
+  try {
+    const perm = await Notification.requestPermission(); p.perm = perm;
+    if (perm === 'denied') { pushSay('Alerts are blocked for this site. Allow notifications for it in the browser\u2019s site settings, then tap again.', 'err'); }
+    else if (perm !== 'granted') { pushSay('Alerts need your permission. Tap again and choose Allow.', 'err'); }
+    else {
+      const k = await sb.rpc('push_public_key');
+      if (k.error || !k.data) throw new Error('key');
+      const reg = await swReady();
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(k.data) });
+      const j = sub.toJSON(), sv = await sb.rpc('save_push_sub', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      if (sv.error) throw new Error('save');
+      p.here = true; pushSay('Alerts are on for this device.');
+      const m = await sb.rpc('my_push'); if (!m.error && m.data) p.devices = m.data.devices;
+    }
+  } catch (e) { pushSay('Alerts could not be turned on. Please try again.', 'err'); }
+  p.busy = false; render();
+}
+async function pushOff(){
+  const p = S.push; if (!p || p.busy) return;
+  p.busy = true; pushSay(null); render();
+  try {
+    const reg = await swReady(), sub = await reg.pushManager.getSubscription();
+    if (sub) { const ep = sub.endpoint; await sub.unsubscribe(); await sb.rpc('drop_push_sub', { p_endpoint: ep }); }
+    p.here = false; pushSay('Alerts are off for this device.');
+    const m = await sb.rpc('my_push'); if (!m.error && m.data) p.devices = m.data.devices;
+  } catch (e) { pushSay('Alerts could not be turned off. Please try again.', 'err'); }
+  p.busy = false; render();
+}
+async function pushTest(){
+  const p = S.push; if (!p || p.busy) return;
+  p.busy = true; pushSay(null); render();
+  try {
+    const g = await sb.auth.getSession(), tok = g && g.data && g.data.session && g.data.session.access_token;
+    const r = await fetch(SUPABASE_URL + '/functions/v1/push', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (tok || ''), 'apikey': SUPABASE_KEY }, body: JSON.stringify({ test: true }) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.ok && j && j.sent) pushSay('A test alert was sent. It should arrive in a few seconds.');
+    else pushSay((j && typeof j.error === 'string' && j.error.length < 140) ? j.error : 'The test alert could not be sent.', 'err');
+  } catch (e) { pushSay('The test alert could not be sent. Check your connection and try again.', 'err'); }
+  p.busy = false; render();
+}
+function pushCard(){
+  const p = S.push, b = S.bill;
+  if (!p || !b) return null;
+  const btn = (id, label, fn, cls) => h('button', { type: 'button', id, class: cls || 'quiet', disabled: !!p.busy, style: 'width:100%;margin-top:10px', onclick: fn }, label);
+  return h('div', { class: 'card bcard', id: 'bpush' }, h('h3', { style: 'margin-top:18px' }, 'Alerts on this device'),
+    h('p', { class: 'note', style: 'margin:0 0 6px' }, 'Get an alert when a running cost is due soon, due today or overdue, and when your plan is about to end. Alerts are encrypted on the way and are sent once for each thing.'),
+    p.ok ? h('div', { class: 'brow' }, h('span', {}, 'Alerts on this device'), h('span', { class: 'bval', id: 'pushstate' }, p.here ? 'On' : 'Off')) : null,
+    p.ok ? (p.here ? [btn('pushtest', p.busy ? 'Working\u2026' : 'Send a test alert', pushTest), btn('pushoff', 'Turn off', pushOff)] : btn('pushon', p.busy ? 'Working\u2026' : 'Turn on alerts', pushOn, 'primary'))
+         : h('p', { class: 'note', id: 'pushno', style: 'margin:10px 0 0' }, 'This browser cannot show alerts. On Android use Chrome. On an iPhone, add Enterprise to the Home Screen first.'),
+    p.msg ? h('p', { class: 'msg ' + (p.msg[1] === 'err' ? 'err' : 'ok'), id: 'pushmsg', role: 'status', style: 'margin:10px 0 0' }, p.msg[0]) : null);
+}
+/* an alert was tapped: open the right page */
+let goTarget = '';
+try {
+  const q = new URLSearchParams(location.search), gv = q.get('go');
+  if (q.has('go')) { goTarget = /^(bill|home|costs\|[0-9a-f-]{36})$/.test(gv || '') ? gv : ''; q.delete('go'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
+} catch (e) {}
+function takeGo(){
+  if (!goTarget || S.needNames || needCountry() || S.recovering) return;
+  const t = goTarget; goTarget = '';
+  if (t === 'bill') { goBilling(); return; }
+  if (t.indexOf('costs|') === 0) { const id = t.slice(6); if (S.companies.some(c => c.id === id)) { pickCompany(id); S.tab = 'costs'; S.grpOb = true; S.rcStale = true; render(); window.scrollTo(0, 0); } }
+}
+try { if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', ev => { const d = ev && ev.data; if (d && typeof d.go === 'string' && /^(bill|home|costs\|[0-9a-f-]{36})$/.test(d.go)) { goTarget = d.go; if (S.session && S.ready) takeGo(); } }); } catch (e) {}
+
 async function loadBadm(){
   const r = await sb.rpc('admin_list');
   S.badm = r.error ? { err: friendly(r.error) } : { rows: r.data || [] };
-  if (!r.error) { const fp = await sb.rpc('admin_free_places'); S.badm.fp = fp.error ? null : fp.data; }
+  if (!r.error) { const fp = await sb.rpc('admin_free_places'); S.badm.fp = fp.error ? null : fp.data; const ag = await sb.rpc('admin_groups'); S.badm.groups = ag.error ? null : ag.data; }
   if (S.view === 'badmin') render();
 }
 async function badmAct(fn, ok){
@@ -4241,6 +4399,8 @@ function badminView(){
       h('button', { type: 'button', class: 'quiet', id: 'topcheck', onclick: goBpcheck }, 'Payment countries')) : null,
     r30() ? h('datalist', { id: 'clistA' }, ...(S.countries || []).map(c => h('option', { value: c.name }))) : null,
     S.badm.fp ? facAdminCard(S.badm.fp) : null,
+    S.badm.groups && S.badm.groups.length ? h('div', { class: 'card bcard', id: 'bgroups' }, h('h3', { style: 'margin-top:18px' }, 'Group plans'),
+      ...S.badm.groups.map(g => h('div', { class: 'brow' }, h('span', {}, g.host), h('span', { class: 'bval' }, g.joined + ' of 3 seats taken')))) : null,
     h('div', { class: 'brow', style: 'border-top:0' }, h('span', {}, 'Months to add'), monthsSel),
     rows.length ? rows.map(a => h('div', { class: 'card bcard badm', 'data-user': a.user_id },
       h('h3', { style: 'margin-top:18px;text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)' }, a.email || 'No email'),
@@ -4711,7 +4871,7 @@ const MANUAL = [
   { id: 'billing', title: 'Plan and billing', mins: '',
     intro: 'Your plan, what is due, and what happens if it is not paid.',
     secs: [
-      { t: 'Your plan', p: ['Plan and billing shows your plan, what is due and when. You can pay for a month, three months or a year at a time. The first month is free, and Practice is always free. Prices are shown on that page before you pay. They depend on the country you chose when you signed up, and you pay in that country\u2019s currency.'] },
+      { t: 'Your plan', p: ['Plan and billing shows your plan, what is due and when. You can pay for a month, three months or a year at a time. The first month is free, and Practice is always free. Prices are shown on that page before you pay. They depend on the country you chose when you signed up, and you pay in that country\u2019s currency. If you pay for your own plan you can also start a group plan: three people share one plan and each keeps their own private books. On a phone or laptop that supports it, Plan and billing also lets you turn on alerts for running costs and your plan.'] },
       { t: 'Reminders and read-only', p: ['A warning shows seven days before a plan runs out. If it runs out, the company becomes read-only: you can still see and print everything, but cannot add to it until it is paid.'] },
       { t: 'Paying', p: ['Payments go through Paystack. Twimali Enterprise never sees your card details.'] }
     ] }
